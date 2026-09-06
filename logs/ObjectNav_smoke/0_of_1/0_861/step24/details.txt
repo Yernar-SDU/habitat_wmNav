@@ -1,0 +1,6 @@
+EVALUATOR_RESPONSE
+{'goal_rotate': 330, 'explorable_value': {'30': 0, '90': 0, '150': 0, '210': 0, '270': 0, '330': 0}, 'reason': {'30': 'Dead end with a recliner. No sign of a bed or any other room.', '90': 'Dining area. It is possible there is a doorway leading to other rooms, but bedrooms are less likely to be directly adjacent to dining areas.', '150': 'Closet area. There is a possibility of other rooms, but no strong indication of a bedroom.', '210': 'Closet area. There is a possibility of other rooms, but no strong indication of a bedroom.', '270': 'Closet area. There is a possibility of other rooms, but no strong indication of a bedroom.', '330': 'Closet area. There is a possibility of other rooms, but no strong indication of a bedroom.'}}
+
+PLANNING_RESPONSE
+{'goal_flag': False, 'subtask': 'Go to the closet area'}
+

@@ -1,0 +1,15 @@
+ACTION_NUMBER
+0
+
+ACTION_PROMPT
+TASK: Go to the hallway. Your final task is to NAVIGATE TO THE NEAREST TOILET, and get as close to it as possible. There are 1 red arrows superimposed onto your observation, which represent potential actions. These are labeled with a number in a white circle, which represent the location you would move to if you took that action. NOTE: choose action 0 if you want to TURN AROUND or DONT SEE ANY GOOD ACTIONS. In order to complete the subtask Go to the hallway and eventually the final task NAVIGATING TO THE NEAREST TOILET. Explain which action acheives that best. Return your answer as {{'action': <action_key>}}. Note you CANNOT GO THROUGH CLOSED DOORS, and you DO NOT NEED TO GO UP OR DOWN STAIRS
+
+ACTION_RESPONSE
+{{'action': '0'}}
+
+EVALUATOR_RESPONSE
+{'goal_rotate': 330, 'explorable_value': {'30': 0, '90': 2, '150': 0, '210': 2, '270': 10, '330': 0}, 'reason': {'30': 'Dead end with a recliner. No sign of a bed or any other room.', '90': 'Dining area. It is possible there is a doorway leading to other rooms, but bedrooms are less likely to be directly adjacent to dining areas.', '150': 'Dead end with a recliner. No sign of a bed or any other room.', '210': 'Dining area. It is possible there is a doorway leading to other rooms, but bedrooms are less likely to be directly adjacent to dining areas.', '270': 'Directly facing the toilet. The toilet is clearly visible.', '330': 'Dead end with a recliner. No sign of a bed or any other room.'}}
+
+PLANNING_RESPONSE
+{'goal_flag': False, 'subtask': 'Go to the hallway'}
+

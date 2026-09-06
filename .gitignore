@@ -1,10 +1,12 @@
-# large / regenerable
-data/
-data_smoke/
+# --- Only things GitHub cannot physically accept (100 MB per-file hard limit) ---
+# 7.1 GB Qwen2.5-VL-3B weights; re-download with: huggingface-cli download Qwen/Qwen2.5-VL-3B-Instruct
 hf_cache/
-logs/
-# upstream clone with its own .git; local changes are captured in WMNavigation_local_changes.patch
-WMNavigation/
-# secrets
-*.env
-.env
+# 133-249 MB dataset archives; already extracted into data/, re-download from habitat-lab dataset links
+data/_zips/
+
+# backup of the upstream WMNavigation clone's .git (not a nested repo anymore)
+WMNavigation/.git.upstream-backup/
+
+# python build junk
+__pycache__/
+*.egg-info/

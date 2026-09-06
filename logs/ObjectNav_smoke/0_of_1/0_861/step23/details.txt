@@ -1,0 +1,17 @@
+ACTION_NUMBER
+1
+
+LOCATOR_RESPONSE
+```json
+{
+  "Number": 1,
+  "Reason": "The red arrow pointing to position 1 is close enough to the goal (toilet) and appears to be a plausible path to reach it."
+}
+```
+
+EVALUATOR_RESPONSE
+{'goal_rotate': 330, 'explorable_value': {'30': 0, '90': 0, '150': 0, '210': 0, '270': 0, '330': 0}, 'reason': {'30': 'Dead end with a chair. No sign of a toilet.', '90': 'Dead end with a chair. No sign of a toilet.', '150': 'Dead end with a chair. No sign of a toilet.', '210': 'Dead end with a chair. No sign of a toilet.', '270': 'Dead end with a chair. No sign of a toilet.', '330': 'Dead end with a chair. No sign of a toilet.'}}
+
+PLANNING_RESPONSE
+{'goal_flag': True, 'subtask': 'Go to the open door'}
+

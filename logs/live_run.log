@@ -1,0 +1,31 @@
+2026-09-06 17:58:37,468 INFO: Simulator initialized!
+2026-09-06 17:58:37,468 INFO: RUNNING EPISODE 0 with toilet and 3 instances. GEODESIC DISTANCE: 14.84909
+2026-09-06 17:58:37,494 INFO: 
+===================STARTING RUN: 0_861 ===================
+
+2026-09-06 17:58:49,347 INFO: Step 0
+2026-09-06 17:59:03,051 INFO: Step 1
+2026-09-06 17:59:16,570 INFO: Step 2
+2026-09-06 17:59:17,540 ERROR: Error parsing response invalid literal for int() with base 10: 'go_to_step_2'
+2026-09-06 17:59:17,540 INFO: Bad action number: -10
+2026-09-06 17:59:29,839 INFO: Step 3
+2026-09-06 17:59:30,830 ERROR: Error parsing response invalid literal for int() with base 10: 'go_to_point_1'
+2026-09-06 17:59:30,831 INFO: Bad action number: -10
+2026-09-06 17:59:43,794 INFO: Step 4
+2026-09-06 17:59:57,606 INFO: Step 5
+2026-09-06 17:59:58,599 ERROR: Error parsing response {{'action': 'go_to_location': 'hallway'}}
+2026-09-06 17:59:58,599 ERROR: Error parsing response 'action'
+2026-09-06 17:59:58,599 INFO: Bad action number: -10
+2026-09-06 18:00:11,150 INFO: Step 6
+2026-09-06 18:00:24,749 INFO: Step 7
+2026-09-06 18:00:38,232 INFO: Step 8
+2026-09-06 18:00:51,157 INFO: Step 9
+2026-09-06 18:01:04,279 INFO: Step 10
+2026-09-06 18:01:17,587 INFO: Step 11
+2026-09-06 18:01:18,574 ERROR: Error parsing response {{'action': 'go_to_location': 'hallway'}}
+2026-09-06 18:01:18,575 ERROR: Error parsing response 'action'
+2026-09-06 18:01:18,575 INFO: Bad action number: -10
+2026-09-06 18:01:31,176 INFO: Step 12
+2026-09-06 18:01:32,164 ERROR: Error parsing response invalid literal for int() with base 10: 'go_to_the_hallway'
+2026-09-06 18:01:32,164 INFO: Bad action number: -10
+2026-09-06 18:01:45,333 INFO: Step 13

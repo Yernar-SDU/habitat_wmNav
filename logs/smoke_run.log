@@ -1,0 +1,92 @@
+2026-09-06 15:57:55,322 INFO: Simulator initialized!
+2026-09-06 15:57:55,322 INFO: RUNNING EPISODE 0 with toilet and 3 instances. GEODESIC DISTANCE: 14.84909
+2026-09-06 15:57:55,349 INFO: 
+===================STARTING RUN: 0_861 ===================
+
+2026-09-06 15:58:07,180 INFO: Step 0
+2026-09-06 15:58:20,775 INFO: Step 1
+2026-09-06 15:58:34,287 INFO: Step 2
+2026-09-06 15:58:35,270 ERROR: Error parsing response invalid literal for int() with base 10: 'go_to_step_2'
+2026-09-06 15:58:35,270 INFO: Bad action number: -10
+2026-09-06 15:58:47,583 INFO: Step 3
+2026-09-06 15:58:48,541 ERROR: Error parsing response invalid literal for int() with base 10: 'go_to_point_1'
+2026-09-06 15:58:48,541 INFO: Bad action number: -10
+2026-09-06 15:59:01,154 INFO: Step 4
+2026-09-06 15:59:14,656 INFO: Step 5
+2026-09-06 15:59:15,633 ERROR: Error parsing response {{'action': 'go_to_location': 'hallway'}}
+2026-09-06 15:59:15,633 ERROR: Error parsing response 'action'
+2026-09-06 15:59:15,633 INFO: Bad action number: -10
+2026-09-06 15:59:28,106 INFO: Step 6
+2026-09-06 15:59:41,583 INFO: Step 7
+2026-09-06 15:59:54,959 INFO: Step 8
+2026-09-06 16:00:08,000 INFO: Step 9
+2026-09-06 16:00:21,112 INFO: Step 10
+2026-09-06 16:00:34,462 INFO: Step 11
+2026-09-06 16:00:35,468 ERROR: Error parsing response {{'action': 'go_to_location': 'hallway'}}
+2026-09-06 16:00:35,468 ERROR: Error parsing response 'action'
+2026-09-06 16:00:35,468 INFO: Bad action number: -10
+2026-09-06 16:00:47,881 INFO: Step 12
+2026-09-06 16:00:48,863 ERROR: Error parsing response invalid literal for int() with base 10: 'go_to_the_hallway'
+2026-09-06 16:00:48,863 INFO: Bad action number: -10
+2026-09-06 16:01:01,515 INFO: Step 13
+2026-09-06 16:01:14,871 INFO: Step 14
+2026-09-06 16:01:15,927 ERROR: Error parsing response invalid literal for int() with base 10: 'go_to'
+2026-09-06 16:01:15,927 INFO: Bad action number: -10
+2026-09-06 16:01:28,586 INFO: Step 15
+2026-09-06 16:01:29,574 ERROR: Error parsing response invalid literal for int() with base 10: 'go_to_step_1'
+2026-09-06 16:01:29,574 INFO: Bad action number: -10
+2026-09-06 16:01:41,833 INFO: Step 16
+2026-09-06 16:01:55,266 INFO: Step 17
+2026-09-06 16:02:08,723 INFO: Step 18
+2026-09-06 16:02:09,683 ERROR: Error parsing response invalid literal for int() with base 10: 'go_to_location_1'
+2026-09-06 16:02:09,683 INFO: Bad action number: -10
+2026-09-06 16:02:21,784 INFO: Step 19
+2026-09-06 16:02:22,932 ERROR: Error parsing response invalid literal for int() with base 10: 'go_to_point'
+2026-09-06 16:02:22,932 INFO: Bad action number: -10
+2026-09-06 16:02:35,625 INFO: Step 20
+2026-09-06 16:02:48,985 INFO: Step 21
+2026-09-06 16:03:02,128 INFO: Step 22
+2026-09-06 16:03:14,346 INFO: Step 23
+2026-09-06 16:03:27,950 INFO: Step 24
+2026-09-06 16:03:28,693 INFO: Model called stop
+2026-09-06 16:03:29,777 INFO: Success: False
+2026-09-06 16:03:29,777 INFO: 
+===================RUN COMPLETE===================
+
+[ WARN:0@337.979] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step2/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@337.980] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step3/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@338.001] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step5/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@338.073] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step11/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@338.073] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step12/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@338.088] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step14/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@338.088] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step15/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@338.118] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step18/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@338.118] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step19/color_origin.png'): can't open/read file: check file path/integrity
+2026-09-06 16:03:30,209 WARNING: MovieWriter imagemagick unavailable; using Pillow instead.
+2026-09-06 16:03:30,209 INFO: Animation.save using <class 'matplotlib.animation.PillowWriter'>
+2026-09-06 16:03:30,895 INFO: GIF animation saved successfully!
+[ WARN:0@339.164] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step2/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@339.165] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step3/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@339.175] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step5/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@339.231] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step11/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@339.231] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step12/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@339.242] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step14/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@339.242] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step15/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@339.265] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step18/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@339.265] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step19/nav_map.png'): can't open/read file: check file path/integrity
+2026-09-06 16:03:31,828 WARNING: MovieWriter imagemagick unavailable; using Pillow instead.
+2026-09-06 16:03:31,828 INFO: Animation.save using <class 'matplotlib.animation.PillowWriter'>
+2026-09-06 16:03:34,148 INFO: GIF animation saved successfully!
+[ WARN:0@342.415] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step2/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@342.415] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step3/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@342.426] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step5/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@342.484] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step11/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@342.484] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step12/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@342.496] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step14/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@342.496] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step15/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@342.519] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step18/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@342.519] global loadsave.cpp:248 findDecoder imread_('/home/yernar/Desktop/habitat_wmNav/logs/ObjectNav_smoke/0_of_1/0_861/step19/cvalue_map.png'): can't open/read file: check file path/integrity
+2026-09-06 16:03:35,098 WARNING: MovieWriter imagemagick unavailable; using Pillow instead.
+2026-09-06 16:03:35,098 INFO: Animation.save using <class 'matplotlib.animation.PillowWriter'>
+2026-09-06 16:03:37,363 INFO: GIF animation saved successfully!
+EXIT=0
