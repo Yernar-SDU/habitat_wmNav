@@ -1,0 +1,10 @@
+# large / regenerable
+data/
+data_smoke/
+hf_cache/
+logs/
+# upstream clone with its own .git; local changes are captured in WMNavigation_local_changes.patch
+WMNavigation/
+# secrets
+*.env
+.env

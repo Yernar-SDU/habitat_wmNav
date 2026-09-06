@@ -1,0 +1,186 @@
+diff --git a/config/WMNav.yaml b/config/WMNav.yaml
+index d8a2be3..f967fda 100644
+--- a/config/WMNav.yaml
++++ b/config/WMNav.yaml
+@@ -18,9 +18,9 @@ agent_cfg:
+   navigability_height_threshold: 0.2 # threshold from the ground to consider navigable
+   map_scale: 100 #pixels per meter
+   vlm_cfg:
+-    model_cls: GeminiVLM # [GeminiVLM, QwenVLM]
++    model_cls: QwenVLM # [GeminiVLM, QwenVLM]
+     model_kwargs:
+-      model: gemini-2.0-flash # [gemini-1.5-flash, gemini-1.5-pro, gemini-2.0-flash, Qwen/Qwen2.5-VL-3B-Instruct, Qwen/Qwen2.5-VL-7B-Instruct]
++      model: Qwen/Qwen2.5-VL-3B-Instruct # [gemini-1.5-flash, gemini-1.5-pro, gemini-2.0-flash, Qwen/Qwen2.5-VL-3B-Instruct, Qwen/Qwen2.5-VL-7B-Instruct]
+   panoramic_padding: False
+ 
+ sim_cfg:
+diff --git a/parallel_1gpu.sh b/parallel_1gpu.sh
+new file mode 100755
+index 0000000..71b90ee
+--- /dev/null
++++ b/parallel_1gpu.sh
+@@ -0,0 +1,61 @@
++#!/bin/bash
++# Single-GPU variant of parallel.sh for the RTX 4090 box (see ../wmnav_plan.md §5.3).
++# Usage: bash parallel_1gpu.sh [NAME] [DATASET] [INSTANCES] [EPISODES_PER_INSTANCE]
++# Requires: tmux, wandb login, vLLM server already running if using QwenVLM.
++
++ROOT_DIR=/home/yernar/Desktop/habitat_wmNav/WMNavigation
++CONDA_PATH=/home/yernar/miniconda3/etc/profile.d/conda.sh
++NAME="${1:-repro-hm3dv2}"
++DATASET="${2:-hm3d_v0.2}"        # [hm3d_v0.1 (2000 eps), hm3d_v0.2 (1000 eps), mp3d (2195 eps)]
++INSTANCES="${3:-10}"             # CPU-bound; start at 8-10 on 24C/32T, tune with htop
++NUM_EPISODES_PER_INSTANCE="${4:-100}"   # 1000/10 for hm3d_v0.2; 200 for v0.1; 220 for mp3d
++MAX_STEPS_PER_EPISODE=40
++TASK="ObjectNav"
++CFG="WMNav"
++PROJECT_NAME="WMNav"
++VENV_NAME="wmnav"
++GPU_LIST=(0)
++SLEEP_INTERVAL=200
++LOG_FREQ=1
++PORT=2000
++CMD="python scripts/main.py --config ${CFG} -ms ${MAX_STEPS_PER_EPISODE} -ne ${NUM_EPISODES_PER_INSTANCE} --name ${NAME} --instances ${INSTANCES} --parallel -lf ${LOG_FREQ} --port ${PORT} --dataset ${DATASET}"
++
++SESSION_NAMES=()
++AGGREGATOR_SESSION="aggregator_${NAME}"
++
++tmux new-session -d -s "$AGGREGATOR_SESSION"
++tmux send-keys -t "$AGGREGATOR_SESSION" "source ${CONDA_PATH} && conda activate ${VENV_NAME} && cd ${ROOT_DIR} && python scripts/aggregator.py --name ${TASK}_${NAME} --project ${PROJECT_NAME} --sleep ${SLEEP_INTERVAL} --config ${CFG} --port ${PORT}" C-m
++SESSION_NAMES+=("$AGGREGATOR_SESSION")
++
++cleanup() {
++  echo "Caught interrupt. Cleaning up tmux sessions..."
++  for session in "${SESSION_NAMES[@]}"; do
++    tmux has-session -t "$session" 2>/dev/null && tmux kill-session -t "$session" && echo "Killed $session"
++  done
++}
++trap cleanup SIGINT
++
++for instance_id in $(seq 0 $((INSTANCES - 1))); do
++  GPU_ID=${GPU_LIST[$((instance_id % ${#GPU_LIST[@]}))]}
++  SESSION_NAME="${TASK}_${NAME}_${instance_id}/${INSTANCES}"
++  tmux new-session -d -s "$SESSION_NAME"
++  tmux send-keys -t "$SESSION_NAME" "source ${CONDA_PATH} && conda activate ${VENV_NAME} && cd ${ROOT_DIR} && CUDA_VISIBLE_DEVICES=$GPU_ID $CMD --instance $instance_id" C-m
++  SESSION_NAMES+=("$SESSION_NAME")
++  sleep 2   # stagger simulator start-up
++done
++
++while true; do
++  sleep $SLEEP_INTERVAL
++  ALL_DONE=true
++  for instance_id in $(seq 0 $((INSTANCES - 1))); do
++    SESSION_NAME="${TASK}_${NAME}_${instance_id}/${INSTANCES}"
++    if tmux has-session -t "$SESSION_NAME" 2>/dev/null; then ALL_DONE=false; fi
++  done
++  if $ALL_DONE; then
++    echo "$(date): all instances done, terminating aggregator"
++    curl -s -X POST "http://localhost:${PORT}/terminate"   # upstream script has a bug here: uses ${port}
++    sleep 10
++    tmux has-session -t "$AGGREGATOR_SESSION" 2>/dev/null && tmux kill-session -t "$AGGREGATOR_SESSION"
++    break
++  fi
++done
+diff --git a/scripts/live_view.py b/scripts/live_view.py
+new file mode 100644
+index 0000000..8c7f5ff
+--- /dev/null
++++ b/scripts/live_view.py
+@@ -0,0 +1,79 @@
++"""Live viewer for a running WMNav episode.
++
++Watches LOG_DIR/ObjectNav_<name>/ for new stepN/ folders and shows a 2x2 mosaic:
++  top-left:  agent camera with proposed arrows (chosen one highlighted)
++  top-right: six-view panorama scored by PredictVLM
++  bottom-left:  curiosity value map      bottom-right: navigation / voxel map
++Usage:  python scripts/live_view.py --name live      (press q to quit)
++"""
++import argparse, glob, os, re, time
++import cv2, numpy as np
++from dotenv import load_dotenv
++
++load_dotenv()
++
++def newest_step_dir(run_root):
++    dirs = glob.glob(os.path.join(run_root, '*', '*', 'step*'))
++    if not dirs:
++        return None, -1
++    def key(d):
++        m = re.search(r'step(\d+)', os.path.basename(d))
++        return (os.path.getmtime(os.path.dirname(d)), int(m.group(1)) if m else -1)
++    d = max(dirs, key=key)
++    return d, int(re.search(r'step(\d+)', os.path.basename(d)).group(1))
++
++_cache = {}
++
++def load(path, size):
++    im = cv2.imread(path) if os.path.exists(path) else None
++    if im is None and path in _cache:   # half-written PNG: keep last good frame
++        return _cache[path].copy()
++    if im is None:
++        im = np.full((size[1], size[0], 3), 40, np.uint8)
++        cv2.putText(im, 'waiting...', (20, size[1] // 2), cv2.FONT_HERSHEY_SIMPLEX, 1, (200, 200, 200), 2)
++        return im
++    h, w = im.shape[:2]
++    s = min(size[0] / w, size[1] / h)
++    im = cv2.resize(im, (int(w * s), int(h * s)))
++    canvas = np.zeros((size[1], size[0], 3), np.uint8)
++    y, x = (size[1] - im.shape[0]) // 2, (size[0] - im.shape[1]) // 2
++    canvas[y:y + im.shape[0], x:x + im.shape[1]] = im
++    _cache[path] = canvas.copy()
++    return canvas
++
++def label(im, text):
++    cv2.rectangle(im, (0, 0), (len(text) * 17 + 10, 34), (0, 0, 0), -1)
++    cv2.putText(im, text, (6, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2)
++    return im
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument('--name', default='live')
++    ap.add_argument('--tile', type=int, nargs=2, default=[800, 600])
++    args = ap.parse_args()
++    run_root = os.path.join(os.environ['LOG_DIR'], f'ObjectNav_{args.name}')
++    W, H = args.tile
++    cv2.namedWindow('WMNav live', cv2.WINDOW_NORMAL)
++    cv2.resizeWindow('WMNav live', 2 * W, 2 * H)
++    last = None
++    while True:
++        d, step = newest_step_dir(run_root)
++        if d != last or True:
++            files = os.listdir(d) if d else []
++            # prefer the post-decision image (chosen arrow highlighted) once it exists
++            cam = 'color_sensor_chosen.png' if 'color_sensor_chosen.png' in files else 'color_sensor.png'
++            vox = 'voxel_map_chosen.png' if 'voxel_map_chosen.png' in files else 'voxel_map.png'
++            p = lambda f: os.path.join(d, f) if d else ''
++            tl = label(load(p(cam), (W, H)), f'step {step}  camera + actions' if d else 'waiting for episode')
++            tr = label(load(p('panoramic.png'), (W, H)), 'panorama -> PredictVLM')
++            bl = label(load(p('cvalue_map.png'), (W, H)), 'curiosity value map (dark = ruled out)')
++            br = label(load(p(vox), (W, H)), 'nav map / chosen action')
++            mosaic = np.vstack([np.hstack([tl, tr]), np.hstack([bl, br])])
++            cv2.imshow('WMNav live', mosaic)
++            last = d
++        if cv2.waitKey(500) & 0xFF == ord('q'):
++            break
++    cv2.destroyAllWindows()
++
++if __name__ == '__main__':
++    main()
+diff --git a/serve_vlm.sh b/serve_vlm.sh
+new file mode 100755
+index 0000000..ff90c45
+--- /dev/null
++++ b/serve_vlm.sh
+@@ -0,0 +1,12 @@
++#!/bin/bash
++# Start the local Qwen2.5-VL vLLM server used by QwenVLM (see .env GEMINI_BASE_URL=http://localhost:8000/v1).
++# Usage: bash serve_vlm.sh [MODEL] [GPU_MEM_UTIL]
++#   3B default. 7B (~16 GB) only for single-instance quality checks; it leaves too little VRAM for parallel Habitat instances.
++MODEL="${1:-Qwen/Qwen2.5-VL-3B-Instruct}"
++GPU_MEM="${2:-0.5}"          # keep <=0.45 so ~10 habitat instances (~0.32 GB each) fit alongside
++export HF_HOME=/home/yernar/Desktop/habitat_wmNav/hf_cache   # ~/.cache/huggingface has a root-owned .locks dir
++source /home/yernar/miniconda3/etc/profile.d/conda.sh
++conda activate vllm-server
++exec vllm serve "$MODEL" --port 8000 --host 0.0.0.0 --dtype bfloat16 \
++  --limit-mm-per-prompt image=1 --gpu-memory-utilization "$GPU_MEM" --max-num-seqs 16 \
++  --max-model-len 8192
