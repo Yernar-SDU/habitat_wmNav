@@ -24,8 +24,9 @@ The 23-point gap of a naive port splits into **executor semantics (+10.5)**, **p
 3.3 points that is not significant; rendering explains none of it, and estimated pose costs a further 12.5 points. Full tables:
 `docs/paper/tables/` (generated), evidence trail: `SETUP_NOTES.md` (dated entries).
 
-Work in progress (see `docs/paper/PAPER_PLAN.md`): three more agents (VLFM, PIRLNav, ASCENT) through the same pipeline, and a
-physical TurtleBot 4 body with a camera mast.
+Work in progress (see `docs/paper/PAPER_PLAN.md`): two more agents through the same pipeline — VLFM (running) and ASCENT
+(integrated; runs after the current queues) — and a physical TurtleBot 4 body with a camera mast (validated in smoke tests, three repeats running). PIRLNav was
+planned but its released checkpoints are no longer downloadable (`gazebo_track/agents/README.md`).
 
 ## Repository layout
 
@@ -74,7 +75,31 @@ PUBLISH_MODE=per_step bash gazebo_track/scripts/run_gz_subset_lockstep.sh c2s_su
 Long runs are started as systemd user units (`gz-*`, see `gazebo_track/scripts/resume_week2_stack.sh`), never with `nohup`
 from an interactive terminal. Any script that calls `run_gz_episodes.sh` must export the lockstep `CDDS_URI`.
 
+### Other agents and the wheeled robot (October 2026)
+
+Every runner takes `AGENT=apexnav|vlfm|ascent` (host process: `gazebo_track/agents/<agent>/launch.sh`; contract, setup and
+deviations: `gazebo_track/agents/README.md`) and `ROBOT_MODEL=habitatbot|turtlebot4_mast`. The same agent process runs in
+Habitat through `gazebo_track/habitat_iface_sim/habitat_ros_server.py` (one observation per action):
+
+```bash
+# an agent in Habitat (Habitat ROS server) on the subset, slot 3
+AGENT=vlfm bash gazebo_track/scripts/run_planner_container.sh planner3 3 9093      # rosbridge only for non-ApexNav agents
+SLOT=3 AGENT=vlfm bash gazebo_track/scripts/run_hab_subset.sh vlfm_hab_r1
+# queues of Gazebo subset runs on one slot pair (one line per run: name + VAR=value)
+systemd-run --user --unit gz-queue-vlfm --collect --working-directory=$PWD env SLOT_A=0 SLOT_B=2 \
+  bash gazebo_track/scripts/gz_queue.sh gazebo_track/scripts/queues/vlfm.txt
+# TurtleBot 4 with camera mast (C4-ps): wheeled worlds first (gravity, dartsim, scan-based safety floor)
+~/miniconda3/envs/apexnav/bin/python gazebo_track/hm3d2gz/make_wheeled_worlds.py
+systemd-run --user --unit gz-queue-main --collect --working-directory=$PWD env SLOT_A=4 SLOT_B=6 \
+  bash gazebo_track/scripts/gz_queue.sh gazebo_track/scripts/queues/main.txt
+# which subset episodes a non-climbing robot can drive at all
+~/miniconda3/envs/apexnav/bin/python gazebo_track/analysis/path_steps.py
+```
+
 ## Tables, figures and the paper
+
+`docs/paper/make_agents.py` writes the cross-agent table (T13) and the wheeled-body table (T14) from the runs above.
+
 
 ```bash
 ~/miniconda3/envs/apexnav/bin/python gazebo_track/analysis/paper_tables.py   # docs/paper/tables/*.md, numbers.json

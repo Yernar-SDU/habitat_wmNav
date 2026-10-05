@@ -1357,3 +1357,14 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
 - **PIRLNav cannot be run:** all released checkpoints (habitat-on-web S3) return 404; Ram81/pirlnav issue #11, no mirror.
 - Runs started: `gz-vlfm-hab` (VLFM through the Habitat server, slot 3, `logs/gz/vlfm_hab_r1`); `gz-habsrv` continues (ApexNav
   through the Habitat server, slot 1). Smoke v14 (TurtleBot, fixed floor, same 8 episodes, slot 4) and VLFM Gazebo smoke (slot 0).
+- 01:00–01:50 **TurtleBot validation:** smoke v15 (footprint cliff guard, 00802) 4/5, smoke v16 (footprint guard + void rule, both
+  scenes) **7/8, 0 tip-overs, 0 physics faults, 0 perception timeouts** (cylinder C2-ps r1 8/8, r2 6/8 on the same episodes). The
+  three episodes that tipped in v14 (00802 eps 3 and 8 at the stairs, 00861 ep 7 into an unscanned void) are upright in v16
+  (eps 8 and 7 succeed). Queues: `gz-queue-main` (slots 4/6: C4-ps r1–r3, then C2-ps r3) and `gz-queue-vlfm` (slots 0/2: VLFM
+  C2-ps r1–r3); chase-camera clips `gz-tb4-clips` (slot 8, model `turtlebot4_mast_chase`).
+- ASCENT: policy builds from its own `eval_ascent_hm3d.yaml` through `agents/ascent/ascent_node.py` (needed: GroundingDINO and
+  MobileSAM submodules for its client imports, `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1`, openpyxl). Qwen2.5-7B 4-bit: 5.4 GB, ~2 s per
+  answer. RAM++ and D-FINE servers verified on CPU (`aux_server.py --device cpu`, ~2.3 s per image under load). End-to-end smoke
+  waits for GPU headroom (the two Habitat runs end ~04:00).
+- Lesson: a waiter `while pgrep -f "[t]b4_smoke16"` deadlocks when its own command line (or another waiter's) contains the
+  string — the bracket trick only hides the pgrep process itself. Wait on PIDs or unit states instead.

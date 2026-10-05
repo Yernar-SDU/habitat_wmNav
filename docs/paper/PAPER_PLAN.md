@@ -178,3 +178,25 @@ Identical episodes flip in ≈19 % of Gazebo repeats vs 6 % in Habitat; conditio
 - Keep a "what changed and why" appendix from `SETUP_NOTES.md`: each infrastructure fault as a one-line lesson.
 - Artifact release: converter, HabitatBot, bridge/evaluator/analysis scripts, Docker recipe, subset definition and per-episode
   records (never HM3D meshes). GPL-3.0 boundary: ApexNav patches (watchdog, server threading, lock dirs) released as a patch set.
+
+## Extension (5–6 Oct 2026): more agents, a wheeled body
+
+Experiments (queues `gazebo_track/scripts/queues/*.txt`, all one observation per action, 3 Gazebo repeats per condition):
+- **VLFM** (ICRA 2024): Habitat through the Habitat ROS server (`vlfm_hab_r1`) + Gazebo C2-ps ×3 (`vlfm_c2s_subset200_r*`).
+- **ASCENT** (2025, LLM-driven multi-floor): same matrix after the queues free the GPU (Qwen 4-bit; gate passed 6 Oct).
+- **PIRLNav**: dropped — released checkpoints are gone (S3 404, upstream issue #11). Say so in §5 (one sentence).
+- **ApexNav**: Habitat-server run (`hab_apexnav_srv_r1`, checks the ROS front end against native C0) + third C2-ps repeat.
+- **TurtleBot 4 + camera mast (C4-ps)** ×3 vs cylinder C2-ps ×3; split by `analysis/path_steps.py` (27/200 episodes have a shortest
+  path a non-climbing robot cannot drive).
+
+Paper changes (stay at 8 pages; `make_agents.py` → T13/T14 → `build_tex.py`):
+1. New main-paper Table "Transfer across agents" (T13) and a short "Wheeled body" result (T14 rows: all / drivable / blocked).
+2. §5: agents paragraph (VLFM, ASCENT; wrappers keep each policy's own config; ASCENT's 4-bit LLM; PIRLNav unavailable).
+3. §6: two subsections — does the decomposition hold for other agents (ΔSR per agent, FP stops, wedges); what a real wheeled body
+   adds (tip-overs, climb/cliff blocks, infeasible share).
+4. Finding to report with C4: Habitat's default navmesh (cell height 0.2 m, rebuilt by habitat-lab at evaluation) floats a median
+   8.4 cm (2–18 cm) above the scanned floor, so Habitat's camera is that much higher than a physical robot's
+   (`logs/gz/navmesh_floor_offset.json`). Not a confound for C0 vs C2 (the cylinder rides the same navmesh).
+5. Limitations: drop "one agent family" and "the body hovers"; add "4-bit LLM for ASCENT", "TurtleBot cannot climb (13.5 % of
+   episodes have no drivable shortest path)". Abstract / intro / contributions / conclusion updated last.
+6. Cuts to stay at 8 pages: move Table III per-repeat detail and the C3 row discussion to the supplement if needed.

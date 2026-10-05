@@ -17,7 +17,10 @@ TITLES = {"wedge": ("Contact-abort executor (ablation)", "one grazing contact, t
           "wedge2": ("Contact-abort executor (ablation)", "the same episode as the next clip: after the first grazing contact every MOVE_FORWARD is vetoed and the robot is wedged"),
           "wedge3": ("Contact-abort executor (ablation)", "after the first grazing contact every MOVE_FORWARD is vetoed and the robot is wedged"),
           "wedge3pair": ("Final executor (condition C2), same episode as the wedge clip", "a blocked move returns to the pre-action pose and the planner continues; grazing contacts are counted, not fatal"),
-          "wedge2pair": ("Final executor (condition C2), same episode as the wedge clip", "a blocked move returns to the pre-action pose and the planner continues; grazing contacts are counted, not fatal")}
+          "wedge2pair": ("Final executor (condition C2), same episode as the wedge clip", "a blocked move returns to the pre-action pose and the planner continues; grazing contacts are counted, not fatal"),
+          "tb4_bed": ("TurtleBot 4 with camera mast (condition C4-ps)", "real wheels and gravity, one observation per action; ApexNav drives it through the same ROS interface as in Habitat"),
+          "tb4_toilet": ("TurtleBot 4 with camera mast (condition C4-ps)", "past the top of a staircase: the footprint cliff guard (like a Create 3's cliff sensors) refuses forwards over the edge"),
+          "tb4_chair": ("TurtleBot 4 with camera mast (condition C4-ps)", "longer exploration in a second scene; the camera is the same sensor at 0.88 m as on the cylinder robot")}
 title, subtitle = TITLES.get(NAME, (NAME, ""))
 rec_path = sorted(glob.glob(f"{RUN}/ep_*.json"))[0]; rec = json.load(open(rec_path)); eid = os.path.basename(rec_path)[3:-5]
 scene = rec["scene"].split("/")[2][:5]; acts = rec["actions"]; NAMES = ["stop", "forward", "turn_left", "turn_right", "look_down", "look_up"]

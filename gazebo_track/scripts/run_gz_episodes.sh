@@ -15,9 +15,9 @@ CDDS="${CDDS_URI:-<CycloneDDS><Domain><Internal><SocketReceiveBufferSize min=\"3
 SLOT="${SLOT:-0}"; GZ="gzsim$SLOT"; PL="planner$SLOT"; RB=$((9090+SLOT))
 SCENE="$1"; KEY="$2"; RUN="${3:-gz_$(date +%Y%m%d_%H%M)}"; POSE="${4:-gt}"; EPS="${5:-}"; VARIANT="${6:-_unlit}"
 WHEELED_ARGS=()
-if [ "${ROBOT_MODEL:-habitatbot}" = "turtlebot4_mast" ]; then   # condition C4: wheeled robot, gravity + dartsim worlds (hm3d2gz/make_wheeled_worlds.py)
+if [[ "${ROBOT_MODEL:-habitatbot}" == turtlebot4_mast* ]]; then   # condition C4: wheeled robot, gravity + dartsim worlds (hm3d2gz/make_wheeled_worlds.py)
   WORLD_SUFFIX="${WORLD_SUFFIX:-_wheeled}"
-  WHEELED_ARGS=(-p kinematics:=diffdrive -p model_sdf:=/ws/src/gazebo_track/habitatbot_description/models/turtlebot4_mast/model.sdf
+  WHEELED_ARGS=(-p kinematics:=diffdrive -p model_sdf:=/ws/src/gazebo_track/habitatbot_description/models/$ROBOT_MODEL/model.sdf
                 -p navmesh_scene:="$SCENE" -p spawn_z_offset:=0.01 -p cliff_guard:="${CLIFF_GUARD:-0.05}")
 fi
 WSUF="${WORLD_SUFFIX:-}"; WORLD="/data/gazebo/worlds/${SCENE}${WSUF}${VARIANT}.sdf"; EPFILE="/data/gazebo/episodes/${KEY}.json"; OUT="/repo/logs/gz/$RUN/$SCENE"
