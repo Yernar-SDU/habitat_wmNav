@@ -1368,3 +1368,19 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
   waits for GPU headroom (the two Habitat runs end ~04:00).
 - Lesson: a waiter `while pgrep -f "[t]b4_smoke16"` deadlocks when its own command line (or another waiter's) contains the
   string — the bracket trick only hides the pgrep process itself. Wait on PIDs or unit states instead.
+- 01:40–02:20 **C4-ps r1 stopped after ~20 min (moved to `_aborted_c4s_subset200_r1_netramps`)**: 00800 ep 3 wedged (56 turns, last
+  ones 0 rad) — a wheel in a 3–7 cm, ~0.2 m scan dent in an otherwise flat floor. Checking the scan-based safety net then showed a
+  worse flaw: linear interpolation between 0.3 m-spaced vertices across risers made **invisible ramps up to 23–32 cm above the real
+  floor on 0.7–1.5 % of the net** (a wheeled robot could climb stairs on them). Rebuilt (`make_wheeled_worlds.py`): 0.15 m triangles,
+  1.5 cm below the scan, **flat triangles only** (vertex spread ≤ 2.5 cm), **pits filled** (vertex > 1.5 cm below a ring of floor
+  0.25 m around it with ≥ 6 of 8 ring points within 1.5 cm of the ring median; risers fail that test). After: net > 1 cm above the scan
+  on ≤ 0.5 % of samples (filled pits, ≤ 6 cm) in all 36 scenes; the 00800 dent is bridged.
+  **Storey slabs** stood inside stairwells within robot height (32 656 walkable sample points over 25 scenes even at 0.5 m below
+  each storey's lowest floor): replaced by **one fall net per scene, 3 m below its lowest scanned walkable floor** (a fall onto it
+  is a physics fault → rerun). Evaluator: safety-net lookups use `drop=0.015`. Smoke v17 (9 episodes) validates the rebuild.
+- Chase camera for the TurtleBot clips moved to 1.0 m behind / 1.64 m up / 0.8 rad down / HFoV 1.6 (1.9 m behind ended up inside
+  walls in small rooms).
+- 02:45 **Smoke v17 (final worlds), 9 episodes: 6 successes, 0 tip-overs, 0 faults, 0 invalid**; every turn achieved its 30°. The
+  three failures are planner false-positive stops (expl_state 4) or a 500-step-free early stop, not body physics: 00800 ep 3 (dent
+  episode, now no wedge), 00802 ep 3, 00861 ep 24. C4-ps queue restarted (`gz-queue-main`, slots 4/6) and the TurtleBot clips
+  (`gz-tb4-clips`, slot 8).

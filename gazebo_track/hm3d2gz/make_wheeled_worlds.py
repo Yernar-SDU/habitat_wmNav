@@ -96,60 +96,65 @@ def subdivide(T, max_edge=0.3):
     return np.array(out)
 
 
-def safety_floor(scene, sf, below=0.03):
-    """the scanned floor under the walkable navmesh, `below` lower, both windings, with normals; returns offset statistics"""
+def safety_floor(scene, sf, below=0.015, edge=0.15, flat=0.025, ring_r=0.25, pit_tol=0.015):
+    """The net under the walkable navmesh: navmesh triangles subdivided to <= `edge`, each vertex placed `below` the SCANNED floor
+    under it (vertical ray cast onto the full-resolution scan), both windings, with normals; returns statistics.
+      - pits: a vertex more than `pit_tol` below a consistent ring of scan floor `ring_r` around it (>= 6 of 8 ring points within
+        `pit_tol` of the ring median) takes the
+        ring's height — scan dents/holes ~0.2 m wide (00800 ep 3, 2026-10-06: a wheel dropped into a 3-7 cm dent, the TurtleBot could
+        no longer turn) are bridged; a real step gives an inconsistent ring and is left alone;
+      - flat triangles only (vertex heights within `flat`): a net triangle spanning a riser would be an invisible ramp; the first
+        scan-based net (0.3 m triangles, no filter) stood up to 23-32 cm above the scan floor on 0.7-1.5 % of its area."""
     N = navmesh_triangles(scene)
     with open(f"{MODELS}/{scene}/meshes/navmesh_n.obj", "w") as f:   # the navmesh itself, for vertical projection in the evaluator
         f.write(f"# navmesh of {scene} in the ROS frame (make_wheeled_worlds.py)\n")
         f.writelines(f"v {a:.5f} {b:.5f} {c:.5f}\n" for a, b, c in N.reshape(-1, 3))
         f.writelines(f"f {3*i+1} {3*i+2} {3*i+3}\n" for i in range(len(N)))
-    T = subdivide(N); P = T.reshape(-1, 3)
+    T = subdivide(N, edge); P = T.reshape(-1, 3)
     U, inv = np.unique(np.round(P, 4), axis=0, return_inverse=True); inv = inv.reshape(-1)
     fl = sf.below(U); off = U[:, 2] - fl; med = float(np.nanmedian(off))
-    z = np.where(np.isfinite(fl), fl, U[:, 2] - med) - below
-    V = np.column_stack([U[:, :2], z]); tri = inv.reshape(-1, 3)
+    a = np.arange(8) * np.pi / 4; R = U[:, None, :2] + ring_r * np.stack([np.cos(a), np.sin(a)], 1)[None]
+    ring = sf.below(np.concatenate([R.reshape(-1, 2), np.repeat(U[:, 2], 8)[:, None]], 1)).reshape(-1, 8)
+    nv = np.isfinite(ring).sum(1)
+    with np.errstate(all="ignore"):
+        rmed = np.nanmedian(np.where(nv[:, None] > 0, ring, 0.0), 1); spread = np.nanmax(np.where(nv[:, None] > 0, ring, 0.0), 1) - np.nanmin(np.where(nv[:, None] > 0, ring, 0.0), 1)
+    near = (np.abs(ring - rmed[:, None]) < pit_tol).sum(1)   # ring points within pit_tol of the ring median (NaN never counts)
+    consistent = near >= 6    # 6 of 8: an elongated dent also lowers a ring point or two; a riser puts ~3 of 8 on the other step
+    pit = consistent & ((~np.isfinite(fl)) | (fl < rmed - pit_tol))
+    base = np.where(np.isfinite(fl), fl, U[:, 2] - med); base = np.where(pit, rmed, base)
+    z = base - below; V = np.column_stack([U[:, :2], z])
+    tri = inv.reshape(-1, 3); keep = (z[tri].max(1) - z[tri].min(1)) <= flat; tri = tri[keep]
     out = f"{MODELS}/{scene}/meshes/safety_floor_n.obj"
     with open(out, "w") as f:
-        f.write(f"# safety floor: scanned floor under the navmesh of {scene}, {below} m below it (make_wheeled_worlds.py); "
-                f"navmesh above scan: median {med:.3f} m, holes {int(np.isnan(fl).sum())}/{len(fl)} vertices\n")
-        f.writelines(f"v {a:.5f} {b:.5f} {c:.5f}\n" for a, b, c in V)
+        f.write(f"# safety floor: scanned floor under the navmesh of {scene}, {below} m below it, pits filled, flat triangles only "
+                f"(make_wheeled_worlds.py); navmesh above scan: median {med:.3f} m; pits {int(pit.sum())}, holes {int((~np.isfinite(fl)).sum())}/{len(fl)} "
+                f"vertices; dropped {int((~keep).sum())}/{len(keep)} non-flat triangles\n")
+        f.writelines(f"v {x:.5f} {y:.5f} {w:.5f}\n" for x, y, w in V)
         f.write("vn 0 0 1\nvn 0 0 -1\n")
-        for a, b, c in tri + 1:
-            f.write(f"f {a}//1 {b}//1 {c}//1\nf {a}//2 {c}//2 {b}//2\n")
-    return dict(median_offset=med, p90_offset=float(np.nanpercentile(off, 90)), holes=float(np.isnan(fl).mean()))
+        for i, j, k in tri + 1:
+            f.write(f"f {i}//1 {j}//1 {k}//1\nf {i}//2 {k}//2 {j}//2\n")
+    return dict(median_offset=med, p90_offset=float(np.nanpercentile(off, 90)), holes=float((~np.isfinite(fl)).mean()),
+                pits=int(pit.sum()), dropped_tris=float((~keep).mean()))
 
 
-def storey_planes(scene, sf, drop=0.06, thick=0.02, pad=0.5, min_area=5.0):
-    """One thin slab per storey, under the whole storey footprint: the scans have no floor under tables and beds (not on the
-    navmesh, so the navmesh safety net has holes there too) and a wheeled robot that drives under a table fell through
-    (00861, three times). Storeys = navmesh height clusters with >= min_area m2, more than 1.8 m apart. The slab top is `drop`
-    below the 10th percentile of the scanned floor under that storey's navmesh (not below the navmesh, see safety_floor)."""
-    ros = navmesh_triangles(scene)
-    zc = ros[:, :, 2].mean(axis=1); area = 0.5 * np.linalg.norm(np.cross(ros[:, 1] - ros[:, 0], ros[:, 2] - ros[:, 0]), axis=1)
-    bins = np.round(zc / 0.1).astype(int); levels = []
-    for b in sorted(set(bins)):
-        sel = np.abs(zc - b * 0.1) < 0.15
-        # true storeys only: a level within 1.8 m above the last kept one is a split level / raised area of the same storey,
-        # and a slab under it would float inside the storey below it (an invisible wall for the robot body). Each slab sits
-        # under the LOWEST level of its storey, so it is below everything the robot can stand on in that storey.
-        if area[sel].sum() >= min_area and (not levels or b * 0.1 - levels[-1][0] > 1.8):
-            levels.append((b * 0.1, sel))
-    V, F, tops = [], [], []
-    for h, sel in levels:
-        pts = ros[sel].reshape(-1, 3); x0, y0 = pts[:, :2].min(axis=0) - pad; x1, y1 = pts[:, :2].max(axis=0) + pad
-        fl = sf.below(subdivide(ros[sel]).reshape(-1, 3)); fl = fl[np.isfinite(fl)]
-        z1 = (float(np.percentile(fl, 10)) if len(fl) else float(np.median(pts[:, 2])) - 0.15) - drop; z0 = z1 - thick; k = len(V)
-        tops.append(round(z1, 2))
-        V += [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
-        for a, b, c in ((4, 5, 6), (4, 6, 7), (0, 2, 1), (0, 3, 2), (0, 1, 5), (0, 5, 4), (1, 2, 6), (1, 6, 5), (2, 3, 7), (2, 7, 6), (3, 0, 4), (3, 4, 7)):
-            F.append((k + a, k + b, k + c))
-    out = f"{MODELS}/{scene}/meshes/storey_planes_n.obj"
-    with open(out, "w") as f:
-        f.write(f"# storey slabs of {scene}: navmesh levels {[round(h, 2) for h, _ in levels]}, slab tops {tops} (make_wheeled_worlds.py)\n")
+def storey_planes(scene, sf, drop=3.0, thick=0.02, pad=1.0):
+    """One slab under the whole scene, `drop` below the lowest scanned floor under its navmesh: a last-resort net against runaway
+    falls through the scan (00861, 2026-10-05: z -48 m), never a surface the robot can touch. A fall onto it is flagged by the
+    evaluator (more than 0.6 m below the spawn height = physics fault, episode rerun). Per-storey slabs just below each storey's
+    floor (and later 0.5 m below it) stood inside stairwells within robot height (up to ~4 % of walkable points in a scene) and
+    were dropped; voids such as the unscanned floor under tables are kept out of reach by the evaluator's cliff guard."""
+    ros = navmesh_triangles(scene); pts = ros.reshape(-1, 3)
+    x0, y0 = pts[:, :2].min(axis=0) - pad; x1, y1 = pts[:, :2].max(axis=0) + pad
+    fl = sf.below(subdivide(ros).reshape(-1, 3)); fl = fl[np.isfinite(fl)]
+    z1 = (float(fl.min()) if len(fl) else float(pts[:, 2].min()) - 0.3) - drop; z0 = z1 - thick
+    V = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
+    F = ((4, 5, 6), (4, 6, 7), (0, 2, 1), (0, 3, 2), (0, 1, 5), (0, 5, 4), (1, 2, 6), (1, 6, 5), (2, 3, 7), (2, 7, 6), (3, 0, 4), (3, 4, 7))
+    with open(f"{MODELS}/{scene}/meshes/storey_planes_n.obj", "w") as f:
+        f.write(f"# fall net of {scene}: one slab, top {z1:.2f} m = lowest scanned walkable floor - {drop} m (make_wheeled_worlds.py)\n")
         f.writelines(f"v {a:.4f} {b:.4f} {c:.4f}\n" for a, b, c in V)
         f.write("vn 0 0 1\n")
         f.writelines(f"f {a+1}//1 {b+1}//1 {c+1}//1\n" for a, b, c in F)
-    return tops
+    return [round(z1, 2)]
 
 
 def main(scenes, step="0.002"):   # 2 ms: contact blow-ups pushed the 3.3 kg robot through the floor at 4 ms (00861, 2026-10-05)
@@ -162,7 +167,7 @@ def main(scenes, step="0.002"):   # 2 ms: contact blow-ups pushed the 3.3 kg rob
         if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
             add_normals(src, dst)
         sf = ScanFloor(s); st = safety_floor(s, sf); lv = storey_planes(s, sf)
-        print(s, "navmesh above scan", {k: round(v, 3) for k, v in st.items()}, "storey slab tops", lv, flush=True)
+        print(s, "navmesh above scan", {k: round(v, 3) for k, v in st.items()}, "fall net top", lv, flush=True)
         stats[s] = dict(st, storey_slab_tops=lv)
         open(f"{WORLDS}/{s}_wheeled_unlit.sdf", "w").write(WORLD.format(scene=s, step=step))
     print(f"{len(scenes)} wheeled worlds in {WORLDS}")

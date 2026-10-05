@@ -18,11 +18,11 @@
     <link name="base_link">
       <pose>0 0 0.19 0 0 0</pose>
       <inertial><pose>0.03 0 0 0 0 0</pose><mass>3.3</mass><inertia><ixx>0.050</ixx><iyy>0.050</iyy><izz>0.048</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
-      <!-- chase-camera variant for videos only (2026-10-06): identical physics; a third-person camera 1.9 m behind and 1.39 m above
-           the floor, pitched down 0.5 rad, rides on the body (so body pitch/roll shows). Never use for measured conditions. -->
+      <!-- chase-camera variant for videos only (2026-10-06): identical physics; a third-person camera 1.0 m behind and 1.64 m above
+           the floor, pitched down 0.8 rad (1.9 m behind put it inside walls in small rooms), rides on the body (so body pitch/roll shows). Never use for measured conditions. -->
       <sensor name="chase" type="camera">
-        <pose>-1.9 0 1.2 0 0.50 0</pose><topic>/habitatbot/chase/image</topic><update_rate>10</update_rate>
-        <camera><horizontal_fov>1.30</horizontal_fov><image><width>960</width><height>720</height><format>R8G8B8</format></image><clip><near>0.1</near><far>20.0</far></clip></camera>
+        <pose>-1.0 0 1.45 0 0.80 0</pose><topic>/habitatbot/chase/image</topic><update_rate>10</update_rate>
+        <camera><horizontal_fov>1.60</horizontal_fov><image><width>960</width><height>720</height><format>R8G8B8</format></image><clip><near>0.1</near><far>20.0</far></clip></camera>
         <always_on>true</always_on><visualize>false</visualize>
       </sensor>
       <collision name="body_collision"><geometry><cylinder><radius>0.17</radius><length>0.32</length></cylinder></geometry>

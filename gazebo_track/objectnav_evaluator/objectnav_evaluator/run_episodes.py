@@ -406,11 +406,11 @@ class Runner(Node):
             navmesh = info["navmesh"]  # already a host path (written by the converter on the host)
         self.get_logger().info(f"{len(eps)} episodes (filter {self.only or 'all'}; indices 0..{len(meta['episodes'])-1}), world {self.world}, navmesh {navmesh}")
         if self.kin == "diffdrive":   # exact vertical navmesh heights for the cliff guard (navmesh_floor.py)
-            # scanned floor under the navmesh (the safety floor lies 3 cm below it) for the cliff guard, the spawn height and the fall
+            # scanned floor under the navmesh (the safety floor lies 1.5 cm below it, pits filled) for the cliff guard, the spawn height and the fall
             # check; the navmesh itself for the final-pose projection (Habitat's agent stands on the navmesh, which floats a median
             # 4-17 cm above the scan depending on the scene: make_wheeled_worlds.py)
             M = f"/data/gazebo/models/{self.navmesh_scene}/meshes"
-            self.nf = NavmeshFloor(f"{M}/safety_floor_n.obj", drop=0.03); self.nav = NavmeshFloor(f"{M}/navmesh_n.obj", drop=0.0)
+            self.nf = NavmeshFloor(f"{M}/safety_floor_n.obj", drop=0.015); self.nav = NavmeshFloor(f"{M}/navmesh_n.obj", drop=0.0)
             self.scan = NavmeshFloor(f"{M}/collision_full_n.obj", drop=0.0, cell=0.25)   # the scan itself, for the footprint cliff guard
         self.wait_until(lambda: self.gt is not None, 30.0)
         for ep in eps:
