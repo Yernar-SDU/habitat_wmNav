@@ -1,0 +1,643 @@
+<title>ObjectNav Beyond Habitat</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F4F6F5; --surface:#FFFFFF; --surface-2:#EAF0EE; --ink:#16211F; --muted:#5B6B68; --line:#D5DDDA;
+  --accent:#0E6F6A; --accent-ink:#0A5350; --accent-soft:#DCEEEC;
+  --heat:#D99A06; --heat-soft:#FBF1D6;
+  --good:#2E7D4F; --warn:#B07D0E; --crit:#B23A3A;
+  --good-soft:#E3F1E8; --warn-soft:#FAF0D9; --crit-soft:#F7E3E3;
+  --shadow:0 1px 2px rgba(22,33,31,.06),0 8px 24px -16px rgba(22,33,31,.25);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1514; --surface:#171F1E; --surface-2:#1E2827; --ink:#E6ECEA; --muted:#9AABA7; --line:#2B3735;
+    --accent:#4FB8B0; --accent-ink:#7CD3CC; --accent-soft:#16332F;
+    --heat:#F2B84B; --heat-soft:#2E2610;
+    --good:#6FBF8E; --warn:#E0B24A; --crit:#E07B7B;
+    --good-soft:#15291E; --warn-soft:#2B2410; --crit-soft:#301818;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1514; --surface:#171F1E; --surface-2:#1E2827; --ink:#E6ECEA; --muted:#9AABA7; --line:#2B3735;
+  --accent:#4FB8B0; --accent-ink:#7CD3CC; --accent-soft:#16332F;
+  --heat:#F2B84B; --heat-soft:#2E2610;
+  --good:#6FBF8E; --warn:#E0B24A; --crit:#E07B7B;
+  --good-soft:#15291E; --warn-soft:#2B2410; --crit-soft:#301818;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-block:0 64px;padding-inline:20px}
+a{color:var(--accent-ink);text-decoration-thickness:1px;text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--heat);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto}
+header.masthead{padding-block:40px 28px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+h1{font-family:"Newsreader",Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(34px,5vw,54px);line-height:1.05;margin:10px 0 14px;letter-spacing:-.01em;text-wrap:balance}
+.stand{font-size:18px;line-height:1.55;max-width:70ch;color:var(--ink)}
+.stand b{font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:13px;color:var(--muted)}
+.meta span b{color:var(--ink);font-weight:500}
+.layout{display:grid;grid-template-columns:1fr;gap:32px;margin-top:28px}
+@media (min-width:1000px){.layout{grid-template-columns:220px minmax(0,1fr);gap:48px}}
+nav.rail{display:none}
+@media (min-width:1000px){
+  nav.rail{display:block;position:sticky;top:24px;align-self:start;font-size:13.5px}
+  nav.rail ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+  nav.rail li a{display:block;padding:6px 0 6px 14px;color:var(--muted);text-decoration:none;border-left:2px solid transparent;margin-left:-1px}
+  nav.rail li a:hover{color:var(--ink);border-left-color:var(--accent)}
+  nav.rail .rail-note{margin-top:18px;padding:12px 14px;background:var(--surface-2);border-radius:6px;color:var(--muted);font-size:12.5px;line-height:1.5}
+}
+main{min-width:0}
+section{padding-block:8px 36px}
+section + section{border-top:1px solid var(--line);padding-top:36px}
+h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:-.005em;text-wrap:balance}
+h3{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 8px;text-wrap:balance}
+h4{font-size:15px;font-weight:600;margin:18px 0 6px;letter-spacing:.01em}
+p{max-width:68ch;margin:0 0 14px}
+ul,ol{max-width:68ch;padding-left:22px;margin:0 0 14px}
+li{margin:0 0 7px}
+li::marker{color:var(--muted)}
+.lede{font-size:17.5px;color:var(--ink)}
+.id{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;color:var(--muted);white-space:nowrap}
+code,.pkg{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+pre{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.5;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;margin:0 0 16px;max-width:100%}
+.verdict{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0 8px}
+@media (min-width:720px){.verdict{grid-template-columns:repeat(3,1fr)}}
+.verdict .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;box-shadow:var(--shadow)}
+.verdict .card .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:6px}
+.verdict .card .v{font-family:"Newsreader",Georgia,serif;font-size:22px;line-height:1.2;font-weight:500}
+.verdict .card p{font-size:14px;color:var(--muted);margin:8px 0 0}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;max-width:72ch}
+.callout p:last-child{margin-bottom:0}
+.callout.heat{border-left-color:var(--heat);background:var(--heat-soft)}
+.tablewrap{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--surface-2);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.matrix td.c{text-align:center;font-size:16px;line-height:1}
+.matrix td.c.y{color:var(--accent)}
+.matrix td.c.n{color:var(--muted);opacity:.55}
+.matrix td.c.p{color:var(--heat)}
+.matrix td.c.u{color:var(--muted);font-size:13px}
+.matrix td.rowname{font-weight:500;white-space:nowrap}
+.matrix td.rowname small{display:block;font-weight:400;color:var(--muted);font-size:12px;white-space:normal}
+.matrix th.gapcol,.matrix td.gapcol{background:var(--heat-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin:-6px 0 12px}
+.legend span b{color:var(--ink);font-weight:500}
+.gap{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+.gap article{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.gap article h3{margin:0 0 6px;font-size:19px}
+.gap article .tag{display:inline-block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--heat);background:var(--heat-soft);padding:2px 8px;border-radius:99px;margin-bottom:8px}
+.gap article p{font-size:14.5px;margin-bottom:8px}
+.gap article p:last-child{margin-bottom:0}
+.scopes{display:grid;grid-template-columns:1fr;gap:16px;margin:16px 0 8px}
+.scope{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:820px){.scope{grid-template-columns:minmax(0,1fr) 232px;gap:24px}}
+.scope.top{border-color:var(--accent)}
+.scope .rank{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.scope h3{margin:4px 0 8px;font-size:21px}
+.scope p{font-size:14.5px;margin-bottom:8px}
+.scope .fills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.scope .fills span{font-size:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--muted)}
+.meters{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-content:start;font-size:12.5px;color:var(--muted)}
+.meters .bar{height:8px;border-radius:99px;background:var(--surface-2);position:relative;top:6px;overflow:hidden}
+.meters .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.meters .bar.warn i{background:var(--warn)}
+.meters .bar.crit i{background:var(--crit)}
+.meters .verdict-pill{grid-column:1/-1;margin-top:6px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:6px;display:inline-block;justify-self:start}
+.pill-good{background:var(--good-soft);color:var(--good)}
+.pill-warn{background:var(--warn-soft);color:var(--warn)}
+.pill-crit{background:var(--crit-soft);color:var(--crit)}
+.claims{counter-reset:c;list-style:none;padding:0;max-width:72ch}
+.claims li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.claims li:last-child{border-bottom:none}
+.claims li::before{content:"C" counter(c);font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);padding-top:3px}
+.claims li b{display:block;font-weight:600;margin-bottom:3px}
+.claims li p{font-size:14.5px;margin:0}
+figure{margin:18px 0 22px;max-width:100%}
+figure svg{width:100%;height:auto;display:block;max-width:100%}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;max-width:72ch}
+.diag .box{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.diag .box.acc{stroke:var(--accent);stroke-width:1.4}
+.diag .box.heat{stroke:var(--heat);stroke-width:1.4;stroke-dasharray:4 3}
+.diag .lane{fill:var(--surface-2);stroke:none}
+.diag text{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:12px;fill:var(--ink)}
+.diag text.t{font-weight:600;font-size:12.5px}
+.diag text.s{fill:var(--muted);font-size:11px}
+.diag text.lanet{font-size:11px;letter-spacing:.08em;text-transform:uppercase;fill:var(--muted);font-weight:500}
+.diag .arrow{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#ah)}
+.diag .arrow.acc{stroke:var(--accent)}
+.diag .arrow.heat{stroke:var(--heat)}
+.two{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:820px){.two{grid-template-columns:1fr 1fr}}
+.two .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.two .card h4{margin-top:0}
+.two .card ul{font-size:14.5px;margin-bottom:0}
+.ready{font-size:14px}
+.ready td:first-child{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;white-space:nowrap}
+.status{font-weight:500}
+.status.ok{color:var(--good)}
+.status.warn{color:var(--warn)}
+.status.crit{color:var(--crit)}
+.refs{columns:1;font-size:13.5px;line-height:1.5;color:var(--ink)}
+@media (min-width:820px){.refs{columns:2;column-gap:32px}}
+.refs h4{column-span:all;margin:14px 0 6px}
+.refs ul{padding-left:0;list-style:none;max-width:none;margin:0}
+.refs li{break-inside:avoid;margin:0 0 6px;padding-left:0}
+.refs .id{color:var(--accent-ink)}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);max-width:72ch}
+</style>
+
+<div class="wrap">
+<header class="masthead">
+  <div class="eyebrow">Research scoping · WMNav lab · 11 September 2026</div>
+  <h1>ObjectNav Beyond Habitat</h1>
+  <p class="stand">Is there a paper in object-goal navigation with vision-language models and deep RL, evaluated in Gazebo? <b>Yes, but not the obvious one.</b> Six literature sweeps over roughly 120 primary sources (2019 to August 2026) find that every published ObjectNav success number comes from Habitat's kinematic simulator, that no VLM world-model agent has ever been run under physics, SLAM pose or real inference latency, and that no RL policy has ever consumed a VLM belief map or learned when to query the model. Those empty cells are the openings, and the machine in this lab already has most of the stack to fill them.</p>
+  <div class="meta">
+    <span>Anchor method <b>WMNav, IROS 2025 oral, arXiv 2503.02247</b></span>
+    <span>Compute <b>1× RTX 4090, i9-14900K, 128 GB</b></span>
+    <span>Stack found <b>ROS 2 Humble · Gazebo 11 · Nav2 · slam_toolbox · Isaac Lab</b></span>
+    <span>Target venues <b>RA-L, IROS 2027, ICRA 2028</b></span>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="rail" aria-label="Outline">
+  <ol>
+    <li><a href="#verdict">Verdict</a></li>
+    <li><a href="#gapmap">Gap map</a></li>
+    <li><a href="#evidence">Eight verified gaps</a></li>
+    <li><a href="#scopes">Ranked problem scopes</a></li>
+    <li><a href="#paper1">Paper 1 plan</a></li>
+    <li><a href="#paper2">Paper 2 plan</a></li>
+    <li><a href="#system">System design</a></li>
+    <li><a href="#machine">Machine readiness</a></li>
+    <li><a href="#risks">Risks and objections</a></li>
+    <li><a href="#refs">References</a></li>
+  </ol>
+  <div class="rail-note">Every claim traces to an arXiv ID, DOI or repository listed in the references. Where independent reads disagreed the text says so rather than picking a number.</div>
+</nav>
+
+<main>
+
+<section id="verdict">
+  <h2>Verdict</h2>
+  <p class="lede">The field has consolidated into a division of labour: semantic reasoning is done by a VLM or LLM (zero-shot, or GRPO-tuned in 2025–26), local control by Nav2 or an Isaac-Lab RL locomotion policy, and evaluation in Habitat. A generic "VLM plus DRL for ObjectNav in Gazebo" method paper fights that consolidation and will read as an engineering exercise. A <em>measurement paper with a fix</em> does not.</p>
+  <div class="verdict">
+    <div class="card"><div class="k">What nobody has measured</div><div class="v">How VLM world-model navigation survives physics, SLAM pose and real latency</div><p>Every SR/SPL for WMNav, VLFM, ApexNav, SysNav, AECNav and their peers is from Habitat's kinematic agent with a noiseless GPS+compass.</p></div>
+    <div class="card"><div class="k">What nobody has built</div><div class="v">An RL policy that reads a VLM belief map or decides when to query the VLM</div><p>The DRL sweep found no instance of either. Hybrids fix the seconds-vs-Hertz mismatch with fixed schedules, never with a learned scheduler.</p></div>
+    <div class="card"><div class="k">What nobody has released</div><div class="v">A Gazebo/ROS 2 ObjectNav benchmark with fixed episodes, physics and dynamic humans</div><p>Arena 4.0 and HuNavSim supply humans but only geometric goals. ZONDA (Jul 2026) added dynamic pedestrians to ObjectNav, in Habitat only.</p></div>
+  </div>
+  <div class="callout">
+    <p><b>Recommendation.</b> Paper 1: a Habitat-to-Gazebo sim-to-sim study of WMNav-class agents on matched HM3D scenes and episodes, decomposing the drop into rendering, pose, dynamics and latency, and shipping a pose-robust log-odds curiosity map that recovers part of it. This extends the existing plan (TAP gating, heterogeneous roles) rather than replacing it. Paper 2: the DRL contribution proper, an RL "when to think" gate over VLM queries and stopping, trained in Habitat under a measured latency model and evaluated in Gazebo with HuNavSim pedestrians.</p>
+  </div>
+</section>
+
+<section id="gapmap">
+  <h2>Gap map</h2>
+  <p>Representative systems against the properties a physics-grounded ObjectNav paper needs. The amber columns are the ones no semantic-goal method fills. Only the non-semantic rows at the bottom have physics and noisy pose, and none of those has an object-category goal.</p>
+  <div class="legend"><span><b>●</b> yes</span><span><b>◐</b> partial or qualitative only</span><span><b>○</b> no</span><span><b>–</b> not reported</span></div>
+  <div class="tablewrap">
+  <table class="matrix">
+    <thead><tr>
+      <th>System</th><th>Semantic goal</th><th class="gapcol">Physics sim</th><th class="gapcol">Noisy pose</th><th>Latency reported</th><th class="gapcol">Dynamic humans</th><th>ROS 2</th><th>Open-weight VLM</th><th>Public code</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="rowname">WMNav <small>IROS 2025 · 2503.02247</small></td><td class="c y">●</td><td class="c n gapcol">○</td><td class="c n gapcol">○</td><td class="c n">○</td><td class="c n gapcol">○</td><td class="c n">○</td><td class="c p">◐</td><td class="c y">●</td></tr>
+      <tr><td class="rowname">VLMnav <small>2411.05755</small></td><td class="c y">●</td><td class="c n gapcol">○</td><td class="c n gapcol">○</td><td class="c n">○</td><td class="c n gapcol">○</td><td class="c n">○</td><td class="c n">○</td><td class="c y">●</td></tr>
+      <tr><td class="rowname">VLFM <small>ICRA 2024 · 2312.03275</small></td><td class="c y">●</td><td class="c n gapcol">○</td><td class="c p gapcol">◐</td><td class="c n">○</td><td class="c n gapcol">○</td><td class="c n">○</td><td class="c y">●</td><td class="c y">●</td></tr>
+      <tr><td class="rowname">ApexNav <small>RA-L 2025 · 2504.14478</small></td><td class="c y">●</td><td class="c n gapcol">○</td><td class="c p gapcol">◐</td><td class="c p">◐</td><td class="c n gapcol">○</td><td class="c p">◐</td><td class="c p">◐</td><td class="c y">●</td></tr>
+      <tr><td class="rowname">SysNav <small>Mar 2026 · 2603.06914</small></td><td class="c y">●</td><td class="c n gapcol">○</td><td class="c p gapcol">◐</td><td class="c y">●</td><td class="c n gapcol">○</td><td class="c p">◐</td><td class="c n">○</td><td class="c y">●</td></tr>
+      <tr><td class="rowname">AECNav <small>Aug 2026 · 2608.10817</small></td><td class="c y">●</td><td class="c n gapcol">○</td><td class="c p gapcol">◐</td><td class="c y">●</td><td class="c n gapcol">○</td><td class="c n">○</td><td class="c y">●</td><td class="c n">○</td></tr>
+      <tr><td class="rowname">UniGoal <small>CVPR 2025 · 2503.10630</small></td><td class="c y">●</td><td class="c n gapcol">○</td><td class="c n gapcol">○</td><td class="c n">○</td><td class="c n gapcol">○</td><td class="c n">○</td><td class="c y">●</td><td class="c y">●</td></tr>
+      <tr><td class="rowname">Nav-R1 <small>2509.10884</small></td><td class="c y">●</td><td class="c n gapcol">○</td><td class="c p gapcol">◐</td><td class="c y">●</td><td class="c n gapcol">○</td><td class="c n">○</td><td class="c y">●</td><td class="c y">●</td></tr>
+      <tr><td class="rowname">NaVILA <small>RSS 2025 · 2412.04453</small></td><td class="c p">◐</td><td class="c y gapcol">●</td><td class="c y gapcol">●</td><td class="c p">◐</td><td class="c n gapcol">○</td><td class="c n">○</td><td class="c y">●</td><td class="c y">●</td></tr>
+      <tr><td class="rowname">ZONDA <small>Jul 2026 · 2607.21025</small></td><td class="c y">●</td><td class="c n gapcol">○</td><td class="c p gapcol">◐</td><td class="c u">–</td><td class="c y gapcol">●</td><td class="c u">–</td><td class="c u">–</td><td class="c u">–</td></tr>
+      <tr><td class="rowname">Arena 4.0 + HuNavSim <small>ICRA 2025 · 2409.12471</small></td><td class="c n">○</td><td class="c y gapcol">●</td><td class="c y gapcol">●</td><td class="c u">–</td><td class="c y gapcol">●</td><td class="c y">●</td><td class="c u">–</td><td class="c y">●</td></tr>
+      <tr><td class="rowname">LLM → Nav2 latency bench <small>Sensors 2026 · 10.3390/s26020608</small></td><td class="c n">○</td><td class="c y gapcol">●</td><td class="c y gapcol">●</td><td class="c y">●</td><td class="c n gapcol">○</td><td class="c y">●</td><td class="c p">◐</td><td class="c y">●</td></tr>
+      <tr><td class="rowname">ROS-X-Habitat <small>CRV 2022 · 2109.07703</small></td><td class="c n">○</td><td class="c y gapcol">●</td><td class="c p gapcol">◐</td><td class="c p">◐</td><td class="c n gapcol">○</td><td class="c n">○</td><td class="c u">–</td><td class="c y">●</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Read across any semantic-goal row and the physics, noisy-pose and dynamic-human cells are empty or qualitative. Read down the physics column and every filled cell belongs to a point-goal or instruction-following system. The intersection is unoccupied.</p>
+</section>
+
+<section id="evidence">
+  <h2>Eight verified gaps</h2>
+  <p>Each gap below is supported by what the cited papers state about themselves or by a confirmed absence after targeted searching. They are grouped so that each maps onto one of the scopes in the next section.</p>
+  <div class="gap">
+    <article><span class="tag">Gap 1</span><h3>All ObjectNav numbers are kinematic Habitat</h3><p>ESC, L3MVN, VLFM, SG-Nav, GAMap, InstructNav, UniGoal, WMNav, ApexNav, SysNav and AECNav report SR/SPL from Habitat's cylinder agent snapped to a navmesh. NavDP <span class="id">2505.08712</span> built Isaac-Lab physics benchmarks because none existed and shows a Habitat-trained point-goal RL baseline collapsing to about 20% success under real robot dynamics. ROS-X-Habitat <span class="id">2109.07703</span> is the only Habitat-to-Gazebo transfer measurement on record: turning on continuous physics cost 0.04 SPL and 129 of 1008 episodes got stuck on stairs. It was PointNav, in 2022, and nobody has rerun it.</p><p>WMNav specifically has no ROS or real-robot code. Its 40-decision polar-action budget, geometric stop and curiosity map have only ever met a teleporting agent.</p></article>
+    <article><span class="tag">Gap 2</span><h3>Value-map memories assume perfect pose</h3><p>WMNav's curiosity map is fused with a pointwise minimum (Eq. 3 of <span class="id">2503.02247</span>), so one mislocalised low score kills a cell forever. GAMap <span class="id">2410.23978</span> uses a maximum and has the mirror failure. VLMaps <span class="id">2210.05714</span> states in its own limitations that it is "sensitive to 3D reconstruction noise and odometry drift". HOV-SG <span class="id">2403.17846</span> admits it is not real-time and static-only. No value-map or scene-graph paper injects controlled odometry noise or compares GPS+compass against SLAM pose. Partsey et al. (CVPR 2022) showed that removing GPS+compass alone collapses PointNav without dedicated visual odometry.</p></article>
+    <article><span class="tag">Gap 3</span><h3>Fusion rules are ad hoc and never compared in one codebase</h3><p>Min (WMNav), max (GAMap), confidence-weighted mean (VLFM <span class="id">2312.03275</span>), target-centric fusion (ApexNav <span class="id">2504.14478</span>) and log-odds evidence accumulation (AECNav <span class="id">2608.10817</span>, +10 SR points from log-odds alone, code unreleased) coexist without a controlled ablation under noisy VLM scores. OpenBelief-Nav <span class="id">2608.13923</span> even finds belief-weighting <em>losing</em> to simple consensus, so "Bayesian is better" is plausible, not established. Uncertainty-Informed Active Perception <span class="id">2506.13367</span> shows VLM scores swing with prompt phrasing and proposes prompt-ensemble variance as a sensor model, a ready-made confidence signal for a log-odds map.</p></article>
+    <article><span class="tag">Gap 4</span><h3>No RL policy reads a VLM belief map or learns when to query</h3><p>The DRL sweep found no policy that takes a value or curiosity map or a VLM subgoal as observation, and none trained to decide when to call the VLM or when to stop. Hybrids use fixed schedules: Nav-R1's fast-in-slow ratio of about 3, DualVLN's 2 Hz over 30 Hz <span class="id">2512.08186</span>, TIC-VLA's 0.5 Hz VLM into a 10 Hz policy <span class="id">2602.02459</span>. TIC-VLA is the closest precedent: RL fine-tuning under simulated latency raised real success from 0.70 to 0.85, for manipulation-style VLA, not modular ObjectNav. Skill-Fusion (Robotics 2023) documents the reward failure that makes naive RL local control unattractive: a real Husky skipped a narrow passage because its exploration reward scaled with explored area.</p></article>
+    <article><span class="tag">Gap 5</span><h3>No dynamic-human ObjectNav in Gazebo or ROS 2</h3><p>Verified across Habitat 3.0 <span class="id">2310.13724</span> (social nav is defined as distinct from ObjectNav), Arena-Rosnav <span class="id">2206.05728</span>, Arena 4.0 <span class="id">2409.12471</span> (Gazebo, Nav2, HuNavSim humans, geometric goals only), HuNavSim <span class="id">2305.01303</span>, pedsim_ros, SocNavBench, SEAN 2.0 and CrowdNav. ZONDA <span class="id">2607.21025</span> introduced HM3D-DYNA for dynamic pedestrians plus multi-floor, in Habitat. GOAT <span class="id">2311.06430</span> mentions a pedestrian pilot qualitatively. Gazebo already ships the actor and social-force plugins needed.</p></article>
+    <article><span class="tag">Gap 6</span><h3>Latency and cost are unreported, and never counted in physics</h3><p>WMNav, VLMnav, SG-Nav, UniGoal and GAMap's headline results give no seconds-per-decision or dollars-per-episode; VLMnav's repository has an open issue asking for the cost. SysNav <span class="id">2603.06914</span> is a rare exception: 1.15 s mean, 2.03 s p95 per VLM call. MobilityVLA <span class="id">2407.07775</span> reports 10–30 s per Gemini call against a 0.19 s controller. RTNav <span class="id">2608.26496</span> shows state-of-the-art zero-shot methods degrade once wall-clock counts and proposes Success weighted by Completion Time, in Habitat only. The one Gazebo latency benchmark (Sensors 2026, <span class="id">10.3390/s26020608</span>) measures 1–12 s LLM round-trips into Nav2 for named-location goals, not object search.</p></article>
+    <article><span class="tag">Gap 7</span><h3>Sim-to-real predictivity for ObjectNav has not been revisited since 2023</h3><p>Kadian et al. <span class="id">1912.06321</span> found a sim-vs-real correlation of 0.18 for PointNav success, rising to 0.84 once wall-sliding was disabled. Gervet et al. (Science Robotics 2023, <span class="id">2212.00922</span>) measured 0.20 to 0.70 for ObjectNav, with end-to-end RL falling from 77% in sim to 23% in reality while modular methods rose from 81% to 90%. HomeRobot's report <span class="id">2407.06939</span> saw an RL baseline score 66.6% on the real robot after 0.0% in sim. Nobody has asked whether a physics simulator between Habitat and the robot recovers any of that missing correlation. A Gazebo benchmark is the natural instrument to ask it.</p></article>
+    <article><span class="tag">Gap 8</span><h3>WMNav inherits a known sim-to-real exploit</h3><p>Wall-sliding was the single largest cause of Kadian's low correlation, and <span class="id">2507.01667</span> reconfirms in 2025 that it contaminates the visual encoder, not just motion (31.7% vs 54.6% vs 83.6% success across sliding train/eval combinations). VLMnav <span class="id">2411.05755</span> states that disabling sliding causes a "drastic decrease" in its performance and that premature stops occur in 13.9% of near-target runs. WMNav builds on VLMnav's motion model. This is a citable, unmeasured risk that a physics evaluation quantifies for free.</p></article>
+  </div>
+</section>
+
+<section id="scopes">
+  <h2>Ranked problem scopes</h2>
+  <p>Seven candidate scopes, ranked by the product of novelty, feasibility on one RTX 4090 with the installed stack, and fit with the WMNav reproduction already under way. The ranking is the information; the numbers are ordinal.</p>
+  <div class="scopes">
+
+    <div class="scope top">
+      <div>
+        <div class="rank">S1 · RECOMMENDED CORE OF PAPER 1</div>
+        <h3>Habitat-to-Gazebo sim-to-sim transfer of VLM world-model ObjectNav</h3>
+        <p>Import the HM3D validation scenes used by WMNav into Gazebo, run the same episode file with a differential-drive robot, SLAM pose, physics collisions and no wall-sliding, and report success, SPL and completion time against the Habitat numbers on identical episodes. Decompose the drop with four controlled conditions: renderer only (identical poses rendered by Habitat and Gazebo, compare PredictVLM scores and GoalFlag decisions), pose only (ground-truth versus slam_toolbox versus synthetic drift), dynamics only (kinematic versus physics, sliding on versus off), and latency only (synchronous versus asynchronous stepping). Compute the Habitat-to-Gazebo correlation across WMNav, VLFM and ApexNav.</p>
+        <p>This is the first physics-grounded evaluation of any VLM ObjectNav agent and the first ObjectNav sim-to-sim correlation study since Gervet 2023. It reuses the reproduction, instrumentation and three-benchmark evaluation already planned.</p>
+        <div class="fills"><span>Gap 1</span><span>Gap 2</span><span>Gap 6</span><span>Gap 7</span><span>Gap 8</span></div>
+      </div>
+      <div class="meters">
+        <span>Novelty</span><div class="bar"><i style="width:92%"></i></div>
+        <span>Feasibility</span><div class="bar"><i style="width:80%"></i></div>
+        <span>Fit with plan</span><div class="bar"><i style="width:90%"></i></div>
+        <span>Risk</span><div class="bar warn"><i style="width:45%"></i></div>
+        <span class="verdict-pill pill-good">Do this</span>
+      </div>
+    </div>
+
+    <div class="scope top">
+      <div>
+        <div class="rank">S2 · THE FIX INSIDE PAPER 1</div>
+        <h3>Pose-robust probabilistic curiosity map</h3>
+        <p>Replace WMNav's irreversible minimum fusion with a per-cell log-odds belief that carries a VLM confidence (prompt-ensemble variance or self-consistency over the six panorama views), a decay term for stale evidence, and negative evidence when an expected detection is missing, as AECNav does at the cluster level. Run the first same-codebase ablation of min, max, mean and log-odds fusion under injected VLM score noise in Habitat, then under real odometry drift in Gazebo. Fold in the planned TAP gating so the goal-approach stage triggers on accumulated belief rather than one GoalFlag.</p>
+        <p>Target from the existing plan stands: match the full model's 72.2 success on HM3D v0.2 while recovering the best ablation's 34.9 SPL, and additionally show the smallest drop under drift.</p>
+        <div class="fills"><span>Gap 2</span><span>Gap 3</span></div>
+      </div>
+      <div class="meters">
+        <span>Novelty</span><div class="bar"><i style="width:72%"></i></div>
+        <span>Feasibility</span><div class="bar"><i style="width:95%"></i></div>
+        <span>Fit with plan</span><div class="bar"><i style="width:95%"></i></div>
+        <span>Risk</span><div class="bar"><i style="width:22%"></i></div>
+        <span class="verdict-pill pill-good">Do this</span>
+      </div>
+    </div>
+
+    <div class="scope">
+      <div>
+        <div class="rank">S3 · THE DRL CONTRIBUTION, PAPER 2</div>
+        <h3>An RL gate that learns when to think, when to approach, when to stop</h3>
+        <p>A small discrete-action policy (PPO or DQN, a few hundred thousand parameters) runs at 1–2 Hz while Nav2 executes the current VLM subgoal. Observation: statistics of the curiosity map in view, target-detector confidence and its trend, progress along the subgoal, time and distance since the last VLM query, minimum LiDAR range, and the measured latency of the last call. Actions: continue, re-query PlanVLM and ReasonVLM, enter goal approach, stop. Reward: success, minus time, minus collisions, minus a per-call VLM cost, minus a false-stop penalty. Train in Habitat with a latency model sampled from the measured Qwen and Gemini call-time distributions and with cached VLM outputs per pose cell to make rollouts cheap; evaluate in Gazebo in real time.</p>
+        <p>This is the first RL policy that consumes a VLM belief map and the first learned query scheduler for embodied navigation. It answers the seconds-versus-Hertz problem with a learned policy instead of a fixed ratio.</p>
+        <div class="fills"><span>Gap 4</span><span>Gap 6</span></div>
+      </div>
+      <div class="meters">
+        <span>Novelty</span><div class="bar"><i style="width:88%"></i></div>
+        <span>Feasibility</span><div class="bar warn"><i style="width:58%"></i></div>
+        <span>Fit with plan</span><div class="bar"><i style="width:65%"></i></div>
+        <span>Risk</span><div class="bar warn"><i style="width:55%"></i></div>
+        <span class="verdict-pill pill-warn">Paper 2, after S1 infrastructure exists</span>
+      </div>
+    </div>
+
+    <div class="scope">
+      <div>
+        <div class="rank">S4 · THE CONTAINER, PAPER 2</div>
+        <h3>Gazebo/ROS 2 ObjectNav benchmark with dynamic humans</h3>
+        <p>Package the S1 pipeline as a benchmark: converted HM3D scenes (scripts, not meshes, to respect the licence), the ObjectNav episode files, HuNavSim or Arena 4.0 pedestrians with the six behaviour profiles, a ROS 2 evaluator node computing success, SPL, Success weighted by Completion Time, collisions and near-misses, and baselines (WMNav, log-odds WMNav, VLFM, ApexNav's ROS 2 branch, a Nav2 frontier heuristic). The benchmark bar for RA-L or IROS is three or more baselines, seeds, confidence intervals and a public release.</p>
+        <div class="fills"><span>Gap 5</span><span>Gap 6</span><span>Gap 1</span></div>
+      </div>
+      <div class="meters">
+        <span>Novelty</span><div class="bar"><i style="width:85%"></i></div>
+        <span>Feasibility</span><div class="bar"><i style="width:68%"></i></div>
+        <span>Fit with plan</span><div class="bar"><i style="width:60%"></i></div>
+        <span>Risk</span><div class="bar warn"><i style="width:50%"></i></div>
+        <span class="verdict-pill pill-warn">Release with Paper 2</span>
+      </div>
+    </div>
+
+    <div class="scope">
+      <div>
+        <div class="rank">S5 · CHEAP EXTENSION OF THE EXISTING PLAN</div>
+        <h3>Heterogeneous VLM roles under real-time stepping</h3>
+        <p>The planned three-roles-by-three-tiers assignment study gains a physical meaning in Gazebo: the robot keeps moving or waits while PredictVLM, PlanVLM and ReasonVLM think, so a 0.4 s Qwen-3B ReasonVLM against a 1.2 s Gemini call changes completion time and collision counts, not just cost. Report the Pareto frontier of success against completion time against dollars per episode. No paper reports that triple jointly.</p>
+        <div class="fills"><span>Gap 6</span></div>
+      </div>
+      <div class="meters">
+        <span>Novelty</span><div class="bar"><i style="width:55%"></i></div>
+        <span>Feasibility</span><div class="bar"><i style="width:92%"></i></div>
+        <span>Fit with plan</span><div class="bar"><i style="width:98%"></i></div>
+        <span>Risk</span><div class="bar"><i style="width:18%"></i></div>
+        <span class="verdict-pill pill-good">Fold into Paper 1 if space allows</span>
+      </div>
+    </div>
+
+    <div class="scope">
+      <div>
+        <div class="rank">S6 · NOT RECOMMENDED AS A HEADLINE</div>
+        <h3>A VLM-guided DRL local controller replacing Nav2</h3>
+        <p>This is the literal reading of "VLM plus DRL in Gazebo" and it is the weakest scope. Gazebo RL is mature but only for point-goal LiDAR control (Cimurs et al. TD3, the TurtleBot3 ROS 2 ports), every Gazebo-plus-LLM system found keeps Nav2 as the executor, Gazebo trains RL at roughly a thousand steps per second against Isaac Lab's tens of thousands, and Skill-Fusion showed pure RL control failing on a real Husky where the hybrid succeeded. The only version worth doing is a latency-aware controller trained under simulated VLM delay, which S3 subsumes.</p>
+        <div class="fills"><span>Gap 4 (weakly)</span></div>
+      </div>
+      <div class="meters">
+        <span>Novelty</span><div class="bar crit"><i style="width:25%"></i></div>
+        <span>Feasibility</span><div class="bar"><i style="width:70%"></i></div>
+        <span>Fit with plan</span><div class="bar warn"><i style="width:40%"></i></div>
+        <span>Risk</span><div class="bar crit"><i style="width:70%"></i></div>
+        <span class="verdict-pill pill-crit">Skip as a headline</span>
+      </div>
+    </div>
+
+    <div class="scope">
+      <div>
+        <div class="rank">S7 · OPTIONAL, NOT GAZEBO-SPECIFIC</div>
+        <h3>Distil Gemini WMNav rollouts into Qwen2.5-VL-3B</h3>
+        <p>CompassNav <span class="id">2510.10154</span> took Qwen2.5-VL-7B from 45.3 to 61.6 success with distilled traces plus GRPO, beating GPT-4o. EasyR1's hardware table claims LoRA-GRPO on a 3B model fits one 24 GB card, but no navigation paper has demonstrated single-GPU RL fine-tuning end to end, and a 7B LoRA attempt ran out of memory on eight 24 GB cards. Feasible with care at 3B, small generation counts and capped image tokens; a good second-paper add-on that closes WMNav's own 28-point gap between Qwen-3B and Gemini-1.5-Pro.</p>
+        <div class="fills"><span>Open-weight gap</span></div>
+      </div>
+      <div class="meters">
+        <span>Novelty</span><div class="bar"><i style="width:50%"></i></div>
+        <span>Feasibility</span><div class="bar warn"><i style="width:50%"></i></div>
+        <span>Fit with plan</span><div class="bar"><i style="width:70%"></i></div>
+        <span>Risk</span><div class="bar warn"><i style="width:55%"></i></div>
+        <span class="verdict-pill pill-warn">Optional</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="paper1">
+  <h2>Paper 1 plan</h2>
+  <p class="lede">Working title: <em>Does It Survive Physics? A Habitat-to-Gazebo Study of VLM World-Model Object Navigation, with a Pose-Robust Curiosity Map.</em> Venue: RA-L with IROS 2027 presentation option; IROS 2027 deadline is expected around March 2027.</p>
+
+  <h3>Claims</h3>
+  <ol class="claims">
+    <li><b>First physics-grounded evaluation of VLM world-model ObjectNav on matched episodes.</b><p>WMNav, VLFM and ApexNav run in Gazebo on the same HM3D scenes and episode files as their Habitat results, with a differential-drive robot, SLAM pose and physics collisions. We report success, SPL, completion time and the Habitat-to-Gazebo correlation coefficient per method.</p></li>
+    <li><b>A decomposition of the transfer drop into rendering, pose, dynamics and latency.</b><p>Four controlled conditions isolate each factor. The renderer condition alone is a new measurement: identical camera poses rendered by both engines and scored by the same VLM.</p></li>
+    <li><b>A log-odds curiosity map with gated goal approach that is the most drift-robust memory and improves Habitat SPL.</b><p>Same-codebase ablation of min, max, mean and log-odds fusion under injected score noise and real drift. Target: 72.2 success at 34.9 or better SPL on HM3D v0.2, plus the smallest Gazebo drop of any variant.</p></li>
+  </ol>
+
+  <h3>Experiments</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Block</th><th>What</th><th>Configurations</th><th class="num">Episodes</th><th>Compute (estimate)</th></tr></thead>
+    <tbody>
+      <tr><td>E-A</td><td>Habitat reproduction and instrumentation (existing plan phases 2–4)</td><td>Gemini 2.0 Flash once; Qwen2.5-VL-7B as the working engine</td><td class="num">1000</td><td>Already scheduled</td></tr>
+      <tr><td>E-B</td><td>Renderer A/B: same poses in Habitat and Gazebo, compare PredictVLM scores, GoalFlag and detector output</td><td>3 scenes × 200 poses × 2 renderers × 2 VLMs</td><td class="num">n/a</td><td>About one GPU-day</td></tr>
+      <tr><td>E-C</td><td>Gazebo transfer sweep on a fixed 200-episode HM3D v0.2 subset</td><td>{WMNav, WMNav log-odds, VLFM, ApexNav, Nav2 frontier} × pose {GT, slam_toolbox, GT+drift} × sliding off</td><td class="num">200 × 15</td><td>3 Gazebo instances in parallel; roughly 5–7 wall-clock days</td></tr>
+      <tr><td>E-D</td><td>Latency: synchronous versus asynchronous stepping, roles on 3B, 7B, Gemini</td><td>3 role assignments × 2 stepping modes</td><td class="num">200 × 6</td><td>2–3 wall-clock days</td></tr>
+      <tr><td>E-E</td><td>Fusion ablation under injected VLM noise (Habitat, fast)</td><td>{min, max, mean, log-odds} × 3 noise levels × 3 seeds</td><td class="num">1000 × 36</td><td>Habitat runs at hundreds of fps; VLM calls dominate, about 4–6 GPU-days on Qwen-7B</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Per-episode cost in Gazebo is the binding constraint. Gazebo runs near real time with one RGB-D camera and a LiDAR (community reports 80–100% real-time factor on an RTX 3070 class card). A WMNav decision is six rotations, one panorama, three VLM calls and a move of up to 1.7 m. At 0.3 m/s and about 1 s per local VLM call that is roughly 10–15 s per decision and 5–10 minutes per 40-decision episode. Two hundred episodes are therefore 17–33 hours per configuration on one instance, which is why the sweep is subsampled and parallelised across the 24 cores.</p>
+
+  <h3>Statistics</h3>
+  <ul>
+    <li>With 200 episodes a success rate near 0.6 carries a 95% confidence half-width of about 6.8 points. Paired comparison on identical episodes (McNemar) is what makes 200 sufficient for the method contrasts; the full 1000-episode Habitat runs carry the headline numbers.</li>
+    <li>Three seeds per configuration, temperature 0 and pinned model strings for the API model, as the existing plan already requires.</li>
+    <li>Report primitive-step equivalents and traversed distance alongside the 40-decision budget, and quote the budget conversion in every comparison table.</li>
+  </ul>
+
+  <h3>Figures</h3>
+  <ul>
+    <li>The gap map above, as Figure 1 of the related-work section.</li>
+    <li>Habitat-versus-Gazebo scatter per method with the correlation coefficient, in the style of Kadian et al.</li>
+    <li>Stacked bars decomposing the drop into rendering, pose, dynamics and latency.</li>
+    <li>Curiosity-map heatmaps under drift for min versus log-odds fusion at three time steps.</li>
+    <li>Success against completion time against dollars per episode for role assignments.</li>
+  </ul>
+
+  <h3>Timeline alongside the existing plan</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Weeks</th><th>Gazebo track</th><th>Depends on</th></tr></thead>
+    <tbody>
+      <tr><td>1–3</td><td>Scene pipeline: HM3D OBJ export, Blender orientation and scale, split meshes, convex decomposition, SDF worlds for three scenes; TurtleBot3 with RGB-D, slam_toolbox and Nav2 driving in one HM3D scene; evaluator node reading ground-truth pose</td><td>Nothing; runs in parallel with Habitat reproduction</td></tr>
+      <tr><td>3–5</td><td>WMNav ROS 2 node: panorama by in-place rotation, PolarAction to Nav2 goal, geometric stop; episode runner over the HM3D v0.2 subset; renderer A/B (E-B)</td><td>Habitat instrumentation (plan phase 3) so logs match</td></tr>
+      <tr><td>5–9</td><td>Transfer sweep (E-C), latency sweep (E-D); log-odds map implemented and ablated in Habitat (E-E) then Gazebo</td><td>Qwen-7B baseline (plan phase 4)</td></tr>
+      <tr><td>9–12</td><td>Correlation analysis, decomposition, figures, writing; ApexNav ROS 2 branch and VLFM wrapper hardened as baselines</td><td>All of the above</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="paper2">
+  <h2>Paper 2 plan</h2>
+  <p class="lede">Working title: <em>Learning When to Think: an RL Query and Stop Gate for VLM Object Navigation in Populated Physics Simulation.</em> Venue: ICRA 2028 or CoRL 2027, building on the Paper 1 benchmark.</p>
+  <div class="two">
+    <div class="card"><h4>What RL is for</h4><ul>
+      <li>Deciding when a new VLM decision is worth its latency and cost, given the current belief map and progress.</li>
+      <li>Deciding when accumulated evidence justifies the goal-approach stage and the final stop, replacing the k-of-n heuristic.</li>
+      <li>Absorbing the seconds-versus-Hertz mismatch with a learned policy trained under a measured latency model, following TIC-VLA's finding that training under latency transfers.</li>
+    </ul></div>
+    <div class="card"><h4>Why it is tractable on one GPU</h4><ul>
+      <li>The policy is tiny and runs at 1–2 Hz, so sample counts are modest.</li>
+      <li>Training happens in Habitat at hundreds of frames per second with cached VLM outputs per pose cell and heading; the VLM is called once per cell, not once per rollout.</li>
+      <li>Gazebo is used for evaluation only, where real time is the point.</li>
+      <li>Isaac Lab is already installed with Go2 locomotion environments if a quadruped variant in the NaVILA pattern is wanted later.</li>
+    </ul></div>
+  </div>
+  <h3>Evaluation</h3>
+  <p>The Paper 1 benchmark plus HuNavSim pedestrians at three densities and the six behaviour profiles. Metrics add Success weighted by Completion Time, VLM calls per episode, collisions and near-misses. Baselines: fixed query schedules (every step, every k steps, Nav-R1-style ratio), the k-of-n GoalFlag rule, and a no-gate WMNav.</p>
+  <div class="callout heat"><p><b>Honest risk.</b> VLM-in-the-loop RL is expensive if the cache misses are frequent, and reward shaping around VLM calls invites the failure modes catalogued in "The Dark Side of Rich Rewards" <span class="id">2409.15922</span>. Keep the reward sparse where possible: success, time, collisions and a fixed per-call cost. Do not use VLM scores as reward.</p></div>
+</section>
+
+<section id="system">
+  <h2>System design</h2>
+  <figure>
+  <svg class="diag" viewBox="0 0 900 400" role="img" aria-label="Block diagram of the proposed Gazebo evaluation system">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs>
+    <rect class="lane" x="10" y="10" width="880" height="105" rx="8"/>
+    <text class="lanet" x="22" y="30">Assets</text>
+    <rect class="lane" x="10" y="130" width="880" height="125" rx="8"/>
+    <text class="lanet" x="22" y="150">Robot stack · ROS 2 Humble</text>
+    <rect class="lane" x="10" y="270" width="880" height="120" rx="8"/>
+    <text class="lanet" x="22" y="290">Agent</text>
+
+    <rect class="box" x="30" y="45" width="180" height="56" rx="6"/>
+    <text class="t" x="42" y="67">HM3D v0.2 scenes</text>
+    <text class="s" x="42" y="86">OBJ + MTL + JPG export</text>
+    <rect class="box" x="240" y="45" width="180" height="56" rx="6"/>
+    <text class="t" x="252" y="67">WMNav episode file</text>
+    <text class="s" x="252" y="86">start pose, category, geodesic</text>
+    <rect class="box acc" x="470" y="45" width="190" height="56" rx="6"/>
+    <text class="t" x="482" y="67">Scene converter</text>
+    <text class="s" x="482" y="86">Blender → SDF, convex collision</text>
+    <rect class="box" x="690" y="45" width="180" height="56" rx="6"/>
+    <text class="t" x="702" y="67">Gazebo world + GT</text>
+    <text class="s" x="702" y="86">spawn, goal instances, navmesh</text>
+    <path class="arrow" d="M210 73 H240"/>
+    <path class="arrow" d="M420 73 H470"/>
+    <path class="arrow" d="M660 73 H690"/>
+
+    <rect class="box" x="30" y="170" width="170" height="66" rx="6"/>
+    <text class="t" x="42" y="192">Gazebo physics</text>
+    <text class="s" x="42" y="210">diff-drive, no sliding,</text>
+    <text class="s" x="42" y="226">actors (HuNavSim)</text>
+    <rect class="box" x="230" y="170" width="170" height="66" rx="6"/>
+    <text class="t" x="242" y="192">Sensors</text>
+    <text class="s" x="242" y="210">RGB-D 640×480, 79° HFoV,</text>
+    <text class="s" x="242" y="226">LiDAR, noisy odom</text>
+    <rect class="box" x="430" y="170" width="170" height="66" rx="6"/>
+    <text class="t" x="442" y="192">slam_toolbox / GT pose</text>
+    <text class="s" x="442" y="210">switchable: GT, SLAM,</text>
+    <text class="s" x="442" y="226">GT + synthetic drift</text>
+    <rect class="box" x="630" y="170" width="120" height="66" rx="6"/>
+    <text class="t" x="642" y="192">Nav2</text>
+    <text class="s" x="642" y="210">NavigateToPose</text>
+    <text class="s" x="642" y="226">DWB / MPPI</text>
+    <rect class="box acc" x="770" y="170" width="105" height="66" rx="6"/>
+    <text class="t" x="782" y="192">Evaluator</text>
+    <text class="s" x="782" y="210">SR, SPL, SCT,</text>
+    <text class="s" x="782" y="226">collisions</text>
+    <path class="arrow" d="M200 203 H230"/>
+    <path class="arrow" d="M400 203 H430"/>
+    <path class="arrow" d="M750 203 H770"/>
+    <path class="arrow" d="M780 101 V170"/>
+
+    <rect class="box acc" x="30" y="310" width="260" height="66" rx="6"/>
+    <text class="t" x="42" y="332">WMNav ROS 2 node</text>
+    <text class="s" x="42" y="350">PredictVLM · PlanVLM · ReasonVLM</text>
+    <text class="s" x="42" y="366">log-odds curiosity map, gated TAP</text>
+    <rect class="box" x="320" y="310" width="190" height="66" rx="6"/>
+    <text class="t" x="332" y="332">VLM server</text>
+    <text class="s" x="332" y="350">vLLM Qwen2.5-VL 3B / 7B</text>
+    <text class="s" x="332" y="366">or Gemini API, per role</text>
+    <rect class="box heat" x="540" y="310" width="200" height="66" rx="6"/>
+    <text class="t" x="552" y="332">RL gate (Paper 2)</text>
+    <text class="s" x="552" y="350">continue · re-query · approach</text>
+    <text class="s" x="552" y="366">· stop, 1–2 Hz</text>
+    <path class="arrow" d="M290 343 H320"/>
+    <path class="arrow heat" d="M510 343 H540"/>
+    <path class="arrow acc" d="M160 310 V236"/>
+    <path class="arrow acc" d="M690 310 V236"/>
+    <text class="s" x="168" y="262">panorama, pose</text>
+    <text class="s" x="698" y="262">polar subgoal</text>
+  </svg>
+  <figcaption>Assets flow left to right: HM3D scenes and the unchanged WMNav episode file are converted into a Gazebo world with ground-truth goal instances. The robot stack is stock ROS 2 Humble with a switchable pose source. The agent is the existing WMNav loop wrapped as a ROS 2 node, talking to the same vLLM server it uses today; the dashed block is the Paper 2 gate. The evaluator reproduces Habitat's success criterion so numbers are comparable episode by episode.</figcaption>
+  </figure>
+
+  <h3>Engineering facts that shape the design</h3>
+  <ul>
+    <li>No Habitat-scan-to-Gazebo converter exists; ROS-X-Habitat declared MP3D import "not practical" in 2022 and nobody has revisited it. Documented obstacles: HM3D GLB Basis-compressed textures lose UVs on import (habitat-sim issue 662), so use the OBJ export; SDFormat 1.11 convex decomposition times out at 300 s on large meshes (sdformat issue 1384), so split scenes per room; Gazebo's PBR path renders indoor lightmaps "dimly lit and pale" (gz-rendering issue 885), so add explicit lights and treat rendering as a measured factor, not a nuisance.</li>
+    <li>Gazebo's depth camera ignores the SDF noise tag; use the gazebo_noisy_depth_camera plugin or apply noise in the node. Gervet found Habitat's Redwood model actively hurt transfer to a RealSense D435i, so calibrate to the sensor you will deploy on.</li>
+    <li>Semantic labels live in a separate semantic GLB and TSV and do not travel with geometry; carry Habitat's navmesh and object instances over explicitly for spawn points and goal ground truth.</li>
+    <li>The 40-decision budget must be restated as a distance and time budget; log primitive-equivalent steps for every run.</li>
+    <li>Release conversion scripts and episode files, not converted meshes, to stay inside the HM3D licence.</li>
+  </ul>
+</section>
+
+<section id="machine">
+  <h2>Machine readiness</h2>
+  <p>Verified on this workstation on 11 September 2026. The stack needed for Paper 1 is largely installed; the choices left are the Gazebo generation and a driver reboot.</p>
+  <div class="tablewrap">
+  <table class="ready">
+    <thead><tr><th>Component</th><th>State</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>ros-humble</td><td class="status ok">installed</td><td>Humble is supported until May 2027, which covers the Paper 1 timeline.</td></tr>
+      <tr><td>gazebo 11.10.2 (Classic)</td><td class="status warn">installed, end of life</td><td>Classic reached end of life in January 2025 but is the pairing that gazebo_ros_pkgs on Humble supports out of the box, and the social-force actor plugin targets it. Fine for prototyping; see decision below.</td></tr>
+      <tr><td>gz-sim (Fortress / Harmonic)</td><td class="status crit">not installed</td><td>Only Ignition libraries are present. Harmonic is supported to September 2028; pairing it with Humble uses the non-default ros_gz harmonic packages from the OSRF repository and should be verified before committing.</td></tr>
+      <tr><td>navigation2, nav2-bringup</td><td class="status ok">installed</td><td>Executor for PolarAction subgoals; MPPI or DWB local planner.</td></tr>
+      <tr><td>slam-toolbox, cartographer</td><td class="status ok">installed</td><td>Two independent pose sources for the drift conditions.</td></tr>
+      <tr><td>turtlebot3 (gazebo, navigation2, cartographer)</td><td class="status ok">installed</td><td>Differential-drive reference embodiment; camera must be raised and pitched down 14° to match WMNav's agent.</td></tr>
+      <tr><td>realsense2-camera</td><td class="status ok">installed</td><td>Suggests a physical RGB-D camera is available for a later real-robot spot check.</td></tr>
+      <tr><td>conda: wmnav, vllm-server</td><td class="status ok">installed</td><td>Existing WMNav and Qwen2.5-VL serving environments; 7 GB Qwen weights in hf_cache.</td></tr>
+      <tr><td>conda: isaaclab-5, isaaclab_go2, go2_rl (rsl-rl)</td><td class="status ok">installed</td><td>Isaac Lab with Go2 locomotion RL; the NaVILA pattern is reproducible here if a quadruped variant is wanted for Paper 2.</td></tr>
+      <tr><td>NVIDIA driver 595</td><td class="status crit">kernel/userspace mismatch</td><td>Kernel module 595.84 is loaded while userspace is 595.91.07; nvidia-smi fails until reboot. Nothing GPU-side will run until then.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout"><p><b>Gazebo decision.</b> Prototype the converter and the WMNav node on Classic 11 this month, because it is installed and every ROS 2 Humble example world works on it. Before the transfer sweep, move the worlds to Gazebo Harmonic via ros_gz so the benchmark is on a supported release when it is published in 2027. SDF worlds carry over; the actor plugin and camera plugin names change.</p></div>
+</section>
+
+<section id="risks">
+  <h2>Risks and reviewer objections</h2>
+  <ul>
+    <li><b>"The Gazebo drop is just bad rendering."</b> That is why the renderer A/B (E-B) is a first-class experiment rather than a confound. HM3D textures come with the mesh, so the visual gap is lighting and shading, not content. The RoboCup 2024 HSR study found Gazebo overestimates perception accuracy relative to Isaac Sim; reporting the VLM-level effect in ObjectNav is itself a contribution.</li>
+    <li><b>"Why not Isaac Sim?"</b> Nav2, slam_toolbox, TF and URDF run unmodified on Gazebo with no RTX requirement or asset licensing; the dynamic-human ecosystem (HuNavSim, Arena 4.0) is Gazebo-native; and the literature pattern is Isaac Lab for training, ROS and Gazebo for deployment-grade evaluation. State this in the paper and keep Isaac Lab for the RL side.</li>
+    <li><b>"Habitat already has continuous actions and a Stretch embodiment."</b> It retains a noiseless GPS+compass and a kinematic collision model; Bono et al. (CVPR 2024) had to inject controller dynamics and odometry noise into Habitat to approach reality. Gazebo gives those for free and adds physics-consistent collisions and pedestrians.</li>
+    <li><b>"Two hundred episodes is small."</b> Paired evaluation on identical episodes, three seeds and reported confidence intervals answer this; almost no paper in the area reports intervals at all, and the one that does shows plus or minus 1.7 to 5 points.</li>
+    <li><b>Engineering schedule.</b> The scene pipeline is the critical path. Start with three scenes and the TurtleBot3 house world as a fallback; if HM3D conversion stalls, the renderer A/B and the log-odds ablation still stand on Habitat alone.</li>
+    <li><b>API cost and stochasticity.</b> Qwen2.5-VL-7B locally is the working engine; Gemini appears in one reference reproduction and in the role-assignment sweep with temperature 0 and pinned versions.</li>
+    <li><b>Reproducibility drift in the literature.</b> The same baselines are cited with different numbers across papers (TriHelper 56.5 versus 62.0), and a 2025 ablation improved InstructNav by removing its LLM entirely. Report baselines from your own runs, not from tables.</li>
+  </ul>
+</section>
+
+<section id="refs">
+  <h2>References</h2>
+  <p>ArXiv identifiers unless stated. Grouped by the sweep that surfaced them. A few 2026 preprints in the DRL group were reported by one research pass and should be re-checked against the abstract page before citation in a submission: DualVLN, TIC-VLA, SPARK-VLN, AsyncVLA, RoboRMBench.</p>
+  <div class="refs">
+    <h4>Anchor and zero-shot VLM ObjectNav</h4>
+    <ul>
+      <li>WMNav, Nie et al., IROS 2025 oral. <span class="id">2503.02247</span></li>
+      <li>VLMnav, Goetting et al. <span class="id">2411.05755</span></li>
+      <li>VLFM, Yokoyama et al., ICRA 2024. <span class="id">2312.03275</span></li>
+      <li>ESC, ICML 2023. <span class="id">2301.13166</span> · L3MVN, IROS 2023. <span class="id">2304.05501</span></li>
+      <li>OpenFMNav. <span class="id">2402.10670</span> · PixNav, ICRA 2024. <span class="id">2309.10309</span></li>
+      <li>SG-Nav, NeurIPS 2024. <span class="id">2410.08189</span> · GAMap, NeurIPS 2024. <span class="id">2410.23978</span></li>
+      <li>InstructNav, CoRL 2025. <span class="id">2406.04882</span>; geometric-heuristic ablation <span class="id">2507.20021</span></li>
+      <li>UniGoal, CVPR 2025. <span class="id">2503.10630</span> · TriHelper, IROS 2024. <span class="id">2403.15223</span></li>
+      <li>ApexNav, RA-L 2025. <span class="id">2504.14478</span> · SysNav. <span class="id">2603.06914</span> · AECNav. <span class="id">2608.10817</span></li>
+      <li>CogNav, ICCV 2025. <span class="id">2412.10439</span> · RTNav. <span class="id">2608.26496</span> · SkillNav. <span class="id">2607.15758</span></li>
+      <li>ZONDA (dynamic pedestrians, multi-floor). <span class="id">2607.21025</span> · Hierarchical Fast-Slow ReAct. <span class="id">2608.09816</span></li>
+      <li>SR-Nav. <span class="id">2603.18443</span> · IMPRINT. <span class="id">2607.25106</span> · R2F (LLM-free). <span class="id">2603.08475</span> · LocalNav. <span class="id">2606.27871</span></li>
+      <li>GOAT. <span class="id">2311.06430</span> · GOAT-Bench, CVPR 2024. <span class="id">2404.06609</span> · TANGO, CVPR 2025. <span class="id">2412.10402</span></li>
+    </ul>
+    <h4>World models, value maps, memory, uncertainty</h4>
+    <ul>
+      <li>Navigation World Models, Bar et al., CVPR 2025. <span class="id">2412.03572</span> · GenEx, ICLR 2025. <span class="id">2412.09624</span></li>
+      <li>CompACT, CVPR 2026. <span class="id">2603.05438</span> · OccPlanner. <span class="id">2608.14160</span> · Latent WM monotone costs. <span class="id">2608.09073</span></li>
+      <li>OpenBelief-Nav. <span class="id">2608.13923</span> · Uncertainty-Informed Active Perception. <span class="id">2506.13367</span></li>
+      <li>OVAMOS. <span class="id">2503.02106</span> · GenMOS. <span class="id">2303.03178</span> · KnowNo, CoRL 2023. <span class="id">2307.01928</span></li>
+      <li>ConceptGraphs, ICRA 2024. <span class="id">2309.16650</span> · HOV-SG, RSS 2024. <span class="id">2403.17846</span> · Clio, RA-L 2024. <span class="id">2404.13696</span></li>
+      <li>VLMaps, ICRA 2023. <span class="id">2210.05714</span> · OK-Robot. <span class="id">2401.12202</span> · OpenIN. <span class="id">2501.04279</span></li>
+      <li>Mem2Ego. <span class="id">2502.14254</span> · MemoNav, CVPR 2024. <span class="id">2402.19161</span> · MTU3D, ICCV 2025. <span class="id">2507.04047</span></li>
+      <li>PONI, CVPR 2022. <span class="id">2201.10029</span> · Partsey et al., "Is Mapping Necessary", CVPR 2022</li>
+    </ul>
+    <h4>DRL, RL-tuned VLMs, hybrids</h4>
+    <ul>
+      <li>DD-PPO, ICLR 2020. <span class="id">1911.00357</span> · PIRLNav, CVPR 2023. <span class="id">2301.07302</span> · OVRL-v2. <span class="id">2303.07798</span></li>
+      <li>Habitat-Web, CVPR 2022. <span class="id">2204.03514</span> · ZSON, NeurIPS 2022. <span class="id">2206.12403</span> · ProcTHOR. <span class="id">2206.06994</span></li>
+      <li>Skill-Fusion, Robotics 2023. <span class="id">10.3390/robotics12040104</span></li>
+      <li>VLN-R1. <span class="id">2506.17221</span> · Nav-R1. <span class="id">2509.10884</span> · OctoNav-R1, CVPR 2026. <span class="id">2506.09839</span></li>
+      <li>NaVILA, RSS 2025. <span class="id">2412.04453</span> · Uni-NaVid, RSS 2025. <span class="id">2412.06224</span> · NavDP. <span class="id">2505.08712</span> · X-NavDP. <span class="id">2607.28560</span></li>
+      <li>MobilityVLA. <span class="id">2407.07775</span> · SayNav, ICAPS 2024. <span class="id">2309.04077</span></li>
+      <li>DualVLN. <span class="id">2512.08186</span> · TIC-VLA. <span class="id">2602.02459</span> · SPARK-VLN. <span class="id">2607.16806</span> · AsyncVLA. <span class="id">2602.13476</span></li>
+      <li>Dark Side of Rich Rewards. <span class="id">2409.15922</span> · RoboRMBench. <span class="id">2609.05401</span> · Sensei, ICML 2025. <span class="id">2503.01584</span></li>
+      <li>gym-gazebo. <span class="id">1608.05742</span> · DRL-robot-navigation, Cimurs et al., RA-L 2022 · AirDreamer. <span class="id">2606.03252</span></li>
+      <li>CompassNav (distillation + GRPO). <span class="id">2510.10154</span> · EfficientNav, NeurIPS 2025. <span class="id">2510.18546</span> · NavCoT, TPAMI 2025. <span class="id">2403.07376</span></li>
+    </ul>
+    <h4>Gazebo, ROS 2, sim-to-real</h4>
+    <ul>
+      <li>ROS-X-Habitat, Chen and Savva, CRV 2022. <span class="id">2109.07703</span></li>
+      <li>Kadian et al., Sim2Real Predictivity, RA-L 2020. <span class="id">1912.06321</span> · sliding reconfirmation 2025. <span class="id">2507.01667</span></li>
+      <li>Gervet et al., Navigating to Objects in the Real World, Science Robotics 2023. <span class="id">2212.00922</span></li>
+      <li>Bono et al., CVPR 2024 (controller dynamics and odometry noise in Habitat)</li>
+      <li>HomeRobot OVMM. <span class="id">2306.11565</span>; challenge report <span class="id">2407.06939</span></li>
+      <li>Das, Hussain, Nawaz, Latency-aware LLM navigation in ROS 2, Sensors 2026. <span class="id">10.3390/s26020608</span></li>
+      <li>SEEK, RSS 2024. <span class="id">2405.09822</span> · SONAR (Gazebo claim unverified). <span class="id">2509.24321</span></li>
+      <li>Arena-Rosnav. <span class="id">2206.05728</span> · Arena 4.0, ICRA 2025. <span class="id">2409.12471</span> · HuNavSim. <span class="id">2305.01303</span></li>
+      <li>Habitat 3.0. <span class="id">2310.13724</span> · Unreal Robotics Lab. <span class="id">2504.14135</span> · D3D-GEN. <span class="id">2608.11876</span></li>
+      <li>Gazebo vs Isaac vision for HSR, RoboCup 2024. <span class="id">10.1007/978-3-031-85859-8_29</span></li>
+      <li>Issues: habitat-sim 662 (GLB textures), sdformat 1384 (decomposition timeout), gz-rendering 885 (PBR lighting), gz-sensors 332 (frame copy bottleneck)</li>
+    </ul>
+    <h4>Evaluation protocol</h4>
+    <ul>
+      <li>ObjectNav Revisited, Batra et al. <span class="id">2006.13171</span> · SPL, Anderson et al. <span class="id">1807.06757</span> · SoftSPL, Datta et al. <span class="id">2009.03231</span></li>
+      <li>HM3D. <span class="id">2109.08238</span> · HM3DSem. <span class="id">2210.05633</span> · habitat-lab issue 2146 (v1 vs v2 stop distance)</li>
+      <li>What Matters in RL-Based ObjectNav, ECCV 2026 (Wang et al., UZH RPG)</li>
+    </ul>
+    <h4>Small VLMs and single-GPU feasibility</h4>
+    <ul>
+      <li>Qwen2.5-VL. <span class="id">2502.13923</span> · Qwen3-VL. <span class="id">2511.21631</span> · InternVL3.5. <span class="id">2508.18265</span> · Gemma 3. <span class="id">2503.19786</span></li>
+      <li>RoboBrain 2.0. <span class="id">2507.02029</span> · Cosmos-Reason1. <span class="id">2503.15558</span> · SpatialThinker. <span class="id">2511.07403</span></li>
+      <li>EasyR1 hardware table (3B LoRA-GRPO on 1×24 GB) · VLM-R1 issue 337 (7B LoRA OOM) · Embodied-R1. <span class="id">2508.13998</span></li>
+      <li>SanD-Planner (local planner IL on one RTX 4080 in about 5 h). <span class="id">2602.00923</span></li>
+    </ul>
+  </div>
+  <p class="foot">Compiled from six parallel literature sweeps run on 11 September 2026 against arXiv, project pages, GitHub and challenge sites, cross-checked against the WMNav plan and setup notes in this repository and the packages installed on the lab workstation. Numbers quoted from papers are as reported by their authors; the compute and time estimates for the Gazebo track are this report's own and are marked as estimates.</p>
+</section>
+
+</main>
+</div>
+</div>

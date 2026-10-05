@@ -1,0 +1,450 @@
+<title>Gazebo Track Plan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F4F6F5; --surface:#FFFFFF; --surface-2:#EAF0EE; --ink:#16211F; --muted:#5B6B68; --line:#D5DDDA;
+  --accent:#0E6F6A; --accent-ink:#0A5350; --accent-soft:#DCEEEC;
+  --heat:#D99A06; --heat-soft:#FBF1D6;
+  --good:#2E7D4F; --warn:#B07D0E; --crit:#B23A3A;
+  --good-soft:#E3F1E8; --warn-soft:#FAF0D9; --crit-soft:#F7E3E3;
+  --shadow:0 1px 2px rgba(22,33,31,.06),0 8px 24px -16px rgba(22,33,31,.25);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1514; --surface:#171F1E; --surface-2:#1E2827; --ink:#E6ECEA; --muted:#9AABA7; --line:#2B3735;
+    --accent:#4FB8B0; --accent-ink:#7CD3CC; --accent-soft:#16332F;
+    --heat:#F2B84B; --heat-soft:#2E2610;
+    --good:#6FBF8E; --warn:#E0B24A; --crit:#E07B7B;
+    --good-soft:#15291E; --warn-soft:#2B2410; --crit-soft:#301818;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1514; --surface:#171F1E; --surface-2:#1E2827; --ink:#E6ECEA; --muted:#9AABA7; --line:#2B3735;
+  --accent:#4FB8B0; --accent-ink:#7CD3CC; --accent-soft:#16332F;
+  --heat:#F2B84B; --heat-soft:#2E2610;
+  --good:#6FBF8E; --warn:#E0B24A; --crit:#E07B7B;
+  --good-soft:#15291E; --warn-soft:#2B2410; --crit-soft:#301818;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-block:0 64px;padding-inline:20px}
+a{color:var(--accent-ink);text-decoration-thickness:1px;text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--heat);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto}
+header.masthead{padding-block:40px 28px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+h1{font-family:"Newsreader",Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(34px,5vw,54px);line-height:1.05;margin:10px 0 14px;letter-spacing:-.01em;text-wrap:balance}
+.stand{font-size:18px;line-height:1.55;max-width:70ch}
+.stand b{font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:13px;color:var(--muted)}
+.meta span b{color:var(--ink);font-weight:500}
+.layout{display:grid;grid-template-columns:1fr;gap:32px;margin-top:28px}
+@media (min-width:1000px){.layout{grid-template-columns:220px minmax(0,1fr);gap:48px}}
+nav.rail{display:none}
+@media (min-width:1000px){
+  nav.rail{display:block;position:sticky;top:24px;align-self:start;font-size:13.5px}
+  nav.rail ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+  nav.rail li a{display:block;padding:6px 0 6px 14px;color:var(--muted);text-decoration:none;border-left:2px solid transparent;margin-left:-1px}
+  nav.rail li a:hover{color:var(--ink);border-left-color:var(--accent)}
+  nav.rail .rail-note{margin-top:18px;padding:12px 14px;background:var(--surface-2);border-radius:6px;color:var(--muted);font-size:12.5px;line-height:1.5}
+}
+main{min-width:0}
+section{padding-block:8px 36px}
+section + section{border-top:1px solid var(--line);padding-top:36px}
+h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:-.005em;text-wrap:balance}
+h3{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:21px;line-height:1.25;margin:26px 0 8px;text-wrap:balance}
+h4{font-size:15px;font-weight:600;margin:18px 0 6px;letter-spacing:.01em}
+p{max-width:68ch;margin:0 0 14px}
+ul,ol{max-width:68ch;padding-left:22px;margin:0 0 14px}
+li{margin:0 0 7px}
+li::marker{color:var(--muted)}
+.lede{font-size:17.5px}
+code,.pkg{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+pre{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.5;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;margin:0 0 16px;max-width:100%}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;max-width:72ch}
+.callout p:last-child{margin-bottom:0}
+.callout.heat{border-left-color:var(--heat);background:var(--heat-soft)}
+.tablewrap{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--surface-2)}
+tbody tr:last-child td{border-bottom:none}
+td.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;white-space:nowrap}
+td.gate{color:var(--accent-ink);font-weight:500}
+.decisions{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0}
+@media (min-width:720px){.decisions{grid-template-columns:repeat(2,1fr)}}
+.decisions .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;box-shadow:var(--shadow)}
+.decisions .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:4px}
+.decisions .v{font-family:"Newsreader",Georgia,serif;font-size:20px;line-height:1.25;font-weight:500}
+.decisions p{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+figure{margin:18px 0 22px;max-width:100%}
+figure svg{width:100%;height:auto;display:block;max-width:100%}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;max-width:72ch}
+.diag .box{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.diag .box.acc{stroke:var(--accent);stroke-width:1.4}
+.diag .box.heat{stroke:var(--heat);stroke-width:1.4;stroke-dasharray:4 3}
+.diag .lane{fill:var(--surface-2);stroke:none}
+.diag text{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:12px;fill:var(--ink)}
+.diag text.t{font-weight:600;font-size:12.5px}
+.diag text.s{fill:var(--muted);font-size:11px}
+.diag text.m{font-family:"IBM Plex Mono",monospace;font-size:10.5px;fill:var(--accent-ink)}
+.diag text.lanet{font-size:11px;letter-spacing:.08em;text-transform:uppercase;fill:var(--muted);font-weight:500}
+.diag .arrow{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#ah)}
+.diag .arrow.acc{stroke:var(--accent)}
+.steps{counter-reset:s;list-style:none;padding:0;max-width:72ch}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);padding-top:3px}
+.steps li b{font-weight:600}
+.two{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:820px){.two{grid-template-columns:1fr 1fr}}
+.two .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.two .card h4{margin-top:0}
+.two .card ul,.two .card ol{font-size:14.5px;margin-bottom:0}
+.pill{display:inline-block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:500;padding:2px 8px;border-radius:99px}
+.pill.user{background:var(--heat-soft);color:var(--heat)}
+.pill.me{background:var(--accent-soft);color:var(--accent-ink)}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);max-width:72ch}
+</style>
+
+<div class="wrap">
+<header class="masthead">
+  <div class="eyebrow">Execution plan · Scope S1 · 14 September 2026</div>
+  <h1>Gazebo Track Plan</h1>
+  <p class="stand">The Habitat-to-Gazebo transfer study, made concrete. <b>ApexNav goes first</b>: its Habitat evaluation already runs through five ROS topics and it has a velocity-control path over <code>/cmd_vel</code>, so the Gazebo port is an adapter rather than a rewrite. WMNav follows as the lab's own method and the host of the log-odds curiosity map. Everything runs in a ROS 2 Jazzy + Gazebo Harmonic container on this workstation, on local models only, against an IROS 2027 deadline.</p>
+  <div class="meta">
+    <span>Repo file <b>GAZEBO_TRACK_PLAN.md</b></span>
+    <span>Companion <b>ObjectNav Beyond Habitat (scoping report)</b></span>
+    <span>Horizon <b>24 weeks · submit by 26 Feb 2027</b></span>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="rail" aria-label="Outline">
+  <ol>
+    <li><a href="#decisions">Decisions</a></li>
+    <li><a href="#why">Why ApexNav first</a></li>
+    <li><a href="#arch">Architecture</a></li>
+    <li><a href="#scenes">Scene pipeline</a></li>
+    <li><a href="#robot">HabitatBot</a></li>
+    <li><a href="#nodes">Protocol nodes</a></li>
+    <li><a href="#conditions">Conditions</a></li>
+    <li><a href="#compute">Compute</a></li>
+    <li><a href="#timeline">Timeline and gates</a></li>
+    <li><a href="#code">Code layout</a></li>
+    <li><a href="#risks">Risks and fallbacks</a></li>
+    <li><a href="#next">Immediate actions</a></li>
+  </ol>
+  <div class="rail-note">Protocol values were read from ApexNav's ros2-jazzy branch (commit 1ec9d15) on 14 September; the remaining unknowns are the MPC limits and the velocity-mode finish rule.</div>
+</nav>
+
+<main>
+
+<section id="decisions">
+  <h2>Decisions</h2>
+  <p class="lede">Taken with the user on 14 September 2026. They fix the platform, the anchor method, the robot, the model policy and the deadline; the rest of the page executes them.</p>
+  <div class="decisions">
+    <div class="card"><div class="k">Platform</div><div class="v">Ubuntu 24.04 + ROS 2 Jazzy + Gazebo Harmonic, in Docker</div><p>Habitat, WMNav and vLLM stay on the 22.04 host. ApexNav's ros2-jazzy branch runs unmodified. Jazzy and Harmonic are supported to 2028–29. DDS over host networking joins the two sides.</p></div>
+    <div class="card"><div class="k">Anchor method</div><div class="v">ApexNav first, WMNav second, VLFM if time allows</div><p>ApexNav's planner already consumes ROS topics and emits velocity commands; WMNav is the lab's reproduction and hosts the S2 fix but its sweep is unfinished at 649 of 1000 episodes.</p></div>
+    <div class="card"><div class="k">Robot</div><div class="v">Generic diff-drive matching the Habitat agent</div><p>Radius 0.18 m, camera at 0.88 m, 640×480, 79° horizontal field of view, tilt joint for look actions. No real-robot check in Paper 1.</p></div>
+    <div class="card"><div class="k">Models</div><div class="v">Local only</div><p>ApexNav's open perception stack and its pre-generated LLM answers; WMNav on Qwen2.5-VL-7B through the host vLLM server. Gemini appears only in the one reference reproduction already planned.</p></div>
+    <div class="card"><div class="k">Deadline</div><div class="v">IROS 2027, assumed 1 March 2027</div><p>Twenty-four weeks from 14 September. Internal freeze 12 February. Four buffer weeks are built in. RA-L rolling is the fallback venue.</p></div>
+  </div>
+</section>
+
+<section id="why">
+  <h2>Why ApexNav first</h2>
+  <p>Read from the repository on 14 September 2026, not from the paper.</p>
+  <ul>
+    <li><b>Habitat is already behind ROS.</b> The bridge in <code>habitat2ros</code> publishes RGB, depth (raw image, passthrough), base odometry and camera pose (base plus 0.88 m and the tilt) in frame <code>world</code> with child <code>base_link</code>. The C++ exploration planner consumes them. Discrete actions come back as an integer on one topic with a three-state handshake. The category is latched on a detector label topic.</li>
+    <li><b>A velocity path exists.</b> A separate Habitat node integrates <code>/cmd_vel</code> at 30 Hz with Habitat's step filter, which slides along walls. The real-world example is the same perception node fed by real topics. Gazebo therefore only has to supply the five topics and consume the velocity command.</li>
+    <li><b>Standard protocol.</b> Discrete 0.25 m and 30° actions, look up and down by 30°, 500 steps, habitat-lab success, SPL, SoftSPL and distance to goal. Comparable to the whole literature. WMNav's 40 polar macro-steps are the outlier.</li>
+    <li><b>ROS 2 branch present.</b> A community port to Jazzy (colcon, rclcpp, rclpy, Python launch files, tf2) landed on 10 February 2026 with the bridge, the real-world example and the planner in place. It is not the official release, so gate G1 reproduces the Habitat numbers with it before anything else.</li>
+    <li><b>Fully local perception.</b> BLIP-2, GroundingDINO, YOLOv7 and MobileSAM run as HTTP servers on four ports; LLM answers ship pre-generated.</li>
+  </ul>
+  <div class="callout heat"><p><b>Why WMNav stays second.</b> Its motion primitive teleports along the ray in ten sub-steps with the navmesh step function and <code>allow_slide: true</code>, which is exactly the exploit Kadian et al. identified, so it is the most interesting method to test under physics. But its reproduction stands at 48.7 success and 19.3 SPL with the 3B model on 649 episodes, against 72.2 and 33.3 in the paper, and the restart fixes in the setup notes are not yet implemented. The Habitat track must land those before WMNav becomes a transfer baseline.</p></div>
+</section>
+
+<section id="arch">
+  <h2>Architecture</h2>
+  <figure>
+  <svg class="diag" viewBox="0 0 900 430" role="img" aria-label="Host and container architecture with topic contract">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs>
+    <rect class="lane" x="10" y="10" width="270" height="410" rx="8"/>
+    <text class="lanet" x="22" y="30">Host · Ubuntu 22.04</text>
+    <rect class="lane" x="300" y="10" width="590" height="410" rx="8"/>
+    <text class="lanet" x="312" y="30">Container · Ubuntu 24.04 · ROS 2 Jazzy · Gazebo Harmonic</text>
+
+    <rect class="box" x="26" y="48" width="238" height="52" rx="6"/>
+    <text class="t" x="38" y="69">conda wmnav</text>
+    <text class="s" x="38" y="87">Habitat runs (C0, C1), WMNav agent code</text>
+    <rect class="box acc" x="26" y="112" width="238" height="52" rx="6"/>
+    <text class="t" x="38" y="133">vLLM · Qwen2.5-VL-7B</text>
+    <text class="s" x="38" y="151">HTTP :8000, shared by all containers</text>
+    <rect class="box acc" x="26" y="176" width="238" height="66" rx="6"/>
+    <text class="t" x="38" y="197">ApexNav VLM servers</text>
+    <text class="s" x="38" y="215">GroundingDINO :12181 · BLIP-2 :12182</text>
+    <text class="s" x="38" y="231">SAM :12183 · YOLOv7 :12184</text>
+    <rect class="box" x="26" y="254" width="238" height="52" rx="6"/>
+    <text class="t" x="38" y="275">data/ (bind mount)</text>
+    <text class="s" x="38" y="293">HM3D glb, episodes, converted worlds</text>
+    <rect class="box acc" x="26" y="318" width="238" height="52" rx="6"/>
+    <text class="t" x="38" y="339">habitat_sim PathFinder</text>
+    <text class="s" x="38" y="357">geodesic distance service for evaluation</text>
+
+    <rect class="box" x="318" y="48" width="170" height="66" rx="6"/>
+    <text class="t" x="330" y="69">gz sim (headless)</text>
+    <text class="s" x="330" y="87">HM3D world, HabitatBot</text>
+    <text class="s" x="330" y="103">DART, ogre2 via EGL</text>
+    <rect class="box" x="508" y="48" width="170" height="66" rx="6"/>
+    <text class="t" x="520" y="69">ros_gz_bridge</text>
+    <text class="m" x="520" y="87">/camera/* /scan /odom</text>
+    <text class="m" x="520" y="103">/model/habitatbot/pose /cmd_vel</text>
+    <rect class="box acc" x="698" y="48" width="180" height="66" rx="6"/>
+    <text class="t" x="710" y="69">habitat_iface_bridge</text>
+    <text class="m" x="710" y="87">/habitat/camera_rgb|depth</text>
+    <text class="m" x="710" y="103">/habitat/odom|sensor_pose</text>
+
+    <rect class="box" x="318" y="140" width="170" height="66" rx="6"/>
+    <text class="t" x="330" y="161">Pose source switch</text>
+    <text class="s" x="330" y="179">GT · slam_toolbox (LiDAR)</text>
+    <text class="s" x="330" y="195">· GT + drift model</text>
+    <rect class="box" x="508" y="140" width="170" height="66" rx="6"/>
+    <text class="t" x="520" y="161">ApexNav perception</text>
+    <text class="m" x="520" y="179">/detector/clouds_with_scores</text>
+    <text class="m" x="520" y="195">/blip2/cosine_score</text>
+    <rect class="box" x="698" y="140" width="180" height="66" rx="6"/>
+    <text class="t" x="710" y="161">ApexNav planner (C++)</text>
+    <text class="m" x="710" y="179">/habitat/plan_action (Int32)</text>
+    <text class="m" x="710" y="195">/cmd_vel (MPC, velocity mode)</text>
+
+    <rect class="box acc" x="318" y="232" width="170" height="66" rx="6"/>
+    <text class="t" x="330" y="253">discrete_executor</text>
+    <text class="s" x="330" y="271">0.25 m · 30° · look ±30°</text>
+    <text class="s" x="330" y="287">polar (r, θ) for WMNav</text>
+    <rect class="box heat" x="508" y="232" width="170" height="66" rx="6"/>
+    <text class="t" x="520" y="253">wmnav_ros2 node</text>
+    <text class="s" x="520" y="271">three VLM roles → host vLLM</text>
+    <text class="s" x="520" y="287">curiosity map: min or log-odds</text>
+    <rect class="box acc" x="698" y="232" width="180" height="66" rx="6"/>
+    <text class="t" x="710" y="253">objectnav_evaluator</text>
+    <text class="m" x="710" y="271">/detector/label (latched)</text>
+    <text class="s" x="710" y="287">spawn, STOP, budget, metrics</text>
+
+    <rect class="box" x="318" y="330" width="560" height="66" rx="6"/>
+    <text class="t" x="330" y="351">Per-container isolation</text>
+    <text class="s" x="330" y="369">--gpus all · NVIDIA_DRIVER_CAPABILITIES=all · --network host · --ipc host · --shm-size 8g · --memory 28g</text>
+    <text class="s" x="330" y="385">ROS_DOMAIN_ID and GZ_PARTITION per instance · cpuset pinned to P-cores · GUI only for debugging</text>
+
+    <path class="arrow" d="M488 81 H508"/>
+    <path class="arrow" d="M678 81 H698"/>
+    <path class="arrow" d="M788 114 V140"/>
+    <path class="arrow" d="M598 114 V140"/>
+    <path class="arrow" d="M678 173 H698"/>
+    <path class="arrow acc" d="M788 206 V232"/>
+    <path class="arrow acc" d="M403 206 V232"/>
+    <path class="arrow acc" d="M264 202 H318 V206"/>
+    <path class="arrow acc" d="M264 138 H508 V232"/>
+    <path class="arrow acc" d="M264 344 H698 V298"/>
+  </svg>
+  <figcaption>Left, the host keeps what already works: Habitat runs, the WMNav code, the vLLM server, the ApexNav perception servers and the data. Right, one container per parallel instance runs Gazebo, the bridge that reproduces the Habitat topic contract, the executor, the planner and the evaluator. Amber marks the WMNav node, which arrives in week 7.</figcaption>
+  </figure>
+
+  <h3>Coordinate convention</h3>
+  <p>ApexNav's bridge maps Habitat's Y-up frame to ROS's Z-up frame as position (−z, −x, y) with yaw equal to the compass. The scene converter applies the same transform to meshes, start poses, goal positions and view points, so world geometry and episode metadata agree with the planner's frame. The evaluator transforms the robot's ground-truth pose back into Habitat coordinates for geodesic queries against the original navmesh.</p>
+
+  <h3>Topic contract</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Topic</th><th>Type</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">/habitat/camera_rgb</td><td>sensor_msgs/Image, rgb8, 640×480</td><td>Same stamp as depth. ApexNav syncs with a 10 ms slop and drops pairs more than 100 ms apart.</td></tr>
+      <tr><td class="mono">/habitat/camera_depth</td><td>sensor_msgs/Image, 32FC1, metres</td><td>Clipped to ApexNav's Habitat sensor range of 0.0 to 5.0 m (<code>habitat_eval_hm3dv2.yaml</code>). Send metres exactly as ApexNav's own bridge does.</td></tr>
+      <tr><td class="mono">/habitat/odom</td><td>nav_msgs/Odometry, world → base_link</td><td>From the selected pose source. Yaw only.</td></tr>
+      <tr><td class="mono">/habitat/sensor_pose</td><td>nav_msgs/Odometry</td><td>Base pose plus 0.88 m plus tilt-joint pitch, composed as ApexNav's bridge does.</td></tr>
+      <tr><td class="mono">/detector/label</td><td>std_msgs/String, transient-local</td><td>Episode category, published by the evaluator.</td></tr>
+      <tr><td class="mono">/cmd_vel</td><td>geometry_msgs/Twist</td><td>Consumed by the Gazebo diff-drive plugin in velocity mode, or produced by the discrete executor.</td></tr>
+      <tr><td class="mono">/habitat/plan_action, /habitat/state</td><td>std_msgs/Int32</td><td>Discrete-mode handshake, reproduced verbatim.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="scenes">
+  <h2>Scene pipeline</h2>
+  <p class="lede">The critical path. No converter from Habitat scans to Gazebo exists; this builds one for HM3D v0.2.</p>
+  <h3>Inputs</h3>
+  <ul>
+    <li><b>hm3d_val_glb_v0.2</b>, 4 GB, uncompressed textures, downloaded with the Matterport token through habitat-sim's dataset tool. The files already on disk are Basis-compressed GLBs that break Blender and trimesh import, so they are not usable for conversion.</li>
+    <li><b>hm3d_example_glb</b>, three scenes, credential-free, enough to start the converter today.</li>
+    <li><b>hm3d_val_semantic_annots_v0.2</b>, 2 GB, optional. Goal positions and the 200-plus view points per goal are in the episode file, so semantics are only needed for object masks in the renderer comparison.</li>
+  </ul>
+  <h3>Per-scene steps</h3>
+  <ol class="steps">
+    <li><span><b>Load and transform.</b> Read the GLB, apply the axis transform above, write the visual mesh with textures kept.</span></li>
+    <li><span><b>Static collision.</b> The scene is a static model, so a decimated triangle mesh of roughly 200k faces serves as the collision geometry directly. No convex decomposition, which is the step that times out in SDFormat 1.11. The robot collides as a cylinder.</span></li>
+    <li><span><b>Materials.</b> HM3D textures carry baked lighting and Habitat renders them flat. Emit an unlit variant as default and a lit PBR variant for the renderer comparison. One ambient light, no shadows.</span></li>
+    <li><span><b>World file.</b> Static scene model, DART physics at 4 ms, real-time factor unlocked so the simulation runs as fast as compute allows, sensors system on ogre2 with headless rendering.</span></li>
+    <li><span><b>Episode metadata.</b> Transformed start poses, goal positions, all view points, navmesh path, floor height. Validate by spawning a probe at 20 navmesh points and raycasting the floor to within 5 cm of the navmesh height.</span></li>
+    <li><span><b>Camera parity.</b> Render Habitat and Gazebo from the same pose; report structural similarity and agreement of the VLM's per-view scores. This grows into experiment E-B.</span></li>
+  </ol>
+  <p>Gates: three example scenes driven with teleop by the end of week 2; the roughly 20 scenes of the frozen 200-episode subset by week 4; all 36 validation scenes by week 6.</p>
+</section>
+
+<section id="robot">
+  <h2>HabitatBot</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Property</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Base</td><td>Differential drive, cylinder radius 0.18 m, about 20 kg</td><td>Habitat agent radius in WMNav config</td></tr>
+      <tr><td>Height</td><td>0.88 m mast</td><td>Agent height; ApexNav adds 0.88 m to the camera pose</td></tr>
+      <tr><td>RGB-D camera</td><td>640×480, 79° horizontal field of view, depth in metres, range 0.0 to 5.0 m</td><td>WMNav config; ApexNav max depth 5.0 m</td></tr>
+      <tr><td>Camera tilt</td><td>Position-controlled joint: 0° default, ±30° for ApexNav look actions, fixed −14.3° for WMNav</td><td>WMNav pitch −0.25 rad</td></tr>
+      <tr><td>Depth noise</td><td>Off by default; optional plugin for a robustness condition</td><td>Gervet 2023 found a mismatched noise model hurts</td></tr>
+      <tr><td>2D LiDAR</td><td>360°, 12 m, at 0.30 m; feeds slam_toolbox only, never the agents</td><td>Pose-source realism</td></tr>
+      <tr><td>Contact sensor</td><td>On the base link; counts collisions and stuck events (no progress for 5 s under command)</td><td>Metrics</td></tr>
+      <tr><td>Odometry</td><td>Gazebo odometry publisher with optional noise; ground truth from the model pose topic</td><td>Pose sources</td></tr>
+      <tr><td>Limits</td><td>0.5 m/s linear, 1.0 rad/s angular; ApexNav's MPC limits still to be read from the planner parameters</td><td>Dynamics condition</td></tr>
+    </tbody>
+  </table></div>
+  <p>There is no sliding. Physics contacts stop the robot. That is the intended difference from Habitat's step filter.</p>
+</section>
+
+<section id="nodes">
+  <h2>Protocol nodes</h2>
+  <div class="two">
+    <div class="card"><h4>habitat_iface_bridge</h4><ul>
+      <li>Republishes Gazebo topics as the contract above with identical stamps for RGB and depth.</li>
+      <li>Pose source: ground truth, slam_toolbox, or ground truth plus a drift model (random-walk yaw bias plus per-metre translation noise), calibrated in week 4 to slam_toolbox residuals in these scenes.</li>
+    </ul></div>
+    <div class="card"><h4>discrete_executor</h4><ul>
+      <li>Closed-loop Habitat actions on odometry: forward 0.25 m at 0.4 m/s with early stop on contact, turns of 30°, tilt of ±30°, terminal stop. Replies through the state handshake.</li>
+      <li>WMNav primitive: rotate θ, drive r with the same contact stop, report achieved displacement.</li>
+      <li>Counts step-equivalents (translation over 0.25 m plus rotation over 30°) so velocity-mode runs get a comparable 500-step budget.</li>
+    </ul></div>
+    <div class="card"><h4>objectnav_evaluator</h4><ul>
+      <li>Loads episode metadata, spawns or resets the robot at the start pose, latches the category, runs until stop or budget.</li>
+      <li>Success: stop called and geodesic distance to the nearest goal view point at or below ApexNav's success distance of 0.2 m to view points (Habitat's own default is 0.1 m; the paper states this and reports both), computed on the original navmesh after snapping within 0.2 m. Secondary: Euclidean distance to any goal object at or below 1.0 m.</li>
+      <li>Records success, SPL from the episode's geodesic distance, SoftSPL, distance to goal, collisions, stuck events, simulated and wall time, decisions, VLM calls and Success weighted by Completion Time. One JSON per episode in the layout the existing aggregator reads.</li>
+    </ul></div>
+    <div class="card"><h4>wmnav_ros2 (week 7)</h4><ul>
+      <li>Imports the WMNav agent and map code from the vendored repository, talks to the host vLLM over HTTP.</li>
+      <li>Panorama by six in-place rotations through the executor; polar action to the executor; geometric stop on the estimated pose.</li>
+      <li>Curiosity map switchable between the original min fusion and the S2 log-odds fusion.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="conditions">
+  <h2>Conditions</h2>
+  <p>The decomposition design. Each row adds one source of realism so its effect can be read off as a difference between adjacent rows.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Cond.</th><th>Simulator</th><th>Executor</th><th>Pose</th><th>Sliding</th><th>Rendering</th><th>Isolates</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">C0</td><td>Habitat</td><td>discrete (ApexNav), polar teleport (WMNav)</td><td>GT</td><td>as published: ApexNav <b>off</b>, WMNav <b>on</b></td><td>Habitat</td><td>reference</td></tr>
+      <tr><td class="mono">C1</td><td>Habitat</td><td>same</td><td>GT</td><td>flipped: ApexNav <b>on</b>, WMNav <b>off</b></td><td>Habitat</td><td>sliding exploit alone (ApexNav's velocity-control config turns sliding back on)</td></tr>
+      <tr><td class="mono">C2</td><td>Gazebo</td><td>discrete executor</td><td>GT</td><td>off (physics)</td><td>unlit HM3D textures</td><td>renderer plus contact physics</td></tr>
+      <tr><td class="mono">C3</td><td>Gazebo</td><td>discrete executor</td><td>slam_toolbox</td><td>off</td><td>unlit</td><td>plus pose error</td></tr>
+      <tr><td class="mono">C4</td><td>Gazebo</td><td>velocity (ApexNav MPC, WMNav polar drive)</td><td>GT</td><td>off</td><td>unlit</td><td>plus dynamics and control</td></tr>
+      <tr><td class="mono">C5</td><td>Gazebo</td><td>velocity</td><td>slam_toolbox</td><td>off</td><td>unlit</td><td>full realism</td></tr>
+      <tr><td class="mono">C6</td><td>Gazebo</td><td>velocity, asynchronous stepping</td><td>slam_toolbox</td><td>off</td><td>unlit</td><td>plus latency (WMNav)</td></tr>
+      <tr><td class="mono">E-B</td><td>both</td><td>none, static poses</td><td>GT</td><td>n/a</td><td>Habitat vs unlit vs lit</td><td>renderer alone, at the VLM-output level</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Methods.</b> ApexNav on C0 to C5. WMNav and WMNav with the log-odds map on C0 to C6. VLFM on C0, C2, C3 and C5 if time allows. A Nav2 frontier heuristic on C2 to C5 as the sanity floor.</p>
+  <p><b>Episodes.</b> A fixed 200-episode subset of HM3D v0.2 validation, stratified by scene and by the six categories, chosen once in week 4 and frozen. Habitat headline numbers use the full 1000 episodes.</p>
+  <p><b>Statistics.</b> Paired comparisons on identical episodes (McNemar for success, Wilcoxon for SPL), bootstrap 95% confidence intervals, and the Habitat-to-Gazebo correlation across methods per condition. WMNav variants run three seeds because vLLM is not bit-deterministic. ApexNav runs twice to measure repeatability, since its perception is deterministic and its LLM answers are fixed.</p>
+</section>
+
+<section id="compute">
+  <h2>Compute</h2>
+  <ul>
+    <li><b>Per episode.</b> ApexNav about 3 to 8 minutes (perception near 3 Hz, planner real time). WMNav about 5 to 10 minutes (six rotations and three VLM calls per decision at about one second each on Qwen-7B, drives up to 1.7 m). These are estimates to be measured in week 3.</li>
+    <li><b>ApexNav sweep.</b> Five conditions, 200 episodes, two repeats: about 2000 episodes, roughly 170 single-instance hours, so 2.5 to 3 days on three parallel containers.</li>
+    <li><b>WMNav sweep.</b> The full grid is too large. Trim to C0, C1, C2, C3, C5 and C6, with three seeds only on C0, C5 and C6: about 4 days on three containers.</li>
+    <li><b>GPU.</b> The shared ApexNav perception servers (6 to 8 GB) and vLLM with Qwen-7B (about 16 GB) do not both fit with headroom, so the ApexNav and WMNav sweeps run one after the other. Gazebo rendering costs about 1 GB per container.</li>
+    <li><b>CPU and memory.</b> Three to four cores per container on the P-cores, host Habitat instances on the E-cores, a 28 GB cap per container so the 11 September out-of-memory incident cannot recur.</li>
+  </ul>
+</section>
+
+<section id="timeline">
+  <h2>Timeline and gates</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Week</th><th>Dates</th><th>Gazebo track</th><th>Habitat track</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">W1</td><td>Sep 14–20</td><td>Reboot and hold NVIDIA packages; docker group; container toolkit; build the image; ApexNav Habitat smoke episode inside it; download val GLB and example GLB; converter prototype on example scenes</td><td>Restartable sweep and simulator reuse (resume plan items 2–3)</td><td class="gate">G0: container runs an ApexNav Habitat episode on GPU</td></tr>
+      <tr><td class="mono">W2</td><td>Sep 21–27</td><td>HabitatBot model and first converted world; teleop; camera parity render; ApexNav Habitat run on the 200-episode subset inside the container</td><td>Finish 3B sweep; start 7B</td><td class="gate">G1: subset result consistent with the paper's protocol; robot drives in an HM3D scene</td></tr>
+      <tr><td class="mono">W3</td><td>Sep 28–Oct 4</td><td>Bridge, executor, evaluator; first end-to-end ApexNav Gazebo episode; timing measured</td><td>Instrumentation</td><td class="gate">G2: one full Gazebo episode with metrics</td></tr>
+      <tr><td class="mono">W4</td><td>Oct 5–11</td><td>Freeze the subset; convert its scenes; slam_toolbox and drift model; parallel launcher; C1 in Habitat</td><td>7B baseline on v0.2</td><td>subset frozen</td></tr>
+      <tr><td class="mono">W5–6</td><td>Oct 12–25</td><td>ApexNav Gazebo sweep C2 to C5, two repeats; all 36 scenes converted</td><td>—</td><td class="gate">G3: ApexNav transfer results</td></tr>
+      <tr><td class="mono">W7–8</td><td>Oct 26–Nov 8</td><td>WMNav node and polar executor; WMNav Gazebo C2, C3, C5; renderer comparison E-B in full</td><td>WMNav Habitat C0 and C1 with 7B</td><td class="gate">G4: WMNav transfer results</td></tr>
+      <tr><td class="mono">W9–10</td><td>Nov 9–22</td><td>Log-odds curiosity map; Habitat noise-injection ablation; Gazebo C3 and C5 runs</td><td>TAP gating threshold sweep</td><td class="gate">G5: S2 results</td></tr>
+      <tr><td class="mono">W11–12</td><td>Nov 23–Dec 6</td><td>C6 asynchronous runs; heterogeneous roles 3B against 7B; VLFM wrapper only if G3 to G5 are on time</td><td>Roles study</td><td>go or no-go on VLFM</td></tr>
+      <tr><td class="mono">W13–14</td><td>Dec 7–20</td><td>Correlation, decomposition, statistics, figure drafts</td><td>MP3D or v0.1 if needed</td><td class="gate">G6: analysis complete</td></tr>
+      <tr><td class="mono">W15–16</td><td>Dec 21–Jan 3</td><td>Buffer and reruns</td><td>Buffer</td><td>—</td></tr>
+      <tr><td class="mono">W17–19</td><td>Jan 4–24</td><td>Full draft; extra ablations from internal review</td><td>—</td><td>draft v1</td></tr>
+      <tr><td class="mono">W20–22</td><td>Jan 25–Feb 14</td><td>Internal review; release of Docker recipe, converter, episode metadata, evaluator</td><td>—</td><td>freeze 12 Feb</td></tr>
+      <tr><td class="mono">W23–24</td><td>Feb 15–28</td><td>Final buffer; submit by 26 Feb 2027</td><td>—</td><td class="gate">submit</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="code">
+  <h2>Code layout</h2>
+  <p>A new top-level directory in the repository. ApexNav is cloned, not vendored, and our nodes stay separate packages because ApexNav is GPL-3.0.</p>
+<pre>gazebo_track/
+├── docker/                  Dockerfile.apexnav-jazzy, compose.yaml, run.sh, entrypoint (ROS + conda)
+├── third_party/ApexNav      clone @ ros2-jazzy
+├── hm3d2gz/                 convert_scene.py, make_world.py, episode_meta.py, validate_scene.py, render_parity.py
+├── habitatbot_description/  SDF/URDF, sensors, plugins;  habitatbot_gz/ launch files
+├── habitat_iface_bridge/    gz → /habitat/* contract, pose sources, drift model
+├── discrete_executor/       Habitat actions, polar primitive, handshake, step-equivalent counter
+├── objectnav_evaluator/     episode runner, metrics, records, geodesic via host PathFinder service
+├── wmnav_ros2/              WMNav agent wrapper (imports WMNavigation/src, HTTP to host vLLM)
+├── vlfm_ros2/               optional
+├── analysis/                aggregation, correlation, decomposition plots
+└── worlds/, models/         generated, git-ignored (HM3D licence)</pre>
+</section>
+
+<section id="risks">
+  <h2>Risks and fallbacks</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Risk</th><th>Mitigation or fallback</th></tr></thead>
+    <tbody>
+      <tr><td>Converter stalls on textures, scale or holes in the scans</td><td>Start with example scenes; Blender headless as fallback; if still blocked by week 4, run on the five best-converting scenes and say so in the paper</td></tr>
+      <tr><td>ros2-jazzy branch incomplete or buggy</td><td>Fallback container: Ubuntu 20.04, ROS Noetic, Gazebo Classic 11 with the official main branch. The topic contract does not change</td></tr>
+      <tr><td>Rendering gap dominates the drop</td><td>E-B quantifies it at the VLM-output level with unlit and lit variants; report it as a finding</td></tr>
+      <tr><td>Throughput</td><td>Headless server-only Gazebo, unlocked real-time factor, three containers, shared perception servers, sweeps sequential per method</td></tr>
+      <tr><td>Host instability (freezes, the 11 September out-of-memory)</td><td>Container memory caps, cpuset pinning, no browser during sweeps, systemd scopes as in the resume plan</td></tr>
+      <tr><td>WMNav reproduction stays far from 72.2</td><td>Qwen-7B is the common engine in Habitat and Gazebo; the transfer claim is within-engine, the Gemini reference anchors the absolute level</td></tr>
+      <tr><td>GPL-3.0 of ApexNav</td><td>Bridge, executor and evaluator are separate packages; any changes to ApexNav itself are released under GPL</td></tr>
+      <tr><td>HM3D licence</td><td>Release converter, episode metadata and Docker recipe, never converted meshes</td></tr>
+      <tr><td>IROS 2027 date differs from the assumption</td><td>Four buffer weeks; RA-L rolling as fallback venue</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="next">
+  <h2>Immediate actions</h2>
+  <div class="two">
+    <div class="card"><h4><span class="pill user">User</span> &nbsp;needs sudo, credentials or a reboot</h4><ol>
+      <li>Reboot to clear the NVIDIA 595.84 / 595.91 mismatch, then hold the 595 packages as in resume-plan item 1.</li>
+      <li>Add the user to the docker group and log in again.</li>
+      <li>Install the NVIDIA Container Toolkit, configure the Docker runtime, restart Docker, and verify with a CUDA base image running nvidia-smi.</li>
+      <li>Provide the Matterport API token pair so the 4 GB val GLB pack can be fetched; optionally the 2 GB semantic annotations.</li>
+    </ol></div>
+    <div class="card"><h4><span class="pill me">Assistant</span> &nbsp;week 1</h4><ol>
+      <li>Create the gazebo_track directory, clone ApexNav at ros2-jazzy, write and build the Dockerfile, run the ApexNav Habitat smoke episode inside the container (gate G0).</li>
+      <li>Download the example GLB pack, write the scene converter, produce the first world, spawn a probe.</li>
+      <li>Done 14 Sep: ApexNav config read (500 steps, success 0.2 m, 0.25 m and 30° actions, radius 0.18 m, depth 0 to 5 m, sliding off in discrete eval and on in velocity mode, Ollama qwen3:8b with pre-generated answers). Still to read: MPC velocity limits and the velocity-mode finish rule.</li>
+      <li>On the host in parallel: implement resume-plan items 2 and 3 so the Habitat baselines can finish.</li>
+    </ol></div>
+  </div>
+  <div class="callout"><p><b>Still open.</b> ApexNav's velocity mode signals the end of an episode on <code>/ros/state</code> and <code>/traj_server/stop</code>; the finish rule itself and the MPC limits are still to be read. The exact IROS 2027 deadline and page limit. Whether MP3D is in scope for the Gazebo track; the default is HM3D v0.2 only, with MP3D staying Habitat-only.</p></div>
+  <p class="foot">Written 14 September 2026 from the ApexNav repository (main and ros2-jazzy branches), the WMNav code and configuration vendored in this repository, the setup notes and resume plan, the HM3D download tool, and the packages installed on the lab workstation. Time and compute figures for the Gazebo track are estimates and are marked as such.</p>
+</section>
+
+</main>
+</div>
+</div>

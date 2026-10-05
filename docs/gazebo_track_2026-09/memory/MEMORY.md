@@ -1,0 +1,3 @@
+- [Table II sweep resume state](table2-sweep-resume-state.md) — HM3D v0.2 sweep OOM-killed 2026-09-11 at 649/1000; resume plan in SETUP_NOTES.md, not yet implemented
+- [WMNav machine constraints](wmnav-machine-constraints.md) — CPU pinning, thermal cap, oomd scope, nvidia package hold
+- [Gazebo research direction](gazebo-research-direction.md) — Sept 2026 scoping: Paper 1 = Habitat→Gazebo transfer study of WMNav + log-odds curiosity map; RL query gate = Paper 2; RL local controller rejected
