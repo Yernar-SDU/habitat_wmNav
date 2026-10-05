@@ -5,7 +5,7 @@ commits below; our local changes are kept as patches in `patches/`.
 
 | Directory | Upstream | Commit / tag | Licence | Local changes |
 |---|---|---|---|---|
-| `ApexNav/` | https://github.com/Robotics-STAR-Lab/ApexNav (branch `ros2-jazzy`) | `1ec9d15` | GPL-3.0 | `patches/ApexNav-1ec9d15-ros2-jazzy.patch`: 60 s handshake watchdog in `habitat_evaluation.py`, single-threaded Flask perception servers and per-slot client lock directories in `vlm/server_wrapper.py`. Infrastructure only; no change to decisions. |
+| `ApexNav/` | https://github.com/Robotics-STAR-Lab/ApexNav (branch `ros2-jazzy`) | `1ec9d15` | GPL-3.0 | `patches/ApexNav-1ec9d15-ros2-jazzy.patch`: 60 s handshake watchdog in `habitat_evaluation.py`, single-threaded Flask perception servers and per-slot client lock directories in `vlm/server_wrapper.py` (infrastructure only), and an opt-in switch `APEXNAV_THRESHOLD_FROM_LLM=1` in `real_world_test_example/real_world_test_habitat.py` that publishes the per-category LLM detection threshold as `habitat_evaluation.py` does (default unchanged: the node's constant 0.5). |
 | `GroundingDINO/` | https://github.com/IDEA-Research/GroundingDINO | `856dde2` | Apache-2.0 | `patches/GroundingDINO-856dde2.patch`: CUDA extension builds against the installed PyTorch |
 | `habitat-lab/` | https://github.com/facebookresearch/habitat-lab | `v0.3.1` (`1426167`) | MIT | none |
 | `yolov7/` | https://github.com/WongKinYiu/yolov7 | `a207844` | GPL-3.0 | none |

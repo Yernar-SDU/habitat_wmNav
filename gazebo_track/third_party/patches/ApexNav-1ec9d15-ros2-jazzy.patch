@@ -24,6 +24,23 @@ index 4493368..dc26629 100644
              count_steps += 1
              print(f"\n--------------Step: {count_steps}--------------")
              print(f"Finding [{label}]; Action: {action};")
+diff --git a/real_world_test_example/real_world_test_habitat.py b/real_world_test_example/real_world_test_habitat.py
+index 24aa8eb..3e378c6 100644
+--- a/real_world_test_example/real_world_test_habitat.py
++++ b/real_world_test_example/real_world_test_habitat.py
+@@ -253,7 +253,11 @@ class RealWorldNode(Node):
+ 
+     def publish_confidence_threshold(self):
+         confidence_threshold_msg = Float64()
+-        confidence_threshold_msg.data = 0.5
++        # gazebo_track 2026-10-06: ApexNav's Habitat evaluation (habitat_evaluation.py) publishes the per-category LLM fusion
++        # threshold read with the label (couch 0.6, bed 0.65, tv 0.45, ...); this real-world node publishes a constant 0.5.
++        # APEXNAV_THRESHOLD_FROM_LLM=1 makes it publish the LLM value like the Habitat evaluation; default unchanged (0.5).
++        use_llm = os.environ.get("APEXNAV_THRESHOLD_FROM_LLM", "0") == "1" and self.label is not None and self.fusion_score > 0
++        confidence_threshold_msg.data = float(self.fusion_score) if use_llm else 0.5
+         self.confidence_threshold_pub_.publish(confidence_threshold_msg)
+ 
+     def run(self):
 diff --git a/vlm/server_wrapper.py b/vlm/server_wrapper.py
 index a5be09b..9b9efad 100644
 --- a/vlm/server_wrapper.py

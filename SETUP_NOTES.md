@@ -1396,3 +1396,14 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
   VLFM never tilts → unaffected. Kept unchanged for C2-ps r3 (comparability with r1/r2); ablation model `habitatbot_mastback`
   (mast 6 cm behind the lens, 0 % self-view) queued as `c2s_mastback_r1` (`queues/after_vlfm.txt`) to measure its effect; report
   in the paper's limitations either way.
+- 03:55 **ApexNav through the Habitat ROS server (`hab_apexnav_srv_r1`, 200/200 valid): SR 69.0 % vs native C0 76.5 %** — ΔSR
+  −7.5 pp [−12.5, −2.5], agreement 84.5 %, native-only 23 / server-only 8, McNemar p = 0.011 (native vs its repeat: −2.0, n.s.).
+  Same process and cadence as Gazebo C2-ps, in Habitat: C2-ps r1/r2 vs the server +2.5 / +6.0 pp (n.s.). So the published 3.3 pp
+  "remainder" between native C0 and C2-ps is a **front-end** difference, not physics or rendering.
+  **Cause (strong evidence):** ApexNav's ROS perception node (`real_world_test_habitat.py`, used for every non-native condition)
+  publishes a constant detection-confidence threshold 0.5 on `/detector/confidence_threshold`; its Habitat evaluation publishes the
+  per-category LLM fusion threshold (bed 0.65, couch 0.6, chair 0.5, tv 0.45, toilet 0.45, plant 0.4). Where the node is looser
+  (bed, couch) false-positive stops triple — bed 3→9, couch 4→10 (C2-ps 8–10 for both) — and SR drops ~15 pp; chair (equal
+  threshold) is unchanged; tv (stricter) gains step-budget failures (3→7). Causal test running: `gz-habsrv-thr`
+  (`hab_apexnav_srv_llmthr_r1`, same server, node switch `APEXNAV_THRESHOLD_FROM_LLM=1`, verified on the topic: bed → 0.65).
+  The switch defaults off, so all running/queued ApexNav conditions keep the published node behaviour.
