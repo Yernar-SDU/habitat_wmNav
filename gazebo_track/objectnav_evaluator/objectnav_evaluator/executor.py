@@ -1,4 +1,5 @@
-"""Closed-loop execution of Habitat's discrete actions on a diff-drive robot in Gazebo (no sliding: contact stops motion)."""
+"""Closed-loop execution of Habitat's discrete actions in Gazebo (no sliding: contact stops motion), on the hovering HabitatBot
+(holonomic) or a wheeled diff-drive robot (TurtleBot 4, kinematics='diffdrive')."""
 import math, time
 from geometry_msgs.msg import Twist
 from std_msgs.msg import Float64
@@ -15,11 +16,15 @@ def wrap(a):
 class Executor:
     def __init__(self, node, pose_fn, contact_fn, tilt_fn, cmd_topic="/habitatbot/cmd_vel", tilt_topic="/habitatbot/camera_tilt/cmd_pos",
                  forward=0.25, turn_deg=30.0, tilt_deg=30.0, v=0.5, w=1.2, rate_hz=25.0, timeout=8.0, block_mode="contact",
-                 stall_time=0.15, stall_dist=0.005, attitude_fn=None, k_att=4.0, k_z=3.0):
+                 stall_time=0.15, stall_dist=0.005, attitude_fn=None, k_att=4.0, k_z=3.0, kinematics="holonomic"):
         """block_mode: 'contact'  = abort a MOVE_FORWARD on the first contact-sensor report (original behaviour; a body resting
                                     against a wall after one bump then reports 0.000 m for every later forward in any heading);
                        'progress' = abort only when a contact coincides with no forward progress (< stall_dist over stall_time),
                                     i.e. Habitat's no-sliding semantics: a resting side/back contact does not veto moving away."""
+        # kinematics: 'holonomic' = HabitatBot (hovering, model-level velocity control, may move sideways while releasing);
+        #             'diffdrive' = wheeled robot under gravity (TurtleBot 4, condition C4): only linear.x / angular.z exist, no
+        #                           attitude/height hold, and a blocked move is undone by reversing straight, then turning back.
+        self.kinematics = kinematics
         self.n = node; self.pose = pose_fn; self.contact = contact_fn; self.tilt = tilt_fn
         self.block_mode = block_mode; self.stall_time = stall_time; self.stall_dist = stall_dist
         # attitude/height hold: the hovering zero-gravity body is only velocity-controlled in x/yaw; contact impulses tilt it and
@@ -53,6 +58,8 @@ class Executor:
             self._cmd(0.0, 0.0); self._spin(self.dt)
 
     def _cmd(self, v, w, vy=0.0):
+        if self.kinematics == "diffdrive":
+            vy = 0.0
         t = Twist(); t.linear.x = float(v); t.linear.y = float(vy); t.angular.z = float(w)
         if self.attitude is not None:
             roll, pitch, z = self.attitude()
@@ -109,7 +116,7 @@ class Executor:
         if self.block_mode != "contact" and touched and not collided:
             collided = True; self.stats["collisions"] += 1                    # grazing contact, move completed (Habitat would count a collision)
         if self.block_mode != "contact" and collided and traveled < dist - 0.004:
-            self._release(start)                                              # undo the contact creep so repeated blocked moves cannot tunnel
+            (self._release_dd if self.kinematics == "diffdrive" else self._release)(start)                                              # undo the contact creep so repeated blocked moves cannot tunnel
             p = self.pose(); traveled = math.hypot(p[0] - start[0], p[1] - start[1])
         if traveled < 0.05:
             self.stats["blocked_forward"] += 1
@@ -133,6 +140,24 @@ class Executor:
             vx, vy = (speed * bx / e, speed * by / e) if e >= tol_xy else (0.0, 0.0)
             wz = math.copysign(min(w_max, max(w_min, gain * abs(eyaw))), eyaw) if abs(eyaw) >= tol_yaw else 0.0
             self._cmd(vx, wz, vy=vy); self._spin(self.dt)
+        self._cmd(0.0, 0.0); self.stats["releases"] = self.stats.get("releases", 0) + 1
+
+    def _release_dd(self, start, tol_xy=0.01, tol_yaw=math.radians(1.0), max_time=4.0, v_min=0.04, v_max=0.2, w_min=0.15, w_max=1.0, gain=4.0):
+        """Diff-drive version of _release: a wheeled base cannot move sideways, but a blocked forward was a straight move, so
+        reversing along the current heading brings it back to the start position; then rotate in place to the start yaw."""
+        deadline = time.time() + max_time
+        while time.time() < deadline:                        # 1. reverse until the start point is no longer behind the body
+            x, y, yaw = self.pose(); ex, ey = start[0] - x, start[1] - y
+            along = math.cos(yaw) * ex + math.sin(yaw) * ey   # < 0: the start point is behind
+            if math.hypot(ex, ey) < tol_xy or along > -tol_xy / 2:
+                break
+            self._cmd(-min(v_max, max(v_min, gain * abs(along))), 0.0); self._spin(self.dt)
+        self._cmd(0.0, 0.0)
+        while time.time() < deadline:                        # 2. turn back to the start yaw
+            eyaw = wrap(start[2] - self.pose()[2])
+            if abs(eyaw) < tol_yaw:
+                break
+            self._cmd(0.0, math.copysign(min(w_max, max(w_min, gain * abs(eyaw))), eyaw)); self._spin(self.dt)
         self._cmd(0.0, 0.0); self.stats["releases"] = self.stats.get("releases", 0) + 1
 
     def _rotate(self, angle):

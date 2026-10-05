@@ -1,7 +1,7 @@
 #!/bin/bash
 # Run ApexNav ObjectNav episodes in Gazebo for one scene (discrete-action protocol, Habitat handshake).
 # Usage: bash gazebo_track/scripts/run_gz_episodes.sh <scene_id e.g. 00861-GLAQ4DNUx5U> <scene_key e.g. GLAQ4DNUx5U> [run_name] [pose_source gt|slam|gt_drift] [episode indices e.g. 0,1,2] [world_variant _unlit]
-# Env: MAX_STEPS (500), SYNC (true), SUCCESS_DIST (0.2), ROBOT_MODEL (habitatbot | habitatbot_c20), WORLD_SUFFIX (e.g. _fullcol), RGB_GAIN (1.0; exposure-matched condition 1.65), RENDER_SWAP (0|1: Habitat renderer via render_server.py), PUBLISH_MODE (continuous|per_step: one observation per action, Habitat's cadence),
+# Env: MAX_STEPS (500), SYNC (true), SUCCESS_DIST (0.2), ROBOT_MODEL (habitatbot | habitatbot_c20 | turtlebot4_mast: wheeled robot, condition C4), WORLD_SUFFIX (e.g. _fullcol), RGB_GAIN (1.0; exposure-matched condition 1.65), RENDER_SWAP (0|1: Habitat renderer via render_server.py), PUBLISH_MODE (continuous|per_step: one observation per action, Habitat's cadence),
 #      BLOCK_MODE (contact | progress: executor MOVE_FORWARD blocking semantics, see executor.py), ATTITUDE_HOLD (true | false: ablation without the attitude/height hold)
 #      SLOT (0..n: sim container gzsim$SLOT on ROS_DOMAIN_ID $SLOT, planner container planner$SLOT with rosbridge on 9090+$SLOT)
 # Requires on the host: perception servers (start_vlm_servers.sh), geodesic server (:8765), planner container planner0 (domain 0, rosbridge :9090).
@@ -13,6 +13,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; A="$ROOT/gazebo_trac
 CDDS="${CDDS_URI:-<CycloneDDS><Domain><Internal><SocketReceiveBufferSize min=\"32MB\"/></Internal></Domain></CycloneDDS>}"  # large images; CDDS_URI overrides (must match the planner container of the slot)
 SLOT="${SLOT:-0}"; GZ="gzsim$SLOT"; PL="planner$SLOT"; RB=$((9090+SLOT))
 SCENE="$1"; KEY="$2"; RUN="${3:-gz_$(date +%Y%m%d_%H%M)}"; POSE="${4:-gt}"; EPS="${5:-}"; VARIANT="${6:-_unlit}"
+WHEELED_ARGS=()
+if [ "${ROBOT_MODEL:-habitatbot}" = "turtlebot4_mast" ]; then   # condition C4: wheeled robot, gravity + dartsim worlds (hm3d2gz/make_wheeled_worlds.py)
+  WORLD_SUFFIX="${WORLD_SUFFIX:-_wheeled}"
+  WHEELED_ARGS=(-p kinematics:=diffdrive -p respawn:=true -p model_sdf:=/ws/src/gazebo_track/habitatbot_description/models/turtlebot4_mast/model.sdf
+                -p navmesh_scene:="$SCENE" -p spawn_z_offset:=0.01 -p cliff_guard:="${CLIFF_GUARD:-0.03}")
+fi
 WSUF="${WORLD_SUFFIX:-}"; WORLD="/data/gazebo/worlds/${SCENE}${WSUF}${VARIANT}.sdf"; EPFILE="/data/gazebo/episodes/${KEY}.json"; OUT="/repo/logs/gz/$RUN/$SCENE"
 mkdir -p "$ROOT/logs/gz/$RUN/$SCENE"
 [ -f "$ROOT/data/gazebo/worlds/${SCENE}${WSUF}${VARIANT}.sdf" ] || { echo "world missing: convert the scene first"; exit 1; }
@@ -66,7 +72,7 @@ sleep 2
 run_evaluator() {
   docker exec "$GZ" /entrypoint.sh ros2 run objectnav_evaluator run_episodes --ros-args -p episodes:="$EPFILE" -p world:="${SCENE}${WSUF}" \
     -p out_dir:="$OUT" -p max_steps:=${MAX_STEPS:-500} -p success_distance:=${SUCCESS_DIST:-0.2} -p geodesic_url:=http://localhost:8765 -p sync_perception:=${SYNC:-true} \
-    ${EPS:+-p episode_ids:="$EPS"} -p host_repo:="$ROOT" -p block_mode:="${BLOCK_MODE:-contact}" -p attitude_hold:="${ATTITUDE_HOLD:-true}" -p frame_every:="${FRAME_EVERY:-10}" 2>&1 | tee -a "$ROOT/logs/gz/$RUN/$SCENE/evaluator.log"
+    ${EPS:+-p episode_ids:="$EPS"} -p host_repo:="$ROOT" -p block_mode:="${BLOCK_MODE:-contact}" -p attitude_hold:="${ATTITUDE_HOLD:-true}" -p frame_every:="${FRAME_EVERY:-10}" "${WHEELED_ARGS[@]}" 2>&1 | tee -a "$ROOT/logs/gz/$RUN/$SCENE/evaluator.log"
   return "${PIPESTATUS[0]}"
 }
 restarts=0

@@ -49,7 +49,10 @@ class Runner(Node):
         for k, v in dict(episodes="", world="", out_dir="/tmp/gz_eval", max_steps=500, success_distance=0.2, geodesic_url="http://localhost:8765",
                          sync_perception=True, perception_timeout=15.0, episode_wall_timeout=1500.0, robot="habitatbot",
                          spawn_z_offset=0.0, episode_ids="", host_repo="/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav", frame_every=10,
-                         block_mode="progress", attitude_hold=True).items():
+                         block_mode="progress", attitude_hold=True,
+                         # wheeled robot (condition C4): kinematics=diffdrive, respawn the articulated model at every episode start
+                         # (set_pose on it made dartsim diverge), cliff guard like a real robot's cliff sensors, navmesh of the base scene
+                         kinematics="holonomic", respawn=False, model_sdf="", navmesh_scene="", cliff_guard=0.03).items():
             self.declare_parameter(k, v, ParameterDescriptor(dynamic_typing=True))  # accept 5 or '5' from the CLI
         g = lambda k: self.get_parameter(k).value
         self.episodes_file = g("episodes"); self.world = g("world"); self.out_dir = g("out_dir"); self.max_steps = int(g("max_steps"))
@@ -82,9 +85,13 @@ class Runner(Node):
         self.pub_label = self.create_publisher(String, "/detector/label", LATCHED)
         self.pub_origin = self.create_publisher(PoseStamped, "/evaluator/episode_origin", LATCHED)
         self.block_mode = str(g("block_mode")); self.gt_rp = (0.0, 0.0)
+        self.kin = str(g("kinematics")); self.respawn = str(g("respawn")).lower() in ("true", "1", "yes"); self.model_sdf = str(g("model_sdf"))
+        self.navmesh_scene = str(g("navmesh_scene")) or self.world; self.cliff = float(g("cliff_guard"))
         self.attitude_hold = str(g("attitude_hold")).lower() not in ("false", "0", "no")   # False = ablation: progress blocking without the attitude/height hold (ride-up)
-        self.exe = Executor(self, self.pose2d, self.contact, lambda: self.tilt, block_mode=self.block_mode,
-                            attitude_fn=(lambda: (self.gt_rp[0], self.gt_rp[1], self.gt[2] if self.gt else 0.0)) if (self.block_mode != "contact" and self.attitude_hold) else None)
+        dd = self.kin == "diffdrive"
+        self.exe = Executor(self, self.pose2d, self.contact, lambda: self.tilt, block_mode=self.block_mode, kinematics=self.kin,
+                            v=0.3 if dd else 0.5, w=1.0 if dd else 1.2, timeout=10.0 if dd else 8.0,   # TurtleBot 4 limits: 0.31 m/s, 1.9 rad/s
+                            attitude_fn=(lambda: (self.gt_rp[0], self.gt_rp[1], self.gt[2] if self.gt else 0.0)) if (self.block_mode != "contact" and self.attitude_hold and not dd) else None)
         self.get_logger().info(f"executor block_mode={self.block_mode} attitude_hold={self.attitude_hold}")
 
     # ---------------------------------------------------------------- callbacks
@@ -169,7 +176,7 @@ class Runner(Node):
         """Habitat's agent rides the navmesh height. Set the executor's height reference to the navmesh floor under the robot
         and, for a forward move, under the target point 0.25 m ahead (the higher of the two, so the body lifts before a step).
         Returns the reference used (or None when the navmesh had no answer and the previous reference is kept)."""
-        if self.block_mode == "contact" or self.gt is None:
+        if self.block_mode == "contact" or self.gt is None or self.kin == "diffdrive":   # a wheeled robot rides the floor under gravity
             return None
         x, y, z, yaw = self.gt
         hs = [self.navmesh_height(navmesh, x, y, z)]
@@ -184,6 +191,34 @@ class Runner(Node):
             self.exe.settle_z()
         return z_ref
 
+    def gz_respawn(self, x, y, z, yaw):
+        """Remove the robot and create it again at the pose (fresh articulated model: wheels, casters and contacts start at rest)."""
+        q = quaternion_from_euler(0, 0, yaw)
+        base = ["gz", "service", "--reptype", "gz.msgs.Boolean", "--timeout", "5000"]
+        subprocess.run(base + ["-s", f"/world/{self.world}/remove", "--reqtype", "gz.msgs.Entity", "--req", f'name: "{self.robot}", type: MODEL'], capture_output=True, text=True)
+        time.sleep(0.5); self.spin(0.2)
+        req = (f'sdf_filename: "{self.model_sdf}", name: "{self.robot}", pose: {{position: {{x: {x}, y: {y}, z: {z}}}, '
+               f'orientation: {{x: {q[0]}, y: {q[1]}, z: {q[2]}, w: {q[3]}}}}}')
+        r = subprocess.run(base + ["-s", f"/world/{self.world}/create", "--reqtype", "gz.msgs.EntityFactory", "--req", req], capture_output=True, text=True)
+        ok = "true" in r.stdout.lower()
+        if not ok: self.get_logger().warn(f"respawn failed: {r.stdout} {r.stderr}")
+        self.wait_until(lambda: False, 2.0)   # let the body settle on its wheels and the sensors restart
+        return ok
+
+    def ahead_heights(self, navmesh):
+        """navmesh floor height under the robot and 0.25 / 0.45 m ahead (None where the navmesh has no answer)"""
+        x, y, z, yaw = self.gt
+        here = self.navmesh_height(navmesh, x, y, z)
+        return here, [self.navmesh_height(navmesh, x + d * math.cos(yaw), y + d * math.sin(yaw), z) for d in (0.25, 0.45)]
+
+    def physics_fault(self, navmesh):
+        """a wheeled body that left the floor (solver divergence, tumble): no valid episode can continue"""
+        if self.gt is None: return False
+        x, y, z, _ = self.gt; roll, pitch = self.gt_rp
+        if not all(map(math.isfinite, (x, y, z, roll, pitch))) or abs(roll) > 1.0 or abs(pitch) > 1.0: return True
+        h = self.navmesh_height(navmesh, x, y, z)
+        return h is not None and abs(z - h) > 0.5
+
     # ---------------------------------------------------------------- episode
     def run_episode(self, ep, navmesh):
         eid = f"{ep['index']:03d}_id{ep['episode_id']}_{ep['category']}"; out = os.path.join(self.out_dir, f"ep_{eid}.json")
@@ -195,8 +230,11 @@ class Runner(Node):
 
         # reset robot + planner + perception
         self.exe.reset(); self.exe.set_z_ref(sz + self.spawn_dz)
-        self.gz_set_pose(sx, sy, sz + self.spawn_dz, syaw); time.sleep(0.5); self.spin(0.3)
-        self.gz_set_pose(sx, sy, sz + self.spawn_dz, syaw)
+        if self.respawn:
+            self.gz_respawn(sx, sy, sz + self.spawn_dz, syaw)
+        else:
+            self.gz_set_pose(sx, sy, sz + self.spawn_dz, syaw); time.sleep(0.5); self.spin(0.3)
+            self.gz_set_pose(sx, sy, sz + self.spawn_dz, syaw)
         o = PoseStamped(); o.header.frame_id = "world"; o.header.stamp = self.get_clock().now().to_msg()
         q = quaternion_from_euler(0, 0, syaw); o.pose = Pose(position=Point(x=sx, y=sy, z=sz), orientation=Quaternion(x=q[0], y=q[1], z=q[2], w=q[3]))
         self.pub_origin.publish(o)
@@ -213,6 +251,7 @@ class Runner(Node):
         # let perception see the first frames before triggering
         time.sleep(1.5); self.spin(0.5)
         t_start = time.time(); steps = 0; stopped = False; actions = []; floor_dz_max = 0.0
+        cliff_blocks = 0; climb_blocks = 0; phys_fault = False
         # Trigger like habitat_evaluation.py does: keep publishing the trigger while the planner is INIT/WAIT_TRIGGER
         # (it needs odom + the perception node's confidence threshold before it accepts a trigger).
         self.pub_state.publish(Int32(data=HAB_READY))
@@ -239,7 +278,21 @@ class Runner(Node):
             t_wait_plan = time.time() - t_step0 if steps > 0 else 0.0
             zr = self.follow_floor(navmesh, a, sz + self.spawn_dz)
             if zr is not None: floor_dz_max = max(floor_dz_max, abs(zr - (sz + self.spawn_dz)))
-            res = self.exe.execute(a); steps += 1
+            if self.kin == "diffdrive" and a == 1 and self.gt is not None:   # cliff guard: never drive off a drop (stairs down)
+                here, ahead = self.ahead_heights(navmesh)
+                if here is not None and any(h is not None and h < here - self.cliff for h in ahead):
+                    cliff_blocks += 1; self.exe.stats["blocked_forward"] += 1
+                    res = dict(action="move_forward", achieved=0.0, collided=False, duration=0.0, cliff=True)
+                else:
+                    res = self.exe.execute(a)
+                    if res["achieved"] < 0.05 and here is not None and any(h is not None and h > here + 0.01 for h in ahead):
+                        climb_blocks += 1                                    # blocked by a step / raised floor it cannot climb
+            else:
+                res = self.exe.execute(a)
+            steps += 1
+            if self.kin == "diffdrive" and self.physics_fault(navmesh):
+                phys_fault = True; self.get_logger().error(f"ep {eid}: physics fault (body left the floor) at step {steps}; episode invalid")
+                break
             self.pub_observe.publish(Int32(data=steps))   # post-action observation request (per_step bridge mode); no-op in continuous mode
             if steps % 20 == 0:
                 self.pub_label.publish(String(data=ep.get("label", ep["category"])))
@@ -274,7 +327,8 @@ class Runner(Node):
                    wall_time=time.time() - t_start, expl_state=self.expl_state, expl_result=self.expl_result,
                    final_pose_ros=[gx, gy, gz_, gyaw], actions=actions, geodesic_info=ginfo, success_distance=self.success_distance,
                    rgb_frames=self.rgb_n, rgb_distinct=self.rgb_distinct, block_mode=self.block_mode, perception_timeout=self.perc_timeout,
-                   floor_dz_max=round(floor_dz_max, 3),
+                   floor_dz_max=round(floor_dz_max, 3), kinematics=self.kin, cliff_blocks=cliff_blocks, climb_blocks=climb_blocks,
+                   physics_fault=phys_fault,
                    perc_timeouts=sum(1 for x in actions if x[4] >= self.perc_timeout - 0.05))
         json.dump(rec, open(out, "w"), indent=1)
         if steps >= 20 and self.rgb_distinct < 0.3 * steps:
@@ -302,11 +356,11 @@ class Runner(Node):
         # navmesh path must be a HOST path (the geodesic service runs on the host). Prefer the navmesh recomputed with the
         # ObjectNav agent settings (hm3d2gz/recompute_navmesh.py), else the scene's shipped .basis.navmesh.
         host_repo = str(self.get_parameter("host_repo").value)
-        rec = f"/data/gazebo/navmesh/{self.world}.navmesh"
+        rec = f"/data/gazebo/navmesh/{self.navmesh_scene}.navmesh"
         if os.path.exists(rec):
             navmesh = rec.replace("/data", host_repo + "/data", 1)
         else:
-            info = json.load(open(f"/data/gazebo/models/{self.world}/scene_info.json"))
+            info = json.load(open(f"/data/gazebo/models/{self.navmesh_scene}/scene_info.json"))
             navmesh = info["navmesh"]  # already a host path (written by the converter on the host)
         self.get_logger().info(f"{len(eps)} episodes (filter {self.only or 'all'}; indices 0..{len(meta['episodes'])-1}), world {self.world}, navmesh {navmesh}")
         self.wait_until(lambda: self.gt is not None, 30.0)

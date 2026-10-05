@@ -20,8 +20,11 @@ def perc_stalls(r, grace=10):
 
 def valid(r):
     """Stale-RGB check (incident 2026-09-15): distinct RGB frames must scale with the number of steps.
-    Perception-stall check (2026-09-16): >= 3 steps at the 15 s sync cap -> the episode was planned on stale detections."""
+    Perception-stall check (2026-09-16): >= 3 steps at the 15 s sync cap -> the episode was planned on stale detections.
+    Physics-fault check (2026-10-05, wheeled robot): the evaluator flags a body that left the floor."""
     if perc_stalls(r) >= 3:
+        return False
+    if r.get("physics_fault"):   # wheeled body left the floor (dartsim divergence): infrastructure fault, rerun the episode
         return False
     if r.get("rgb_frames") is not None:
         return not (r["steps"] >= 20 and r.get("rgb_distinct", 0) < 0.3 * r["steps"])
