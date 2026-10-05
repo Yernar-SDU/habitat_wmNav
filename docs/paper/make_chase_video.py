@@ -32,7 +32,6 @@ log = open(f"{RUN}/evaluator.log").read()
 LOG = [(float(m.group(1)), int(m.group(2))) for m in re.finditer(r"\[INFO\] \[(\d+\.\d+)\] \[objectnav_evaluator\]: step +(\d+) ", log)]
 t_end = max((float(m.group(1)) for m in re.finditer(r"\[INFO\] \[(\d+\.\d+)\] \[objectnav_evaluator\]: ep ", log)), default=LOG[-1][0] if LOG else 0)
 LOG.append((t_end, len(acts)))
-z0 = pose[0][3] if pose else 0.0
 def step_at(t):
     if not LOG or t <= LOG[0][0]: return LOG[0][1] if LOG else 0
     for a, b in zip(LOG, LOG[1:]):
@@ -45,6 +44,11 @@ def pose_at(t):
         if pose[mid][0] < t: lo = mid + 1
         else: hi = mid
     return pose[lo] if pose else None
+# height reference: the pose at the episode's first step (the sim starts the robot at another episode's start, possibly on another
+# storey, and the evaluator then moves it to this episode's start)
+t_ep0 = LOG[0][0] if LOG else (pose[0][0] if pose else 0.0)
+z0 = pose_at(t_ep0)[3] if pose else 0.0
+ep_pose = [q for q in pose if q[0] >= t_ep0] or pose
 def png_at(t):
     k = -1
     for i, st in enumerate(png_times):
@@ -80,4 +84,4 @@ for i, f in enumerate(frames):
     ff.stdin.write(im.tobytes()); n_written += 1
 ff.stdin.close(); ff.wait()
 print(f"{out}: {n_written} frames, {n_written/fps:.0f} s at x{SPEED:.0f}; success={rec['success']} steps={len(acts)} contacts={rec['collisions']} blocked={sum(1 for a in acts if a[0]==1 and a[1]<0.05)}"
-      + (f" max|pitch|={max(abs(q[5]) for q in pose):.1f}° max dz={max(q[3]-z0 for q in pose):+.2f} m" if pose else ""))
+      + (f" max|pitch|={max(abs(q[5]) for q in ep_pose):.1f}° max dz={max(q[3]-z0 for q in ep_pose):+.2f} m" if pose else ""))

@@ -1384,3 +1384,15 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
   three failures are all planner false-positive stops (expl_state 4, STOP 2.2–8.9 m from the goal), not body physics: 00800 ep 3
   (the dent episode: no wedge now), 00802 ep 3 (8 cliff blocks at the top of the stairs, then turned away), 00861 ep 24. C4-ps queue restarted (`gz-queue-main`, slots 4/6) and the TurtleBot clips
   (`gz-tb4-clips`, slot 8).
+- 02:30 **The TurtleBot saw its own mast.** The chase clip's robot-camera inset showed a flat light-grey shape over the lower half
+  of every frame while the camera looked down (ApexNav's first ~13 steps and every later look-down). `scripts/tb4_camtest.py`
+  (flat world, tilt sweep, one visual removed at a time): it is `mast_visual` — its top 5 mm under the lens, cut by the near-clip
+  plane. 50 % of the image at 30° tilt. All C4 episodes so far had it (smokes v13–v17 validated physics only; 4 queue episodes set
+  aside in `_aborted_c4s_subset200_r1_mastview`). Visibility flags/masks are NOT honoured by this Gazebo's rgbd_camera (tested).
+  Fix: mast 5 cm behind the lens with a bracket → 0 % self-view at 0° and 30° (at 57° the base top appears, as on a real robot;
+  ApexNav uses 30°). C4 queue restarted 02:3x.
+- **Same artifact, small, in the published cylinder model:** its mast top is 3 cm under the lens → an arc over **1.9 % of the
+  image** (bottom centre, depth ~0.05–0.1 m) while looking down; ApexNav's mapper uses depth from 0 m, so it enters its map.
+  VLFM never tilts → unaffected. Kept unchanged for C2-ps r3 (comparability with r1/r2); ablation model `habitatbot_mastback`
+  (mast 6 cm behind the lens, 0 % self-view) queued as `c2s_mastback_r1` (`queues/after_vlfm.txt`) to measure its effect; report
+  in the paper's limitations either way.

@@ -24,7 +24,7 @@
         <update_rate>20</update_rate><always_on>true</always_on></sensor>
       <!-- the mast collides (z 0.35 .. 0.86 above the floor): without it the robot drove under a table with the camera inside the
            tabletop and jammed there (00861, 2026-10-05). Its contacts are reported on the same topic as the body's. -->
-      <collision name="mast_collision"><pose>0 0 0.415 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.51</length></cylinder></geometry>
+      <collision name="mast_collision"><pose>-0.05 0 0.415 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.51</length></cylinder></geometry>
         <surface><friction><ode><mu>0.05</mu><mu2>0.05</mu2></ode></friction></surface></collision>
       <sensor name="mast_contact" type="contact"><contact><collision>mast_collision</collision><topic>/habitatbot/contacts</topic></contact>
         <update_rate>20</update_rate><always_on>true</always_on></sensor>
@@ -35,7 +35,14 @@
         <material><ambient>0.75 0.75 0.73 1</ambient><diffuse>0.85 0.85 0.83 1</diffuse></material></visual>
       <visual name="top_plate"><pose>0 0 0.15 0 0 0</pose><geometry><cylinder><radius>0.15</radius><length>0.006</length></cylinder></geometry>
         <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
-      <visual name="mast_visual"><pose>0 0 0.42 0 0 0</pose><geometry><cylinder><radius>0.012</radius><length>0.53</length></cylinder></geometry>
+      <visual name="mast_visual"><pose>-0.05 0 0.405 0 0 0</pose><geometry><cylinder><radius>0.012</radius><length>0.50</length></cylinder></geometry>
+        <material><ambient>0.35 0.35 0.35 1</ambient><diffuse>0.4 0.4 0.4 1</diffuse></material></visual>
+      <!-- mast 5 cm BEHIND the lens with a short bracket (2026-10-06): a mast directly under the camera (top 5 mm below the lens) was
+           cut by the near-clip plane whenever the camera looked down and filled the lower half of the robot's own image
+           (gazebo_track/scripts/tb4_camtest.py). Behind the lens nothing of the robot enters the view at the agents' tilts (|tilt| <= 0.52 rad:
+           lower image edge 62 deg below horizontal; the base rim is at 74 deg). Visibility flags/masks are not honoured by this
+           Gazebo's rgbd_camera. -->
+      <visual name="bracket_visual"><pose>-0.035 0 0.67 0 0 0</pose><geometry><box><size>0.03 0.03 0.012</size></box></geometry>
         <material><ambient>0.35 0.35 0.35 1</ambient><diffuse>0.4 0.4 0.4 1</diffuse></material></visual>
       <sensor name="lidar" type="gpu_lidar">
         <pose>0 0 0.18 0 0 0</pose><topic>/habitatbot/scan</topic><update_rate>10</update_rate>
