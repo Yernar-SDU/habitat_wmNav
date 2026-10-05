@@ -1,0 +1,93 @@
+# Does It Survive Physics? — a Habitat → Gazebo transfer benchmark for zero-shot ObjectNav
+
+This repository moves a state-of-the-art zero-shot object-goal navigator (ApexNav, RA-L 2025) from the kinematic simulator
+Habitat into the physics simulator Gazebo Harmonic + ROS 2, on the **same HM3D scenes, the same episodes and the same metrics**,
+and measures what changes. The agent's planner runs unmodified in both worlds through one ROS 2 topic contract; we replace only
+the world (scene converter, a Habitat-equivalent robot, a bridge, and an evaluator that plays habitat-lab's role).
+
+Paper draft: [`docs/paper/DRAFT_main_2026-09-29.pdf`](docs/paper/DRAFT_main_2026-09-29.pdf) (8 pages, RA-L format) and
+[`docs/paper/DRAFT_supplementary_2026-09-29.pdf`](docs/paper/DRAFT_supplementary_2026-09-29.pdf).
+
+## Headline results (frozen 200-episode subset, 36 HM3D v0.2 validation scenes)
+
+| Condition | Repeats | Success rate % | ΔSR vs Habitat [95 % CI] |
+|---|---|---|---|
+| Habitat C0 (ApexNav's own evaluation) | 1 (+1 repeat: 74.5) | 76.5 | reference |
+| Gazebo, contact-abort executor (naive port) | 1 | 53.5 | −23.0 [−29.5, −16.5] |
+| Gazebo C2, final executor contract | 3 | 64.0 ± 1.0 | −12.5 [−17.7, −7.3] |
+| C2 + exposure-matched camera | 3 | 65.2 ± 1.3 | −11.3 [−17.2, −5.7] |
+| C2-hr, frames rendered by Habitat | 1 | 62.5 | −14.0 [−20.5, −7.5] |
+| C2-ps, one observation per action | 2 | 73.3 ± 2.5 | −3.3 [−8.5, +2.0] |
+| C3, pose from slam_toolbox | 1 | 51.5 | −25.0 [−32.5, −17.5] |
+
+The 23-point gap of a naive port splits into **executor semantics (+10.5)**, **perception cadence (+9.3)** and a remainder of
+3.3 points that is not significant; rendering explains none of it, and estimated pose costs a further 12.5 points. Full tables:
+`docs/paper/tables/` (generated), evidence trail: `SETUP_NOTES.md` (dated entries).
+
+Work in progress (see `docs/paper/PAPER_PLAN.md`): three more agents (VLFM, PIRLNav, ASCENT) through the same pipeline, and a
+physical TurtleBot 4 body with a camera mast.
+
+## Repository layout
+
+| Path | What |
+|---|---|
+| `gazebo_track/hm3d2gz/` | HM3D GLB → Gazebo model/world converter, navmesh recomputation with the agent parameters, episode metadata |
+| `gazebo_track/habitatbot_description/` | Robot models: `habitatbot` (Habitat-equivalent rigid body, used in all reported runs), collision-ablation variants, `habitatbot_chase` (video camera), `habitatbot_dd` (diff drive, experimental) |
+| `gazebo_track/habitatbot_gz/` | `sim.launch.py` (Gazebo + spawn + ros_gz bridge + interface bridge [+ slam_toolbox]) |
+| `gazebo_track/habitat_iface_bridge/` | Gazebo sensors → ApexNav's Habitat topic conventions; publish modes `continuous` (4 Hz) and `per_step` |
+| `gazebo_track/objectnav_evaluator/` | Evaluator (episode reset, goal label, handshake, success/SPL), executor (contact-abort / progress contract), geodesic HTTP service |
+| `gazebo_track/ros2shim/` | rclpy-compatible API over rosbridge, so conda-env Python processes can join the ROS graph |
+| `gazebo_track/scripts/` | setup, downloads, perception servers, planner containers, episode runners (`run_gz_episodes.sh`, `run_gz_subset_lockstep.sh`), run drivers |
+| `gazebo_track/analysis/` | record loaders, validity rules, paired statistics, `paper_tables.py` (→ `docs/paper/tables/`) |
+| `gazebo_track/docker/` | `Dockerfile.ros2-jazzy` → image `apexnav-jazzy` (ROS 2 Jazzy, Gazebo Harmonic, ApexNav planner, rosbridge) |
+| `gazebo_track/third_party/` | pins + patches for ApexNav, GroundingDINO, habitat-lab, yolov7 (clones are not committed) |
+| `docs/paper/` | manuscript master `draft_sections.md`, figure/table generators, LaTeX build (`latex/build_tex.py`), Overleaf package `overleaf/` |
+| `data/gazebo/` | frozen subsets (`subset200.json`, …) and converted episode files; worlds/models/navmeshes are generated locally |
+| `logs/gz/<run>/` | per-episode records `ep_*.json` of every Gazebo run (frames are not committed); `logs/habitat_records/` the Habitat C0 records |
+| `WMNavigation/`, `wmnav_plan.md` | earlier WMNav reproduction (not part of the paper) |
+
+## Setup (tested: Ubuntu 22.04, RTX 4090 24 GB, 32 cores)
+
+1. **Third-party code and weights** — see `gazebo_track/third_party/README.md`, then `bash gazebo_track/scripts/download_weights.sh`.
+2. **Host environment** — conda env `apexnav` (Python 3.9, habitat-sim 0.3.1, ApexNav perception):
+   `bash gazebo_track/scripts/setup_apexnav_host_env.sh`; check with `bash gazebo_track/scripts/verify_setup.sh`.
+3. **Docker image** — `bash gazebo_track/docker/build.sh` (ROS 2 Jazzy + Gazebo Harmonic + ApexNav planner).
+4. **HM3D v0.2** — request access at https://aihabitat.org/datasets/hm3d/ and download the validation GLBs
+   (`bash gazebo_track/scripts/download_hm3d_glb.sh`); ObjectNav v2 episodes are in `data/objectnav_hm3d_v2/`.
+5. **Convert scenes** — `bash gazebo_track/scripts/convert_all_scenes.sh` (writes `data/gazebo/{models,worlds,navmesh}`).
+
+## Running
+
+```bash
+# services on the host
+bash gazebo_track/scripts/start_vlm_servers.sh start            # GroundingDINO :12181, BLIP-2 :12182, MobileSAM :12183, YOLOv7 :12184
+conda activate apexnav && python gazebo_track/objectnav_evaluator/host/geodesic_server.py --port 8765 &
+# planners (one container per slot)
+bash gazebo_track/scripts/run_planner_container.sh planner0 0 9090
+bash gazebo_track/scripts/run_planner_container.sh planner2 2 9092
+# Habitat C0 on the subset (ApexNav's own evaluation, through the shim)
+bash gazebo_track/scripts/week3_driver.sh                        # see the script for the exact command line
+# Gazebo C2 on the subset, two slots in lockstep (≈10 h); C2-ps: PUBLISH_MODE=per_step
+bash gazebo_track/scripts/run_gz_subset_lockstep.sh c2p_subset200_r1 gt
+PUBLISH_MODE=per_step bash gazebo_track/scripts/run_gz_subset_lockstep.sh c2s_subset200_r1 gt
+```
+Long runs are started as systemd user units (`gz-*`, see `gazebo_track/scripts/resume_week2_stack.sh`), never with `nohup`
+from an interactive terminal. Any script that calls `run_gz_episodes.sh` must export the lockstep `CDDS_URI`.
+
+## Tables, figures and the paper
+
+```bash
+~/miniconda3/envs/apexnav/bin/python gazebo_track/analysis/paper_tables.py   # docs/paper/tables/*.md, numbers.json
+~/miniconda3/envs/apexnav/bin/python docs/paper/make_headline.py              # headline table + decomposition figure
+python3 docs/paper/latex/build_tex.py && (cd docs/paper/latex && tectonic --keep-logs main.tex && tectonic --keep-logs supplementary.tex && python3 check_paper.py)
+```
+Edit the paper only in `docs/paper/draft_sections.md`; `main.tex` is generated. Details: `docs/paper/README.md`,
+style rules checked by `check_paper.py`: `docs/paper/PAPER_STYLE_RULES.md`.
+
+## Data and licences
+
+- Our code: MIT (see `docs/paper/ARTIFACT_RELEASE.md` for the release plan).
+- ApexNav and YOLOv7 are GPL-3.0; our changes to them are distributed only as patches in `gazebo_track/third_party/patches/`.
+- HM3D scenes and anything converted from them (Gazebo models, worlds, navmeshes) are **not** redistributed (HM3D licence);
+  regenerate them with the converter after obtaining HM3D access. Raw frame dumps and model weights are not committed.
+- No API keys are needed for the reported experiments; `WMNavigation/.env` holds placeholders only.
