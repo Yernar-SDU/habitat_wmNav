@@ -1,0 +1,19 @@
+{
+ "n": 3,
+ "seed": 0,
+ "source": "floor-following test",
+ "per_scene": {
+  "00800-TEEsavR23oF": [
+   10,
+   15
+  ],
+  "00802-wcojb4TFT35": [
+   3
+  ]
+ },
+ "scene_keys": {
+  "00800-TEEsavR23oF": "TEEsavR23oF",
+  "00802-wcojb4TFT35": "wcojb4TFT35"
+ },
+ "episodes": []
+}

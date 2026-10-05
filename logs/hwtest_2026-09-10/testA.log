@@ -1,0 +1,10 @@
+Test A start 15:12:45
+stress-ng: info:  [6164] setting to a 1800 second (30 mins, 0.00 secs) run per stressor
+stress-ng: info:  [6164] dispatching hogs: 32 cpu, 32 matrix, 4 vm
+stress-ng: info:  [6164] successful run completed in 1800.72s (30 mins, 0.72 secs)
+stress-ng: info:  [6164] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: info:  [6164]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: info:  [6164] cpu            40336718   1800.00  27033.12      5.19     22409.23        1491.84
+stress-ng: info:  [6164] matrix        103901554   1800.00  27012.03      5.67     57723.08        3845.68
+stress-ng: info:  [6164] vm             79042452   1800.24   3300.72     78.38     43906.61       23391.57
+Test A exit 0 at 15:42:46

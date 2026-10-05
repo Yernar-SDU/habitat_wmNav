@@ -1,0 +1,19 @@
+gzsim0 started (/data/gazebo/worlds/00861-GLAQ4DNUx5U_unlit.sdf, pose_source=gt); waiting 30 s for sensors
+perception node up
+[INFO] [1789406445.465563747] [objectnav_evaluator]: 1 episodes (filter [2]; indices 0..27), world 00861-GLAQ4DNUx5U, navmesh /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/data/gazebo/navmesh/00861-GLAQ4DNUx5U.navmesh
+[INFO] [1789406447.993810891] [objectnav_evaluator]: planner state 0
+[INFO] [1789406448.808134884] [objectnav_evaluator]: step   1 look_down    achieved 0.524 coll=False pos=(-7.39,3.27) yaw=117 t=1s
+[INFO] [1789406457.818534083] [objectnav_evaluator]: step   6 turn_left    achieved 0.519 coll=False pos=(-7.39,3.27) yaw=-94 t=10s
+[INFO] [1789406466.640119321] [objectnav_evaluator]: step  11 turn_left    achieved 0.520 coll=False pos=(-7.39,3.27) yaw=55 t=19s
+[INFO] [1789406474.848253660] [objectnav_evaluator]: step  16 turn_left    achieved 0.520 coll=False pos=(-7.39,3.27) yaw=174 t=27s
+[INFO] [1789406483.920013705] [objectnav_evaluator]: step  21 turn_left    achieved 0.519 coll=False pos=(-7.39,3.27) yaw=-37 t=36s
+[INFO] [1789406492.991614276] [objectnav_evaluator]: step  26 turn_left    achieved 0.520 coll=False pos=(-7.39,3.27) yaw=112 t=45s
+[INFO] [1789406501.848085323] [objectnav_evaluator]: step  31 turn_right   achieved -0.520 coll=False pos=(-7.17,3.36) yaw=-7 t=54s
+[INFO] [1789406510.954707207] [objectnav_evaluator]: step  36 turn_right   achieved -0.520 coll=False pos=(-6.45,3.40) yaw=-7 t=63s
+[INFO] [1789406521.684034532] [objectnav_evaluator]: step  41 turn_right   achieved -0.519 coll=False pos=(-5.71,3.31) yaw=-67 t=74s
+[INFO] [1789406531.222366971] [objectnav_evaluator]: step  46 turn_right   achieved -0.521 coll=False pos=(-5.22,2.78) yaw=-67 t=83s
+[INFO] [1789406541.196111194] [objectnav_evaluator]: step  51 turn_left    achieved 0.520 coll=False pos=(-5.06,2.08) yaw=-67 t=93s
+[INFO] [1789406550.880342533] [objectnav_evaluator]: step  56 turn_right   achieved -0.520 coll=False pos=(-4.57,1.56) yaw=-67 t=103s
+[INFO] [1789406553.338193168] [objectnav_evaluator]: ep 002_id2_bed [bed] success=True spl=0.756 dtg=0.05 steps=58 L=4.2 coll=0 t=105s
+results: /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/gz/gz_smoke/00861-GLAQ4DNUx5U/ep_*.json
+Terminated

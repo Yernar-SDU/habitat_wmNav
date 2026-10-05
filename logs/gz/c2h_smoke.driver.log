@@ -1,0 +1,10 @@
+09-21 04:49:50 pass 1: 1 scene(s) with missing/invalid episodes
+09-21 04:49:50 slot0 -> 00800-TEEsavR23oF eps 3
+09-21 04:53:33 pair done
+ALL       {'n': 1, 'SR': 100.0, 'SPL': 73.0, 'SoftSPL': 72.6, 'DTG': 0.04, 'outcomes': {'success': 1}, 'blocked': 0, 'steps': 118, 'path_m': 12.1, 'collisions':
+09-21 04:53:33 pass 2: 0 scene(s) with missing/invalid episodes
+09-21 04:53:43 ===== c2h_smoke finished =====
+/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/gz/c2h_smoke: 1 episodes
+ALL       {'n': 1, 'SR': 100.0, 'SPL': 73.0, 'SoftSPL': 72.6, 'DTG': 0.04, 'outcomes': {'success': 1}, 'blocked': 0, 'steps': 118, 'path_m': 12.1, 'collisions': 0, 'stopped': 100.0, 'wall_s': 172.0, 'perc_timeouts': 0}
+bed       {'n': 1, 'SR': 100.0, 'SPL': 73.0, 'SoftSPL': 72.6, 'DTG': 0.04, 'outcomes': {'success': 1}, 'blocked': 0, 'steps': 118, 'path_m': 12.1, 'collisions': 0, 'stopped': 100.0, 'wall_s': 172.0, 'perc_timeouts': 0}
+scene 00800-TEEsavR23oF {'n': 1, 'SR': 100.0, 'SPL': 73.0, 'SoftSPL': 72.6, 'DTG': 0.04, 'outcomes': {'success': 1}, 'blocked': 0, 'steps': 118, 'path_m': 12.1, 'collisions': 0, 'stopped': 100.0, 'wall_s': 172.0, 'perc_timeouts': 0}

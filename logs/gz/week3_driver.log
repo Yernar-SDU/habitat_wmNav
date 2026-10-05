@@ -1,0 +1,10 @@
+09-19 08:57:37 [week3] janitor armed for c2c_subset200_r1
+b6c13a72ee15d6999f34f8d156cd04ae2696e260aa65af087510ba52d24e8a0c
+container planner1 started (ROS_DOMAIN_ID=1, rosbridge :9091 + exploration_manager). Logs: docker logs -f planner1
+09-19 08:57:57 [week3] habitat C0 repeat started (planner1 :9091) -> logs/c0/habitat_subset200_rep1.log
+09-19 08:57:57 [week3] start c2c_subset200_r1 (BLOCK_MODE=contact)
+09-19 17:16:26 [week3] c2c_subset200_r1 -> yes
+09-19 17:16:26 [week3] waiting for the habitat repeat
+/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/gazebo_track/third_party/ApexNav/videos/c0_subset200_rep1/record.txt: 200 episodes | SR 74.5% SPL 38.5% SoftSPL 41.4% DTG 1.55 | mean time 6291s
+09-19 17:16:27 [week3] habitat repeat complete
+09-19 17:16:37 [week3] week-3 driver finished

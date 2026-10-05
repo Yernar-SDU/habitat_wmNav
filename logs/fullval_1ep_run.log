@@ -1,0 +1,278 @@
+START 19:16:23
+[19:16:25:755566]:[Error]:[Scene] SemanticScene.cpp(137)::loadSemanticSceneDescriptor : SSD Load Failure! File with SemanticAttributes-provided name `/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/data/hm3d_v0.2/val/00877-4ok3usBNeis/4ok3usBNeis.basis.scn` exists but failed to load.
+2026-09-10 19:16:26,439 INFO: Simulator initialized!
+2026-09-10 19:16:26,440 INFO: RUNNING EPISODE 0 with bed and 3 instances. GEODESIC DISTANCE: 5.43339
+2026-09-10 19:16:26,453 INFO: 
+===================STARTING RUN: 0_877 ===================
+
+2026-09-10 19:16:38,327 INFO: Step 0
+2026-09-10 19:16:52,532 INFO: Step 1
+2026-09-10 19:17:07,058 INFO: Step 2
+2026-09-10 19:17:21,122 INFO: Step 3
+2026-09-10 19:17:34,499 INFO: Step 4
+2026-09-10 19:17:48,826 INFO: Step 5
+2026-09-10 19:18:02,763 INFO: Step 6
+2026-09-10 19:18:16,306 INFO: Step 7
+2026-09-10 19:18:29,762 INFO: Step 8
+2026-09-10 19:18:43,569 INFO: Step 9
+2026-09-10 19:18:44,324 INFO: Model called stop
+2026-09-10 19:18:44,533 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:18:44,533 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:18:44,533 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:18:44,533 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:18:44,533 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:18:44,533 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:18:56,135 INFO: Step 10
+2026-09-10 19:18:56,898 INFO: Model called stop
+2026-09-10 19:18:57,093 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:18:57,093 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:18:57,093 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:18:57,093 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:18:57,093 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:18:57,093 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:19:08,653 INFO: Step 11
+2026-09-10 19:19:09,404 INFO: Model called stop
+2026-09-10 19:19:09,607 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:19:09,607 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:19:09,607 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:19:09,607 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:19:09,607 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:19:09,607 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:19:21,093 INFO: Step 12
+2026-09-10 19:19:21,843 INFO: Model called stop
+2026-09-10 19:19:22,035 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:19:22,035 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:19:22,035 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:19:22,035 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:19:22,035 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:19:22,035 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:19:33,478 INFO: Step 13
+2026-09-10 19:19:34,260 INFO: Model called stop
+2026-09-10 19:19:34,469 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:19:34,469 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:19:34,469 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:19:34,469 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:19:34,469 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:19:34,469 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:19:45,893 INFO: Step 14
+2026-09-10 19:19:46,655 INFO: Model called stop
+2026-09-10 19:19:46,852 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:19:46,853 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:19:46,853 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:19:46,853 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:19:46,853 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:19:46,853 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:19:58,431 INFO: Step 15
+2026-09-10 19:19:59,186 INFO: Model called stop
+2026-09-10 19:19:59,388 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:19:59,388 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:19:59,388 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:19:59,388 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:19:59,388 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:19:59,388 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:20:10,779 INFO: Step 16
+2026-09-10 19:20:11,530 INFO: Model called stop
+2026-09-10 19:20:11,730 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:20:11,730 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:20:11,730 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:20:11,730 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:20:11,730 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:20:11,730 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:20:23,125 INFO: Step 17
+2026-09-10 19:20:23,910 INFO: Model called stop
+2026-09-10 19:20:24,115 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:20:24,115 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:20:24,115 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:20:24,115 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:20:24,115 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:20:24,115 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:20:35,663 INFO: Step 18
+2026-09-10 19:20:36,437 INFO: Model called stop
+2026-09-10 19:20:36,639 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:20:36,639 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:20:36,639 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:20:36,639 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:20:36,639 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:20:36,639 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:20:47,990 INFO: Step 19
+2026-09-10 19:20:48,753 INFO: Model called stop
+2026-09-10 19:20:48,956 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:20:48,956 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:20:48,956 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:20:48,956 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:20:48,956 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:20:48,956 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:21:00,474 INFO: Step 20
+2026-09-10 19:21:01,233 INFO: Model called stop
+2026-09-10 19:21:01,430 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:21:01,430 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:21:01,430 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:21:01,430 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:21:01,430 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:21:01,430 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:21:12,742 INFO: Step 21
+2026-09-10 19:21:13,512 INFO: Model called stop
+2026-09-10 19:21:13,712 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:21:13,716 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:21:13,716 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:21:13,716 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:21:13,716 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:21:13,716 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:21:25,292 INFO: Step 22
+2026-09-10 19:21:26,043 INFO: Model called stop
+2026-09-10 19:21:26,244 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:21:26,244 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:21:26,244 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:21:26,244 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:21:26,244 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:21:26,244 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:21:37,537 INFO: Step 23
+2026-09-10 19:21:38,307 INFO: Model called stop
+2026-09-10 19:21:38,509 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:21:38,509 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:21:38,509 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:21:38,509 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:21:38,509 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:21:38,509 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:21:49,957 INFO: Step 24
+2026-09-10 19:21:50,706 INFO: Model called stop
+2026-09-10 19:21:50,901 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:21:50,901 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:21:50,901 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:21:50,901 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:21:50,901 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:21:50,901 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:22:02,253 INFO: Step 25
+2026-09-10 19:22:03,008 INFO: Model called stop
+2026-09-10 19:22:03,204 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:22:03,204 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:22:03,204 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:22:03,204 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:22:03,204 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:22:03,204 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:22:14,691 INFO: Step 26
+2026-09-10 19:22:15,447 INFO: Model called stop
+2026-09-10 19:22:15,653 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:22:15,653 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:22:15,653 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:22:15,653 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:22:15,653 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:22:15,654 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:22:27,033 INFO: Step 27
+2026-09-10 19:22:27,787 INFO: Model called stop
+2026-09-10 19:22:27,977 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:22:27,978 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:22:27,978 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:22:27,978 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:22:27,978 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:22:27,978 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:22:39,130 INFO: Step 28
+2026-09-10 19:22:39,900 INFO: Model called stop
+2026-09-10 19:22:40,097 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:22:40,098 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:22:40,098 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:22:40,098 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:22:40,098 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:22:40,098 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:22:51,533 INFO: Step 29
+2026-09-10 19:22:52,280 INFO: Model called stop
+2026-09-10 19:22:52,476 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:22:52,476 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:22:52,476 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:22:52,476 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:22:52,476 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:22:52,476 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:23:03,673 INFO: Step 30
+2026-09-10 19:23:04,493 INFO: Model called stop
+2026-09-10 19:23:04,708 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:23:04,708 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:23:04,708 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:23:04,708 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:23:04,708 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:23:04,708 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:23:16,439 INFO: Step 31
+2026-09-10 19:23:17,189 INFO: Model called stop
+2026-09-10 19:23:17,374 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:23:17,374 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:23:17,374 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:23:17,374 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:23:17,374 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:23:17,374 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:23:27,664 INFO: Step 32
+2026-09-10 19:23:28,433 INFO: Model called stop
+2026-09-10 19:23:28,636 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:23:28,636 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:23:28,636 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:23:28,636 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:23:28,636 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:23:28,636 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:23:39,865 INFO: Step 33
+2026-09-10 19:23:40,636 INFO: Model called stop
+2026-09-10 19:23:40,834 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:23:40,834 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:23:40,834 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:23:40,834 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:23:40,834 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:23:40,834 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:23:52,344 INFO: Step 34
+2026-09-10 19:23:53,093 INFO: Model called stop
+2026-09-10 19:23:53,296 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:23:53,296 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:23:53,296 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:23:53,296 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:23:53,296 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:23:53,296 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:24:04,907 INFO: Step 35
+2026-09-10 19:24:05,655 INFO: Model called stop
+2026-09-10 19:24:05,841 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:24:05,841 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:24:05,841 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:24:05,841 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:24:05,841 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:24:05,841 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:24:16,912 INFO: Step 36
+2026-09-10 19:24:17,683 INFO: Model called stop
+2026-09-10 19:24:17,888 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:24:17,888 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:24:17,888 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:24:17,889 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:24:17,889 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:24:17,889 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:24:28,911 INFO: Step 37
+2026-09-10 19:24:29,664 INFO: Model called stop
+2026-09-10 19:24:29,859 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:24:29,859 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:24:29,859 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:24:29,859 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:24:29,859 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:24:29,859 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:24:41,336 INFO: Step 38
+2026-09-10 19:24:42,076 INFO: Model called stop
+2026-09-10 19:24:42,274 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:24:42,274 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:24:42,274 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:24:42,274 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:24:42,274 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:24:42,274 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:24:53,819 INFO: Step 39
+2026-09-10 19:24:54,584 INFO: Model called stop
+2026-09-10 19:24:54,770 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 124
+2026-09-10 19:24:54,770 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_env.py at line 391
+2026-09-10 19:24:54,770 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 78
+2026-09-10 19:24:54,770 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1156
+2026-09-10 19:24:54,770 ERROR: Exception in /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/WMNavigation/src/WMNav_agent.py at line 1128
+2026-09-10 19:24:54,770 ERROR: Error: local variable 'r' referenced before assignment
+2026-09-10 19:24:55,018 INFO: Success: False
+2026-09-10 19:24:55,018 INFO: 
+===================RUN COMPLETE===================
+
+2026-09-10 19:24:55,270 INFO: Animation.save using <class 'matplotlib.animation.ImageMagickWriter'>
+2026-09-10 19:24:55,270 INFO: MovieWriter._run: running command: convert -size 640x480 -depth 8 -delay 60.0 -loop 0 rgba:- -layers OptimizePlus /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_fullval_1ep/0_of_1/0_877/animation.gif
+2026-09-10 19:24:57,472 INFO: GIF animation saved successfully!
+2026-09-10 19:24:58,134 INFO: Animation.save using <class 'matplotlib.animation.ImageMagickWriter'>
+2026-09-10 19:24:58,134 INFO: MovieWriter._run: running command: convert -size 1800x1800 -depth 8 -delay 60.0 -loop 0 rgba:- -layers OptimizePlus /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_fullval_1ep/0_of_1/0_877/animation_nav_map.gif
+2026-09-10 19:25:01,064 INFO: GIF animation saved successfully!
+2026-09-10 19:25:01,735 INFO: Animation.save using <class 'matplotlib.animation.ImageMagickWriter'>
+2026-09-10 19:25:01,736 INFO: MovieWriter._run: running command: convert -size 1800x1800 -depth 8 -delay 60.0 -loop 0 rgba:- -layers OptimizePlus /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_fullval_1ep/0_of_1/0_877/animation_cvalue_map.gif
+2026-09-10 19:25:04,678 INFO: GIF animation saved successfully!
+EXIT=0 19:25:05

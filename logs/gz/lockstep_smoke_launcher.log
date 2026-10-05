@@ -1,0 +1,13 @@
+09-15 08:45:52 pass 1: 2 scene(s) with missing/invalid episodes
+09-15 08:45:52 slot0 -> 00800-TEEsavR23oF eps 3
+09-15 08:45:57 slot2 -> 00802-wcojb4TFT35 eps 1
+09-15 08:49:22 pair done
+ALL       {'n': 2, 'SR': 100.0, 'SPL': 52.8, 'SoftSPL': 52.0, 'DTG': 0.08, 'outcomes': {'success': 2}, 'blocked': 0, 'steps': 94.5, 'path_m': 9.3, 'collisions':
+09-15 08:49:22 pass 2: 0 scene(s) with missing/invalid episodes
+09-15 08:49:33 ===== lockstep_smoke finished =====
+/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/gz/lockstep_smoke: 2 episodes
+ALL       {'n': 2, 'SR': 100.0, 'SPL': 52.8, 'SoftSPL': 52.0, 'DTG': 0.08, 'outcomes': {'success': 2}, 'blocked': 0, 'steps': 94.5, 'path_m': 9.3, 'collisions': 0.5, 'stopped': 100.0, 'wall_s': 136.0, 'perc_timeouts': 0}
+bed       {'n': 1, 'SR': 100.0, 'SPL': 89.3, 'SoftSPL': 88.9, 'DTG': 0.04, 'outcomes': {'success': 1}, 'blocked': 0, 'steps': 79, 'path_m': 9.9, 'collisions': 0, 'stopped': 100.0, 'wall_s': 112.0, 'perc_timeouts': 0}
+chair     {'n': 1, 'SR': 100.0, 'SPL': 16.3, 'SoftSPL': 15.1, 'DTG': 0.11, 'outcomes': {'success': 1}, 'blocked': 0, 'steps': 110, 'path_m': 8.6, 'collisions': 1, 'stopped': 100.0, 'wall_s': 159.0, 'perc_timeouts': 0}
+scene 00800-TEEsavR23oF {'n': 1, 'SR': 100.0, 'SPL': 89.3, 'SoftSPL': 88.9, 'DTG': 0.04, 'outcomes': {'success': 1}, 'blocked': 0, 'steps': 79, 'path_m': 9.9, 'collisions': 0, 'stopped': 100.0, 'wall_s': 112.0, 'perc_timeouts': 0}
+scene 00802-wcojb4TFT35 {'n': 1, 'SR': 100.0, 'SPL': 16.3, 'SoftSPL': 15.1, 'DTG': 0.11, 'outcomes': {'success': 1}, 'blocked': 0, 'steps': 110, 'path_m': 8.6, 'collisions': 1, 'stopped': 100.0, 'wall_s': 159.0, 'perc_timeouts': 0}

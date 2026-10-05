@@ -1,0 +1,14 @@
+Retest after BIOS F8a flash (2026-09-10)
+BIOS: F8a 07/29/2026, microcode 0x133, kernel 6.8.0-101
+RAPL: PL1 253 W, PL2 253 W (was 280 / 4095 on F2)
+Test A: start 15:12:45, exit 0 at 15:42:46, verify OK
+  185 thermal samples: mean 83.8 C, max 90 C, 0 samples >=95 C, avg clock 4487 MHz
+  kernel errors during A: 0
+Test B: started 15:43:27   <-- if this file has no "Test B exit" line and the machine rebooted, B crashed it again
+Test B exit 0 at 16:03:27
+Test B: exit 0 at 16:03:27, verify OK (20 min, the test that crashed the machine on Sep 8 after 95 s)
+  125 thermal samples: mean 81.0 C, max 93 C, 0 samples >=95 C, avg clock 4365 MHz
+  kernel errors during A+B (MCE/lockup/oops grep of this boot): 0
+VERDICT: both tests pass with 253 W caps and BIOS F8a. Old BIOS + unlimited PL2 + inadequate cooling was the cause.
+Next (per BIOS_UPDATE_AND_RETEST.md section 5 table): move WMNav to 22.04 (plan section 6), keep rasdaemon on.
+ras-mc-ctl --errors (run 20:15 the same day): no MCE, no memory, no PCIe errors. Not verifiable from Linux: ICCMAX / Intel Default Settings only checkable in BIOS.

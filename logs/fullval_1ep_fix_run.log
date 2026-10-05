@@ -1,0 +1,33 @@
+START 19:27:11
+[19:27:14:490572]:[Error]:[Scene] SemanticScene.cpp(137)::loadSemanticSceneDescriptor : SSD Load Failure! File with SemanticAttributes-provided name `/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/data/hm3d_v0.2/val/00877-4ok3usBNeis/4ok3usBNeis.basis.scn` exists but failed to load.
+2026-09-10 19:27:15,180 INFO: Simulator initialized!
+2026-09-10 19:27:15,181 INFO: RUNNING EPISODE 0 with bed and 3 instances. GEODESIC DISTANCE: 5.43339
+2026-09-10 19:27:15,193 INFO: 
+===================STARTING RUN: 0_877 ===================
+
+2026-09-10 19:27:27,073 INFO: Step 0
+2026-09-10 19:27:41,134 INFO: Step 1
+2026-09-10 19:27:55,438 INFO: Step 2
+2026-09-10 19:28:09,373 INFO: Step 3
+2026-09-10 19:28:22,424 INFO: Step 4
+2026-09-10 19:28:36,618 INFO: Step 5
+2026-09-10 19:28:50,343 INFO: Step 6
+2026-09-10 19:29:03,629 INFO: Step 7
+2026-09-10 19:29:16,844 INFO: Step 8
+2026-09-10 19:29:30,379 INFO: Step 9
+2026-09-10 19:29:31,157 INFO: Model called stop
+2026-09-10 19:29:31,347 WARNING: GoalVLM returned 1, not among proposed arrows []; ignoring
+2026-09-10 19:29:32,509 INFO: Success: True
+2026-09-10 19:29:32,509 INFO: 
+===================RUN COMPLETE===================
+
+2026-09-10 19:29:32,780 INFO: Animation.save using <class 'matplotlib.animation.ImageMagickWriter'>
+2026-09-10 19:29:32,781 INFO: MovieWriter._run: running command: convert -size 640x480 -depth 8 -delay 60.0 -loop 0 rgba:- -layers OptimizePlus /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_fullval_1ep_fix/0_of_1/0_877/animation.gif
+2026-09-10 19:29:35,270 INFO: GIF animation saved successfully!
+2026-09-10 19:29:36,022 INFO: Animation.save using <class 'matplotlib.animation.ImageMagickWriter'>
+2026-09-10 19:29:36,023 INFO: MovieWriter._run: running command: convert -size 1800x1800 -depth 8 -delay 60.0 -loop 0 rgba:- -layers OptimizePlus /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_fullval_1ep_fix/0_of_1/0_877/animation_nav_map.gif
+2026-09-10 19:29:39,375 INFO: GIF animation saved successfully!
+2026-09-10 19:29:40,128 INFO: Animation.save using <class 'matplotlib.animation.ImageMagickWriter'>
+2026-09-10 19:29:40,128 INFO: MovieWriter._run: running command: convert -size 1800x1800 -depth 8 -delay 60.0 -loop 0 rgba:- -layers OptimizePlus /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_fullval_1ep_fix/0_of_1/0_877/animation_cvalue_map.gif
+2026-09-10 19:29:43,556 INFO: GIF animation saved successfully!
+EXIT=0 19:29:44

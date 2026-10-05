@@ -1,0 +1,12 @@
+09-15 11:31:35 [driver] start c2p_subset200_r1
+09-15 16:15:19 [driver] start c2p_subset200_r1
+09-15 21:39:09 [driver] c2p_subset200_r1 -> yes
+09-15 21:39:09 [driver] E-B renderer study (20 scenes x 12 poses) while slots are idle
+09-15 22:14:22 [driver] E-B done
+09-15 22:14:22 [driver] start c2p_subset200_r2
+09-16 08:05:14 [driver] c2p_subset200_r2 -> yes
+09-16 08:05:14 [driver] start c2p_subset200_r3
+09-16 18:24:19 [driver] c2p_subset200_r3 -> yes
+09-16 18:24:20 [driver] start c3p_subset200_r1 (slam pose)
+09-17 03:39:48 [driver] c3p_subset200_r1 -> yes
+09-17 03:39:48 [driver] week-2 driver finished

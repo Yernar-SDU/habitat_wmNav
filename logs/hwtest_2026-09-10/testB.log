@@ -1,0 +1,28 @@
+Test B start 15:43:27
+stress-ng: info:  [10930] setting to a 1200 second (20 mins, 0.00 secs) run per stressor
+stress-ng: info:  [10930] dispatching hogs: 24 cpu, 8 fork, 8 schedpolicy, 8 switch, 8 yield
+stress-ng: info:  [11032] stress-ng-yield: limiting to 32 child yielders (instance 1)
+stress-ng: info:  [11026] stress-ng-yield: limiting to 32 child yielders (instance 0)
+stress-ng: info:  [11039] stress-ng-yield: limiting to 32 child yielders (instance 4)
+stress-ng: info:  [11048] stress-ng-yield: limiting to 32 child yielders (instance 7)
+stress-ng: info:  [11042] stress-ng-yield: limiting to 32 child yielders (instance 5)
+stress-ng: info:  [11035] stress-ng-yield: limiting to 32 child yielders (instance 2)
+stress-ng: info:  [11037] stress-ng-yield: limiting to 32 child yielders (instance 3)
+stress-ng: info:  [11045] stress-ng-yield: limiting to 32 child yielders (instance 6)
+stress-ng: info:  [11002] stress-ng-switch: (pipe) 7648.84 nanoseconds per context switch (based on parent run time)
+stress-ng: info:  [11018] stress-ng-switch: (pipe) 8539.43 nanoseconds per context switch (based on parent run time)
+stress-ng: info:  [11024] stress-ng-switch: (pipe) 8504.11 nanoseconds per context switch (based on parent run time)
+stress-ng: info:  [11010] stress-ng-switch: (pipe) 7286.13 nanoseconds per context switch (based on parent run time)
+stress-ng: info:  [11007] stress-ng-switch: (pipe) 9238.98 nanoseconds per context switch (based on parent run time)
+stress-ng: info:  [11012] stress-ng-switch: (pipe) 9259.95 nanoseconds per context switch (based on parent run time)
+stress-ng: info:  [11022] stress-ng-switch: (pipe) 8482.73 nanoseconds per context switch (based on parent run time)
+stress-ng: info:  [11015] stress-ng-switch: (pipe) 8083.75 nanoseconds per context switch (based on parent run time)
+stress-ng: info:  [10930] successful run completed in 1200.02s (20 mins, 0.02 secs)
+stress-ng: info:  [10930] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: info:  [10930]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: info:  [10930] cpu            13818611   1200.00   8977.46      6.39     11515.47        1538.16
+stress-ng: info:  [10930] fork           12360888   1200.00   1295.30   1557.16     10300.73        4333.41
+stress-ng: info:  [10930] schedpolicy      731485   1200.00      2.53      6.81       609.57       78317.45
+stress-ng: info:  [10930] switch        1152600317   1200.00    591.92   3350.42    960500.03      292364.51
+stress-ng: info:  [10930] yield         40579673067   1200.00   6339.07  15864.23  33816347.57     1827641.52
+Test B exit 0 at 16:03:27

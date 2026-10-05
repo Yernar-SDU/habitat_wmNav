@@ -1,0 +1,5167 @@
+[
+ {
+  "scene": "00800-TEEsavR23oF",
+  "i": 0,
+  "yolo_hab": [
+   "boat"
+  ],
+  "yolo_gz": [
+   "boat"
+  ],
+  "yolo_gz_matched": [
+   "boat"
+  ],
+  "yolo_hab_saved": [
+   "boat"
+  ],
+  "yolo_gz_saved": [
+   "boat"
+  ],
+  "gain": 1.7083574147317673
+ },
+ {
+  "scene": "00800-TEEsavR23oF",
+  "i": 1,
+  "yolo_hab": [
+   "chair",
+   "dining table",
+   "potted plant",
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "chair",
+   "clock",
+   "dining table",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "clock",
+   "dining table",
+   "oven",
+   "potted plant",
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "dining table",
+   "potted plant",
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "clock",
+   "dining table",
+   "oven",
+   "refrigerator"
+  ],
+  "gain": 1.6902021781489256
+ },
+ {
+  "scene": "00800-TEEsavR23oF",
+  "i": 2,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7126563850900294
+ },
+ {
+  "scene": "00800-TEEsavR23oF",
+  "i": 3,
+  "yolo_hab": [
+   "couch"
+  ],
+  "yolo_gz": [
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "couch"
+  ],
+  "gain": 1.3645412191916961
+ },
+ {
+  "scene": "00800-TEEsavR23oF",
+  "i": 4,
+  "yolo_hab": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch"
+  ],
+  "gain": 1.6226078333092502
+ },
+ {
+  "scene": "00800-TEEsavR23oF",
+  "i": 5,
+  "yolo_hab": [
+   "couch",
+   "person"
+  ],
+  "yolo_gz": [
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "person"
+  ],
+  "yolo_gz_saved": [
+   "couch",
+   "tv"
+  ],
+  "gain": 1.4635822207319775
+ },
+ {
+  "scene": "00800-TEEsavR23oF",
+  "i": 6,
+  "yolo_hab": [
+   "person",
+   "traffic light"
+  ],
+  "yolo_gz": [],
+  "yolo_gz_matched": [
+   "sink"
+  ],
+  "yolo_hab_saved": [
+   "person",
+   "traffic light"
+  ],
+  "yolo_gz_saved": [],
+  "gain": 1.4583827814342827
+ },
+ {
+  "scene": "00800-TEEsavR23oF",
+  "i": 7,
+  "yolo_hab": [
+   "couch"
+  ],
+  "yolo_gz": [
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "couch"
+  ],
+  "gain": 1.6625258127947935
+ },
+ {
+  "scene": "00800-TEEsavR23oF",
+  "i": 8,
+  "yolo_hab": [
+   "couch",
+   "dog",
+   "teddy bear"
+  ],
+  "yolo_gz": [
+   "couch",
+   "dog",
+   "teddy bear"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "dog",
+   "motorcycle",
+   "teddy bear"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "dog",
+   "teddy bear"
+  ],
+  "yolo_gz_saved": [
+   "couch",
+   "dog",
+   "teddy bear"
+  ],
+  "gain": 1.6972072815880075
+ },
+ {
+  "scene": "00800-TEEsavR23oF",
+  "i": 9,
+  "yolo_hab": [
+   "chair",
+   "tv"
+  ],
+  "yolo_gz": [
+   "chair",
+   "potted plant",
+   "refrigerator",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "potted plant",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "potted plant",
+   "refrigerator",
+   "tv"
+  ],
+  "gain": 1.5619550565701477
+ },
+ {
+  "scene": "00800-TEEsavR23oF",
+  "i": 10,
+  "yolo_hab": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "gain": 1.6731866919021654
+ },
+ {
+  "scene": "00800-TEEsavR23oF",
+  "i": 11,
+  "yolo_hab": [
+   "suitcase"
+  ],
+  "yolo_gz": [
+   "backpack",
+   "chair",
+   "suitcase"
+  ],
+  "yolo_gz_matched": [
+   "backpack",
+   "chair",
+   "suitcase"
+  ],
+  "yolo_hab_saved": [
+   "suitcase"
+  ],
+  "yolo_gz_saved": [
+   "backpack",
+   "chair",
+   "suitcase"
+  ],
+  "gain": 1.7223442376714537
+ },
+ {
+  "scene": "00802-wcojb4TFT35",
+  "i": 0,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7260878902034336
+ },
+ {
+  "scene": "00802-wcojb4TFT35",
+  "i": 1,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7047620661676293
+ },
+ {
+  "scene": "00802-wcojb4TFT35",
+  "i": 2,
+  "yolo_hab": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "dining table"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch"
+  ],
+  "gain": 1.7013192922364864
+ },
+ {
+  "scene": "00802-wcojb4TFT35",
+  "i": 3,
+  "yolo_hab": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch"
+  ],
+  "gain": 1.7028949625431617
+ },
+ {
+  "scene": "00802-wcojb4TFT35",
+  "i": 4,
+  "yolo_hab": [
+   "book"
+  ],
+  "yolo_gz": [
+   "book"
+  ],
+  "yolo_gz_matched": [
+   "book"
+  ],
+  "yolo_hab_saved": [
+   "book"
+  ],
+  "yolo_gz_saved": [
+   "book"
+  ],
+  "gain": 1.7647293263589554
+ },
+ {
+  "scene": "00802-wcojb4TFT35",
+  "i": 5,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "bed"
+  ],
+  "yolo_gz_matched": [
+   "bed"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "bed"
+  ],
+  "gain": 1.7239021728952768
+ },
+ {
+  "scene": "00802-wcojb4TFT35",
+  "i": 6,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7987997021134754
+ },
+ {
+  "scene": "00802-wcojb4TFT35",
+  "i": 7,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7326805299936996
+ },
+ {
+  "scene": "00802-wcojb4TFT35",
+  "i": 8,
+  "yolo_hab": [
+   "car"
+  ],
+  "yolo_gz": [
+   "car"
+  ],
+  "yolo_gz_matched": [
+   "car"
+  ],
+  "yolo_hab_saved": [
+   "car"
+  ],
+  "yolo_gz_saved": [
+   "car"
+  ],
+  "gain": 1.5875046651392888
+ },
+ {
+  "scene": "00802-wcojb4TFT35",
+  "i": 9,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7279610290458642
+ },
+ {
+  "scene": "00802-wcojb4TFT35",
+  "i": 10,
+  "yolo_hab": [
+   "bottle"
+  ],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [
+   "bottle"
+  ],
+  "yolo_gz_saved": [],
+  "gain": 1.7064548341712695
+ },
+ {
+  "scene": "00802-wcojb4TFT35",
+  "i": 11,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.8685275872497125
+ },
+ {
+  "scene": "00803-k1cupFYWXJ6",
+  "i": 0,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "person"
+  ],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "person"
+  ],
+  "gain": 0.06807328980693411
+ },
+ {
+  "scene": "00803-k1cupFYWXJ6",
+  "i": 1,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "cat"
+  ],
+  "yolo_gz_matched": [
+   "cat"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "cat"
+  ],
+  "gain": 1.7044767442872664
+ },
+ {
+  "scene": "00803-k1cupFYWXJ6",
+  "i": 2,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.8331221449396438
+ },
+ {
+  "scene": "00803-k1cupFYWXJ6",
+  "i": 3,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "cat",
+   "chair",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "cat",
+   "chair"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "cat",
+   "chair",
+   "tv"
+  ],
+  "gain": 0.4835626677275393
+ },
+ {
+  "scene": "00803-k1cupFYWXJ6",
+  "i": 4,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.9068747363665868
+ },
+ {
+  "scene": "00803-k1cupFYWXJ6",
+  "i": 5,
+  "yolo_hab": [
+   "fire hydrant",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz": [
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "person",
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "fire hydrant",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.7201589673211835
+ },
+ {
+  "scene": "00803-k1cupFYWXJ6",
+  "i": 6,
+  "yolo_hab": [
+   "bench",
+   "person"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "bench",
+   "person"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch"
+  ],
+  "gain": 0.965710885395433
+ },
+ {
+  "scene": "00803-k1cupFYWXJ6",
+  "i": 7,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7988996363232403
+ },
+ {
+  "scene": "00803-k1cupFYWXJ6",
+  "i": 8,
+  "yolo_hab": [
+   "chair",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz": [
+   "chair",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.7410743039058332
+ },
+ {
+  "scene": "00803-k1cupFYWXJ6",
+  "i": 9,
+  "yolo_hab": [
+   "chair",
+   "vase"
+  ],
+  "yolo_gz": [
+   "car",
+   "chair",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "car",
+   "chair",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "car",
+   "chair",
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.7873298331844196
+ },
+ {
+  "scene": "00803-k1cupFYWXJ6",
+  "i": 10,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "backpack",
+   "bottle"
+  ],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "backpack",
+   "bottle"
+  ],
+  "gain": 0.022737281470299332
+ },
+ {
+  "scene": "00803-k1cupFYWXJ6",
+  "i": 11,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.8273155923089643
+ },
+ {
+  "scene": "00808-y9hTuugGdiq",
+  "i": 0,
+  "yolo_hab": [
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "potted plant",
+   "refrigerator",
+   "sink"
+  ],
+  "yolo_gz_matched": [
+   "potted plant",
+   "refrigerator",
+   "sink"
+  ],
+  "yolo_hab_saved": [
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "potted plant",
+   "refrigerator",
+   "sink"
+  ],
+  "gain": 1.654165912452362
+ },
+ {
+  "scene": "00808-y9hTuugGdiq",
+  "i": 1,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "tv"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "tv"
+  ],
+  "gain": 1.716644515137897
+ },
+ {
+  "scene": "00808-y9hTuugGdiq",
+  "i": 2,
+  "yolo_hab": [
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz": [
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.7213509144650503
+ },
+ {
+  "scene": "00808-y9hTuugGdiq",
+  "i": 3,
+  "yolo_hab": [
+   "backpack"
+  ],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [
+   "backpack"
+  ],
+  "yolo_gz_saved": [],
+  "gain": 1.6769623580848823
+ },
+ {
+  "scene": "00808-y9hTuugGdiq",
+  "i": 4,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "refrigerator"
+  ],
+  "gain": 1.7314813165978338
+ },
+ {
+  "scene": "00808-y9hTuugGdiq",
+  "i": 5,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "chair"
+  ],
+  "yolo_gz_matched": [
+   "chair"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "chair"
+  ],
+  "gain": 1.7231751652458394
+ },
+ {
+  "scene": "00808-y9hTuugGdiq",
+  "i": 6,
+  "yolo_hab": [
+   "oven"
+  ],
+  "yolo_gz": [
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "oven"
+  ],
+  "yolo_hab_saved": [
+   "oven"
+  ],
+  "yolo_gz_saved": [
+   "oven",
+   "refrigerator"
+  ],
+  "gain": 1.7266442400900814
+ },
+ {
+  "scene": "00808-y9hTuugGdiq",
+  "i": 7,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.6994646927096353
+ },
+ {
+  "scene": "00808-y9hTuugGdiq",
+  "i": 8,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "tv"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "tv"
+  ],
+  "gain": 1.7066156255273055
+ },
+ {
+  "scene": "00808-y9hTuugGdiq",
+  "i": 9,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "refrigerator"
+  ],
+  "gain": 1.740104577406266
+ },
+ {
+  "scene": "00808-y9hTuugGdiq",
+  "i": 10,
+  "yolo_hab": [
+   "person"
+  ],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [
+   "person"
+  ],
+  "yolo_gz_saved": [],
+  "gain": 1.6376086048165288
+ },
+ {
+  "scene": "00808-y9hTuugGdiq",
+  "i": 11,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7244089225072823
+ },
+ {
+  "scene": "00810-CrMo8WxCyVb",
+  "i": 0,
+  "yolo_hab": [
+   "bed",
+   "chair"
+  ],
+  "yolo_gz": [
+   "bed"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "chair",
+   "knife"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "chair"
+  ],
+  "yolo_gz_saved": [
+   "bed"
+  ],
+  "gain": 1.7027165915040061
+ },
+ {
+  "scene": "00810-CrMo8WxCyVb",
+  "i": 1,
+  "yolo_hab": [
+   "chair"
+  ],
+  "yolo_gz": [
+   "chair",
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "chair"
+  ],
+  "yolo_hab_saved": [
+   "chair"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "potted plant"
+  ],
+  "gain": 1.717747621122145
+ },
+ {
+  "scene": "00810-CrMo8WxCyVb",
+  "i": 2,
+  "yolo_hab": [
+   "bowl",
+   "chair",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "bowl",
+   "chair",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "bowl",
+   "chair",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "bowl",
+   "chair",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "bowl",
+   "chair",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "gain": 1.7167949939045533
+ },
+ {
+  "scene": "00810-CrMo8WxCyVb",
+  "i": 3,
+  "yolo_hab": [
+   "bowl",
+   "chair",
+   "cup",
+   "dining table",
+   "microwave",
+   "oven",
+   "potted plant",
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "bowl",
+   "chair",
+   "cup",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "umbrella"
+  ],
+  "yolo_gz_matched": [
+   "bowl",
+   "chair",
+   "cup",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "bowl",
+   "chair",
+   "cup",
+   "dining table",
+   "microwave",
+   "oven",
+   "potted plant",
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "bowl",
+   "chair",
+   "cup",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "umbrella"
+  ],
+  "gain": 1.7274472948686428
+ },
+ {
+  "scene": "00810-CrMo8WxCyVb",
+  "i": 4,
+  "yolo_hab": [
+   "bed"
+  ],
+  "yolo_gz": [
+   "bed"
+  ],
+  "yolo_gz_matched": [
+   "bed"
+  ],
+  "yolo_hab_saved": [
+   "bed"
+  ],
+  "yolo_gz_saved": [
+   "bed"
+  ],
+  "gain": 1.7054419801949507
+ },
+ {
+  "scene": "00810-CrMo8WxCyVb",
+  "i": 5,
+  "yolo_hab": [
+   "potted plant"
+  ],
+  "yolo_gz": [
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "potted plant"
+  ],
+  "yolo_gz_saved": [
+   "potted plant"
+  ],
+  "gain": 1.6914382143927296
+ },
+ {
+  "scene": "00810-CrMo8WxCyVb",
+  "i": 6,
+  "yolo_hab": [
+   "couch",
+   "tv"
+  ],
+  "yolo_gz": [
+   "book",
+   "couch",
+   "tv",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "book",
+   "couch",
+   "dining table",
+   "tv",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "book",
+   "couch",
+   "tv",
+   "vase"
+  ],
+  "gain": 1.6979837248930825
+ },
+ {
+  "scene": "00810-CrMo8WxCyVb",
+  "i": 7,
+  "yolo_hab": [
+   "cat"
+  ],
+  "yolo_gz": [
+   "dog"
+  ],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [
+   "cat"
+  ],
+  "yolo_gz_saved": [
+   "dog"
+  ],
+  "gain": 1.7039213120886252
+ },
+ {
+  "scene": "00810-CrMo8WxCyVb",
+  "i": 8,
+  "yolo_hab": [
+   "bed",
+   "couch"
+  ],
+  "yolo_gz": [
+   "bed"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "bed"
+  ],
+  "gain": 1.6995884846657126
+ },
+ {
+  "scene": "00810-CrMo8WxCyVb",
+  "i": 9,
+  "yolo_hab": [
+   "bench",
+   "bowl",
+   "chair",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "bowl",
+   "chair",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "bowl",
+   "chair",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "bench",
+   "bowl",
+   "chair",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "bowl",
+   "chair",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "gain": 1.7200599133880994
+ },
+ {
+  "scene": "00810-CrMo8WxCyVb",
+  "i": 10,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.6976728221484085
+ },
+ {
+  "scene": "00810-CrMo8WxCyVb",
+  "i": 11,
+  "yolo_hab": [
+   "chair",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "bowl",
+   "chair",
+   "microwave",
+   "oven",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "bottle",
+   "bowl",
+   "chair",
+   "microwave",
+   "oven",
+   "person"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "bowl",
+   "chair",
+   "microwave",
+   "oven",
+   "vase"
+  ],
+  "gain": 1.7226772148112037
+ },
+ {
+  "scene": "00813-svBbv1Pavdk",
+  "i": 0,
+  "yolo_hab": [
+   "potted plant"
+  ],
+  "yolo_gz": [
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "potted plant"
+  ],
+  "yolo_gz_saved": [
+   "potted plant"
+  ],
+  "gain": 1.6936406250490408
+ },
+ {
+  "scene": "00813-svBbv1Pavdk",
+  "i": 1,
+  "yolo_hab": [
+   "bed",
+   "chair",
+   "couch",
+   "potted plant",
+   "tv"
+  ],
+  "yolo_gz": [
+   "bed",
+   "chair",
+   "couch",
+   "potted plant",
+   "tv",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "chair",
+   "couch",
+   "potted plant",
+   "tv",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "chair",
+   "couch",
+   "potted plant",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "chair",
+   "couch",
+   "potted plant",
+   "tv",
+   "vase"
+  ],
+  "gain": 1.605680952711132
+ },
+ {
+  "scene": "00813-svBbv1Pavdk",
+  "i": 2,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 0.5027268183203631
+ },
+ {
+  "scene": "00813-svBbv1Pavdk",
+  "i": 3,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.716333084571126
+ },
+ {
+  "scene": "00813-svBbv1Pavdk",
+  "i": 4,
+  "yolo_hab": [
+   "chair",
+   "potted plant"
+  ],
+  "yolo_gz": [
+   "chair",
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "potted plant"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "potted plant"
+  ],
+  "gain": 1.611862612465839
+ },
+ {
+  "scene": "00813-svBbv1Pavdk",
+  "i": 5,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.6987028461088003
+ },
+ {
+  "scene": "00813-svBbv1Pavdk",
+  "i": 6,
+  "yolo_hab": [
+   "bed"
+  ],
+  "yolo_gz": [
+   "bed"
+  ],
+  "yolo_gz_matched": [
+   "bed"
+  ],
+  "yolo_hab_saved": [
+   "bed"
+  ],
+  "yolo_gz_saved": [
+   "bed"
+  ],
+  "gain": 0.7043493845268414
+ },
+ {
+  "scene": "00813-svBbv1Pavdk",
+  "i": 7,
+  "yolo_hab": [
+   "chair",
+   "potted plant",
+   "refrigerator",
+   "vase"
+  ],
+  "yolo_gz": [
+   "chair",
+   "microwave",
+   "potted plant",
+   "refrigerator",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "potted plant",
+   "refrigerator",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "potted plant",
+   "refrigerator",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "microwave",
+   "potted plant",
+   "refrigerator",
+   "vase"
+  ],
+  "gain": 1.7060782902443368
+ },
+ {
+  "scene": "00813-svBbv1Pavdk",
+  "i": 8,
+  "yolo_hab": [
+   "chair",
+   "clock",
+   "potted plant"
+  ],
+  "yolo_gz": [
+   "chair",
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "clock",
+   "potted plant"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "potted plant"
+  ],
+  "gain": 1.7026125835247643
+ },
+ {
+  "scene": "00813-svBbv1Pavdk",
+  "i": 9,
+  "yolo_hab": [
+   "chair",
+   "couch",
+   "person",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch",
+   "potted plant",
+   "refrigerator",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "potted plant",
+   "refrigerator",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch",
+   "person",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch",
+   "potted plant",
+   "refrigerator",
+   "vase"
+  ],
+  "gain": 1.7059193339918528
+ },
+ {
+  "scene": "00813-svBbv1Pavdk",
+  "i": 10,
+  "yolo_hab": [
+   "bed"
+  ],
+  "yolo_gz": [
+   "bed"
+  ],
+  "yolo_gz_matched": [
+   "bed"
+  ],
+  "yolo_hab_saved": [
+   "bed"
+  ],
+  "yolo_gz_saved": [
+   "bed"
+  ],
+  "gain": 1.678388739016161
+ },
+ {
+  "scene": "00813-svBbv1Pavdk",
+  "i": 11,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.68400355681102
+ },
+ {
+  "scene": "00814-p53SfW6mjZe",
+  "i": 0,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7003229063752854
+ },
+ {
+  "scene": "00814-p53SfW6mjZe",
+  "i": 1,
+  "yolo_hab": [
+   "bed"
+  ],
+  "yolo_gz": [
+   "bed",
+   "clock"
+  ],
+  "yolo_gz_matched": [
+   "bed"
+  ],
+  "yolo_hab_saved": [
+   "bed"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "clock"
+  ],
+  "gain": 1.8325960397943355
+ },
+ {
+  "scene": "00814-p53SfW6mjZe",
+  "i": 2,
+  "yolo_hab": [
+   "chair",
+   "couch",
+   "dog"
+  ],
+  "yolo_gz": [
+   "bird",
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "dog",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch",
+   "dog"
+  ],
+  "yolo_gz_saved": [
+   "bird",
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "gain": 1.7165829007318338
+ },
+ {
+  "scene": "00814-p53SfW6mjZe",
+  "i": 3,
+  "yolo_hab": [
+   "bed",
+   "chair",
+   "handbag"
+  ],
+  "yolo_gz": [
+   "bed",
+   "bench",
+   "chair"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "chair"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "chair",
+   "handbag"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "bench",
+   "chair"
+  ],
+  "gain": 1.711053295598218
+ },
+ {
+  "scene": "00814-p53SfW6mjZe",
+  "i": 4,
+  "yolo_hab": [
+   "couch",
+   "person",
+   "remote",
+   "tv"
+  ],
+  "yolo_gz": [
+   "couch",
+   "remote"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "person",
+   "remote"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "person",
+   "remote",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "couch",
+   "remote"
+  ],
+  "gain": 1.635208485597757
+ },
+ {
+  "scene": "00814-p53SfW6mjZe",
+  "i": 5,
+  "yolo_hab": [
+   "couch"
+  ],
+  "yolo_gz": [
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "couch"
+  ],
+  "gain": 1.7031657099241715
+ },
+ {
+  "scene": "00814-p53SfW6mjZe",
+  "i": 6,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7135309863314079
+ },
+ {
+  "scene": "00814-p53SfW6mjZe",
+  "i": 7,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.6979914729549805
+ },
+ {
+  "scene": "00814-p53SfW6mjZe",
+  "i": 8,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [
+   "person"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7345291747980358
+ },
+ {
+  "scene": "00814-p53SfW6mjZe",
+  "i": 9,
+  "yolo_hab": [
+   "chair",
+   "dining table"
+  ],
+  "yolo_gz": [
+   "chair",
+   "dining table",
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "dining table",
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "dining table"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "dining table",
+   "refrigerator"
+  ],
+  "gain": 1.7374141361259616
+ },
+ {
+  "scene": "00814-p53SfW6mjZe",
+  "i": 10,
+  "yolo_hab": [
+   "chair"
+  ],
+  "yolo_gz": [
+   "chair"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "chair"
+  ],
+  "yolo_hab_saved": [
+   "chair"
+  ],
+  "yolo_gz_saved": [
+   "chair"
+  ],
+  "gain": 1.7108472056769553
+ },
+ {
+  "scene": "00814-p53SfW6mjZe",
+  "i": 11,
+  "yolo_hab": [
+   "chair",
+   "couch",
+   "dining table"
+  ],
+  "yolo_gz": [
+   "bed",
+   "chair",
+   "couch",
+   "dining table"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "dining table"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch",
+   "dining table"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "chair",
+   "couch",
+   "dining table"
+  ],
+  "gain": 1.7203768484964788
+ },
+ {
+  "scene": "00815-h1zeeAwLh9Z",
+  "i": 0,
+  "yolo_hab": [
+   "suitcase"
+  ],
+  "yolo_gz": [
+   "suitcase"
+  ],
+  "yolo_gz_matched": [
+   "suitcase"
+  ],
+  "yolo_hab_saved": [
+   "suitcase"
+  ],
+  "yolo_gz_saved": [
+   "suitcase"
+  ],
+  "gain": 1.7728088899132601
+ },
+ {
+  "scene": "00815-h1zeeAwLh9Z",
+  "i": 1,
+  "yolo_hab": [
+   "chair",
+   "person"
+  ],
+  "yolo_gz": [
+   "chair",
+   "person"
+  ],
+  "yolo_gz_matched": [
+   "person"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "person"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "person"
+  ],
+  "gain": 1.8781996194307728
+ },
+ {
+  "scene": "00815-h1zeeAwLh9Z",
+  "i": 2,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7615015993985523
+ },
+ {
+  "scene": "00815-h1zeeAwLh9Z",
+  "i": 3,
+  "yolo_hab": [
+   "bench",
+   "chair",
+   "microwave"
+  ],
+  "yolo_gz": [
+   "bench",
+   "chair",
+   "dining table",
+   "microwave"
+  ],
+  "yolo_gz_matched": [
+   "bench",
+   "chair",
+   "couch",
+   "dining table",
+   "microwave"
+  ],
+  "yolo_hab_saved": [
+   "bench",
+   "chair",
+   "microwave"
+  ],
+  "yolo_gz_saved": [
+   "bench",
+   "chair",
+   "dining table",
+   "microwave"
+  ],
+  "gain": 1.7217388283693265
+ },
+ {
+  "scene": "00815-h1zeeAwLh9Z",
+  "i": 4,
+  "yolo_hab": [
+   "chair",
+   "clock",
+   "tv"
+  ],
+  "yolo_gz": [
+   "chair",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "microwave"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "clock",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "tv"
+  ],
+  "gain": 1.7876121787903823
+ },
+ {
+  "scene": "00815-h1zeeAwLh9Z",
+  "i": 5,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7504545866021726
+ },
+ {
+  "scene": "00815-h1zeeAwLh9Z",
+  "i": 6,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.727127912245863
+ },
+ {
+  "scene": "00815-h1zeeAwLh9Z",
+  "i": 7,
+  "yolo_hab": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "yolo_gz": [
+   "couch",
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "yolo_gz_saved": [
+   "couch",
+   "potted plant"
+  ],
+  "gain": 1.7834961066109094
+ },
+ {
+  "scene": "00815-h1zeeAwLh9Z",
+  "i": 8,
+  "yolo_hab": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "gain": 1.7745749562624056
+ },
+ {
+  "scene": "00815-h1zeeAwLh9Z",
+  "i": 9,
+  "yolo_hab": [
+   "bench",
+   "chair"
+  ],
+  "yolo_gz": [
+   "bench",
+   "chair"
+  ],
+  "yolo_gz_matched": [
+   "bench",
+   "chair",
+   "dining table"
+  ],
+  "yolo_hab_saved": [
+   "bench",
+   "chair"
+  ],
+  "yolo_gz_saved": [
+   "bench",
+   "chair"
+  ],
+  "gain": 1.8452389052623765
+ },
+ {
+  "scene": "00815-h1zeeAwLh9Z",
+  "i": 10,
+  "yolo_hab": [
+   "tv"
+  ],
+  "yolo_gz": [
+   "chair",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "tv"
+  ],
+  "gain": 1.7716287666689419
+ },
+ {
+  "scene": "00815-h1zeeAwLh9Z",
+  "i": 11,
+  "yolo_hab": [
+   "couch"
+  ],
+  "yolo_gz": [
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "couch"
+  ],
+  "gain": 1.7678422514034513
+ },
+ {
+  "scene": "00820-mL8ThkuaVTM",
+  "i": 0,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "refrigerator"
+  ],
+  "gain": 1.725862518180387
+ },
+ {
+  "scene": "00820-mL8ThkuaVTM",
+  "i": 1,
+  "yolo_hab": [
+   "bed"
+  ],
+  "yolo_gz": [
+   "bed"
+  ],
+  "yolo_gz_matched": [
+   "bed"
+  ],
+  "yolo_hab_saved": [
+   "bed"
+  ],
+  "yolo_gz_saved": [
+   "bed"
+  ],
+  "gain": 1.726882028374231
+ },
+ {
+  "scene": "00820-mL8ThkuaVTM",
+  "i": 2,
+  "yolo_hab": [
+   "potted plant",
+   "tv",
+   "vase"
+  ],
+  "yolo_gz": [
+   "potted plant",
+   "tv",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "potted plant",
+   "tv",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "potted plant",
+   "tv",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "potted plant",
+   "tv",
+   "vase"
+  ],
+  "gain": 1.7332952326575297
+ },
+ {
+  "scene": "00820-mL8ThkuaVTM",
+  "i": 3,
+  "yolo_hab": [
+   "potted plant",
+   "tv",
+   "vase"
+  ],
+  "yolo_gz": [
+   "potted plant",
+   "tv",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "potted plant",
+   "tv",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "potted plant",
+   "tv",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "potted plant",
+   "tv",
+   "vase"
+  ],
+  "gain": 1.730656566134326
+ },
+ {
+  "scene": "00820-mL8ThkuaVTM",
+  "i": 4,
+  "yolo_hab": [
+   "sink",
+   "tv"
+  ],
+  "yolo_gz": [
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "sink",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "potted plant"
+  ],
+  "gain": 1.7304186280603675
+ },
+ {
+  "scene": "00820-mL8ThkuaVTM",
+  "i": 5,
+  "yolo_hab": [
+   "bench",
+   "bird"
+  ],
+  "yolo_gz": [
+   "bench"
+  ],
+  "yolo_gz_matched": [
+   "bench"
+  ],
+  "yolo_hab_saved": [
+   "bench",
+   "bird"
+  ],
+  "yolo_gz_saved": [
+   "bench"
+  ],
+  "gain": 1.750248136447709
+ },
+ {
+  "scene": "00820-mL8ThkuaVTM",
+  "i": 6,
+  "yolo_hab": [
+   "bed",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz": [
+   "bed",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "vase"
+  ],
+  "gain": 1.7294380421062878
+ },
+ {
+  "scene": "00820-mL8ThkuaVTM",
+  "i": 7,
+  "yolo_hab": [
+   "bowl",
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "bowl",
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "bowl",
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "bowl",
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "bowl",
+   "refrigerator"
+  ],
+  "gain": 1.7410978764803622
+ },
+ {
+  "scene": "00820-mL8ThkuaVTM",
+  "i": 8,
+  "yolo_hab": [
+   "bed"
+  ],
+  "yolo_gz": [
+   "bed",
+   "bird"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "bird"
+  ],
+  "yolo_hab_saved": [
+   "bed"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "bird"
+  ],
+  "gain": 1.7321536725083317
+ },
+ {
+  "scene": "00820-mL8ThkuaVTM",
+  "i": 9,
+  "yolo_hab": [
+   "bench"
+  ],
+  "yolo_gz": [
+   "bench"
+  ],
+  "yolo_gz_matched": [
+   "bench"
+  ],
+  "yolo_hab_saved": [
+   "bench"
+  ],
+  "yolo_gz_saved": [
+   "bench"
+  ],
+  "gain": 1.7501764189433076
+ },
+ {
+  "scene": "00820-mL8ThkuaVTM",
+  "i": 10,
+  "yolo_hab": [
+   "bowl",
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "bowl",
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "refrigerator"
+  ],
+  "gain": 1.7385002208957976
+ },
+ {
+  "scene": "00820-mL8ThkuaVTM",
+  "i": 11,
+  "yolo_hab": [
+   "chair",
+   "oven",
+   "potted plant"
+  ],
+  "yolo_gz": [
+   "chair",
+   "dining table",
+   "oven",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "oven",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "oven",
+   "potted plant"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "dining table",
+   "oven",
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.74136578401536
+ },
+ {
+  "scene": "00821-eF36g7L6Z9M",
+  "i": 0,
+  "yolo_hab": [
+   "bed",
+   "sink"
+  ],
+  "yolo_gz": [
+   "bed"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "sink"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "sink"
+  ],
+  "yolo_gz_saved": [
+   "bed"
+  ],
+  "gain": 1.694360187732642
+ },
+ {
+  "scene": "00821-eF36g7L6Z9M",
+  "i": 1,
+  "yolo_hab": [
+   "chair",
+   "dining table"
+  ],
+  "yolo_gz": [
+   "chair",
+   "dining table"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "dining table"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "dining table"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "dining table"
+  ],
+  "gain": 1.7135060700936897
+ },
+ {
+  "scene": "00821-eF36g7L6Z9M",
+  "i": 2,
+  "yolo_hab": [
+   "bed",
+   "chair",
+   "couch"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch"
+  ],
+  "gain": 1.5793551078994978
+ },
+ {
+  "scene": "00821-eF36g7L6Z9M",
+  "i": 3,
+  "yolo_hab": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch"
+  ],
+  "gain": 1.7124926025835912
+ },
+ {
+  "scene": "00821-eF36g7L6Z9M",
+  "i": 4,
+  "yolo_hab": [
+   "sink"
+  ],
+  "yolo_gz": [
+   "sink"
+  ],
+  "yolo_gz_matched": [
+   "sink"
+  ],
+  "yolo_hab_saved": [
+   "sink"
+  ],
+  "yolo_gz_saved": [
+   "sink"
+  ],
+  "gain": 1.710432493699027
+ },
+ {
+  "scene": "00821-eF36g7L6Z9M",
+  "i": 5,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.6994292351986224
+ },
+ {
+  "scene": "00821-eF36g7L6Z9M",
+  "i": 6,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "sink"
+  ],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "sink"
+  ],
+  "gain": 1.7207812847453667
+ },
+ {
+  "scene": "00821-eF36g7L6Z9M",
+  "i": 7,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.6871581472455188
+ },
+ {
+  "scene": "00821-eF36g7L6Z9M",
+  "i": 8,
+  "yolo_hab": [
+   "toilet"
+  ],
+  "yolo_gz": [
+   "toilet"
+  ],
+  "yolo_gz_matched": [
+   "toilet"
+  ],
+  "yolo_hab_saved": [
+   "toilet"
+  ],
+  "yolo_gz_saved": [
+   "toilet"
+  ],
+  "gain": 1.7221484720594407
+ },
+ {
+  "scene": "00821-eF36g7L6Z9M",
+  "i": 9,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 0.845674614888982
+ },
+ {
+  "scene": "00821-eF36g7L6Z9M",
+  "i": 10,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "bowl"
+  ],
+  "yolo_gz_matched": [
+   "bowl"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "bowl"
+  ],
+  "gain": 1.7072799369786082
+ },
+ {
+  "scene": "00821-eF36g7L6Z9M",
+  "i": 11,
+  "yolo_hab": [
+   "bicycle",
+   "chair",
+   "potted plant"
+  ],
+  "yolo_gz": [],
+  "yolo_gz_matched": [
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "bicycle",
+   "chair",
+   "potted plant"
+  ],
+  "yolo_gz_saved": [],
+  "gain": 1.4802848010526395
+ },
+ {
+  "scene": "00823-7MXmsvcQjpJ",
+  "i": 0,
+  "yolo_hab": [
+   "chair",
+   "oven",
+   "potted plant"
+  ],
+  "yolo_gz": [
+   "chair",
+   "oven",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "oven",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "oven",
+   "potted plant"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "oven",
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.7087521593721502
+ },
+ {
+  "scene": "00823-7MXmsvcQjpJ",
+  "i": 1,
+  "yolo_hab": [
+   "chair",
+   "potted plant"
+  ],
+  "yolo_gz": [
+   "book",
+   "chair",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "potted plant"
+  ],
+  "yolo_gz_saved": [
+   "book",
+   "chair",
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.7126486314586116
+ },
+ {
+  "scene": "00823-7MXmsvcQjpJ",
+  "i": 2,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "refrigerator"
+  ],
+  "gain": 1.7640193473264185
+ },
+ {
+  "scene": "00823-7MXmsvcQjpJ",
+  "i": 3,
+  "yolo_hab": [
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz": [
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "potted plant",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.7596900316322512
+ },
+ {
+  "scene": "00823-7MXmsvcQjpJ",
+  "i": 4,
+  "yolo_hab": [
+   "book",
+   "tv"
+  ],
+  "yolo_gz": [
+   "book",
+   "potted plant",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "book",
+   "potted plant",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "book",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "book",
+   "potted plant",
+   "tv"
+  ],
+  "gain": 1.7326395587459782
+ },
+ {
+  "scene": "00823-7MXmsvcQjpJ",
+  "i": 5,
+  "yolo_hab": [
+   "vase"
+  ],
+  "yolo_gz": [
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "vase"
+  ],
+  "gain": 1.7275773602876188
+ },
+ {
+  "scene": "00823-7MXmsvcQjpJ",
+  "i": 6,
+  "yolo_hab": [
+   "chair",
+   "dining table",
+   "microwave",
+   "oven"
+  ],
+  "yolo_gz": [
+   "chair",
+   "microwave",
+   "oven"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "microwave",
+   "oven"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "dining table",
+   "microwave",
+   "oven"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "microwave",
+   "oven"
+  ],
+  "gain": 1.714989550959628
+ },
+ {
+  "scene": "00823-7MXmsvcQjpJ",
+  "i": 7,
+  "yolo_hab": [
+   "bowl"
+  ],
+  "yolo_gz": [
+   "bowl",
+   "person"
+  ],
+  "yolo_gz_matched": [
+   "bowl",
+   "person"
+  ],
+  "yolo_hab_saved": [
+   "bowl"
+  ],
+  "yolo_gz_saved": [
+   "bowl",
+   "person"
+  ],
+  "gain": 1.6183934179569754
+ },
+ {
+  "scene": "00823-7MXmsvcQjpJ",
+  "i": 8,
+  "yolo_hab": [
+   "bed",
+   "bird"
+  ],
+  "yolo_gz": [
+   "bed",
+   "bird"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "bird"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "bird"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "bird"
+  ],
+  "gain": 1.1918461226607846
+ },
+ {
+  "scene": "00823-7MXmsvcQjpJ",
+  "i": 9,
+  "yolo_hab": [
+   "sink"
+  ],
+  "yolo_gz": [
+   "sink"
+  ],
+  "yolo_gz_matched": [
+   "sink"
+  ],
+  "yolo_hab_saved": [
+   "sink"
+  ],
+  "yolo_gz_saved": [
+   "sink"
+  ],
+  "gain": 1.7197376481825049
+ },
+ {
+  "scene": "00823-7MXmsvcQjpJ",
+  "i": 10,
+  "yolo_hab": [
+   "bottle",
+   "chair",
+   "dining table",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch",
+   "dining table",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "dining table",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "bottle",
+   "chair",
+   "dining table",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch",
+   "dining table",
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.733254783138267
+ },
+ {
+  "scene": "00823-7MXmsvcQjpJ",
+  "i": 11,
+  "yolo_hab": [
+   "bed"
+  ],
+  "yolo_gz": [
+   "bed"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "bed"
+  ],
+  "yolo_gz_saved": [
+   "bed"
+  ],
+  "gain": 1.704881847613599
+ },
+ {
+  "scene": "00824-Dd4bFSTQ8gi",
+  "i": 0,
+  "yolo_hab": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "gain": 1.698552033342667
+ },
+ {
+  "scene": "00824-Dd4bFSTQ8gi",
+  "i": 1,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7230551706129735
+ },
+ {
+  "scene": "00824-Dd4bFSTQ8gi",
+  "i": 2,
+  "yolo_hab": [
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz": [
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "potted plant",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.7254627178527233
+ },
+ {
+  "scene": "00824-Dd4bFSTQ8gi",
+  "i": 3,
+  "yolo_hab": [
+   "chair",
+   "dining table",
+   "dog",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz": [
+   "chair",
+   "dining table",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "dining table",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "dining table",
+   "dog",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "dining table",
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.6655692830369646
+ },
+ {
+  "scene": "00824-Dd4bFSTQ8gi",
+  "i": 4,
+  "yolo_hab": [
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz": [
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.7265476170586098
+ },
+ {
+  "scene": "00824-Dd4bFSTQ8gi",
+  "i": 5,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.6421448680982502
+ },
+ {
+  "scene": "00824-Dd4bFSTQ8gi",
+  "i": 6,
+  "yolo_hab": [
+   "potted plant"
+  ],
+  "yolo_gz": [
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "potted plant"
+  ],
+  "yolo_gz_saved": [
+   "potted plant"
+  ],
+  "gain": 1.725108068397304
+ },
+ {
+  "scene": "00824-Dd4bFSTQ8gi",
+  "i": 7,
+  "yolo_hab": [
+   "chair",
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch",
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.728991857337562
+ },
+ {
+  "scene": "00824-Dd4bFSTQ8gi",
+  "i": 8,
+  "yolo_hab": [
+   "couch",
+   "potted plant"
+  ],
+  "yolo_gz": [
+   "couch",
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "potted plant"
+  ],
+  "yolo_gz_saved": [
+   "couch",
+   "potted plant"
+  ],
+  "gain": 1.7162301265090407
+ },
+ {
+  "scene": "00824-Dd4bFSTQ8gi",
+  "i": 9,
+  "yolo_hab": [
+   "chair"
+  ],
+  "yolo_gz": [
+   "chair"
+  ],
+  "yolo_gz_matched": [
+   "chair"
+  ],
+  "yolo_hab_saved": [
+   "chair"
+  ],
+  "yolo_gz_saved": [
+   "chair"
+  ],
+  "gain": 1.703957691679686
+ },
+ {
+  "scene": "00824-Dd4bFSTQ8gi",
+  "i": 10,
+  "yolo_hab": [
+   "suitcase"
+  ],
+  "yolo_gz": [
+   "bed",
+   "potted plant",
+   "suitcase"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "potted plant",
+   "suitcase"
+  ],
+  "yolo_hab_saved": [
+   "suitcase"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "potted plant",
+   "suitcase"
+  ],
+  "gain": 1.7056573228571243
+ },
+ {
+  "scene": "00824-Dd4bFSTQ8gi",
+  "i": 11,
+  "yolo_hab": [
+   "bed",
+   "vase"
+  ],
+  "yolo_gz": [
+   "bed",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "chair",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.687761823210643
+ },
+ {
+  "scene": "00827-BAbdmeyTvMZ",
+  "i": 0,
+  "yolo_hab": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz": [
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "couch",
+   "tv"
+  ],
+  "gain": 1.6794168135714103
+ },
+ {
+  "scene": "00827-BAbdmeyTvMZ",
+  "i": 1,
+  "yolo_hab": [
+   "clock",
+   "couch",
+   "dining table"
+  ],
+  "yolo_gz": [
+   "clock",
+   "couch",
+   "dining table"
+  ],
+  "yolo_gz_matched": [
+   "clock",
+   "couch",
+   "dining table"
+  ],
+  "yolo_hab_saved": [
+   "clock",
+   "couch",
+   "dining table"
+  ],
+  "yolo_gz_saved": [
+   "clock",
+   "couch",
+   "dining table"
+  ],
+  "gain": 1.7061688662002175
+ },
+ {
+  "scene": "00827-BAbdmeyTvMZ",
+  "i": 2,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.723819074694091
+ },
+ {
+  "scene": "00827-BAbdmeyTvMZ",
+  "i": 3,
+  "yolo_hab": [
+   "chair",
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "refrigerator",
+   "sandwich"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "refrigerator"
+  ],
+  "gain": 1.713441163135019
+ },
+ {
+  "scene": "00827-BAbdmeyTvMZ",
+  "i": 4,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.8168812421397609
+ },
+ {
+  "scene": "00827-BAbdmeyTvMZ",
+  "i": 5,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7298068562661824
+ },
+ {
+  "scene": "00827-BAbdmeyTvMZ",
+  "i": 6,
+  "yolo_hab": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz": [
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "couch"
+  ],
+  "gain": 1.3906757286039053
+ },
+ {
+  "scene": "00827-BAbdmeyTvMZ",
+  "i": 7,
+  "yolo_hab": [
+   "fire hydrant"
+  ],
+  "yolo_gz": [
+   "fire hydrant"
+  ],
+  "yolo_gz_matched": [
+   "fire hydrant"
+  ],
+  "yolo_hab_saved": [
+   "fire hydrant"
+  ],
+  "yolo_gz_saved": [
+   "fire hydrant"
+  ],
+  "gain": 1.4459826618520977
+ },
+ {
+  "scene": "00827-BAbdmeyTvMZ",
+  "i": 8,
+  "yolo_hab": [
+   "couch"
+  ],
+  "yolo_gz": [
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "couch"
+  ],
+  "gain": 1.4734578916279606
+ },
+ {
+  "scene": "00827-BAbdmeyTvMZ",
+  "i": 9,
+  "yolo_hab": [
+   "chair",
+   "oven"
+  ],
+  "yolo_gz": [
+   "chair",
+   "person"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "oven"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "oven"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "person"
+  ],
+  "gain": 1.7491176469369099
+ },
+ {
+  "scene": "00827-BAbdmeyTvMZ",
+  "i": 10,
+  "yolo_hab": [
+   "bed",
+   "couch"
+  ],
+  "yolo_gz": [
+   "bed",
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "couch"
+  ],
+  "gain": 1.7150497505883386
+ },
+ {
+  "scene": "00827-BAbdmeyTvMZ",
+  "i": 11,
+  "yolo_hab": [
+   "dining table"
+  ],
+  "yolo_gz": [
+   "dining table"
+  ],
+  "yolo_gz_matched": [
+   "chair"
+  ],
+  "yolo_hab_saved": [
+   "dining table"
+  ],
+  "yolo_gz_saved": [
+   "dining table"
+  ],
+  "gain": 1.7321378594723542
+ },
+ {
+  "scene": "00829-QaLdnwvtxbs",
+  "i": 0,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.712712154377222
+ },
+ {
+  "scene": "00829-QaLdnwvtxbs",
+  "i": 1,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.703225678492112
+ },
+ {
+  "scene": "00829-QaLdnwvtxbs",
+  "i": 2,
+  "yolo_hab": [
+   "couch",
+   "suitcase",
+   "tv"
+  ],
+  "yolo_gz": [
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "suitcase",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "couch",
+   "tv"
+  ],
+  "gain": 1.7179895482411445
+ },
+ {
+  "scene": "00829-QaLdnwvtxbs",
+  "i": 3,
+  "yolo_hab": [
+   "cat",
+   "chair",
+   "couch",
+   "suitcase"
+  ],
+  "yolo_gz": [
+   "chair"
+  ],
+  "yolo_gz_matched": [
+   "chair"
+  ],
+  "yolo_hab_saved": [
+   "cat",
+   "chair",
+   "couch",
+   "suitcase"
+  ],
+  "yolo_gz_saved": [
+   "chair"
+  ],
+  "gain": 1.714849631746626
+ },
+ {
+  "scene": "00829-QaLdnwvtxbs",
+  "i": 4,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "clock"
+  ],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "clock"
+  ],
+  "gain": 1.7212630543656837
+ },
+ {
+  "scene": "00829-QaLdnwvtxbs",
+  "i": 5,
+  "yolo_hab": [
+   "sink"
+  ],
+  "yolo_gz": [
+   "sink"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "sink"
+  ],
+  "yolo_hab_saved": [
+   "sink"
+  ],
+  "yolo_gz_saved": [
+   "sink"
+  ],
+  "gain": 1.707034356331399
+ },
+ {
+  "scene": "00829-QaLdnwvtxbs",
+  "i": 6,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7130859090567756
+ },
+ {
+  "scene": "00829-QaLdnwvtxbs",
+  "i": 7,
+  "yolo_hab": [
+   "clock"
+  ],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [
+   "clock"
+  ],
+  "yolo_gz_saved": [],
+  "gain": 1.718021157224276
+ },
+ {
+  "scene": "00829-QaLdnwvtxbs",
+  "i": 8,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "bed",
+   "sink"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "cake",
+   "sink"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "bed",
+   "sink"
+  ],
+  "gain": 1.7301359254892419
+ },
+ {
+  "scene": "00829-QaLdnwvtxbs",
+  "i": 9,
+  "yolo_hab": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch",
+   "remote",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "remote",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch",
+   "remote",
+   "tv"
+  ],
+  "gain": 1.7274635337036375
+ },
+ {
+  "scene": "00829-QaLdnwvtxbs",
+  "i": 10,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "couch",
+   "suitcase",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "suitcase"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "couch",
+   "suitcase",
+   "tv"
+  ],
+  "gain": 1.712320140229598
+ },
+ {
+  "scene": "00829-QaLdnwvtxbs",
+  "i": 11,
+  "yolo_hab": [
+   "couch",
+   "tv"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "gain": 1.7181017867070827
+ },
+ {
+  "scene": "00831-yr17PDCnDDW",
+  "i": 0,
+  "yolo_hab": [
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz": [
+   "chair",
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "potted plant"
+  ],
+  "gain": 1.5930880368702793
+ },
+ {
+  "scene": "00831-yr17PDCnDDW",
+  "i": 1,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "bed"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "dining table"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "bed"
+  ],
+  "gain": 1.6165226307925307
+ },
+ {
+  "scene": "00831-yr17PDCnDDW",
+  "i": 2,
+  "yolo_hab": [
+   "bench"
+  ],
+  "yolo_gz": [
+   "bench",
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "bench",
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "bench"
+  ],
+  "yolo_gz_saved": [
+   "bench",
+   "potted plant"
+  ],
+  "gain": 1.4726684833293415
+ },
+ {
+  "scene": "00831-yr17PDCnDDW",
+  "i": 3,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.696709909837016
+ },
+ {
+  "scene": "00831-yr17PDCnDDW",
+  "i": 4,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [
+   "person"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.562742120982496
+ },
+ {
+  "scene": "00831-yr17PDCnDDW",
+  "i": 5,
+  "yolo_hab": [
+   "potted plant"
+  ],
+  "yolo_gz": [
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "potted plant"
+  ],
+  "yolo_gz_saved": [
+   "potted plant"
+  ],
+  "gain": 1.7381678839945836
+ },
+ {
+  "scene": "00831-yr17PDCnDDW",
+  "i": 6,
+  "yolo_hab": [
+   "dining table",
+   "person",
+   "refrigerator",
+   "umbrella"
+  ],
+  "yolo_gz": [
+   "dining table",
+   "person",
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "person",
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "dining table",
+   "person",
+   "refrigerator",
+   "umbrella"
+  ],
+  "yolo_gz_saved": [
+   "dining table",
+   "person",
+   "refrigerator"
+  ],
+  "gain": 1.3036514646742274
+ },
+ {
+  "scene": "00831-yr17PDCnDDW",
+  "i": 7,
+  "yolo_hab": [
+   "bed",
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "bed",
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "refrigerator"
+  ],
+  "gain": 1.1388383068701127
+ },
+ {
+  "scene": "00831-yr17PDCnDDW",
+  "i": 8,
+  "yolo_hab": [
+   "dining table"
+  ],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [
+   "dining table"
+  ],
+  "yolo_gz_saved": [],
+  "gain": 0.10332576056687066
+ },
+ {
+  "scene": "00831-yr17PDCnDDW",
+  "i": 9,
+  "yolo_hab": [
+   "chair"
+  ],
+  "yolo_gz": [
+   "chair"
+  ],
+  "yolo_gz_matched": [
+   "chair"
+  ],
+  "yolo_hab_saved": [
+   "chair"
+  ],
+  "yolo_gz_saved": [
+   "chair"
+  ],
+  "gain": 1.6918426922756775
+ },
+ {
+  "scene": "00831-yr17PDCnDDW",
+  "i": 10,
+  "yolo_hab": [
+   "couch",
+   "person"
+  ],
+  "yolo_gz": [
+   "person",
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "person",
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "person"
+  ],
+  "yolo_gz_saved": [
+   "person",
+   "potted plant"
+  ],
+  "gain": 1.4417210654117305
+ },
+ {
+  "scene": "00831-yr17PDCnDDW",
+  "i": 11,
+  "yolo_hab": [
+   "person",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz": [
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "potted plant",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "person",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "potted plant",
+   "vase"
+  ],
+  "gain": 1.370278731523127
+ },
+ {
+  "scene": "00832-qyAac8rV8Zk",
+  "i": 0,
+  "yolo_hab": [
+   "couch"
+  ],
+  "yolo_gz": [
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "couch"
+  ],
+  "gain": 1.7082949132118932
+ },
+ {
+  "scene": "00832-qyAac8rV8Zk",
+  "i": 1,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7092914782031678
+ },
+ {
+  "scene": "00832-qyAac8rV8Zk",
+  "i": 2,
+  "yolo_hab": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch"
+  ],
+  "gain": 1.7103198702125058
+ },
+ {
+  "scene": "00832-qyAac8rV8Zk",
+  "i": 3,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "bowl"
+  ],
+  "yolo_gz_matched": [
+   "bowl"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "bowl"
+  ],
+  "gain": 1.7146669484671473
+ },
+ {
+  "scene": "00832-qyAac8rV8Zk",
+  "i": 4,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7062001899713612
+ },
+ {
+  "scene": "00832-qyAac8rV8Zk",
+  "i": 5,
+  "yolo_hab": [
+   "microwave"
+  ],
+  "yolo_gz": [
+   "microwave",
+   "refrigerator",
+   "sink"
+  ],
+  "yolo_gz_matched": [
+   "microwave"
+  ],
+  "yolo_hab_saved": [
+   "microwave"
+  ],
+  "yolo_gz_saved": [
+   "microwave",
+   "refrigerator",
+   "sink"
+  ],
+  "gain": 1.7318918799472878
+ },
+ {
+  "scene": "00832-qyAac8rV8Zk",
+  "i": 6,
+  "yolo_hab": [
+   "couch"
+  ],
+  "yolo_gz": [
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "couch"
+  ],
+  "gain": 1.7247434508642814
+ },
+ {
+  "scene": "00832-qyAac8rV8Zk",
+  "i": 7,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7123694814776986
+ },
+ {
+  "scene": "00832-qyAac8rV8Zk",
+  "i": 8,
+  "yolo_hab": [
+   "chair",
+   "person"
+  ],
+  "yolo_gz": [
+   "chair",
+   "person"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "person"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "person"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "person"
+  ],
+  "gain": 1.7036582522405601
+ },
+ {
+  "scene": "00832-qyAac8rV8Zk",
+  "i": 9,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.721558160204101
+ },
+ {
+  "scene": "00832-qyAac8rV8Zk",
+  "i": 10,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.6907520819232715
+ },
+ {
+  "scene": "00832-qyAac8rV8Zk",
+  "i": 11,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [
+   "bowl"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7212332234461047
+ },
+ {
+  "scene": "00835-q3zU7Yy5E5s",
+  "i": 0,
+  "yolo_hab": [
+   "handbag"
+  ],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [
+   "handbag"
+  ],
+  "yolo_gz_saved": [],
+  "gain": 1.7368529525585605
+ },
+ {
+  "scene": "00835-q3zU7Yy5E5s",
+  "i": 1,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "bench"
+  ],
+  "yolo_gz_matched": [
+   "sink"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "bench"
+  ],
+  "gain": 1.7650001768028043
+ },
+ {
+  "scene": "00835-q3zU7Yy5E5s",
+  "i": 2,
+  "yolo_hab": [
+   "couch",
+   "tv"
+  ],
+  "yolo_gz": [
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "couch",
+   "tv"
+  ],
+  "gain": 1.6528764622549537
+ },
+ {
+  "scene": "00835-q3zU7Yy5E5s",
+  "i": 3,
+  "yolo_hab": [
+   "bed",
+   "couch"
+  ],
+  "yolo_gz": [
+   "bed",
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "couch"
+  ],
+  "gain": 1.7694144092316864
+ },
+ {
+  "scene": "00835-q3zU7Yy5E5s",
+  "i": 4,
+  "yolo_hab": [
+   "clock",
+   "couch"
+  ],
+  "yolo_gz": [
+   "clock",
+   "couch",
+   "teddy bear"
+  ],
+  "yolo_gz_matched": [
+   "clock",
+   "couch",
+   "dog"
+  ],
+  "yolo_hab_saved": [
+   "clock",
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "clock",
+   "couch",
+   "teddy bear"
+  ],
+  "gain": 1.7268868217639757
+ },
+ {
+  "scene": "00835-q3zU7Yy5E5s",
+  "i": 5,
+  "yolo_hab": [
+   "chair",
+   "tv"
+  ],
+  "yolo_gz": [
+   "chair"
+  ],
+  "yolo_gz_matched": [
+   "chair"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "chair"
+  ],
+  "gain": 1.7725450413669392
+ },
+ {
+  "scene": "00835-q3zU7Yy5E5s",
+  "i": 6,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7138877799551604
+ },
+ {
+  "scene": "00835-q3zU7Yy5E5s",
+  "i": 7,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [
+   "bird"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7137542419760035
+ },
+ {
+  "scene": "00835-q3zU7Yy5E5s",
+  "i": 8,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7431943880472938
+ },
+ {
+  "scene": "00835-q3zU7Yy5E5s",
+  "i": 9,
+  "yolo_hab": [
+   "bed",
+   "chair"
+  ],
+  "yolo_gz": [
+   "bed",
+   "chair"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "chair"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "chair"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "chair"
+  ],
+  "gain": 1.745957022971149
+ },
+ {
+  "scene": "00835-q3zU7Yy5E5s",
+  "i": 10,
+  "yolo_hab": [
+   "couch",
+   "tv"
+  ],
+  "yolo_gz": [
+   "couch",
+   "potted plant",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "potted plant",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "couch",
+   "potted plant",
+   "tv"
+  ],
+  "gain": 1.2289608511437458
+ },
+ {
+  "scene": "00835-q3zU7Yy5E5s",
+  "i": 11,
+  "yolo_hab": [
+   "bed"
+  ],
+  "yolo_gz": [
+   "bed",
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "bed"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "couch"
+  ],
+  "gain": 1.7751472853925958
+ },
+ {
+  "scene": "00839-zt1RVoi7PcG",
+  "i": 0,
+  "yolo_hab": [
+   "couch",
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "couch",
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "couch",
+   "refrigerator"
+  ],
+  "gain": 1.7122809583547223
+ },
+ {
+  "scene": "00839-zt1RVoi7PcG",
+  "i": 1,
+  "yolo_hab": [
+   "clock"
+  ],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [
+   "clock"
+  ],
+  "yolo_gz_saved": [],
+  "gain": 1.7050041362526873
+ },
+ {
+  "scene": "00839-zt1RVoi7PcG",
+  "i": 2,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "clock"
+  ],
+  "yolo_gz_matched": [
+   "clock"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "clock"
+  ],
+  "gain": 1.7076150203191984
+ },
+ {
+  "scene": "00839-zt1RVoi7PcG",
+  "i": 3,
+  "yolo_hab": [
+   "potted plant",
+   "teddy bear"
+  ],
+  "yolo_gz": [
+   "potted plant",
+   "teddy bear"
+  ],
+  "yolo_gz_matched": [
+   "potted plant",
+   "teddy bear"
+  ],
+  "yolo_hab_saved": [
+   "potted plant",
+   "teddy bear"
+  ],
+  "yolo_gz_saved": [
+   "potted plant",
+   "teddy bear"
+  ],
+  "gain": 1.7453573498647326
+ },
+ {
+  "scene": "00839-zt1RVoi7PcG",
+  "i": 4,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "tv"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "tv"
+  ],
+  "gain": 1.6469038418546307
+ },
+ {
+  "scene": "00839-zt1RVoi7PcG",
+  "i": 5,
+  "yolo_hab": [
+   "bed",
+   "bench",
+   "clock"
+  ],
+  "yolo_gz": [
+   "bed",
+   "bench",
+   "clock"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "bench",
+   "clock"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "bench",
+   "clock"
+  ],
+  "yolo_gz_saved": [
+   "bed",
+   "bench",
+   "clock"
+  ],
+  "gain": 1.7036534073384149
+ },
+ {
+  "scene": "00839-zt1RVoi7PcG",
+  "i": 6,
+  "yolo_hab": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch",
+   "potted plant"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch"
+  ],
+  "gain": 1.7033830986418461
+ },
+ {
+  "scene": "00839-zt1RVoi7PcG",
+  "i": 7,
+  "yolo_hab": [
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "chair",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "dining table",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "gain": 1.7011723759592037
+ },
+ {
+  "scene": "00839-zt1RVoi7PcG",
+  "i": 8,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7076954143108245
+ },
+ {
+  "scene": "00839-zt1RVoi7PcG",
+  "i": 9,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "refrigerator"
+  ],
+  "gain": 1.7170188213311641
+ },
+ {
+  "scene": "00839-zt1RVoi7PcG",
+  "i": 10,
+  "yolo_hab": [
+   "couch",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "tv"
+  ],
+  "yolo_gz": [
+   "couch",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "couch",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "microwave",
+   "oven",
+   "refrigerator",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "couch",
+   "microwave",
+   "oven",
+   "refrigerator"
+  ],
+  "gain": 1.621497135833965
+ },
+ {
+  "scene": "00839-zt1RVoi7PcG",
+  "i": 11,
+  "yolo_hab": [
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "refrigerator"
+  ],
+  "gain": 1.3627081378084807
+ },
+ {
+  "scene": "00843-DYehNKdT76V",
+  "i": 0,
+  "yolo_hab": [
+   "chair",
+   "vase"
+  ],
+  "yolo_gz": [
+   "chair",
+   "tv",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "suitcase",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "tv",
+   "vase"
+  ],
+  "gain": 1.6967358573932942
+ },
+ {
+  "scene": "00843-DYehNKdT76V",
+  "i": 1,
+  "yolo_hab": [
+   "chair",
+   "couch",
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "book",
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "book",
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch",
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "book",
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "gain": 1.5213788325441384
+ },
+ {
+  "scene": "00843-DYehNKdT76V",
+  "i": 2,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "bed"
+  ],
+  "yolo_gz_matched": [
+   "bed"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "bed"
+  ],
+  "gain": 1.7093887128561371
+ },
+ {
+  "scene": "00843-DYehNKdT76V",
+  "i": 3,
+  "yolo_hab": [],
+  "yolo_gz": [
+   "bed",
+   "chair"
+  ],
+  "yolo_gz_matched": [
+   "bed",
+   "chair"
+  ],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [
+   "bed",
+   "chair"
+  ],
+  "gain": 1.717654432530674
+ },
+ {
+  "scene": "00843-DYehNKdT76V",
+  "i": 4,
+  "yolo_hab": [
+   "bed"
+  ],
+  "yolo_gz": [
+   "bowl",
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "bowl",
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "bed"
+  ],
+  "yolo_gz_saved": [
+   "bowl",
+   "couch"
+  ],
+  "gain": 1.658954914884427
+ },
+ {
+  "scene": "00843-DYehNKdT76V",
+  "i": 5,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.6803101752480303
+ },
+ {
+  "scene": "00843-DYehNKdT76V",
+  "i": 6,
+  "yolo_hab": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch"
+  ],
+  "gain": 1.669128965299486
+ },
+ {
+  "scene": "00843-DYehNKdT76V",
+  "i": 7,
+  "yolo_hab": [
+   "couch",
+   "tv"
+  ],
+  "yolo_gz": [
+   "book",
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "tv",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "book",
+   "chair",
+   "couch",
+   "tv"
+  ],
+  "gain": 1.648262944709224
+ },
+ {
+  "scene": "00843-DYehNKdT76V",
+  "i": 8,
+  "yolo_hab": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "couch",
+   "vase"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "couch"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "couch"
+  ],
+  "gain": 1.6636292836219446
+ },
+ {
+  "scene": "00843-DYehNKdT76V",
+  "i": 9,
+  "yolo_hab": [],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [],
+  "yolo_gz_saved": [],
+  "gain": 1.7631361570209474
+ },
+ {
+  "scene": "00843-DYehNKdT76V",
+  "i": 10,
+  "yolo_hab": [
+   "vase"
+  ],
+  "yolo_gz": [
+   "tv",
+   "vase"
+  ],
+  "yolo_gz_matched": [
+   "sink",
+   "toilet",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "tv",
+   "vase"
+  ],
+  "gain": 1.7045042222132893
+ },
+ {
+  "scene": "00843-DYehNKdT76V",
+  "i": 11,
+  "yolo_hab": [
+   "bed"
+  ],
+  "yolo_gz": [],
+  "yolo_gz_matched": [],
+  "yolo_hab_saved": [
+   "bed"
+  ],
+  "yolo_gz_saved": [],
+  "gain": 1.6605098779843994
+ },
+ {
+  "scene": "00844-q5QZSEeHe5g",
+  "i": 0,
+  "yolo_hab": [
+   "oven",
+   "person"
+  ],
+  "yolo_gz": [
+   "oven",
+   "person"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "oven",
+   "person"
+  ],
+  "yolo_hab_saved": [
+   "oven",
+   "person"
+  ],
+  "yolo_gz_saved": [
+   "oven",
+   "person"
+  ],
+  "gain": 1.7511875336053935
+ },
+ {
+  "scene": "00844-q5QZSEeHe5g",
+  "i": 1,
+  "yolo_hab": [
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "refrigerator",
+   "truck"
+  ],
+  "yolo_hab_saved": [
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "refrigerator"
+  ],
+  "gain": 1.7312981321479264
+ },
+ {
+  "scene": "00844-q5QZSEeHe5g",
+  "i": 2,
+  "yolo_hab": [
+   "suitcase"
+  ],
+  "yolo_gz": [
+   "suitcase"
+  ],
+  "yolo_gz_matched": [
+   "backpack",
+   "suitcase"
+  ],
+  "yolo_hab_saved": [
+   "suitcase"
+  ],
+  "yolo_gz_saved": [
+   "suitcase"
+  ],
+  "gain": 1.7496348613963668
+ },
+ {
+  "scene": "00844-q5QZSEeHe5g",
+  "i": 3,
+  "yolo_hab": [
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "backpack",
+   "chair",
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "handbag",
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "backpack",
+   "chair",
+   "refrigerator"
+  ],
+  "gain": 1.7783124146109455
+ },
+ {
+  "scene": "00844-q5QZSEeHe5g",
+  "i": 4,
+  "yolo_hab": [
+   "car"
+  ],
+  "yolo_gz": [
+   "car"
+  ],
+  "yolo_gz_matched": [
+   "car"
+  ],
+  "yolo_hab_saved": [
+   "car"
+  ],
+  "yolo_gz_saved": [
+   "car"
+  ],
+  "gain": 1.7010896079927158
+ },
+ {
+  "scene": "00844-q5QZSEeHe5g",
+  "i": 5,
+  "yolo_hab": [
+   "refrigerator"
+  ],
+  "yolo_gz": [],
+  "yolo_gz_matched": [
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [],
+  "gain": 1.7521749765931405
+ },
+ {
+  "scene": "00844-q5QZSEeHe5g",
+  "i": 6,
+  "yolo_hab": [
+   "book",
+   "chair",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz": [
+   "book",
+   "chair",
+   "potted plant"
+  ],
+  "yolo_gz_matched": [
+   "book",
+   "chair",
+   "potted plant"
+  ],
+  "yolo_hab_saved": [
+   "book",
+   "chair",
+   "potted plant",
+   "vase"
+  ],
+  "yolo_gz_saved": [
+   "book",
+   "chair",
+   "potted plant"
+  ],
+  "gain": 1.7092498886908336
+ },
+ {
+  "scene": "00844-q5QZSEeHe5g",
+  "i": 7,
+  "yolo_hab": [
+   "bed",
+   "chair"
+  ],
+  "yolo_gz": [
+   "chair",
+   "person"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "person"
+  ],
+  "yolo_hab_saved": [
+   "bed",
+   "chair"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "person"
+  ],
+  "gain": 1.7138912355996727
+ },
+ {
+  "scene": "00844-q5QZSEeHe5g",
+  "i": 8,
+  "yolo_hab": [
+   "chair",
+   "dining table",
+   "tv"
+  ],
+  "yolo_gz": [
+   "chair",
+   "dining table",
+   "tv"
+  ],
+  "yolo_gz_matched": [
+   "chair",
+   "dining table",
+   "person",
+   "tv"
+  ],
+  "yolo_hab_saved": [
+   "chair",
+   "dining table",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "chair",
+   "dining table",
+   "tv"
+  ],
+  "gain": 1.7607891386504622
+ },
+ {
+  "scene": "00844-q5QZSEeHe5g",
+  "i": 9,
+  "yolo_hab": [
+   "airplane",
+   "microwave"
+  ],
+  "yolo_gz": [
+   "airplane",
+   "microwave"
+  ],
+  "yolo_gz_matched": [
+   "airplane"
+  ],
+  "yolo_hab_saved": [
+   "airplane",
+   "microwave"
+  ],
+  "yolo_gz_saved": [
+   "airplane",
+   "microwave"
+  ],
+  "gain": 1.7460988063541458
+ },
+ {
+  "scene": "00844-q5QZSEeHe5g",
+  "i": 10,
+  "yolo_hab": [
+   "cake",
+   "clock",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz": [
+   "clock",
+   "couch",
+   "potted plant",
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "clock",
+   "couch",
+   "donut",
+   "person",
+   "potted plant",
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "cake",
+   "clock",
+   "couch",
+   "tv"
+  ],
+  "yolo_gz_saved": [
+   "clock",
+   "couch",
+   "potted plant",
+   "refrigerator"
+  ],
+  "gain": 1.7407066745216058
+ },
+ {
+  "scene": "00844-q5QZSEeHe5g",
+  "i": 11,
+  "yolo_hab": [
+   "airplane",
+   "refrigerator"
+  ],
+  "yolo_gz": [
+   "airplane",
+   "refrigerator"
+  ],
+  "yolo_gz_matched": [
+   "airplane",
+   "microwave",
+   "refrigerator"
+  ],
+  "yolo_hab_saved": [
+   "airplane",
+   "refrigerator"
+  ],
+  "yolo_gz_saved": [
+   "airplane",
+   "refrigerator"
+  ],
+  "gain": 1.7449204392318698
+ }
+]

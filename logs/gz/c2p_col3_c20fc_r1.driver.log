@@ -1,0 +1,21 @@
+09-17 03:41:33 pass 1: 3 scene(s) with missing/invalid episodes
+09-17 03:41:33 slot0 -> 00815-h1zeeAwLh9Z eps 0,2,4,6,8,13,20,25
+09-17 03:41:38 slot2 -> 00821-eF36g7L6Z9M eps 0,1,2,8,9,14,21,22
+09-17 04:37:52 pair done
+ALL       {'n': 16, 'SR': 75.0, 'SPL': 36.7, 'SoftSPL': 40.9, 'DTG': 7.36, 'outcomes': {'success': 12, 'false_stop': 2, 'timeout': 2}, 'blocked': 1, 'steps': 21
+09-17 04:37:52 slot0 -> 00861-GLAQ4DNUx5U eps 7,8,23,24,26,27
+09-17 05:16:37 pair done
+ALL       {'n': 22, 'SR': 81.8, 'SPL': 40.9, 'SoftSPL': 43.9, 'DTG': 5.36, 'outcomes': {'success': 18, 'false_stop': 2, 'timeout': 2}, 'blocked': 0.7, 'steps': 
+09-17 05:16:37 pass 2: 0 scene(s) with missing/invalid episodes
+09-17 05:16:48 ===== c2p_col3_c20fc_r1 finished =====
+/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/gz/c2p_col3_c20fc_r1: 22 episodes
+ALL       {'n': 22, 'SR': 81.8, 'SPL': 40.9, 'SoftSPL': 43.9, 'DTG': 5.36, 'outcomes': {'success': 18, 'false_stop': 2, 'timeout': 2}, 'blocked': 0.7, 'steps': 228.3, 'path_m': 24.5, 'collisions': 1.05, 'stopped': 90.9, 'wall_s': 346.0, 'perc_timeouts': 0}
+bed       {'n': 3, 'SR': 100.0, 'SPL': 62.1, 'SoftSPL': 61.3, 'DTG': 0.05, 'outcomes': {'success': 3}, 'blocked': 0, 'steps': 140, 'path_m': 14.8, 'collisions': 0, 'stopped': 100.0, 'wall_s': 204.0, 'perc_timeouts': 0}
+chair     {'n': 3, 'SR': 100.0, 'SPL': 39.8, 'SoftSPL': 39.5, 'DTG': 0.05, 'outcomes': {'success': 3}, 'blocked': 0, 'steps': 203.7, 'path_m': 22.0, 'collisions': 0, 'stopped': 100.0, 'wall_s': 302.0, 'perc_timeouts': 0}
+plant     {'n': 5, 'SR': 60.0, 'SPL': 32.0, 'SoftSPL': 35.7, 'DTG': 20.6, 'outcomes': {'success': 3, 'timeout': 2}, 'blocked': 1.2, 'steps': 267.8, 'path_m': 30.9, 'collisions': 2.4, 'stopped': 60.0, 'wall_s': 425.0, 'perc_timeouts': 0}
+sofa      {'n': 3, 'SR': 100.0, 'SPL': 61.2, 'SoftSPL': 60.6, 'DTG': 0.1, 'outcomes': {'success': 3}, 'blocked': 0, 'steps': 204, 'path_m': 20.3, 'collisions': 0, 'stopped': 100.0, 'wall_s': 300.0, 'perc_timeouts': 0}
+toilet    {'n': 3, 'SR': 100.0, 'SPL': 48.7, 'SoftSPL': 48.5, 'DTG': 0.06, 'outcomes': {'success': 3}, 'blocked': 2, 'steps': 298.3, 'path_m': 31.1, 'collisions': 2, 'stopped': 100.0, 'wall_s': 452.0, 'perc_timeouts': 0}
+tv_monitor {'n': 5, 'SR': 60.0, 'SPL': 20.7, 'SoftSPL': 31.5, 'DTG': 2.82, 'outcomes': {'success': 3, 'false_stop': 2}, 'blocked': 0.8, 'steps': 229, 'path_m': 23.7, 'collisions': 1, 'stopped': 100.0, 'wall_s': 344.0, 'perc_timeouts': 0}
+scene 00815-h1zeeAwLh9Z {'n': 8, 'SR': 75.0, 'SPL': 35.2, 'SoftSPL': 41.5, 'DTG': 1.8, 'outcomes': {'success': 6, 'false_stop': 2}, 'blocked': 0.8, 'steps': 174.1, 'path_m': 18.6, 'collisions': 0.75, 'stopped': 100.0, 'wall_s': 256.0, 'perc_timeouts': 0}
+scene 00821-eF36g7L6Z9M {'n': 8, 'SR': 75.0, 'SPL': 38.2, 'SoftSPL': 40.3, 'DTG': 12.91, 'outcomes': {'success': 6, 'timeout': 2}, 'blocked': 1.2, 'steps': 265.5, 'path_m': 30.0, 'collisions': 2.12, 'stopped': 75.0, 'wall_s': 414.0, 'perc_timeouts': 0}
+scene 00861-GLAQ4DNUx5U {'n': 6, 'SR': 100.0, 'SPL': 52.0, 'SoftSPL': 51.9, 'DTG': 0.03, 'outcomes': {'success': 6}, 'blocked': 0, 'steps': 250.8, 'path_m': 24.9, 'collisions': 0, 'stopped': 100.0, 'wall_s': 377.0, 'perc_timeouts': 0}

@@ -1,0 +1,23 @@
+09-19 09:11:49 [week4] waiting for gz-week3 to finish
+09-19 17:17:50 [week4] gz-week3 inactive; starting
+09-19 17:17:51 [week4] janitor armed for c2g_smoke
+smoke frame mean 143.9 vs reference 87.2: ratio 1.65 (gain 1.65)
+09-19 17:22:35 [week4] smoke check passed
+09-19 17:22:36 [week4] janitor armed for c2g_subset200_r1
+09-19 17:22:36 [week4] start c2g_subset200_r1 (RGB_GAIN=1.65, progress executor, GT pose)
+09-20 02:54:07 [week4] c2g_subset200_r1 -> yes
+09-20 02:54:08 [week4] janitor armed for c2g_subset200_r2
+09-20 02:54:08 [week4] start c2g_subset200_r2 (RGB_GAIN=1.65, progress executor, GT pose)
+09-20 12:32:17 [week4] c2g_subset200_r2 -> yes
+09-20 12:32:18 [week4] janitor armed for c2g_subset200_r3
+09-20 12:32:18 [week4] start c2g_subset200_r3 (RGB_GAIN=1.65, progress executor, GT pose)
+09-20 16:25:26 [week4] c2g_subset200_r3 -> no (70/200)
+09-20 16:25:26 [week4] week-4 driver finished
+09-20 22:25:45 [week4] waiting for gz-week3 to finish
+09-20 22:25:45 [week4] gz-week3 inactive; starting
+09-20 22:25:47 [week4] c2g_subset200_r1 complete, skipping
+09-20 22:25:49 [week4] c2g_subset200_r2 complete, skipping
+09-20 22:25:50 [week4] janitor armed for c2g_subset200_r3
+09-20 22:25:50 [week4] start c2g_subset200_r3 (RGB_GAIN=1.65, progress executor, GT pose)
+09-21 04:47:52 [week4] c2g_subset200_r3 -> yes
+09-21 04:47:52 [week4] week-4 driver finished

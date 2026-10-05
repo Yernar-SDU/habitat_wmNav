@@ -1,0 +1,10 @@
+stress-ng: info:  [30963] setting to a 1200 second (20 mins, 0.00 secs) run per stressor
+stress-ng: info:  [30963] dispatching hogs: 24 cpu, 8 fork, 8 schedpolicy, 8 switch, 8 yield
+stress-ng: info:  [31083] stress-ng-yield: limiting to 32 child yielders (instance 0)
+stress-ng: info:  [31085] stress-ng-yield: limiting to 32 child yielders (instance 1)
+stress-ng: info:  [31088] stress-ng-yield: limiting to 32 child yielders (instance 2)
+stress-ng: info:  [31090] stress-ng-yield: limiting to 32 child yielders (instance 3)
+stress-ng: info:  [31093] stress-ng-yield: limiting to 32 child yielders (instance 4)
+stress-ng: info:  [31104] stress-ng-yield: limiting to 32 child yielders (instance 7)
+stress-ng: info:  [31100] stress-ng-yield: limiting to 32 child yielders (instance 6)
+stress-ng: info:  [31096] stress-ng-yield: limiting to 32 child yielders (instance 5)

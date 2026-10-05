@@ -1,0 +1,11 @@
+09-21 15:27:12 [week6] janitor armed for c2s_smoke
+09-21 15:31:53 [week6] janitor armed for c2s_smoke
+smoke: steps 96, rgb frames received 96 -> 1.00 per step; success True, perc_timeouts 0
+09-21 15:35:26 [week6] smoke check passed
+09-21 15:35:27 [week6] janitor armed for c2s_subset200_r1
+09-21 15:35:27 [week6] start c2s_subset200_r1 (PUBLISH_MODE=per_step: one observation per action, Gazebo renderer, progress executor, GT pose)
+09-22 02:13:10 [week6] c2s_subset200_r1 -> yes
+09-22 02:13:11 [week6] janitor armed for c2s_subset200_r2
+09-22 02:13:11 [week6] start c2s_subset200_r2 (PUBLISH_MODE=per_step: one observation per action, Gazebo renderer, progress executor, GT pose)
+09-22 12:18:00 [week6] c2s_subset200_r2 -> yes
+09-22 12:18:00 [week6] week-6 driver finished

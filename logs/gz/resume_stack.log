@@ -1,0 +1,12 @@
+09-15 16:15:01 [resume] started gz-vlm-servers -> gazebo_track/logs/vlm_servers_launcher.log
+09-15 16:15:01 [resume] started gz-geodesic -> gazebo_track/logs/geodesic_server.log
+230c4e49f6be4038891a3b965cb3f47b2c6d4bde86c85ae2e5e47da8025f7fd8
+container planner0 started (ROS_DOMAIN_ID=0, rosbridge :9090 + exploration_manager). Logs: docker logs -f planner0
+8d6fc534ebe95d603509c34f153e390fa29ed57816d5113bc2f2d9f4acbf698e
+container planner2 started (ROS_DOMAIN_ID=2, rosbridge :9092 + exploration_manager). Logs: docker logs -f planner2
+09-15 16:15:01 [resume] waiting for ports 12181-12184 (VLM) and 8765 (geodesic) ...
+09-15 16:15:16 [resume] all 5 service ports up
+09-15 16:15:16 [resume] started gz-janitor -> logs/gz/janitor_supervisor.log
+09-15 16:15:18 [resume] started gz-week2 -> logs/gz/week2_driver.log
+09-15 16:15:18 [resume] started gz-week2b -> logs/gz/week2b_ablation.log
+09-15 16:15:18 [resume] stack up. Follow: tail -f logs/gz/week2_driver.log logs/gz/c2p_subset200_r*.driver.log ; units: systemctl --user list-units 'gz-*'

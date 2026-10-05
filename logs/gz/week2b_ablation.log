@@ -1,0 +1,13 @@
+09-17 03:41:33 [ablation] start c2p_col3_c20fc_r1 (habitatbot_c20 + _fullcol)
+09-17 05:16:48 [ablation] c2p_col3_c20fc_r1 -> yes
+09-17 05:16:48 [ablation] start c2p_col3_r23fc_r1 (habitatbot_r23 + _fullcol)
+09-17 07:06:47 [ablation] c2p_col3_r23fc_r1 -> yes
+09-17 07:06:47 [ablation] start c2p_col3_c20fc_r2 (habitatbot_c20 + _fullcol)
+09-17 08:27:43 [ablation] c2p_col3_c20fc_r2 -> yes
+09-17 08:27:43 [ablation] start c2p_col3_r23fc_r2 (habitatbot_r23 + _fullcol)
+09-17 10:00:47 [ablation] c2p_col3_r23fc_r2 -> yes
+09-17 10:00:48 [ablation] start c2p_col3_c20fc_r3 (habitatbot_c20 + _fullcol)
+09-17 11:37:32 [ablation] c2p_col3_c20fc_r3 -> yes
+09-17 11:37:32 [ablation] start c2p_col3_r23fc_r3 (habitatbot_r23 + _fullcol)
+09-17 13:17:59 [ablation] c2p_col3_r23fc_r3 -> yes
+09-17 13:17:59 [ablation] collision ablation finished

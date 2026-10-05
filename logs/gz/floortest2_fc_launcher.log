@@ -1,0 +1,13 @@
+09-15 10:45:40 pass 1: 2 scene(s) with missing/invalid episodes
+09-15 10:45:40 slot0 -> 00800-TEEsavR23oF eps 14,15,9
+09-15 10:45:45 slot2 -> 00802-wcojb4TFT35 eps 3
+09-15 11:31:12 pair done
+ALL       {'n': 4, 'SR': 0.0, 'SPL': 0.0, 'SoftSPL': 14.8, 'DTG': 5.57, 'outcomes': {'false_stop': 4}, 'blocked': 4.8, 'steps': 306.2, 'path_m': 25.7, 'collisio
+09-15 11:31:22 ===== floortest2_fc finished =====
+/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/gz/floortest2_fc: 4 episodes
+ALL       {'n': 4, 'SR': 0.0, 'SPL': 0.0, 'SoftSPL': 14.8, 'DTG': 5.57, 'outcomes': {'false_stop': 4}, 'blocked': 4.8, 'steps': 306.2, 'path_m': 25.7, 'collisions': 6.5, 'stopped': 100.0, 'wall_s': 806.0, 'perc_timeouts': 0}
+plant     {'n': 2, 'SR': 0.0, 'SPL': 0.0, 'SoftSPL': 23.1, 'DTG': 6.88, 'outcomes': {'false_stop': 2}, 'blocked': 8.5, 'steps': 281.5, 'path_m': 24.7, 'collisions': 11, 'stopped': 100.0, 'wall_s': 568.0, 'perc_timeouts': 0}
+sofa      {'n': 1, 'SR': 0.0, 'SPL': 0.0, 'SoftSPL': 13.1, 'DTG': 1.53, 'outcomes': {'false_stop': 1}, 'blocked': 2, 'steps': 461, 'path_m': 50.4, 'collisions': 4, 'stopped': 100.0, 'wall_s': 722.0, 'perc_timeouts': 0}
+toilet    {'n': 1, 'SR': 0.0, 'SPL': 0.0, 'SoftSPL': 0.0, 'DTG': 7.01, 'outcomes': {'false_stop': 1}, 'blocked': 0, 'steps': 201, 'path_m': 2.7, 'collisions': 0, 'stopped': 100.0, 'wall_s': 1366.0, 'perc_timeouts': 0}
+scene 00800-TEEsavR23oF {'n': 3, 'SR': 0.0, 'SPL': 0.0, 'SoftSPL': 19.8, 'DTG': 4.38, 'outcomes': {'false_stop': 3}, 'blocked': 4.7, 'steps': 284.3, 'path_m': 21.8, 'collisions': 5.67, 'stopped': 100.0, 'wall_s': 893.0, 'perc_timeouts': 0}
+scene 00802-wcojb4TFT35 {'n': 1, 'SR': 0.0, 'SPL': 0.0, 'SoftSPL': 0.0, 'DTG': 9.15, 'outcomes': {'false_stop': 1}, 'blocked': 5, 'steps': 372, 'path_m': 37.1, 'collisions': 9, 'stopped': 100.0, 'wall_s': 543.0, 'perc_timeouts': 0}

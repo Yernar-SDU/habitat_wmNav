@@ -1,0 +1,3200 @@
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00839-zt1RVoi7PcG/zt1RVoi7PcG.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.50% |
+|       Average SPL        |  38.50% |
+|     Average Soft SPL     |  41.40% |
+| Average Distance to Goal |  1.5456 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.200 task is finished
+12985.01 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00839-zt1RVoi7PcG/zt1RVoi7PcG.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.37% |
+|       Average SPL        |  38.34% |
+|     Average Soft SPL     |  41.26% |
+| Average Distance to Goal |  1.5529 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.199 task is finished
+12964.14 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00839-zt1RVoi7PcG/zt1RVoi7PcG.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.24% |
+|       Average SPL        |  38.33% |
+|     Average Soft SPL     |  41.27% |
+| Average Distance to Goal |  1.5599 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.198 task is finished
+12902.21 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00839-zt1RVoi7PcG/zt1RVoi7PcG.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.11% |
+|       Average SPL        |  38.12% |
+|     Average Soft SPL     |  41.08% |
+| Average Distance to Goal |  1.5673 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.197 task is finished
+12879.83 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00839-zt1RVoi7PcG/zt1RVoi7PcG.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.98% |
+|       Average SPL        |  37.95% |
+|     Average Soft SPL     |  40.94% |
+| Average Distance to Goal |  1.5745 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.196 task is finished
+12861.47 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00839-zt1RVoi7PcG/zt1RVoi7PcG.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.85% |
+|       Average SPL        |  37.78% |
+|     Average Soft SPL     |  40.79% |
+| Average Distance to Goal |  1.5821 |
++--------------------------+---------+
+success or not: false positive
+target to find is potted plant
+No.195 task is finished
+12800.70 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00848-ziup5kvtCCR/ziup5kvtCCR.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.23% |
+|       Average SPL        |  37.98% |
+|     Average Soft SPL     |  40.90% |
+| Average Distance to Goal |  1.5841 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.194 task is finished
+12682.67 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00848-ziup5kvtCCR/ziup5kvtCCR.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.09% |
+|       Average SPL        |  37.72% |
+|     Average Soft SPL     |  40.66% |
+| Average Distance to Goal |  1.5923 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.193 task is finished
+12654.46 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00848-ziup5kvtCCR/ziup5kvtCCR.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.96% |
+|       Average SPL        |  37.70% |
+|     Average Soft SPL     |  40.65% |
+| Average Distance to Goal |  1.6003 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.192 task is finished
+12584.06 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00848-ziup5kvtCCR/ziup5kvtCCR.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.82% |
+|       Average SPL        |  37.48% |
+|     Average Soft SPL     |  40.45% |
+| Average Distance to Goal |  1.6086 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.191 task is finished
+12565.02 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00848-ziup5kvtCCR/ziup5kvtCCR.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.68% |
+|       Average SPL        |  37.36% |
+|     Average Soft SPL     |  40.35% |
+| Average Distance to Goal |  1.6169 |
++--------------------------+---------+
+success or not: false positive
+target to find is tv
+No.190 task is finished
+12542.52 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00848-ziup5kvtCCR/ziup5kvtCCR.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.07% |
+|       Average SPL        |  37.56% |
+|     Average Soft SPL     |  40.11% |
+| Average Distance to Goal |  1.6229 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.189 task is finished
+12521.87 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00831-yr17PDCnDDW/yr17PDCnDDW.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.94% |
+|       Average SPL        |  37.64% |
+|     Average Soft SPL     |  40.20% |
+| Average Distance to Goal |  1.6312 |
++--------------------------+---------+
+success or not: stepout feasible
+target to find is tv
+No.188 task is finished
+12466.55 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00831-yr17PDCnDDW/yr17PDCnDDW.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.33% |
+|       Average SPL        |  37.84% |
+|     Average Soft SPL     |  40.34% |
+| Average Distance to Goal |  1.6182 |
++--------------------------+---------+
+success or not: stepout feasible
+target to find is couch
+No.187 task is finished
+12054.71 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00831-yr17PDCnDDW/yr17PDCnDDW.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.73% |
+|       Average SPL        |  38.04% |
+|     Average Soft SPL     |  40.49% |
+| Average Distance to Goal |  1.5721 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.186 task is finished
+11860.11 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00831-yr17PDCnDDW/yr17PDCnDDW.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.59% |
+|       Average SPL        |  38.17% |
+|     Average Soft SPL     |  40.64% |
+| Average Distance to Goal |  1.5801 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.185 task is finished
+11717.44 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00808-y9hTuugGdiq/y9hTuugGdiq.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.46% |
+|       Average SPL        |  38.23% |
+|     Average Soft SPL     |  40.71% |
+| Average Distance to Goal |  1.5885 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.184 task is finished
+11674.37 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00808-y9hTuugGdiq/y9hTuugGdiq.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.32% |
+|       Average SPL        |  38.23% |
+|     Average Soft SPL     |  40.73% |
+| Average Distance to Goal |  1.5971 |
++--------------------------+---------+
+success or not: stepout feasible
+target to find is tv
+No.183 task is finished
+11650.51 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00808-y9hTuugGdiq/y9hTuugGdiq.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.73% |
+|       Average SPL        |  38.44% |
+|     Average Soft SPL     |  40.92% |
+| Average Distance to Goal |  1.5405 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.182 task is finished
+11447.92 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00808-y9hTuugGdiq/y9hTuugGdiq.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.59% |
+|       Average SPL        |  38.56% |
+|     Average Soft SPL     |  41.04% |
+| Average Distance to Goal |  1.5485 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.181 task is finished
+11360.26 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00808-y9hTuugGdiq/y9hTuugGdiq.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.44% |
+|       Average SPL        |  38.52% |
+|     Average Soft SPL     |  41.02% |
+| Average Distance to Goal |  1.5568 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.180 task is finished
+11296.97 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00808-y9hTuugGdiq/y9hTuugGdiq.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.30% |
+|       Average SPL        |  38.43% |
+|     Average Soft SPL     |  40.95% |
+| Average Distance to Goal |  1.5653 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.179 task is finished
+11245.14 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00802-wcojb4TFT35/wcojb4TFT35.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.16% |
+|       Average SPL        |  38.58% |
+|     Average Soft SPL     |  41.12% |
+| Average Distance to Goal |  1.5737 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.178 task is finished
+11180.09 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00802-wcojb4TFT35/wcojb4TFT35.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.01% |
+|       Average SPL        |  38.37% |
+|     Average Soft SPL     |  40.94% |
+| Average Distance to Goal |  1.5817 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.177 task is finished
+11147.96 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00802-wcojb4TFT35/wcojb4TFT35.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.86% |
+|       Average SPL        |  38.15% |
+|     Average Soft SPL     |  40.75% |
+| Average Distance to Goal |  1.5900 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.176 task is finished
+11126.19 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00802-wcojb4TFT35/wcojb4TFT35.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.71% |
+|       Average SPL        |  37.95% |
+|     Average Soft SPL     |  40.58% |
+| Average Distance to Goal |  1.5985 |
++--------------------------+---------+
+success or not: [no frontier] false negative
+target to find is potted plant
+No.175 task is finished
+11111.10 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00802-wcojb4TFT35/wcojb4TFT35.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.14% |
+|       Average SPL        |  38.16% |
+|     Average Soft SPL     |  40.81% |
+| Average Distance to Goal |  1.5675 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.174 task is finished
+11008.71 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00813-svBbv1Pavdk/svBbv1Pavdk.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.99% |
+|       Average SPL        |  38.23% |
+|     Average Soft SPL     |  40.91% |
+| Average Distance to Goal |  1.5759 |
++--------------------------+---------+
+success or not: false positive
+target to find is potted plant
+No.173 task is finished
+10985.17 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00813-svBbv1Pavdk/svBbv1Pavdk.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.42% |
+|       Average SPL        |  38.46% |
+|     Average Soft SPL     |  41.03% |
+| Average Distance to Goal |  1.5701 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.172 task is finished
+10967.75 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00813-svBbv1Pavdk/svBbv1Pavdk.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.27% |
+|       Average SPL        |  38.42% |
+|     Average Soft SPL     |  41.02% |
+| Average Distance to Goal |  1.5788 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.171 task is finished
+10932.13 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00813-svBbv1Pavdk/svBbv1Pavdk.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.12% |
+|       Average SPL        |  38.18% |
+|     Average Soft SPL     |  40.80% |
+| Average Distance to Goal |  1.5877 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.170 task is finished
+10911.89 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00813-svBbv1Pavdk/svBbv1Pavdk.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.96% |
+|       Average SPL        |  38.12% |
+|     Average Soft SPL     |  40.76% |
+| Average Distance to Goal |  1.5967 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.169 task is finished
+10867.41 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00832-qyAac8rV8Zk/qyAac8rV8Zk.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.81% |
+|       Average SPL        |  37.86% |
+|     Average Soft SPL     |  40.52% |
+| Average Distance to Goal |  1.6058 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.168 task is finished
+10836.78 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00832-qyAac8rV8Zk/qyAac8rV8Zk.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.65% |
+|       Average SPL        |  37.69% |
+|     Average Soft SPL     |  40.37% |
+| Average Distance to Goal |  1.6154 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.167 task is finished
+10821.75 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00832-qyAac8rV8Zk/qyAac8rV8Zk.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.49% |
+|       Average SPL        |  37.45% |
+|     Average Soft SPL     |  40.14% |
+| Average Distance to Goal |  1.6251 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.166 task is finished
+10803.35 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00832-qyAac8rV8Zk/qyAac8rV8Zk.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.33% |
+|       Average SPL        |  37.48% |
+|     Average Soft SPL     |  40.19% |
+| Average Distance to Goal |  1.6348 |
++--------------------------+---------+
+success or not: [no frontier] false negative
+target to find is tv
+No.165 task is finished
+10765.55 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00832-qyAac8rV8Zk/qyAac8rV8Zk.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.78% |
+|       Average SPL        |  37.70% |
+|     Average Soft SPL     |  40.42% |
+| Average Distance to Goal |  1.6389 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.164 task is finished
+10633.96 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00844-q5QZSEeHe5g/q5QZSEeHe5g.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.62% |
+|       Average SPL        |  37.58% |
+|     Average Soft SPL     |  40.34% |
+| Average Distance to Goal |  1.6481 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.163 task is finished
+10618.31 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00844-q5QZSEeHe5g/q5QZSEeHe5g.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.46% |
+|       Average SPL        |  37.35% |
+|     Average Soft SPL     |  40.14% |
+| Average Distance to Goal |  1.6572 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.162 task is finished
+10571.81 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00844-q5QZSEeHe5g/q5QZSEeHe5g.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.29% |
+|       Average SPL        |  37.32% |
+|     Average Soft SPL     |  40.12% |
+| Average Distance to Goal |  1.6666 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.161 task is finished
+10526.99 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00844-q5QZSEeHe5g/q5QZSEeHe5g.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.12% |
+|       Average SPL        |  37.45% |
+|     Average Soft SPL     |  40.27% |
+| Average Distance to Goal |  1.6761 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.160 task is finished
+10330.08 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00844-q5QZSEeHe5g/q5QZSEeHe5g.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  72.96% |
+|       Average SPL        |  37.47% |
+|     Average Soft SPL     |  40.31% |
+| Average Distance to Goal |  1.6860 |
++--------------------------+---------+
+success or not: false positive
+target to find is chair
+No.159 task is finished
+10270.18 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00844-q5QZSEeHe5g/q5QZSEeHe5g.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.42% |
+|       Average SPL        |  37.71% |
+|     Average Soft SPL     |  40.57% |
+| Average Distance to Goal |  1.6411 |
++--------------------------+---------+
+success or not: no frontier
+target to find is potted plant
+No.158 task is finished
+10257.51 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00835-q3zU7Yy5E5s/q3zU7Yy5E5s.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.89% |
+|       Average SPL        |  37.95% |
+|     Average Soft SPL     |  40.83% |
+| Average Distance to Goal |  1.6069 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.157 task is finished
+10201.77 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00835-q3zU7Yy5E5s/q3zU7Yy5E5s.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.72% |
+|       Average SPL        |  37.72% |
+|     Average Soft SPL     |  40.64% |
+| Average Distance to Goal |  1.6168 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.156 task is finished
+10178.27 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00835-q3zU7Yy5E5s/q3zU7Yy5E5s.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.55% |
+|       Average SPL        |  37.58% |
+|     Average Soft SPL     |  40.52% |
+| Average Distance to Goal |  1.6270 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.155 task is finished
+10153.64 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00835-q3zU7Yy5E5s/q3zU7Yy5E5s.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.38% |
+|       Average SPL        |  37.37% |
+|     Average Soft SPL     |  40.32% |
+| Average Distance to Goal |  1.6374 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.154 task is finished
+10126.74 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00814-p53SfW6mjZe/p53SfW6mjZe.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.20% |
+|       Average SPL        |  37.21% |
+|     Average Soft SPL     |  40.20% |
+| Average Distance to Goal |  1.6474 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.153 task is finished
+10105.59 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00814-p53SfW6mjZe/p53SfW6mjZe.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.03% |
+|       Average SPL        |  37.34% |
+|     Average Soft SPL     |  40.35% |
+| Average Distance to Goal |  1.6575 |
++--------------------------+---------+
+success or not: false positive
+target to find is couch
+No.152 task is finished
+9920.07 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00814-p53SfW6mjZe/p53SfW6mjZe.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.51% |
+|       Average SPL        |  37.59% |
+|     Average Soft SPL     |  40.60% |
+| Average Distance to Goal |  1.6012 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.151 task is finished
+9909.84 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00814-p53SfW6mjZe/p53SfW6mjZe.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.33% |
+|       Average SPL        |  37.46% |
+|     Average Soft SPL     |  40.50% |
+| Average Distance to Goal |  1.6116 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.150 task is finished
+9892.50 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00814-p53SfW6mjZe/p53SfW6mjZe.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.15% |
+|       Average SPL        |  37.23% |
+|     Average Soft SPL     |  40.29% |
+| Average Distance to Goal |  1.6222 |
++--------------------------+---------+
+success or not: stepout feasible
+target to find is toilet
+No.149 task is finished
+9870.45 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00876-mv2HUxq3B53/mv2HUxq3B53.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.65% |
+|       Average SPL        |  37.48% |
+|     Average Soft SPL     |  40.56% |
+| Average Distance to Goal |  1.6064 |
++--------------------------+---------+
+success or not: stepout feasible
+target to find is potted plant
+No.148 task is finished
+9698.60 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00876-mv2HUxq3B53/mv2HUxq3B53.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.15% |
+|       Average SPL        |  37.74% |
+|     Average Soft SPL     |  40.76% |
+| Average Distance to Goal |  1.6157 |
++--------------------------+---------+
+success or not: false positive
+target to find is tv
+No.147 task is finished
+9454.21 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00876-mv2HUxq3B53/mv2HUxq3B53.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.66% |
+|       Average SPL        |  37.99% |
+|     Average Soft SPL     |  41.04% |
+| Average Distance to Goal |  1.4869 |
++--------------------------+---------+
+success or not: stepout feasible
+target to find is toilet
+No.146 task is finished
+9154.16 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00876-mv2HUxq3B53/mv2HUxq3B53.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.17% |
+|       Average SPL        |  38.26% |
+|     Average Soft SPL     |  41.23% |
+| Average Distance to Goal |  1.4428 |
++--------------------------+---------+
+success or not: [stepout] false negative
+target to find is bed
+No.145 task is finished
+9031.69 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00876-mv2HUxq3B53/mv2HUxq3B53.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.69% |
+|       Average SPL        |  38.52% |
+|     Average Soft SPL     |  41.48% |
+| Average Distance to Goal |  1.4512 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.144 task is finished
+8871.39 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00876-mv2HUxq3B53/mv2HUxq3B53.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.52% |
+|       Average SPL        |  38.59% |
+|     Average Soft SPL     |  41.57% |
+| Average Distance to Goal |  1.4611 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.143 task is finished
+8827.07 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00820-mL8ThkuaVTM/mL8ThkuaVTM.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.35% |
+|       Average SPL        |  38.66% |
+|     Average Soft SPL     |  41.66% |
+| Average Distance to Goal |  1.4711 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.142 task is finished
+8724.73 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00820-mL8ThkuaVTM/mL8ThkuaVTM.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.18% |
+|       Average SPL        |  38.59% |
+|     Average Soft SPL     |  41.62% |
+| Average Distance to Goal |  1.4807 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.141 task is finished
+8701.79 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00820-mL8ThkuaVTM/mL8ThkuaVTM.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.00% |
+|       Average SPL        |  38.58% |
+|     Average Soft SPL     |  41.64% |
+| Average Distance to Goal |  1.4905 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.140 task is finished
+8669.03 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00820-mL8ThkuaVTM/mL8ThkuaVTM.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.82% |
+|       Average SPL        |  38.35% |
+|     Average Soft SPL     |  41.44% |
+| Average Distance to Goal |  1.5005 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.139 task is finished
+8637.02 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00820-mL8ThkuaVTM/mL8ThkuaVTM.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.64% |
+|       Average SPL        |  38.04% |
+|     Average Soft SPL     |  41.16% |
+| Average Distance to Goal |  1.5113 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.138 task is finished
+8616.49 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00803-k1cupFYWXJ6/k1cupFYWXJ6.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.45% |
+|       Average SPL        |  38.06% |
+|     Average Soft SPL     |  41.21% |
+| Average Distance to Goal |  1.5219 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.137 task is finished
+8585.50 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00803-k1cupFYWXJ6/k1cupFYWXJ6.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.26% |
+|       Average SPL        |  38.27% |
+|     Average Soft SPL     |  41.44% |
+| Average Distance to Goal |  1.5327 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.136 task is finished
+8520.79 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00803-k1cupFYWXJ6/k1cupFYWXJ6.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.07% |
+|       Average SPL        |  37.97% |
+|     Average Soft SPL     |  41.17% |
+| Average Distance to Goal |  1.5435 |
++--------------------------+---------+
+success or not: stepout feasible
+target to find is couch
+No.135 task is finished
+8499.95 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00815-h1zeeAwLh9Z/h1zeeAwLh9Z.basis.glb
+Episode ID: 7
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.63% |
+|       Average SPL        |  38.26% |
+|     Average Soft SPL     |  41.28% |
+| Average Distance to Goal |  1.5217 |
++--------------------------+---------+
+success or not: false positive
+target to find is tv
+No.134 task is finished
+8333.94 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00815-h1zeeAwLh9Z/h1zeeAwLh9Z.basis.glb
+Episode ID: 6
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.19% |
+|       Average SPL        |  38.54% |
+|     Average Soft SPL     |  41.34% |
+| Average Distance to Goal |  1.5295 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.133 task is finished
+8239.59 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00815-h1zeeAwLh9Z/h1zeeAwLh9Z.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.00% |
+|       Average SPL        |  38.24% |
+|     Average Soft SPL     |  41.06% |
+| Average Distance to Goal |  1.5400 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.132 task is finished
+8204.62 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00815-h1zeeAwLh9Z/h1zeeAwLh9Z.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.81% |
+|       Average SPL        |  38.34% |
+|     Average Soft SPL     |  41.19% |
+| Average Distance to Goal |  1.5517 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.131 task is finished
+8116.15 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00815-h1zeeAwLh9Z/h1zeeAwLh9Z.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.62% |
+|       Average SPL        |  38.51% |
+|     Average Soft SPL     |  41.38% |
+| Average Distance to Goal |  1.5631 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.130 task is finished
+8044.12 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00815-h1zeeAwLh9Z/h1zeeAwLh9Z.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.42% |
+|       Average SPL        |  38.45% |
+|     Average Soft SPL     |  41.35% |
+| Average Distance to Goal |  1.5748 |
++--------------------------+---------+
+success or not: false positive
+target to find is tv
+No.129 task is finished
+8015.65 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00815-h1zeeAwLh9Z/h1zeeAwLh9Z.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.00% |
+|       Average SPL        |  38.75% |
+|     Average Soft SPL     |  41.32% |
+| Average Distance to Goal |  1.5853 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.128 task is finished
+7914.70 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00815-h1zeeAwLh9Z/h1zeeAwLh9Z.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.80% |
+|       Average SPL        |  38.65% |
+|     Average Soft SPL     |  41.24% |
+| Average Distance to Goal |  1.5973 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.127 task is finished
+7855.90 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00821-eF36g7L6Z9M/eF36g7L6Z9M.basis.glb
+Episode ID: 7
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.60% |
+|       Average SPL        |  38.33% |
+|     Average Soft SPL     |  40.95% |
+| Average Distance to Goal |  1.6091 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.126 task is finished
+7838.31 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00821-eF36g7L6Z9M/eF36g7L6Z9M.basis.glb
+Episode ID: 6
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.40% |
+|       Average SPL        |  38.34% |
+|     Average Soft SPL     |  40.99% |
+| Average Distance to Goal |  1.6211 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.125 task is finished
+7688.00 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00821-eF36g7L6Z9M/eF36g7L6Z9M.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.19% |
+|       Average SPL        |  38.24% |
+|     Average Soft SPL     |  40.92% |
+| Average Distance to Goal |  1.6339 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.124 task is finished
+7621.16 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00821-eF36g7L6Z9M/eF36g7L6Z9M.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.98% |
+|       Average SPL        |  37.84% |
+|     Average Soft SPL     |  40.54% |
+| Average Distance to Goal |  1.6467 |
++--------------------------+---------+
+success or not: false positive
+target to find is couch
+No.123 task is finished
+7596.81 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00821-eF36g7L6Z9M/eF36g7L6Z9M.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.59% |
+|       Average SPL        |  38.15% |
+|     Average Soft SPL     |  40.87% |
+| Average Distance to Goal |  1.5744 |
++--------------------------+---------+
+success or not: [stepout] false negative
+target to find is potted plant
+No.122 task is finished
+7585.56 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00821-eF36g7L6Z9M/eF36g7L6Z9M.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.21% |
+|       Average SPL        |  38.46% |
+|     Average Soft SPL     |  41.21% |
+| Average Distance to Goal |  1.5198 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.121 task is finished
+7417.12 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00821-eF36g7L6Z9M/eF36g7L6Z9M.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.00% |
+|       Average SPL        |  38.50% |
+|     Average Soft SPL     |  41.27% |
+| Average Distance to Goal |  1.5323 |
++--------------------------+---------+
+success or not: [stepout] false negative
+target to find is tv
+No.120 task is finished
+7349.41 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00821-eF36g7L6Z9M/eF36g7L6Z9M.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.63% |
+|       Average SPL        |  38.83% |
+|     Average Soft SPL     |  41.62% |
+| Average Distance to Goal |  1.4687 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.119 task is finished
+7140.20 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00891-cvZr5TUy5C5/cvZr5TUy5C5.basis.glb
+Episode ID: 6
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.42% |
+|       Average SPL        |  38.71% |
+|     Average Soft SPL     |  41.52% |
+| Average Distance to Goal |  1.4810 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.118 task is finished
+7052.08 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00891-cvZr5TUy5C5/cvZr5TUy5C5.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.21% |
+|       Average SPL        |  38.42% |
+|     Average Soft SPL     |  41.27% |
+| Average Distance to Goal |  1.4927 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.117 task is finished
+7023.80 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00891-cvZr5TUy5C5/cvZr5TUy5C5.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.00% |
+|       Average SPL        |  38.33% |
+|     Average Soft SPL     |  41.21% |
+| Average Distance to Goal |  1.5053 |
++--------------------------+---------+
+success or not: false positive
+target to find is bed
+No.116 task is finished
+6933.88 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00891-cvZr5TUy5C5/cvZr5TUy5C5.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.65% |
+|       Average SPL        |  38.67% |
+|     Average Soft SPL     |  41.57% |
+| Average Distance to Goal |  1.4928 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.115 task is finished
+6921.93 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00891-cvZr5TUy5C5/cvZr5TUy5C5.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.44% |
+|       Average SPL        |  38.81% |
+|     Average Soft SPL     |  41.74% |
+| Average Distance to Goal |  1.5054 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.114 task is finished
+6862.80 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00891-cvZr5TUy5C5/cvZr5TUy5C5.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.22% |
+|       Average SPL        |  38.52% |
+|     Average Soft SPL     |  41.50% |
+| Average Distance to Goal |  1.5179 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.113 task is finished
+6834.18 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00891-cvZr5TUy5C5/cvZr5TUy5C5.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.00% |
+|       Average SPL        |  38.10% |
+|     Average Soft SPL     |  41.10% |
+| Average Distance to Goal |  1.5314 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.112 task is finished
+6800.42 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00873-bxsVRursffK/bxsVRursffK.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.77% |
+|       Average SPL        |  38.26% |
+|     Average Soft SPL     |  41.30% |
+| Average Distance to Goal |  1.5441 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.111 task is finished
+6707.28 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00873-bxsVRursffK/bxsVRursffK.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.55% |
+|       Average SPL        |  37.96% |
+|     Average Soft SPL     |  41.03% |
+| Average Distance to Goal |  1.5578 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.110 task is finished
+6691.29 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00873-bxsVRursffK/bxsVRursffK.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.31% |
+|       Average SPL        |  37.65% |
+|     Average Soft SPL     |  40.78% |
+| Average Distance to Goal |  1.5710 |
++--------------------------+---------+
+success or not: stucking
+target to find is potted plant
+No.109 task is finished
+6666.10 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00873-bxsVRursffK/bxsVRursffK.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.00% |
+|       Average SPL        |  38.00% |
+|     Average Soft SPL     |  40.81% |
+| Average Distance to Goal |  1.5740 |
++--------------------------+---------+
+success or not: stucking
+target to find is chair
+No.108 task is finished
+6572.00 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00847-bCPU9suPUw9/bCPU9suPUw9.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.70% |
+|       Average SPL        |  38.36% |
+|     Average Soft SPL     |  41.19% |
+| Average Distance to Goal |  1.4995 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.107 task is finished
+6498.58 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00847-bCPU9suPUw9/bCPU9suPUw9.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.47% |
+|       Average SPL        |  38.42% |
+|     Average Soft SPL     |  41.28% |
+| Average Distance to Goal |  1.5122 |
++--------------------------+---------+
+success or not: no frontier
+target to find is potted plant
+No.106 task is finished
+6452.95 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00847-bCPU9suPUw9/bCPU9suPUw9.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.19% |
+|       Average SPL        |  38.78% |
+|     Average Soft SPL     |  41.68% |
+| Average Distance to Goal |  1.4609 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.105 task is finished
+6427.83 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00847-bCPU9suPUw9/bCPU9suPUw9.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.96% |
+|       Average SPL        |  38.68% |
+|     Average Soft SPL     |  41.61% |
+| Average Distance to Goal |  1.4743 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.104 task is finished
+6398.57 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00847-bCPU9suPUw9/bCPU9suPUw9.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.73% |
+|       Average SPL        |  38.28% |
+|     Average Soft SPL     |  41.27% |
+| Average Distance to Goal |  1.4871 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.103 task is finished
+6377.52 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00849-a8BtkwhxdRV/a8BtkwhxdRV.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.49% |
+|       Average SPL        |  38.37% |
+|     Average Soft SPL     |  41.40% |
+| Average Distance to Goal |  1.5002 |
++--------------------------+---------+
+success or not: false positive
+target to find is toilet
+No.102 task is finished
+6328.77 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00849-a8BtkwhxdRV/a8BtkwhxdRV.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.24% |
+|       Average SPL        |  38.75% |
+|     Average Soft SPL     |  41.81% |
+| Average Distance to Goal |  1.4677 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.101 task is finished
+6287.92 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00849-a8BtkwhxdRV/a8BtkwhxdRV.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.00% |
+|       Average SPL        |  38.51% |
+|     Average Soft SPL     |  41.60% |
+| Average Distance to Goal |  1.4820 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.100 task is finished
+6241.95 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00849-a8BtkwhxdRV/a8BtkwhxdRV.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.76% |
+|       Average SPL        |  38.80% |
+|     Average Soft SPL     |  41.93% |
+| Average Distance to Goal |  1.4968 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.99 task is finished
+6109.66 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00849-a8BtkwhxdRV/a8BtkwhxdRV.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.51% |
+|       Average SPL        |  39.01% |
+|     Average Soft SPL     |  42.18% |
+| Average Distance to Goal |  1.5105 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.98 task is finished
+6027.49 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00849-a8BtkwhxdRV/a8BtkwhxdRV.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.26% |
+|       Average SPL        |  39.01% |
+|     Average Soft SPL     |  42.21% |
+| Average Distance to Goal |  1.5258 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.97 task is finished
+6005.21 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00878-XB4GS9ShBRE/XB4GS9ShBRE.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.00% |
+|       Average SPL        |  39.28% |
+|     Average Soft SPL     |  42.53% |
+| Average Distance to Goal |  1.5400 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.96 task is finished
+5972.61 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00878-XB4GS9ShBRE/XB4GS9ShBRE.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.74% |
+|       Average SPL        |  39.56% |
+|     Average Soft SPL     |  42.84% |
+| Average Distance to Goal |  1.5546 |
++--------------------------+---------+
+success or not: [stucking] false negative
+target to find is chair
+No.95 task is finished
+5866.45 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00878-XB4GS9ShBRE/XB4GS9ShBRE.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.53% |
+|       Average SPL        |  39.98% |
+|     Average Soft SPL     |  43.22% |
+| Average Distance to Goal |  1.5321 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.94 task is finished
+5813.89 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00878-XB4GS9ShBRE/XB4GS9ShBRE.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.27% |
+|       Average SPL        |  39.53% |
+|     Average Soft SPL     |  42.81% |
+| Average Distance to Goal |  1.5482 |
++--------------------------+---------+
+success or not: stucking
+target to find is toilet
+No.93 task is finished
+5790.64 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00878-XB4GS9ShBRE/XB4GS9ShBRE.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.09% |
+|       Average SPL        |  39.96% |
+|     Average Soft SPL     |  43.20% |
+| Average Distance to Goal |  1.5388 |
++--------------------------+---------+
+success or not: false positive
+target to find is tv
+No.92 task is finished
+5748.69 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00878-XB4GS9ShBRE/XB4GS9ShBRE.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.92% |
+|       Average SPL        |  40.39% |
+|     Average Soft SPL     |  43.48% |
+| Average Distance to Goal |  1.5471 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.91 task is finished
+5667.32 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00871-VBzV5z6i1WS/VBzV5z6i1WS.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.67% |
+|       Average SPL        |  40.08% |
+|     Average Soft SPL     |  43.22% |
+| Average Distance to Goal |  1.5636 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.90 task is finished
+5653.41 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00871-VBzV5z6i1WS/VBzV5z6i1WS.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.40% |
+|       Average SPL        |  40.31% |
+|     Average Soft SPL     |  43.49% |
+| Average Distance to Goal |  1.5808 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.89 task is finished
+5477.94 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00871-VBzV5z6i1WS/VBzV5z6i1WS.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.14% |
+|       Average SPL        |  39.69% |
+|     Average Soft SPL     |  42.92% |
+| Average Distance to Goal |  1.5980 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.88 task is finished
+5445.53 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00871-VBzV5z6i1WS/VBzV5z6i1WS.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.86% |
+|       Average SPL        |  39.34% |
+|     Average Soft SPL     |  42.62% |
+| Average Distance to Goal |  1.6154 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.87 task is finished
+5425.35 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00871-VBzV5z6i1WS/VBzV5z6i1WS.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.58% |
+|       Average SPL        |  39.71% |
+|     Average Soft SPL     |  43.03% |
+| Average Distance to Goal |  1.6337 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.86 task is finished
+5173.26 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00800-TEEsavR23oF/TEEsavR23oF.basis.glb
+Episode ID: 6
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.29% |
+|       Average SPL        |  39.28% |
+|     Average Soft SPL     |  42.65% |
+| Average Distance to Goal |  1.6523 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.85 task is finished
+5148.60 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00800-TEEsavR23oF/TEEsavR23oF.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.00% |
+|       Average SPL        |  39.17% |
+|     Average Soft SPL     |  42.59% |
+| Average Distance to Goal |  1.6714 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.84 task is finished
+5121.69 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00800-TEEsavR23oF/TEEsavR23oF.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.70% |
+|       Average SPL        |  38.62% |
+|     Average Soft SPL     |  42.10% |
+| Average Distance to Goal |  1.6908 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.83 task is finished
+5081.79 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00800-TEEsavR23oF/TEEsavR23oF.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.39% |
+|       Average SPL        |  38.17% |
+|     Average Soft SPL     |  41.70% |
+| Average Distance to Goal |  1.7105 |
++--------------------------+---------+
+success or not: stucking
+target to find is potted plant
+No.82 task is finished
+5048.69 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00800-TEEsavR23oF/TEEsavR23oF.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.31% |
+|       Average SPL        |  38.65% |
+|     Average Soft SPL     |  42.16% |
+| Average Distance to Goal |  1.6234 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.81 task is finished
+4810.55 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00800-TEEsavR23oF/TEEsavR23oF.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.00% |
+|       Average SPL        |  38.19% |
+|     Average Soft SPL     |  41.75% |
+| Average Distance to Goal |  1.6436 |
++--------------------------+---------+
+success or not: false positive
+target to find is couch
+No.80 task is finished
+4755.20 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00800-TEEsavR23oF/TEEsavR23oF.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.95% |
+|       Average SPL        |  38.68% |
+|     Average Soft SPL     |  41.66% |
+| Average Distance to Goal |  1.6471 |
++--------------------------+---------+
+success or not: [stepout] false negative
+target to find is bed
+No.79 task is finished
+4716.71 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00829-QaLdnwvtxbs/QaLdnwvtxbs.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.92% |
+|       Average SPL        |  39.17% |
+|     Average Soft SPL     |  42.14% |
+| Average Distance to Goal |  1.5729 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.78 task is finished
+4560.07 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00829-QaLdnwvtxbs/QaLdnwvtxbs.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.62% |
+|       Average SPL        |  38.62% |
+|     Average Soft SPL     |  41.65% |
+| Average Distance to Goal |  1.5919 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.77 task is finished
+4535.36 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00829-QaLdnwvtxbs/QaLdnwvtxbs.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.32% |
+|       Average SPL        |  38.12% |
+|     Average Soft SPL     |  41.21% |
+| Average Distance to Goal |  1.6114 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.76 task is finished
+4514.04 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00829-QaLdnwvtxbs/QaLdnwvtxbs.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.00% |
+|       Average SPL        |  37.47% |
+|     Average Soft SPL     |  40.63% |
+| Average Distance to Goal |  1.6315 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.75 task is finished
+4481.49 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00829-QaLdnwvtxbs/QaLdnwvtxbs.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.68% |
+|       Average SPL        |  37.22% |
+|     Average Soft SPL     |  40.44% |
+| Average Distance to Goal |  1.6522 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.74 task is finished
+4459.54 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00880-Nfvxx8J5NCo/Nfvxx8J5NCo.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.34% |
+|       Average SPL        |  37.23% |
+|     Average Soft SPL     |  40.50% |
+| Average Distance to Goal |  1.6733 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.73 task is finished
+4387.17 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00880-Nfvxx8J5NCo/Nfvxx8J5NCo.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.00% |
+|       Average SPL        |  36.86% |
+|     Average Soft SPL     |  40.19% |
+| Average Distance to Goal |  1.6944 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.72 task is finished
+4357.34 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00880-Nfvxx8J5NCo/Nfvxx8J5NCo.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.65% |
+|       Average SPL        |  36.70% |
+|     Average Soft SPL     |  40.10% |
+| Average Distance to Goal |  1.7161 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.71 task is finished
+4327.49 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00880-Nfvxx8J5NCo/Nfvxx8J5NCo.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.29% |
+|       Average SPL        |  36.47% |
+|     Average Soft SPL     |  39.94% |
+| Average Distance to Goal |  1.7384 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.70 task is finished
+4302.70 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00880-Nfvxx8J5NCo/Nfvxx8J5NCo.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.91% |
+|       Average SPL        |  36.27% |
+|     Average Soft SPL     |  39.83% |
+| Average Distance to Goal |  1.7614 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.69 task is finished
+4280.44 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00869-MHPLjHsuG27/MHPLjHsuG27.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.53% |
+|       Average SPL        |  36.16% |
+|     Average Soft SPL     |  39.78% |
+| Average Distance to Goal |  1.7851 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.68 task is finished
+4218.17 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00869-MHPLjHsuG27/MHPLjHsuG27.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.13% |
+|       Average SPL        |  36.31% |
+|     Average Soft SPL     |  40.01% |
+| Average Distance to Goal |  1.8096 |
++--------------------------+---------+
+success or not: no frontier
+target to find is potted plant
+No.67 task is finished
+4179.09 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00869-MHPLjHsuG27/MHPLjHsuG27.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.24% |
+|       Average SPL        |  36.86% |
+|     Average Soft SPL     |  39.75% |
+| Average Distance to Goal |  1.7950 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.66 task is finished
+4141.73 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00869-MHPLjHsuG27/MHPLjHsuG27.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.85% |
+|       Average SPL        |  36.88% |
+|     Average Soft SPL     |  39.81% |
+| Average Distance to Goal |  1.8223 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.65 task is finished
+4127.65 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00869-MHPLjHsuG27/MHPLjHsuG27.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.44% |
+|       Average SPL        |  37.28% |
+|     Average Soft SPL     |  40.27% |
+| Average Distance to Goal |  1.8483 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.64 task is finished
+4061.17 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00869-MHPLjHsuG27/MHPLjHsuG27.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.02% |
+|       Average SPL        |  36.79% |
+|     Average Soft SPL     |  39.84% |
+| Average Distance to Goal |  1.8773 |
++--------------------------+---------+
+success or not: false positive
+target to find is bed
+No.63 task is finished
+4031.87 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00862-LT9Jq6dN3Ea/LT9Jq6dN3Ea.basis.glb
+Episode ID: 6
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.19% |
+|       Average SPL        |  37.38% |
+|     Average Soft SPL     |  40.35% |
+| Average Distance to Goal |  1.8455 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.62 task is finished
+3970.05 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00862-LT9Jq6dN3Ea/LT9Jq6dN3Ea.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.77% |
+|       Average SPL        |  36.59% |
+|     Average Soft SPL     |  39.61% |
+| Average Distance to Goal |  1.8754 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.61 task is finished
+3942.10 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00862-LT9Jq6dN3Ea/LT9Jq6dN3Ea.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.33% |
+|       Average SPL        |  36.16% |
+|     Average Soft SPL     |  39.24% |
+| Average Distance to Goal |  1.9059 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.60 task is finished
+3889.94 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00862-LT9Jq6dN3Ea/LT9Jq6dN3Ea.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  72.88% |
+|       Average SPL        |  36.01% |
+|     Average Soft SPL     |  39.15% |
+| Average Distance to Goal |  1.9377 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.59 task is finished
+3857.67 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00862-LT9Jq6dN3Ea/LT9Jq6dN3Ea.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  72.41% |
+|       Average SPL        |  35.57% |
+|     Average Soft SPL     |  38.76% |
+| Average Distance to Goal |  1.9707 |
++--------------------------+---------+
+success or not: false positive
+target to find is couch
+No.58 task is finished
+3806.13 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00862-LT9Jq6dN3Ea/LT9Jq6dN3Ea.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.68% |
+|       Average SPL        |  36.19% |
+|     Average Soft SPL     |  39.44% |
+| Average Distance to Goal |  1.8357 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.57 task is finished
+3790.29 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00862-LT9Jq6dN3Ea/LT9Jq6dN3Ea.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.21% |
+|       Average SPL        |  36.61% |
+|     Average Soft SPL     |  39.92% |
+| Average Distance to Goal |  1.8679 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.56 task is finished
+3687.56 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00894-HY1NcmCgn3n/HY1NcmCgn3n.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  72.73% |
+|       Average SPL        |  37.10% |
+|     Average Soft SPL     |  40.47% |
+| Average Distance to Goal |  1.9018 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.55 task is finished
+3617.89 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00894-HY1NcmCgn3n/HY1NcmCgn3n.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  72.22% |
+|       Average SPL        |  37.15% |
+|     Average Soft SPL     |  40.58% |
+| Average Distance to Goal |  1.9359 |
++--------------------------+---------+
+success or not: stepout feasible
+target to find is tv
+No.54 task is finished
+3568.56 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00894-HY1NcmCgn3n/HY1NcmCgn3n.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.58% |
+|       Average SPL        |  37.85% |
+|     Average Soft SPL     |  41.35% |
+| Average Distance to Goal |  1.6587 |
++--------------------------+---------+
+success or not: false positive
+target to find is potted plant
+No.53 task is finished
+3263.19 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00861-GLAQ4DNUx5U/GLAQ4DNUx5U.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.00% |
+|       Average SPL        |  38.57% |
+|     Average Soft SPL     |  41.93% |
+| Average Distance to Goal |  1.6830 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.52 task is finished
+3057.61 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00861-GLAQ4DNUx5U/GLAQ4DNUx5U.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.51% |
+|       Average SPL        |  37.85% |
+|     Average Soft SPL     |  41.27% |
+| Average Distance to Goal |  1.7154 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.51 task is finished
+3010.33 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00861-GLAQ4DNUx5U/GLAQ4DNUx5U.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.00% |
+|       Average SPL        |  37.49% |
+|     Average Soft SPL     |  40.99% |
+| Average Distance to Goal |  1.7488 |
++--------------------------+---------+
+success or not: [stepout] false negative
+target to find is chair
+No.50 task is finished
+2956.20 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00861-GLAQ4DNUx5U/GLAQ4DNUx5U.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.51% |
+|       Average SPL        |  38.25% |
+|     Average Soft SPL     |  41.71% |
+| Average Distance to Goal |  1.6654 |
++--------------------------+---------+
+success or not: stepout feasible
+target to find is tv
+No.49 task is finished
+2805.59 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00861-GLAQ4DNUx5U/GLAQ4DNUx5U.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  77.08% |
+|       Average SPL        |  39.05% |
+|     Average Soft SPL     |  42.58% |
+| Average Distance to Goal |  1.4079 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.48 task is finished
+2587.74 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00861-GLAQ4DNUx5U/GLAQ4DNUx5U.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.60% |
+|       Average SPL        |  38.71% |
+|     Average Soft SPL     |  42.32% |
+| Average Distance to Goal |  1.4366 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.47 task is finished
+2539.75 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00824-Dd4bFSTQ8gi/Dd4bFSTQ8gi.basis.glb
+Episode ID: 6
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.09% |
+|       Average SPL        |  38.97% |
+|     Average Soft SPL     |  42.66% |
+| Average Distance to Goal |  1.4675 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.46 task is finished
+2451.25 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00824-Dd4bFSTQ8gi/Dd4bFSTQ8gi.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.56% |
+|       Average SPL        |  38.51% |
+|     Average Soft SPL     |  42.29% |
+| Average Distance to Goal |  1.4985 |
++--------------------------+---------+
+success or not: false positive
+target to find is bed
+No.45 task is finished
+2400.30 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00824-Dd4bFSTQ8gi/Dd4bFSTQ8gi.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  77.27% |
+|       Average SPL        |  39.38% |
+|     Average Soft SPL     |  42.88% |
+| Average Distance to Goal |  1.4592 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.44 task is finished
+2384.35 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00824-Dd4bFSTQ8gi/Dd4bFSTQ8gi.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.74% |
+|       Average SPL        |  39.54% |
+|     Average Soft SPL     |  43.14% |
+| Average Distance to Goal |  1.4919 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.43 task is finished
+2328.41 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00824-Dd4bFSTQ8gi/Dd4bFSTQ8gi.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  76.19% |
+|       Average SPL        |  39.42% |
+|     Average Soft SPL     |  43.13% |
+| Average Distance to Goal |  1.5260 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.42 task is finished
+2292.33 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00824-Dd4bFSTQ8gi/Dd4bFSTQ8gi.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.61% |
+|       Average SPL        |  38.93% |
+|     Average Soft SPL     |  42.74% |
+| Average Distance to Goal |  1.5617 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.41 task is finished
+2225.34 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00824-Dd4bFSTQ8gi/Dd4bFSTQ8gi.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.00% |
+|       Average SPL        |  38.79% |
+|     Average Soft SPL     |  42.71% |
+| Average Distance to Goal |  1.5995 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.40 task is finished
+2190.88 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00843-DYehNKdT76V/DYehNKdT76V.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  74.36% |
+|       Average SPL        |  37.94% |
+|     Average Soft SPL     |  41.98% |
+| Average Distance to Goal |  1.6380 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.39 task is finished
+2129.22 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00843-DYehNKdT76V/DYehNKdT76V.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  73.68% |
+|       Average SPL        |  38.31% |
+|     Average Soft SPL     |  42.47% |
+| Average Distance to Goal |  1.6783 |
++--------------------------+---------+
+success or not: false positive
+target to find is toilet
+No.38 task is finished
+2030.50 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00843-DYehNKdT76V/DYehNKdT76V.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.68% |
+|       Average SPL        |  39.35% |
+|     Average Soft SPL     |  43.62% |
+| Average Distance to Goal |  1.2914 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.37 task is finished
+1974.55 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00843-DYehNKdT76V/DYehNKdT76V.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  75.00% |
+|       Average SPL        |  38.47% |
+|     Average Soft SPL     |  42.88% |
+| Average Distance to Goal |  1.3265 |
++--------------------------+---------+
+success or not: false positive
+target to find is couch
+No.36 task is finished
+1955.41 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00843-DYehNKdT76V/DYehNKdT76V.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  77.14% |
+|       Average SPL        |  39.57% |
+|     Average Soft SPL     |  42.15% |
+| Average Distance to Goal |  1.3093 |
++--------------------------+---------+
+success or not: false positive
+target to find is potted plant
+No.35 task is finished
+1933.48 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00810-CrMo8WxCyVb/CrMo8WxCyVb.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  79.41% |
+|       Average SPL        |  40.74% |
+|     Average Soft SPL     |  43.39% |
+| Average Distance to Goal |  1.2655 |
++--------------------------+---------+
+success or not: false positive
+target to find is chair
+No.34 task is finished
+1836.90 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00810-CrMo8WxCyVb/CrMo8WxCyVb.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  81.82% |
+|       Average SPL        |  41.97% |
+|     Average Soft SPL     |  43.30% |
+| Average Distance to Goal |  1.1302 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.33 task is finished
+1807.10 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00810-CrMo8WxCyVb/CrMo8WxCyVb.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  81.25% |
+|       Average SPL        |  41.32% |
+|     Average Soft SPL     |  42.74% |
+| Average Distance to Goal |  1.1639 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.32 task is finished
+1787.43 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00810-CrMo8WxCyVb/CrMo8WxCyVb.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  80.65% |
+|       Average SPL        |  40.01% |
+|     Average Soft SPL     |  41.54% |
+| Average Distance to Goal |  1.1981 |
++--------------------------+---------+
+success or not: false positive
+target to find is potted plant
+No.31 task is finished
+1762.14 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00810-CrMo8WxCyVb/CrMo8WxCyVb.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  83.33% |
+|       Average SPL        |  41.34% |
+|     Average Soft SPL     |  41.63% |
+| Average Distance to Goal |  1.2072 |
++--------------------------+---------+
+success or not: false positive
+target to find is potted plant
+No.30 task is finished
+1665.42 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00810-CrMo8WxCyVb/CrMo8WxCyVb.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  86.21% |
+|       Average SPL        |  42.76% |
+|     Average Soft SPL     |  41.76% |
+| Average Distance to Goal |  1.2182 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.29 task is finished
+1552.55 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00827-BAbdmeyTvMZ/BAbdmeyTvMZ.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  85.71% |
+|       Average SPL        |  41.27% |
+|     Average Soft SPL     |  40.28% |
+| Average Distance to Goal |  1.2576 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.28 task is finished
+1528.39 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00827-BAbdmeyTvMZ/BAbdmeyTvMZ.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  85.19% |
+|       Average SPL        |  42.11% |
+|     Average Soft SPL     |  41.09% |
+| Average Distance to Goal |  1.2972 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.27 task is finished
+1310.37 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00827-BAbdmeyTvMZ/BAbdmeyTvMZ.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  84.62% |
+|       Average SPL        |  42.74% |
+|     Average Soft SPL     |  41.73% |
+| Average Distance to Goal |  1.3412 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.26 task is finished
+1259.94 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00827-BAbdmeyTvMZ/BAbdmeyTvMZ.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  84.00% |
+|       Average SPL        |  42.63% |
+|     Average Soft SPL     |  41.66% |
+| Average Distance to Goal |  1.3877 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.25 task is finished
+1226.40 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00827-BAbdmeyTvMZ/BAbdmeyTvMZ.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  83.33% |
+|       Average SPL        |  41.64% |
+|     Average Soft SPL     |  40.87% |
+| Average Distance to Goal |  1.4392 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.24 task is finished
+1212.97 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00823-7MXmsvcQjpJ/7MXmsvcQjpJ.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  82.61% |
+|       Average SPL        |  40.13% |
+|     Average Soft SPL     |  39.43% |
+| Average Distance to Goal |  1.4951 |
++--------------------------+---------+
+success or not: infeasible
+target to find is couch
+No.23 task is finished
+1187.57 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00823-7MXmsvcQjpJ/7MXmsvcQjpJ.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  86.36% |
+|       Average SPL        |  41.95% |
+|     Average Soft SPL     |  41.22% |
+| Average Distance to Goal |  1.2352 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.22 task is finished
+1186.39 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00823-7MXmsvcQjpJ/7MXmsvcQjpJ.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  85.71% |
+|       Average SPL        |  40.98% |
+|     Average Soft SPL     |  40.37% |
+| Average Distance to Goal |  1.2891 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.21 task is finished
+1171.45 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00823-7MXmsvcQjpJ/7MXmsvcQjpJ.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  85.00% |
+|       Average SPL        |  38.75% |
+|     Average Soft SPL     |  38.16% |
+| Average Distance to Goal |  1.3500 |
++--------------------------+---------+
+success or not: [no frontier] false negative
+target to find is potted plant
+No.20 task is finished
+1150.36 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00823-7MXmsvcQjpJ/7MXmsvcQjpJ.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  89.47% |
+|       Average SPL        |  40.79% |
+|     Average Soft SPL     |  40.17% |
+| Average Distance to Goal |  1.0267 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.19 task is finished
+1070.78 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00890-6s7QHgap2fW/6s7QHgap2fW.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  88.89% |
+|       Average SPL        |  41.47% |
+|     Average Soft SPL     |  40.84% |
+| Average Distance to Goal |  1.0801 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.18 task is finished
+1039.13 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00890-6s7QHgap2fW/6s7QHgap2fW.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  88.24% |
+|       Average SPL        |  39.25% |
+|     Average Soft SPL     |  38.70% |
+| Average Distance to Goal |  1.1375 |
++--------------------------+---------+
+success or not: [stepout] false negative
+target to find is tv
+No.17 task is finished
+1016.95 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00890-6s7QHgap2fW/6s7QHgap2fW.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  93.75% |
+|       Average SPL        |  41.70% |
+|     Average Soft SPL     |  41.12% |
+| Average Distance to Goal |  0.8561 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.16 task is finished
+841.10 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00890-6s7QHgap2fW/6s7QHgap2fW.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  93.33% |
+|       Average SPL        |  42.26% |
+|     Average Soft SPL     |  41.75% |
+| Average Distance to Goal |  0.9092 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.15 task is finished
+825.09 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00890-6s7QHgap2fW/6s7QHgap2fW.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  92.86% |
+|       Average SPL        |  44.00% |
+|     Average Soft SPL     |  43.47% |
+| Average Distance to Goal |  0.9698 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.14 task is finished
+767.37 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00890-6s7QHgap2fW/6s7QHgap2fW.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  92.31% |
+|       Average SPL        |  46.30% |
+|     Average Soft SPL     |  45.74% |
+| Average Distance to Goal |  1.0405 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.13 task is finished
+679.72 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00853-5cdEh9F2hJL/5cdEh9F2hJL.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  91.67% |
+|       Average SPL        |  45.94% |
+|     Average Soft SPL     |  45.41% |
+| Average Distance to Goal |  1.1182 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.12 task is finished
+630.00 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00853-5cdEh9F2hJL/5cdEh9F2hJL.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  90.91% |
+|       Average SPL        |  46.81% |
+|     Average Soft SPL     |  46.25% |
+| Average Distance to Goal |  1.2163 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.11 task is finished
+562.67 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00853-5cdEh9F2hJL/5cdEh9F2hJL.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  90.00% |
+|       Average SPL        |  44.64% |
+|     Average Soft SPL     |  44.05% |
+| Average Distance to Goal |  1.3369 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.10 task is finished
+541.82 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00853-5cdEh9F2hJL/5cdEh9F2hJL.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  88.89% |
+|       Average SPL        |  40.91% |
+|     Average Soft SPL     |  40.58% |
+| Average Distance to Goal |  1.4678 |
++--------------------------+---------+
+success or not: success
+target to find is potted plant
+No.9 task is finished
+516.38 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00853-5cdEh9F2hJL/5cdEh9F2hJL.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  87.50% |
+|       Average SPL        |  44.44% |
+|     Average Soft SPL     |  44.14% |
+| Average Distance to Goal |  1.6320 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.8 task is finished
+383.05 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00853-5cdEh9F2hJL/5cdEh9F2hJL.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      |  85.71% |
+|       Average SPL        |  47.34% |
+|     Average Soft SPL     |  47.01% |
+| Average Distance to Goal |  1.8620 |
++--------------------------+---------+
+success or not: false positive
+target to find is tv
+No.7 task is finished
+320.40 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00877-4ok3usBNeis/4ok3usBNeis.basis.glb
+Episode ID: 5
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      | 100.00% |
+|       Average SPL        |  55.23% |
+|     Average Soft SPL     |  54.84% |
+| Average Distance to Goal |  0.0381 |
++--------------------------+---------+
+success or not: success
+target to find is chair
+No.6 task is finished
+250.45 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00877-4ok3usBNeis/4ok3usBNeis.basis.glb
+Episode ID: 4
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      | 100.00% |
+|       Average SPL        |  58.70% |
+|     Average Soft SPL     |  58.34% |
+| Average Distance to Goal |  0.0416 |
++--------------------------+---------+
+success or not: success
+target to find is couch
+No.5 task is finished
+231.25 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00877-4ok3usBNeis/4ok3usBNeis.basis.glb
+Episode ID: 3
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      | 100.00% |
+|       Average SPL        |  56.89% |
+|     Average Soft SPL     |  56.52% |
+| Average Distance to Goal |  0.0420 |
++--------------------------+---------+
+success or not: success
+target to find is bed
+No.4 task is finished
+188.98 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00877-4ok3usBNeis/4ok3usBNeis.basis.glb
+Episode ID: 2
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      | 100.00% |
+|       Average SPL        |  49.05% |
+|     Average Soft SPL     |  48.72% |
+| Average Distance to Goal |  0.0459 |
++--------------------------+---------+
+success or not: success
+target to find is toilet
+No.3 task is finished
+166.29 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00877-4ok3usBNeis/4ok3usBNeis.basis.glb
+Episode ID: 1
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      | 100.00% |
+|       Average SPL        |  59.95% |
+|     Average Soft SPL     |  59.67% |
+| Average Distance to Goal |  0.0430 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.2 task is finished
+129.91 seconds spend in this task
+
+
+Scene ID: data/scene_datasets/hm3d_v0.2/val/00877-4ok3usBNeis/4ok3usBNeis.basis.glb
+Episode ID: 0
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      | 100.00% |
+|       Average SPL        |  84.77% |
+|     Average Soft SPL     |  84.45% |
+| Average Distance to Goal |  0.0400 |
++--------------------------+---------+
+success or not: success
+target to find is tv
+No.1 task is finished
+45.14 seconds spend in this task
+

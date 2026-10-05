@@ -1,0 +1,238 @@
+{
+ "episode_id": "3",
+ "scene": "hm3d_v0.2/val/00861-GLAQ4DNUx5U/GLAQ4DNUx5U.basis.glb",
+ "category": "toilet",
+ "success": false,
+ "spl": 0.0,
+ "soft_spl": 0.2795708886570383,
+ "distance_to_goal": 10.69771671295166,
+ "euclid_to_object": 5.892474526726971,
+ "stopped": false,
+ "steps": 40,
+ "path_length": 1e-06,
+ "geodesic_start": 14.84909,
+ "collisions": 0,
+ "blocked_forward": 0,
+ "wall_time": 64.61341452598572,
+ "expl_state": 0,
+ "expl_result": 0,
+ "final_pose_ros": [
+  -6.25211000462841,
+  10.501709937728794,
+  -1.5928900146484375,
+  0.09602238168010423
+ ],
+ "actions": [
+  [
+   4,
+   0.524,
+   false
+  ],
+  [
+   2,
+   0.521,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.521,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.521,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.521,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   5,
+   0.0,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.521,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.521,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.521,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.521,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.521,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ],
+  [
+   2,
+   0.52,
+   false
+  ]
+ ],
+ "geodesic_info": {
+  "distance": 10.69771671295166,
+  "snapped_from": [
+   -10.501709938049316,
+   -1.5928900241851807,
+   6.252110004425049
+  ],
+  "navigable": true,
+  "n_targets": 122
+ },
+ "success_distance": 0.2
+}

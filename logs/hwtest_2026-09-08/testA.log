@@ -1,0 +1,8 @@
+stress-ng: info:  [27954] setting to a 1800 second (30 mins, 0.00 secs) run per stressor
+stress-ng: info:  [27954] dispatching hogs: 32 cpu, 32 matrix, 4 vm
+stress-ng: info:  [27954] successful run completed in 1800.67s (30 mins, 0.67 secs)
+stress-ng: info:  [27954] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: info:  [27954]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: info:  [27954] cpu            40361724   1800.00  27059.39      4.85     22423.15        1491.33
+stress-ng: info:  [27954] matrix        104604660   1800.00  27089.38      5.10     58113.70        3860.74
+stress-ng: info:  [27954] vm             78061981   1800.22   3295.64     82.68     43362.47       23106.75

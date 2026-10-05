@@ -1,0 +1,9 @@
+START 2026-09-08T22:35:57+05:00 kernel 6.8.0-101-generic microcode 0x133
+TEST A 2026-09-08T22:35:57+05:00
+TEST A exit=0 2026-09-08T23:05:58+05:00
+TEST B 2026-09-08T23:05:58+05:00
+TEST B exit=1 2026-09-08T23:05:58+05:00
+kernel error lines: 0
+DONE 2026-09-08T23:05:58+05:00
+TEST B2 2026-09-08T23:06:26+05:00
+TEST B2 RESULT: no exit line — system died ~2026-09-08T23:08:01+05 (journal end), 95 s into run; package at 100 C from t+10 s (sensorsB.log); zero kernel output; booted again 2026-09-10T13:54. Evidence: freeze_2026-09-08_2308.log, freeze_userspace_2026-09-08_2308.log

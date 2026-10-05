@@ -1,0 +1,307 @@
+2026-09-08T22:55:03+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:55:23+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:55:23+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T22:55:23+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T22:55:23+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T22:55:23+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T22:55:23+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T22:55:23+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T22:55:23+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T22:55:24+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:55:24+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T22:55:24+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T22:55:24+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T22:55:24+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T22:55:24+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T22:55:24+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T22:55:24+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T22:55:40+0500 ailab-Z790-D-AX geoclue[1930]: Failed to query location: Not Found
+2026-09-08T22:55:46+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:55:46+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T22:55:46+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T22:55:46+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T22:55:46+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T22:55:46+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T22:55:46+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T22:55:46+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T22:55:47+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:55:47+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T22:55:47+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T22:55:47+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T22:55:47+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T22:55:47+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T22:55:47+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T22:55:47+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T22:55:51+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:56:06+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:56:29+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:56:31+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:56:35+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:56:43+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:56:43+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T22:56:43+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T22:56:43+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T22:56:43+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T22:56:43+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T22:56:43+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T22:56:43+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T22:56:52+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:56:52+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T22:56:52+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T22:56:52+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T22:56:52+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T22:56:52+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T22:56:52+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T22:56:52+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T22:57:09+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:57:14+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:57:16+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:57:16+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T22:57:16+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T22:57:16+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T22:57:16+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T22:57:16+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T22:57:16+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T22:57:16+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T22:57:31+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:57:31+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T22:57:31+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T22:57:31+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T22:57:31+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T22:57:31+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T22:57:31+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T22:57:31+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T22:57:42+0500 ailab-Z790-D-AX geoclue[1930]: Failed to query location: Not Found
+2026-09-08T22:58:11+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:58:28+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:58:28+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T22:58:28+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T22:58:28+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T22:58:28+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T22:58:28+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T22:58:28+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T22:58:28+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T22:58:31+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:58:41+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:58:53+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:58:53+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T22:58:53+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T22:58:53+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T22:58:53+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T22:58:53+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T22:58:53+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T22:58:53+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T22:59:00+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:59:00+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T22:59:00+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T22:59:00+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T22:59:00+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T22:59:00+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T22:59:00+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T22:59:00+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T22:59:07+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:59:07+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T22:59:07+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T22:59:07+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T22:59:07+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T22:59:07+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T22:59:07+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T22:59:07+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T22:59:10+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:59:19+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:59:19+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T22:59:19+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T22:59:19+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T22:59:19+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T22:59:19+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T22:59:19+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T22:59:19+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T22:59:23+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:59:42+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:59:42+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T22:59:42+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T22:59:42+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T22:59:42+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T22:59:42+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T22:59:42+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T22:59:42+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T22:59:42+0500 ailab-Z790-D-AX geoclue[1930]: Failed to query location: Not Found
+2026-09-08T22:59:44+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T22:59:46+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:00:06+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:00:07+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:00:08+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:00:36+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:00:45+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:00:58+0500 ailab-Z790-D-AX rtkit-daemon[1593]: Supervising 7 threads of 4 processes of 1 users.
+2026-09-08T23:00:58+0500 ailab-Z790-D-AX rtkit-daemon[1593]: Supervising 7 threads of 4 processes of 1 users.
+2026-09-08T23:01:02+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:01:06+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:01:10+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:01:10+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:01:10+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:01:10+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:01:10+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:01:10+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:01:10+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:01:10+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:01:22+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:01:31+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:01:43+0500 ailab-Z790-D-AX geoclue[1930]: Failed to query location: Not Found
+2026-09-08T23:01:43+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:01:58+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:01:58+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:01:58+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:01:58+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:01:58+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:01:58+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:01:58+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:01:58+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:02:00+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:02:06+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:02:06+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:02:06+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:02:06+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:02:06+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:02:06+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:02:06+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:02:06+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:02:23+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:02:25+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:02:25+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:02:25+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:02:25+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:02:25+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:02:25+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:02:25+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:02:25+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:02:33+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:02:44+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:02:51+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:02:56+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:03:06+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:03:18+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:03:19+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:03:32+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:03:32+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:03:32+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:03:32+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:03:32+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:03:32+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:03:32+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:03:32+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:03:41+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:03:41+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:03:41+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:03:41+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:03:41+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:03:41+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:03:41+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:03:41+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:03:53+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:04:00+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:04:02+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:04:02+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:04:02+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:04:02+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:04:02+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:04:02+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:04:02+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:04:02+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:04:23+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:04:23+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:04:23+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:04:23+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:04:23+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:04:23+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:04:23+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:04:23+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:04:26+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:04:36+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:04:47+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:04:47+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:04:47+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:04:47+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:04:47+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:04:47+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:04:47+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:04:47+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:04:49+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:04:49+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:04:49+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:04:49+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:04:49+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:04:49+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:04:49+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:04:49+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:05:11+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:05:12+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:05:17+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:05:37+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:05:37+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:05:37+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:05:37+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:05:37+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:05:37+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:05:37+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:05:37+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:05:45+0500 ailab-Z790-D-AX geoclue[1930]: Failed to query location: Not Found
+2026-09-08T23:05:48+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:05:48+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:05:48+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:05:48+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:05:48+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:05:48+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:05:48+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:05:48+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:05:59+0500 ailab-Z790-D-AX pkexec[30806]: pam_unix(polkit-1:session): session opened for user root(uid=0) by (uid=1000)
+2026-09-08T23:06:03+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:06:11+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:06:26+0500 ailab-Z790-D-AX stress-ng[30963]: invoked with 'stress-ng --cpu 24 --fork 8 --schedpolicy 8 --switch 8 --yield 8 --timeout 20m --metrics-brief --verify' by user 1000 'ailab'
+2026-09-08T23:06:26+0500 ailab-Z790-D-AX stress-ng[30963]: system: 'ailab-Z790-D-AX' Linux 6.8.0-101-generic #101~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Feb 11 13:19:54 UTC  x86_64
+2026-09-08T23:06:26+0500 ailab-Z790-D-AX stress-ng[30963]: memory (MB): total 128571.51, free 75567.24, shared 46.21, buffer 760.89, swap 2048.00, free swap 2048.00
+2026-09-08T23:06:31+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:06:31+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:06:31+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:06:31+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:06:31+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:06:31+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:06:31+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:06:31+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:06:41+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:06:41+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:06:41+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:06:41+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:06:41+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:06:41+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:06:41+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:06:41+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:06:47+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:06:51+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:06:51+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:06:51+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:06:51+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:06:51+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:06:51+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:06:51+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:06:51+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:07:05+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:07:05+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:07:05+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:07:05+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:07:05+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:07:05+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:07:05+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:07:05+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.
+2026-09-08T23:07:13+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:07:15+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:07:36+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:07:39+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:08:01+0500 ailab-Z790-D-AX tailscaled[1128]: netmap: suggested exit node:  ()
+2026-09-08T23:08:01+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: user dialer
+2026-09-08T23:08:01+0500 ailab-Z790-D-AX tailscaled[1128]: tsdial: bart table size: 51
+2026-09-08T23:08:01+0500 ailab-Z790-D-AX tailscaled[1128]: wgengine: Reconfig: configuring DNS
+2026-09-08T23:08:01+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Set: {DefaultResolvers:[1.1.1.1 9.9.9.9] Routes:{ts.headscale.ailab-sdu.com.:[]}+65arpa SearchDomains:[ts.headscale.ailab-sdu.com.] Hosts:49}
+2026-09-08T23:08:01+0500 ailab-Z790-D-AX tailscaled[1128]: dns: Resolvercfg: {Routes:{.:[1.1.1.1 9.9.9.9]} Hosts:49 LocalDomains:[ts.headscale.ailab-sdu.com.]+65arpa}
+2026-09-08T23:08:01+0500 ailab-Z790-D-AX tailscaled[1128]: dns: OScfg: {Nameservers:[100.100.100.100 fd7a:115c:a1e0::53] SearchDomains:[ts.headscale.ailab-sdu.com.] }
+2026-09-08T23:08:01+0500 ailab-Z790-D-AX systemd-resolved[822]: Flushed all caches.

@@ -1,0 +1,447 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/ailab/miniconda3/envs/apexnav/lib/python3.9/site-packages/fairscale/experimental/nn/offload.py:19: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  return torch.cuda.amp.custom_fwd(orig_func)  # type: ignore
+/home/ailab/miniconda3/envs/apexnav/lib/python3.9/site-packages/fairscale/experimental/nn/offload.py:30: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  return torch.cuda.amp.custom_bwd(orig_func)  # type: ignore
+2026-09-14 22:11:53,775 Initializing dataset ObjectNav-v1
+2026-09-14 22:11:55,783 initializing sim Sim-v0
+[22:11:55:872963]:[Error]:[Scene] SemanticScene.cpp(137)::loadSemanticSceneDescriptor : SSD Load Failure! File with SemanticAttributes-provided name `./data/scene_datasets/hm3d_v0.2/val/00877-4ok3usBNeis/4ok3usBNeis.basis.scn` exists but failed to load.
+2026-09-14 22:11:56,400 Initializing task ObjectNav-v1
+Environment creation successful
+  0%|          | 0/1000 [00:00<?, ?it/s]Already have Answer for bed: ['couch', 'dining table', 'bench', 0.65, 'bedroom']
+Agent is waiting in the environment!!!
+Waiting for ROS to get odometry...
+Waiting for ROS to get odometry...
+Waiting for ROS to get odometry...
+Waiting for ROS to get odometry...
+Waiting for ROS trigger...
+Waiting for ROS trigger...
+Agent is ready to go!!!!
+
+--------------Step: 1--------------
+Finding [bed]; Action: 5;
+Target related room: bedroom
+ITM cosine similarity: 0.198
+
+--------------Step: 2--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.224
+
+--------------Step: 3--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.245
+
+--------------Step: 4--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.121
+
+--------------Step: 5--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.118
+
+--------------Step: 6--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.182
+
+--------------Step: 7--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.207
+
+--------------Step: 8--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.205
+
+--------------Step: 9--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.125
+
+--------------Step: 10--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.122
+
+--------------Step: 11--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.211
+
+--------------Step: 12--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.171
+
+--------------Step: 13--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.199
+
+--------------Step: 14--------------
+Finding [bed]; Action: 4;
+Target related room: bedroom
+ITM cosine similarity: 0.223
+
+--------------Step: 15--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.173
+
+--------------Step: 16--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.152
+
+--------------Step: 17--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.104
+
+--------------Step: 18--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.130
+
+--------------Step: 19--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.195
+
+--------------Step: 20--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.214
+
+--------------Step: 21--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.135
+
+--------------Step: 22--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.105
+
+--------------Step: 23--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.106
+
+--------------Step: 24--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.222
+
+--------------Step: 25--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.174
+
+--------------Step: 26--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.223
+
+--------------Step: 27--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.174
+
+--------------Step: 28--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.222
+
+--------------Step: 29--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.175
+
+--------------Step: 30--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.183
+
+--------------Step: 31--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.094
+
+--------------Step: 32--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.096
+
+--------------Step: 33--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.098
+
+--------------Step: 34--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.129
+
+--------------Step: 35--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.178
+
+--------------Step: 36--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.198
+
+--------------Step: 37--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.183
+
+--------------Step: 38--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.192
+
+--------------Step: 39--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.184
+
+--------------Step: 40--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.159
+
+--------------Step: 41--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.191
+
+--------------Step: 42--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.191
+
+--------------Step: 43--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.213
+
+--------------Step: 44--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.196
+
+--------------Step: 45--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.198
+
+--------------Step: 46--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.177
+
+--------------Step: 47--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.198
+
+--------------Step: 48--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.209
+
+--------------Step: 49--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.221
+
+--------------Step: 50--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.213
+
+--------------Step: 51--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.220
+
+--------------Step: 52--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.261
+
+--------------Step: 53--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.220
+
+--------------Step: 54--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.243
+
+--------------Step: 55--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.234
+
+--------------Step: 56--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.247
+
+--------------Step: 57--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.329
+
+--------------Step: 58--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.303
+
+--------------Step: 59--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.269
+
+--------------Step: 60--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.304
+
+--------------Step: 61--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.259
+
+--------------Step: 62--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.303
+
+--------------Step: 63--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.269
+
+--------------Step: 64--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.290
+
+--------------Step: 65--------------
+  0%|          | 0/1000 [00:28<?, ?it/s]
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.253
+
+--------------Step: 66--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.246
+
+--------------Step: 67--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.248
+
+--------------Step: 68--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.272
+
+--------------Step: 69--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.299
+
+--------------Step: 70--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.263
+
+--------------Step: 71--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.286
+
+--------------Step: 72--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.310
+
+--------------Step: 73--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.309
+
+--------------Step: 74--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.288
+
+--------------Step: 75--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.256
+
+--------------Step: 76--------------
+Finding [bed]; Action: 3;
+Target related room: bedroom
+ITM cosine similarity: 0.268
+
+--------------Step: 77--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.272
+
+--------------Step: 78--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.271
+
+--------------Step: 79--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.293
+
+--------------Step: 80--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.256
+
+--------------Step: 81--------------
+Finding [bed]; Action: 2;
+Target related room: bedroom
+ITM cosine similarity: 0.250
+
+--------------Step: 82--------------
+Finding [bed]; Action: 1;
+Target related room: bedroom
+ITM cosine similarity: 0.277
+
+--------------Step: 83--------------
+Finding [bed]; Action: 0;
+Target related room: bedroom
+ITM cosine similarity: 0.277
++--------------------------+---------+
+|          Metric          | Average |
++--------------------------+---------+
+|     Average Success      | 100.00% |
+|       Average SPL        |  74.90% |
+|     Average Soft SPL     |  74.13% |
+| Average Distance to Goal |  0.0558 |
++--------------------------+---------+
+Episode 1 data written to videos/test_hm3dv2_val/record.txt
+Result: success

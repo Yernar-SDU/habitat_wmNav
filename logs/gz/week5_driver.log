@@ -1,0 +1,17 @@
+09-20 15:36:46 [week5] waiting for gz-week4 to finish
+09-20 16:26:47 [week5] gz-week4 inactive; starting
+09-20 16:26:48 [week5] janitor armed for c2h_smoke
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError: smoke run produced no frame
+09-20 16:26:52 [week5] SMOKE CHECK FAILED — not starting the full runs
+09-20 22:25:48 [week5] waiting for gz-week4 to finish
+09-21 04:49:49 [week5] gz-week4 inactive; starting
+09-21 04:49:50 [week5] janitor armed for c2h_smoke
+smoke frame mean 148.5 vs Gazebo reference 87.2: ratio 1.70; render-swap failures logged: 0
+09-21 04:53:43 [week5] smoke check passed
+09-21 04:53:44 [week5] janitor armed for c2h_subset200_r1
+09-21 04:53:44 [week5] start c2h_subset200_r1 (RENDER_SWAP=1: Habitat renderer, Gazebo physics, progress executor, GT pose)
+09-21 15:23:07 [week5] c2h_subset200_r1 -> yes
+09-21 15:23:09 [week5] janitor armed for c2h_subset200_r2
+09-21 15:23:09 [week5] start c2h_subset200_r2 (RENDER_SWAP=1: Habitat renderer, Gazebo physics, progress executor, GT pose)

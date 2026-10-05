@@ -1,0 +1,240 @@
+{
+ "n": 22,
+ "seed": 0,
+ "source": "subset200 restricted to 3 scenes for the collision-model ablation",
+ "per_scene": {
+  "00861-GLAQ4DNUx5U": [
+   7,
+   8,
+   23,
+   24,
+   26,
+   27
+  ],
+  "00815-h1zeeAwLh9Z": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   13,
+   20,
+   25
+  ],
+  "00821-eF36g7L6Z9M": [
+   0,
+   1,
+   2,
+   8,
+   9,
+   14,
+   21,
+   22
+  ]
+ },
+ "scene_keys": {
+  "00861-GLAQ4DNUx5U": "GLAQ4DNUx5U",
+  "00815-h1zeeAwLh9Z": "h1zeeAwLh9Z",
+  "00821-eF36g7L6Z9M": "eF36g7L6Z9M"
+ },
+ "episodes": [
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 0,
+   "episode_id": "2",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 4.08487
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 2,
+   "episode_id": "1",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 12.14412
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 4,
+   "episode_id": "0",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 12.89097
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 6,
+   "episode_id": "1",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 4.15732
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 8,
+   "episode_id": "0",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 4.94523
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 13,
+   "episode_id": "0",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 8.42221
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 20,
+   "episode_id": "1",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 12.72518
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 25,
+   "episode_id": "3",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 9.7667
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 0,
+   "episode_id": "4",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 15.65298
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 1,
+   "episode_id": "3",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 7.23617
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 2,
+   "episode_id": "4",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 5.86624
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 8,
+   "episode_id": "3",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 5.50408
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 9,
+   "episode_id": "4",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 10.0388
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 14,
+   "episode_id": "0",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 7.28838
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 21,
+   "episode_id": "0",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 7.65417
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 22,
+   "episode_id": "2",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 19.27784
+  },
+  {
+   "scene_id": "00861-GLAQ4DNUx5U",
+   "key": "GLAQ4DNUx5U",
+   "index": 7,
+   "episode_id": "1",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 12.98251
+  },
+  {
+   "scene_id": "00861-GLAQ4DNUx5U",
+   "key": "GLAQ4DNUx5U",
+   "index": 8,
+   "episode_id": "3",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 13.97026
+  },
+  {
+   "scene_id": "00861-GLAQ4DNUx5U",
+   "key": "GLAQ4DNUx5U",
+   "index": 23,
+   "episode_id": "1",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 9.44008
+  },
+  {
+   "scene_id": "00861-GLAQ4DNUx5U",
+   "key": "GLAQ4DNUx5U",
+   "index": 24,
+   "episode_id": "2",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 7.2962
+  },
+  {
+   "scene_id": "00861-GLAQ4DNUx5U",
+   "key": "GLAQ4DNUx5U",
+   "index": 26,
+   "episode_id": "2",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 9.06065
+  },
+  {
+   "scene_id": "00861-GLAQ4DNUx5U",
+   "key": "GLAQ4DNUx5U",
+   "index": 27,
+   "episode_id": "3",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 9.61627
+  }
+ ]
+}

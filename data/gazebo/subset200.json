@@ -1,0 +1,2118 @@
+{
+ "n": 200,
+ "seed": 0,
+ "episodes": [
+  {
+   "scene_id": "00800-TEEsavR23oF",
+   "key": "TEEsavR23oF",
+   "index": 3,
+   "episode_id": "4",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 8.83765
+  },
+  {
+   "scene_id": "00800-TEEsavR23oF",
+   "key": "TEEsavR23oF",
+   "index": 9,
+   "episode_id": "4",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 8.11918
+  },
+  {
+   "scene_id": "00800-TEEsavR23oF",
+   "key": "TEEsavR23oF",
+   "index": 10,
+   "episode_id": "3",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 7.18338
+  },
+  {
+   "scene_id": "00800-TEEsavR23oF",
+   "key": "TEEsavR23oF",
+   "index": 14,
+   "episode_id": "4",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 10.33083
+  },
+  {
+   "scene_id": "00800-TEEsavR23oF",
+   "key": "TEEsavR23oF",
+   "index": 15,
+   "episode_id": "3",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 5.4179
+  },
+  {
+   "scene_id": "00800-TEEsavR23oF",
+   "key": "TEEsavR23oF",
+   "index": 21,
+   "episode_id": "2",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 5.7951
+  },
+  {
+   "scene_id": "00800-TEEsavR23oF",
+   "key": "TEEsavR23oF",
+   "index": 26,
+   "episode_id": "0",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 3.62216
+  },
+  {
+   "scene_id": "00802-wcojb4TFT35",
+   "key": "wcojb4TFT35",
+   "index": 1,
+   "episode_id": "1",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 1.41335
+  },
+  {
+   "scene_id": "00802-wcojb4TFT35",
+   "key": "wcojb4TFT35",
+   "index": 3,
+   "episode_id": "3",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 4.7164
+  },
+  {
+   "scene_id": "00802-wcojb4TFT35",
+   "key": "wcojb4TFT35",
+   "index": 6,
+   "episode_id": "4",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 2.27149
+  },
+  {
+   "scene_id": "00802-wcojb4TFT35",
+   "key": "wcojb4TFT35",
+   "index": 8,
+   "episode_id": "0",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 4.90807
+  },
+  {
+   "scene_id": "00802-wcojb4TFT35",
+   "key": "wcojb4TFT35",
+   "index": 17,
+   "episode_id": "0",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 3.51717
+  },
+  {
+   "scene_id": "00803-k1cupFYWXJ6",
+   "key": "k1cupFYWXJ6",
+   "index": 2,
+   "episode_id": "2",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 11.42629
+  },
+  {
+   "scene_id": "00803-k1cupFYWXJ6",
+   "key": "k1cupFYWXJ6",
+   "index": 12,
+   "episode_id": "3",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 5.42423
+  },
+  {
+   "scene_id": "00803-k1cupFYWXJ6",
+   "key": "k1cupFYWXJ6",
+   "index": 20,
+   "episode_id": "2",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 1.68283
+  },
+  {
+   "scene_id": "00808-y9hTuugGdiq",
+   "key": "y9hTuugGdiq",
+   "index": 5,
+   "episode_id": "4",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 2.00191
+  },
+  {
+   "scene_id": "00808-y9hTuugGdiq",
+   "key": "y9hTuugGdiq",
+   "index": 10,
+   "episode_id": "0",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 7.95566
+  },
+  {
+   "scene_id": "00808-y9hTuugGdiq",
+   "key": "y9hTuugGdiq",
+   "index": 14,
+   "episode_id": "1",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 6.78145
+  },
+  {
+   "scene_id": "00808-y9hTuugGdiq",
+   "key": "y9hTuugGdiq",
+   "index": 17,
+   "episode_id": "4",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 5.01133
+  },
+  {
+   "scene_id": "00808-y9hTuugGdiq",
+   "key": "y9hTuugGdiq",
+   "index": 23,
+   "episode_id": "2",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 14.67637
+  },
+  {
+   "scene_id": "00808-y9hTuugGdiq",
+   "key": "y9hTuugGdiq",
+   "index": 24,
+   "episode_id": "0",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 1.47844
+  },
+  {
+   "scene_id": "00810-CrMo8WxCyVb",
+   "key": "CrMo8WxCyVb",
+   "index": 1,
+   "episode_id": "2",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 6.10437
+  },
+  {
+   "scene_id": "00810-CrMo8WxCyVb",
+   "key": "CrMo8WxCyVb",
+   "index": 3,
+   "episode_id": "0",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 10.12112
+  },
+  {
+   "scene_id": "00810-CrMo8WxCyVb",
+   "key": "CrMo8WxCyVb",
+   "index": 11,
+   "episode_id": "3",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 9.14903
+  },
+  {
+   "scene_id": "00810-CrMo8WxCyVb",
+   "key": "CrMo8WxCyVb",
+   "index": 18,
+   "episode_id": "4",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 4.38073
+  },
+  {
+   "scene_id": "00810-CrMo8WxCyVb",
+   "key": "CrMo8WxCyVb",
+   "index": 22,
+   "episode_id": "5",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 2.05406
+  },
+  {
+   "scene_id": "00810-CrMo8WxCyVb",
+   "key": "CrMo8WxCyVb",
+   "index": 26,
+   "episode_id": "5",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 10.69829
+  },
+  {
+   "scene_id": "00813-svBbv1Pavdk",
+   "key": "svBbv1Pavdk",
+   "index": 0,
+   "episode_id": "2",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 3.95491
+  },
+  {
+   "scene_id": "00813-svBbv1Pavdk",
+   "key": "svBbv1Pavdk",
+   "index": 11,
+   "episode_id": "2",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 5.05062
+  },
+  {
+   "scene_id": "00813-svBbv1Pavdk",
+   "key": "svBbv1Pavdk",
+   "index": 21,
+   "episode_id": "2",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 3.42347
+  },
+  {
+   "scene_id": "00813-svBbv1Pavdk",
+   "key": "svBbv1Pavdk",
+   "index": 22,
+   "episode_id": "4",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 3.18962
+  },
+  {
+   "scene_id": "00813-svBbv1Pavdk",
+   "key": "svBbv1Pavdk",
+   "index": 25,
+   "episode_id": "4",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 3.22449
+  },
+  {
+   "scene_id": "00814-p53SfW6mjZe",
+   "key": "p53SfW6mjZe",
+   "index": 0,
+   "episode_id": "3",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 4.00922
+  },
+  {
+   "scene_id": "00814-p53SfW6mjZe",
+   "key": "p53SfW6mjZe",
+   "index": 4,
+   "episode_id": "4",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 5.60807
+  },
+  {
+   "scene_id": "00814-p53SfW6mjZe",
+   "key": "p53SfW6mjZe",
+   "index": 10,
+   "episode_id": "1",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 2.5398
+  },
+  {
+   "scene_id": "00814-p53SfW6mjZe",
+   "key": "p53SfW6mjZe",
+   "index": 16,
+   "episode_id": "4",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 15.77346
+  },
+  {
+   "scene_id": "00814-p53SfW6mjZe",
+   "key": "p53SfW6mjZe",
+   "index": 22,
+   "episode_id": "3",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 19.94476
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 0,
+   "episode_id": "2",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 4.08487
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 2,
+   "episode_id": "1",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 12.14412
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 4,
+   "episode_id": "0",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 12.89097
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 6,
+   "episode_id": "1",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 4.15732
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 8,
+   "episode_id": "0",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 4.94523
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 13,
+   "episode_id": "0",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 8.42221
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 20,
+   "episode_id": "1",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 12.72518
+  },
+  {
+   "scene_id": "00815-h1zeeAwLh9Z",
+   "key": "h1zeeAwLh9Z",
+   "index": 25,
+   "episode_id": "3",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 9.7667
+  },
+  {
+   "scene_id": "00820-mL8ThkuaVTM",
+   "key": "mL8ThkuaVTM",
+   "index": 0,
+   "episode_id": "1",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 2.81789
+  },
+  {
+   "scene_id": "00820-mL8ThkuaVTM",
+   "key": "mL8ThkuaVTM",
+   "index": 1,
+   "episode_id": "2",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 4.40396
+  },
+  {
+   "scene_id": "00820-mL8ThkuaVTM",
+   "key": "mL8ThkuaVTM",
+   "index": 8,
+   "episode_id": "3",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 6.6764
+  },
+  {
+   "scene_id": "00820-mL8ThkuaVTM",
+   "key": "mL8ThkuaVTM",
+   "index": 21,
+   "episode_id": "3",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 3.06167
+  },
+  {
+   "scene_id": "00820-mL8ThkuaVTM",
+   "key": "mL8ThkuaVTM",
+   "index": 27,
+   "episode_id": "2",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 4.35854
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 0,
+   "episode_id": "4",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 15.65298
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 1,
+   "episode_id": "3",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 7.23617
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 2,
+   "episode_id": "4",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 5.86624
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 8,
+   "episode_id": "3",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 5.50408
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 9,
+   "episode_id": "4",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 10.0388
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 14,
+   "episode_id": "0",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 7.28838
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 21,
+   "episode_id": "0",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 7.65417
+  },
+  {
+   "scene_id": "00821-eF36g7L6Z9M",
+   "key": "eF36g7L6Z9M",
+   "index": 22,
+   "episode_id": "2",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 19.27784
+  },
+  {
+   "scene_id": "00823-7MXmsvcQjpJ",
+   "key": "7MXmsvcQjpJ",
+   "index": 3,
+   "episode_id": "4",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 3.9448
+  },
+  {
+   "scene_id": "00823-7MXmsvcQjpJ",
+   "key": "7MXmsvcQjpJ",
+   "index": 5,
+   "episode_id": "2",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 2.3886
+  },
+  {
+   "scene_id": "00823-7MXmsvcQjpJ",
+   "key": "7MXmsvcQjpJ",
+   "index": 6,
+   "episode_id": "1",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 7.33277
+  },
+  {
+   "scene_id": "00823-7MXmsvcQjpJ",
+   "key": "7MXmsvcQjpJ",
+   "index": 16,
+   "episode_id": "3",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 1.9196
+  },
+  {
+   "scene_id": "00823-7MXmsvcQjpJ",
+   "key": "7MXmsvcQjpJ",
+   "index": 25,
+   "episode_id": "1",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 7.25894
+  },
+  {
+   "scene_id": "00824-Dd4bFSTQ8gi",
+   "key": "Dd4bFSTQ8gi",
+   "index": 2,
+   "episode_id": "5",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 7.34746
+  },
+  {
+   "scene_id": "00824-Dd4bFSTQ8gi",
+   "key": "Dd4bFSTQ8gi",
+   "index": 8,
+   "episode_id": "2",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 4.12272
+  },
+  {
+   "scene_id": "00824-Dd4bFSTQ8gi",
+   "key": "Dd4bFSTQ8gi",
+   "index": 11,
+   "episode_id": "2",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 9.86377
+  },
+  {
+   "scene_id": "00824-Dd4bFSTQ8gi",
+   "key": "Dd4bFSTQ8gi",
+   "index": 12,
+   "episode_id": "4",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 2.4649
+  },
+  {
+   "scene_id": "00824-Dd4bFSTQ8gi",
+   "key": "Dd4bFSTQ8gi",
+   "index": 15,
+   "episode_id": "5",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 2.83623
+  },
+  {
+   "scene_id": "00824-Dd4bFSTQ8gi",
+   "key": "Dd4bFSTQ8gi",
+   "index": 17,
+   "episode_id": "3",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 3.86655
+  },
+  {
+   "scene_id": "00824-Dd4bFSTQ8gi",
+   "key": "Dd4bFSTQ8gi",
+   "index": 24,
+   "episode_id": "1",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 8.7035
+  },
+  {
+   "scene_id": "00827-BAbdmeyTvMZ",
+   "key": "BAbdmeyTvMZ",
+   "index": 2,
+   "episode_id": "2",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 4.54234
+  },
+  {
+   "scene_id": "00827-BAbdmeyTvMZ",
+   "key": "BAbdmeyTvMZ",
+   "index": 10,
+   "episode_id": "3",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 1.67309
+  },
+  {
+   "scene_id": "00827-BAbdmeyTvMZ",
+   "key": "BAbdmeyTvMZ",
+   "index": 16,
+   "episode_id": "2",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 4.10477
+  },
+  {
+   "scene_id": "00827-BAbdmeyTvMZ",
+   "key": "BAbdmeyTvMZ",
+   "index": 24,
+   "episode_id": "4",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 3.64561
+  },
+  {
+   "scene_id": "00827-BAbdmeyTvMZ",
+   "key": "BAbdmeyTvMZ",
+   "index": 26,
+   "episode_id": "2",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 11.25043
+  },
+  {
+   "scene_id": "00829-QaLdnwvtxbs",
+   "key": "QaLdnwvtxbs",
+   "index": 8,
+   "episode_id": "3",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 9.33307
+  },
+  {
+   "scene_id": "00829-QaLdnwvtxbs",
+   "key": "QaLdnwvtxbs",
+   "index": 9,
+   "episode_id": "1",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 3.83591
+  },
+  {
+   "scene_id": "00829-QaLdnwvtxbs",
+   "key": "QaLdnwvtxbs",
+   "index": 17,
+   "episode_id": "4",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 5.92438
+  },
+  {
+   "scene_id": "00829-QaLdnwvtxbs",
+   "key": "QaLdnwvtxbs",
+   "index": 21,
+   "episode_id": "5",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 4.54183
+  },
+  {
+   "scene_id": "00829-QaLdnwvtxbs",
+   "key": "QaLdnwvtxbs",
+   "index": 22,
+   "episode_id": "2",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 6.9929
+  },
+  {
+   "scene_id": "00831-yr17PDCnDDW",
+   "key": "yr17PDCnDDW",
+   "index": 2,
+   "episode_id": "2",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 2.98948
+  },
+  {
+   "scene_id": "00831-yr17PDCnDDW",
+   "key": "yr17PDCnDDW",
+   "index": 9,
+   "episode_id": "2",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 3.76342
+  },
+  {
+   "scene_id": "00831-yr17PDCnDDW",
+   "key": "yr17PDCnDDW",
+   "index": 14,
+   "episode_id": "0",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 14.1004
+  },
+  {
+   "scene_id": "00831-yr17PDCnDDW",
+   "key": "yr17PDCnDDW",
+   "index": 21,
+   "episode_id": "0",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 11.72466
+  },
+  {
+   "scene_id": "00832-qyAac8rV8Zk",
+   "key": "qyAac8rV8Zk",
+   "index": 2,
+   "episode_id": "2",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 2.35934
+  },
+  {
+   "scene_id": "00832-qyAac8rV8Zk",
+   "key": "qyAac8rV8Zk",
+   "index": 5,
+   "episode_id": "3",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 1.77587
+  },
+  {
+   "scene_id": "00832-qyAac8rV8Zk",
+   "key": "qyAac8rV8Zk",
+   "index": 23,
+   "episode_id": "1",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 4.09595
+  },
+  {
+   "scene_id": "00832-qyAac8rV8Zk",
+   "key": "qyAac8rV8Zk",
+   "index": 24,
+   "episode_id": "0",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 4.14561
+  },
+  {
+   "scene_id": "00832-qyAac8rV8Zk",
+   "key": "qyAac8rV8Zk",
+   "index": 26,
+   "episode_id": "4",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 2.0082
+  },
+  {
+   "scene_id": "00835-q3zU7Yy5E5s",
+   "key": "q3zU7Yy5E5s",
+   "index": 3,
+   "episode_id": "3",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 3.37826
+  },
+  {
+   "scene_id": "00835-q3zU7Yy5E5s",
+   "key": "q3zU7Yy5E5s",
+   "index": 12,
+   "episode_id": "5",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 3.96999
+  },
+  {
+   "scene_id": "00835-q3zU7Yy5E5s",
+   "key": "q3zU7Yy5E5s",
+   "index": 14,
+   "episode_id": "0",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 3.77841
+  },
+  {
+   "scene_id": "00835-q3zU7Yy5E5s",
+   "key": "q3zU7Yy5E5s",
+   "index": 27,
+   "episode_id": "6",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 2.5437
+  },
+  {
+   "scene_id": "00839-zt1RVoi7PcG",
+   "key": "zt1RVoi7PcG",
+   "index": 2,
+   "episode_id": "1",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 6.76394
+  },
+  {
+   "scene_id": "00839-zt1RVoi7PcG",
+   "key": "zt1RVoi7PcG",
+   "index": 5,
+   "episode_id": "2",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 10.20683
+  },
+  {
+   "scene_id": "00839-zt1RVoi7PcG",
+   "key": "zt1RVoi7PcG",
+   "index": 6,
+   "episode_id": "3",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 4.33089
+  },
+  {
+   "scene_id": "00839-zt1RVoi7PcG",
+   "key": "zt1RVoi7PcG",
+   "index": 10,
+   "episode_id": "1",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 4.09478
+  },
+  {
+   "scene_id": "00839-zt1RVoi7PcG",
+   "key": "zt1RVoi7PcG",
+   "index": 11,
+   "episode_id": "4",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 6.67234
+  },
+  {
+   "scene_id": "00839-zt1RVoi7PcG",
+   "key": "zt1RVoi7PcG",
+   "index": 15,
+   "episode_id": "3",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 4.61974
+  },
+  {
+   "scene_id": "00843-DYehNKdT76V",
+   "key": "DYehNKdT76V",
+   "index": 4,
+   "episode_id": "5",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 2.70518
+  },
+  {
+   "scene_id": "00843-DYehNKdT76V",
+   "key": "DYehNKdT76V",
+   "index": 12,
+   "episode_id": "2",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 6.05624
+  },
+  {
+   "scene_id": "00843-DYehNKdT76V",
+   "key": "DYehNKdT76V",
+   "index": 17,
+   "episode_id": "1",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 3.24871
+  },
+  {
+   "scene_id": "00843-DYehNKdT76V",
+   "key": "DYehNKdT76V",
+   "index": 19,
+   "episode_id": "5",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 10.16959
+  },
+  {
+   "scene_id": "00843-DYehNKdT76V",
+   "key": "DYehNKdT76V",
+   "index": 26,
+   "episode_id": "1",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 7.62352
+  },
+  {
+   "scene_id": "00844-q5QZSEeHe5g",
+   "key": "q5QZSEeHe5g",
+   "index": 7,
+   "episode_id": "2",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 6.45664
+  },
+  {
+   "scene_id": "00844-q5QZSEeHe5g",
+   "key": "q5QZSEeHe5g",
+   "index": 10,
+   "episode_id": "1",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 8.49032
+  },
+  {
+   "scene_id": "00844-q5QZSEeHe5g",
+   "key": "q5QZSEeHe5g",
+   "index": 14,
+   "episode_id": "1",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 8.79427
+  },
+  {
+   "scene_id": "00844-q5QZSEeHe5g",
+   "key": "q5QZSEeHe5g",
+   "index": 15,
+   "episode_id": "4",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 9.9411
+  },
+  {
+   "scene_id": "00844-q5QZSEeHe5g",
+   "key": "q5QZSEeHe5g",
+   "index": 20,
+   "episode_id": "2",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 11.54233
+  },
+  {
+   "scene_id": "00844-q5QZSEeHe5g",
+   "key": "q5QZSEeHe5g",
+   "index": 21,
+   "episode_id": "0",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 10.14289
+  },
+  {
+   "scene_id": "00847-bCPU9suPUw9",
+   "key": "bCPU9suPUw9",
+   "index": 7,
+   "episode_id": "2",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 3.19006
+  },
+  {
+   "scene_id": "00847-bCPU9suPUw9",
+   "key": "bCPU9suPUw9",
+   "index": 12,
+   "episode_id": "1",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 4.62205
+  },
+  {
+   "scene_id": "00847-bCPU9suPUw9",
+   "key": "bCPU9suPUw9",
+   "index": 16,
+   "episode_id": "3",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 4.33863
+  },
+  {
+   "scene_id": "00847-bCPU9suPUw9",
+   "key": "bCPU9suPUw9",
+   "index": 17,
+   "episode_id": "4",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 6.56231
+  },
+  {
+   "scene_id": "00847-bCPU9suPUw9",
+   "key": "bCPU9suPUw9",
+   "index": 22,
+   "episode_id": "5",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 3.87491
+  },
+  {
+   "scene_id": "00848-ziup5kvtCCR",
+   "key": "ziup5kvtCCR",
+   "index": 2,
+   "episode_id": "0",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 4.71636
+  },
+  {
+   "scene_id": "00848-ziup5kvtCCR",
+   "key": "ziup5kvtCCR",
+   "index": 6,
+   "episode_id": "4",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 3.76156
+  },
+  {
+   "scene_id": "00848-ziup5kvtCCR",
+   "key": "ziup5kvtCCR",
+   "index": 12,
+   "episode_id": "1",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 4.56089
+  },
+  {
+   "scene_id": "00848-ziup5kvtCCR",
+   "key": "ziup5kvtCCR",
+   "index": 19,
+   "episode_id": "4",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 4.11515
+  },
+  {
+   "scene_id": "00848-ziup5kvtCCR",
+   "key": "ziup5kvtCCR",
+   "index": 25,
+   "episode_id": "4",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 11.38194
+  },
+  {
+   "scene_id": "00848-ziup5kvtCCR",
+   "key": "ziup5kvtCCR",
+   "index": 26,
+   "episode_id": "1",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 6.03328
+  },
+  {
+   "scene_id": "00849-a8BtkwhxdRV",
+   "key": "a8BtkwhxdRV",
+   "index": 1,
+   "episode_id": "3",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 1.55867
+  },
+  {
+   "scene_id": "00849-a8BtkwhxdRV",
+   "key": "a8BtkwhxdRV",
+   "index": 2,
+   "episode_id": "2",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 2.35721
+  },
+  {
+   "scene_id": "00849-a8BtkwhxdRV",
+   "key": "a8BtkwhxdRV",
+   "index": 5,
+   "episode_id": "3",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 3.09564
+  },
+  {
+   "scene_id": "00849-a8BtkwhxdRV",
+   "key": "a8BtkwhxdRV",
+   "index": 11,
+   "episode_id": "0",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 3.16993
+  },
+  {
+   "scene_id": "00849-a8BtkwhxdRV",
+   "key": "a8BtkwhxdRV",
+   "index": 12,
+   "episode_id": "4",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 7.65424
+  },
+  {
+   "scene_id": "00849-a8BtkwhxdRV",
+   "key": "a8BtkwhxdRV",
+   "index": 14,
+   "episode_id": "4",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 4.41837
+  },
+  {
+   "scene_id": "00853-5cdEh9F2hJL",
+   "key": "5cdEh9F2hJL",
+   "index": 0,
+   "episode_id": "3",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 10.35237
+  },
+  {
+   "scene_id": "00853-5cdEh9F2hJL",
+   "key": "5cdEh9F2hJL",
+   "index": 7,
+   "episode_id": "0",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 5.33105
+  },
+  {
+   "scene_id": "00853-5cdEh9F2hJL",
+   "key": "5cdEh9F2hJL",
+   "index": 9,
+   "episode_id": "3",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 3.12272
+  },
+  {
+   "scene_id": "00853-5cdEh9F2hJL",
+   "key": "5cdEh9F2hJL",
+   "index": 19,
+   "episode_id": "4",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 4.31866
+  },
+  {
+   "scene_id": "00853-5cdEh9F2hJL",
+   "key": "5cdEh9F2hJL",
+   "index": 20,
+   "episode_id": "2",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 3.05832
+  },
+  {
+   "scene_id": "00853-5cdEh9F2hJL",
+   "key": "5cdEh9F2hJL",
+   "index": 27,
+   "episode_id": "3",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 6.55512
+  },
+  {
+   "scene_id": "00861-GLAQ4DNUx5U",
+   "key": "GLAQ4DNUx5U",
+   "index": 7,
+   "episode_id": "1",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 12.98251
+  },
+  {
+   "scene_id": "00861-GLAQ4DNUx5U",
+   "key": "GLAQ4DNUx5U",
+   "index": 8,
+   "episode_id": "3",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 13.97026
+  },
+  {
+   "scene_id": "00861-GLAQ4DNUx5U",
+   "key": "GLAQ4DNUx5U",
+   "index": 23,
+   "episode_id": "1",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 9.44008
+  },
+  {
+   "scene_id": "00861-GLAQ4DNUx5U",
+   "key": "GLAQ4DNUx5U",
+   "index": 24,
+   "episode_id": "2",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 7.2962
+  },
+  {
+   "scene_id": "00861-GLAQ4DNUx5U",
+   "key": "GLAQ4DNUx5U",
+   "index": 26,
+   "episode_id": "2",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 9.06065
+  },
+  {
+   "scene_id": "00861-GLAQ4DNUx5U",
+   "key": "GLAQ4DNUx5U",
+   "index": 27,
+   "episode_id": "3",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 9.61627
+  },
+  {
+   "scene_id": "00862-LT9Jq6dN3Ea",
+   "key": "LT9Jq6dN3Ea",
+   "index": 1,
+   "episode_id": "4",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 1.57275
+  },
+  {
+   "scene_id": "00862-LT9Jq6dN3Ea",
+   "key": "LT9Jq6dN3Ea",
+   "index": 3,
+   "episode_id": "2",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 5.32663
+  },
+  {
+   "scene_id": "00862-LT9Jq6dN3Ea",
+   "key": "LT9Jq6dN3Ea",
+   "index": 4,
+   "episode_id": "4",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 5.46453
+  },
+  {
+   "scene_id": "00862-LT9Jq6dN3Ea",
+   "key": "LT9Jq6dN3Ea",
+   "index": 8,
+   "episode_id": "3",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 8.78942
+  },
+  {
+   "scene_id": "00862-LT9Jq6dN3Ea",
+   "key": "LT9Jq6dN3Ea",
+   "index": 11,
+   "episode_id": "2",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 4.63063
+  },
+  {
+   "scene_id": "00862-LT9Jq6dN3Ea",
+   "key": "LT9Jq6dN3Ea",
+   "index": 16,
+   "episode_id": "3",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 6.38778
+  },
+  {
+   "scene_id": "00862-LT9Jq6dN3Ea",
+   "key": "LT9Jq6dN3Ea",
+   "index": 26,
+   "episode_id": "1",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 6.53738
+  },
+  {
+   "scene_id": "00869-MHPLjHsuG27",
+   "key": "MHPLjHsuG27",
+   "index": 1,
+   "episode_id": "2",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 6.16771
+  },
+  {
+   "scene_id": "00869-MHPLjHsuG27",
+   "key": "MHPLjHsuG27",
+   "index": 2,
+   "episode_id": "4",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 3.39692
+  },
+  {
+   "scene_id": "00869-MHPLjHsuG27",
+   "key": "MHPLjHsuG27",
+   "index": 5,
+   "episode_id": "0",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 2.50867
+  },
+  {
+   "scene_id": "00869-MHPLjHsuG27",
+   "key": "MHPLjHsuG27",
+   "index": 7,
+   "episode_id": "1",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 1.62387
+  },
+  {
+   "scene_id": "00869-MHPLjHsuG27",
+   "key": "MHPLjHsuG27",
+   "index": 19,
+   "episode_id": "4",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 8.71822
+  },
+  {
+   "scene_id": "00869-MHPLjHsuG27",
+   "key": "MHPLjHsuG27",
+   "index": 20,
+   "episode_id": "1",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 3.88565
+  },
+  {
+   "scene_id": "00871-VBzV5z6i1WS",
+   "key": "VBzV5z6i1WS",
+   "index": 1,
+   "episode_id": "0",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 5.1751
+  },
+  {
+   "scene_id": "00871-VBzV5z6i1WS",
+   "key": "VBzV5z6i1WS",
+   "index": 3,
+   "episode_id": "1",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 3.21462
+  },
+  {
+   "scene_id": "00871-VBzV5z6i1WS",
+   "key": "VBzV5z6i1WS",
+   "index": 4,
+   "episode_id": "0",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 2.65977
+  },
+  {
+   "scene_id": "00871-VBzV5z6i1WS",
+   "key": "VBzV5z6i1WS",
+   "index": 5,
+   "episode_id": "4",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 7.16184
+  },
+  {
+   "scene_id": "00871-VBzV5z6i1WS",
+   "key": "VBzV5z6i1WS",
+   "index": 22,
+   "episode_id": "2",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 6.67076
+  },
+  {
+   "scene_id": "00873-bxsVRursffK",
+   "key": "bxsVRursffK",
+   "index": 7,
+   "episode_id": "2",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 3.44388
+  },
+  {
+   "scene_id": "00873-bxsVRursffK",
+   "key": "bxsVRursffK",
+   "index": 11,
+   "episode_id": "1",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 7.25667
+  },
+  {
+   "scene_id": "00873-bxsVRursffK",
+   "key": "bxsVRursffK",
+   "index": 22,
+   "episode_id": "0",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 4.29615
+  },
+  {
+   "scene_id": "00873-bxsVRursffK",
+   "key": "bxsVRursffK",
+   "index": 23,
+   "episode_id": "5",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 1.97823
+  },
+  {
+   "scene_id": "00876-mv2HUxq3B53",
+   "key": "mv2HUxq3B53",
+   "index": 0,
+   "episode_id": "0",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 9.42959
+  },
+  {
+   "scene_id": "00876-mv2HUxq3B53",
+   "key": "mv2HUxq3B53",
+   "index": 1,
+   "episode_id": "0",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 4.50973
+  },
+  {
+   "scene_id": "00876-mv2HUxq3B53",
+   "key": "mv2HUxq3B53",
+   "index": 21,
+   "episode_id": "3",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 1.98305
+  },
+  {
+   "scene_id": "00876-mv2HUxq3B53",
+   "key": "mv2HUxq3B53",
+   "index": 24,
+   "episode_id": "0",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 11.05456
+  },
+  {
+   "scene_id": "00876-mv2HUxq3B53",
+   "key": "mv2HUxq3B53",
+   "index": 26,
+   "episode_id": "0",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 5.73775
+  },
+  {
+   "scene_id": "00876-mv2HUxq3B53",
+   "key": "mv2HUxq3B53",
+   "index": 27,
+   "episode_id": "3",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 5.57746
+  },
+  {
+   "scene_id": "00877-4ok3usBNeis",
+   "key": "4ok3usBNeis",
+   "index": 7,
+   "episode_id": "2",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 10.60724
+  },
+  {
+   "scene_id": "00877-4ok3usBNeis",
+   "key": "4ok3usBNeis",
+   "index": 11,
+   "episode_id": "1",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 6.23707
+  },
+  {
+   "scene_id": "00877-4ok3usBNeis",
+   "key": "4ok3usBNeis",
+   "index": 15,
+   "episode_id": "4",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 3.25731
+  },
+  {
+   "scene_id": "00877-4ok3usBNeis",
+   "key": "4ok3usBNeis",
+   "index": 20,
+   "episode_id": "3",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 5.63119
+  },
+  {
+   "scene_id": "00877-4ok3usBNeis",
+   "key": "4ok3usBNeis",
+   "index": 25,
+   "episode_id": "3",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 7.59323
+  },
+  {
+   "scene_id": "00877-4ok3usBNeis",
+   "key": "4ok3usBNeis",
+   "index": 26,
+   "episode_id": "0",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 1.51481
+  },
+  {
+   "scene_id": "00878-XB4GS9ShBRE",
+   "key": "XB4GS9ShBRE",
+   "index": 1,
+   "episode_id": "4",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 2.09912
+  },
+  {
+   "scene_id": "00878-XB4GS9ShBRE",
+   "key": "XB4GS9ShBRE",
+   "index": 3,
+   "episode_id": "2",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 3.90333
+  },
+  {
+   "scene_id": "00878-XB4GS9ShBRE",
+   "key": "XB4GS9ShBRE",
+   "index": 4,
+   "episode_id": "4",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 3.44914
+  },
+  {
+   "scene_id": "00878-XB4GS9ShBRE",
+   "key": "XB4GS9ShBRE",
+   "index": 13,
+   "episode_id": "2",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 4.7468
+  },
+  {
+   "scene_id": "00878-XB4GS9ShBRE",
+   "key": "XB4GS9ShBRE",
+   "index": 19,
+   "episode_id": "2",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 5.04715
+  },
+  {
+   "scene_id": "00878-XB4GS9ShBRE",
+   "key": "XB4GS9ShBRE",
+   "index": 21,
+   "episode_id": "4",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 3.80987
+  },
+  {
+   "scene_id": "00880-Nfvxx8J5NCo",
+   "key": "Nfvxx8J5NCo",
+   "index": 0,
+   "episode_id": "0",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 10.32692
+  },
+  {
+   "scene_id": "00880-Nfvxx8J5NCo",
+   "key": "Nfvxx8J5NCo",
+   "index": 1,
+   "episode_id": "1",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 2.99315
+  },
+  {
+   "scene_id": "00880-Nfvxx8J5NCo",
+   "key": "Nfvxx8J5NCo",
+   "index": 18,
+   "episode_id": "0",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 3.91477
+  },
+  {
+   "scene_id": "00880-Nfvxx8J5NCo",
+   "key": "Nfvxx8J5NCo",
+   "index": 20,
+   "episode_id": "0",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 4.97151
+  },
+  {
+   "scene_id": "00880-Nfvxx8J5NCo",
+   "key": "Nfvxx8J5NCo",
+   "index": 23,
+   "episode_id": "2",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 7.30808
+  },
+  {
+   "scene_id": "00890-6s7QHgap2fW",
+   "key": "6s7QHgap2fW",
+   "index": 0,
+   "episode_id": "0",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 5.98677
+  },
+  {
+   "scene_id": "00890-6s7QHgap2fW",
+   "key": "6s7QHgap2fW",
+   "index": 1,
+   "episode_id": "0",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 5.29849
+  },
+  {
+   "scene_id": "00890-6s7QHgap2fW",
+   "key": "6s7QHgap2fW",
+   "index": 9,
+   "episode_id": "1",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 3.27472
+  },
+  {
+   "scene_id": "00890-6s7QHgap2fW",
+   "key": "6s7QHgap2fW",
+   "index": 13,
+   "episode_id": "0",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 1.17592
+  },
+  {
+   "scene_id": "00890-6s7QHgap2fW",
+   "key": "6s7QHgap2fW",
+   "index": 15,
+   "episode_id": "1",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 4.343
+  },
+  {
+   "scene_id": "00890-6s7QHgap2fW",
+   "key": "6s7QHgap2fW",
+   "index": 25,
+   "episode_id": "4",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 4.12993
+  },
+  {
+   "scene_id": "00891-cvZr5TUy5C5",
+   "key": "cvZr5TUy5C5",
+   "index": 0,
+   "episode_id": "2",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 5.34654
+  },
+  {
+   "scene_id": "00891-cvZr5TUy5C5",
+   "key": "cvZr5TUy5C5",
+   "index": 3,
+   "episode_id": "3",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 9.05041
+  },
+  {
+   "scene_id": "00891-cvZr5TUy5C5",
+   "key": "cvZr5TUy5C5",
+   "index": 5,
+   "episode_id": "1",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 2.37297
+  },
+  {
+   "scene_id": "00891-cvZr5TUy5C5",
+   "key": "cvZr5TUy5C5",
+   "index": 6,
+   "episode_id": "0",
+   "category": "sofa",
+   "label": "couch",
+   "geodesic_distance": 4.16372
+  },
+  {
+   "scene_id": "00891-cvZr5TUy5C5",
+   "key": "cvZr5TUy5C5",
+   "index": 15,
+   "episode_id": "4",
+   "category": "bed",
+   "label": "bed",
+   "geodesic_distance": 2.74065
+  },
+  {
+   "scene_id": "00891-cvZr5TUy5C5",
+   "key": "cvZr5TUy5C5",
+   "index": 24,
+   "episode_id": "1",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 9.01831
+  },
+  {
+   "scene_id": "00891-cvZr5TUy5C5",
+   "key": "cvZr5TUy5C5",
+   "index": 25,
+   "episode_id": "4",
+   "category": "toilet",
+   "label": "toilet",
+   "geodesic_distance": 8.02172
+  },
+  {
+   "scene_id": "00894-HY1NcmCgn3n",
+   "key": "HY1NcmCgn3n",
+   "index": 1,
+   "episode_id": "1",
+   "category": "plant",
+   "label": "potted plant",
+   "geodesic_distance": 7.10855
+  },
+  {
+   "scene_id": "00894-HY1NcmCgn3n",
+   "key": "HY1NcmCgn3n",
+   "index": 16,
+   "episode_id": "7",
+   "category": "tv_monitor",
+   "label": "tv",
+   "geodesic_distance": 7.91533
+  },
+  {
+   "scene_id": "00894-HY1NcmCgn3n",
+   "key": "HY1NcmCgn3n",
+   "index": 25,
+   "episode_id": "7",
+   "category": "chair",
+   "label": "chair",
+   "geodesic_distance": 7.73742
+  }
+ ],
+ "per_scene": {
+  "00800-TEEsavR23oF": [
+   3,
+   9,
+   10,
+   14,
+   15,
+   21,
+   26
+  ],
+  "00802-wcojb4TFT35": [
+   1,
+   3,
+   6,
+   8,
+   17
+  ],
+  "00803-k1cupFYWXJ6": [
+   2,
+   12,
+   20
+  ],
+  "00808-y9hTuugGdiq": [
+   5,
+   10,
+   14,
+   17,
+   23,
+   24
+  ],
+  "00810-CrMo8WxCyVb": [
+   1,
+   3,
+   11,
+   18,
+   22,
+   26
+  ],
+  "00813-svBbv1Pavdk": [
+   0,
+   11,
+   21,
+   22,
+   25
+  ],
+  "00814-p53SfW6mjZe": [
+   0,
+   4,
+   10,
+   16,
+   22
+  ],
+  "00815-h1zeeAwLh9Z": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   13,
+   20,
+   25
+  ],
+  "00820-mL8ThkuaVTM": [
+   0,
+   1,
+   8,
+   21,
+   27
+  ],
+  "00821-eF36g7L6Z9M": [
+   0,
+   1,
+   2,
+   8,
+   9,
+   14,
+   21,
+   22
+  ],
+  "00823-7MXmsvcQjpJ": [
+   3,
+   5,
+   6,
+   16,
+   25
+  ],
+  "00824-Dd4bFSTQ8gi": [
+   2,
+   8,
+   11,
+   12,
+   15,
+   17,
+   24
+  ],
+  "00827-BAbdmeyTvMZ": [
+   2,
+   10,
+   16,
+   24,
+   26
+  ],
+  "00829-QaLdnwvtxbs": [
+   8,
+   9,
+   17,
+   21,
+   22
+  ],
+  "00831-yr17PDCnDDW": [
+   2,
+   9,
+   14,
+   21
+  ],
+  "00832-qyAac8rV8Zk": [
+   2,
+   5,
+   23,
+   24,
+   26
+  ],
+  "00835-q3zU7Yy5E5s": [
+   3,
+   12,
+   14,
+   27
+  ],
+  "00839-zt1RVoi7PcG": [
+   2,
+   5,
+   6,
+   10,
+   11,
+   15
+  ],
+  "00843-DYehNKdT76V": [
+   4,
+   12,
+   17,
+   19,
+   26
+  ],
+  "00844-q5QZSEeHe5g": [
+   7,
+   10,
+   14,
+   15,
+   20,
+   21
+  ],
+  "00847-bCPU9suPUw9": [
+   7,
+   12,
+   16,
+   17,
+   22
+  ],
+  "00848-ziup5kvtCCR": [
+   2,
+   6,
+   12,
+   19,
+   25,
+   26
+  ],
+  "00849-a8BtkwhxdRV": [
+   1,
+   2,
+   5,
+   11,
+   12,
+   14
+  ],
+  "00853-5cdEh9F2hJL": [
+   0,
+   7,
+   9,
+   19,
+   20,
+   27
+  ],
+  "00861-GLAQ4DNUx5U": [
+   7,
+   8,
+   23,
+   24,
+   26,
+   27
+  ],
+  "00862-LT9Jq6dN3Ea": [
+   1,
+   3,
+   4,
+   8,
+   11,
+   16,
+   26
+  ],
+  "00869-MHPLjHsuG27": [
+   1,
+   2,
+   5,
+   7,
+   19,
+   20
+  ],
+  "00871-VBzV5z6i1WS": [
+   1,
+   3,
+   4,
+   5,
+   22
+  ],
+  "00873-bxsVRursffK": [
+   7,
+   11,
+   22,
+   23
+  ],
+  "00876-mv2HUxq3B53": [
+   0,
+   1,
+   21,
+   24,
+   26,
+   27
+  ],
+  "00877-4ok3usBNeis": [
+   7,
+   11,
+   15,
+   20,
+   25,
+   26
+  ],
+  "00878-XB4GS9ShBRE": [
+   1,
+   3,
+   4,
+   13,
+   19,
+   21
+  ],
+  "00880-Nfvxx8J5NCo": [
+   0,
+   1,
+   18,
+   20,
+   23
+  ],
+  "00890-6s7QHgap2fW": [
+   0,
+   1,
+   9,
+   13,
+   15,
+   25
+  ],
+  "00891-cvZr5TUy5C5": [
+   0,
+   3,
+   5,
+   6,
+   15,
+   24,
+   25
+  ],
+  "00894-HY1NcmCgn3n": [
+   1,
+   16,
+   25
+  ]
+ },
+ "scene_keys": {
+  "00877-4ok3usBNeis": "4ok3usBNeis",
+  "00853-5cdEh9F2hJL": "5cdEh9F2hJL",
+  "00890-6s7QHgap2fW": "6s7QHgap2fW",
+  "00823-7MXmsvcQjpJ": "7MXmsvcQjpJ",
+  "00827-BAbdmeyTvMZ": "BAbdmeyTvMZ",
+  "00810-CrMo8WxCyVb": "CrMo8WxCyVb",
+  "00843-DYehNKdT76V": "DYehNKdT76V",
+  "00824-Dd4bFSTQ8gi": "Dd4bFSTQ8gi",
+  "00861-GLAQ4DNUx5U": "GLAQ4DNUx5U",
+  "00894-HY1NcmCgn3n": "HY1NcmCgn3n",
+  "00862-LT9Jq6dN3Ea": "LT9Jq6dN3Ea",
+  "00869-MHPLjHsuG27": "MHPLjHsuG27",
+  "00880-Nfvxx8J5NCo": "Nfvxx8J5NCo",
+  "00829-QaLdnwvtxbs": "QaLdnwvtxbs",
+  "00800-TEEsavR23oF": "TEEsavR23oF",
+  "00871-VBzV5z6i1WS": "VBzV5z6i1WS",
+  "00878-XB4GS9ShBRE": "XB4GS9ShBRE",
+  "00849-a8BtkwhxdRV": "a8BtkwhxdRV",
+  "00847-bCPU9suPUw9": "bCPU9suPUw9",
+  "00873-bxsVRursffK": "bxsVRursffK",
+  "00891-cvZr5TUy5C5": "cvZr5TUy5C5",
+  "00821-eF36g7L6Z9M": "eF36g7L6Z9M",
+  "00815-h1zeeAwLh9Z": "h1zeeAwLh9Z",
+  "00803-k1cupFYWXJ6": "k1cupFYWXJ6",
+  "00820-mL8ThkuaVTM": "mL8ThkuaVTM",
+  "00876-mv2HUxq3B53": "mv2HUxq3B53",
+  "00814-p53SfW6mjZe": "p53SfW6mjZe",
+  "00835-q3zU7Yy5E5s": "q3zU7Yy5E5s",
+  "00844-q5QZSEeHe5g": "q5QZSEeHe5g",
+  "00832-qyAac8rV8Zk": "qyAac8rV8Zk",
+  "00813-svBbv1Pavdk": "svBbv1Pavdk",
+  "00802-wcojb4TFT35": "wcojb4TFT35",
+  "00808-y9hTuugGdiq": "y9hTuugGdiq",
+  "00831-yr17PDCnDDW": "yr17PDCnDDW",
+  "00848-ziup5kvtCCR": "ziup5kvtCCR",
+  "00839-zt1RVoi7PcG": "zt1RVoi7PcG"
+ }
+}

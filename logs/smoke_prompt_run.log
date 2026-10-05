@@ -1,0 +1,165 @@
+START 16:14:15 config=WMNav_prompt name=smoke_prompt
+2026-09-10 16:14:20,012 INFO: Simulator initialized!
+2026-09-10 16:14:20,012 INFO: RUNNING EPISODE 0 with toilet and 3 instances. GEODESIC DISTANCE: 14.84909
+2026-09-10 16:14:20,054 INFO: 
+===================STARTING RUN: 0_861 ===================
+
+2026-09-10 16:14:32,646 INFO: Step 0
+2026-09-10 16:14:46,940 INFO: Step 1
+2026-09-10 16:15:01,153 INFO: Step 2
+2026-09-10 16:15:02,141 ERROR: Error parsing response invalid literal for int() with base 10: 'go to step 2'
+2026-09-10 16:15:02,141 INFO: Bad action number: -10
+2026-09-10 16:15:15,305 INFO: Step 3
+2026-09-10 16:15:16,289 ERROR: Error parsing response invalid literal for int() with base 10: 'go to the living room'
+2026-09-10 16:15:16,289 INFO: Bad action number: -10
+2026-09-10 16:15:29,435 INFO: Step 4
+2026-09-10 16:15:43,264 INFO: Step 5
+2026-09-10 16:15:44,279 ERROR: Error parsing response invalid literal for int() with base 10: 'go to the hallway'
+2026-09-10 16:15:44,279 INFO: Bad action number: -10
+2026-09-10 16:15:57,082 INFO: Step 6
+2026-09-10 16:15:58,063 ERROR: Error parsing response invalid literal for int() with base 10: 'go to step 1'
+2026-09-10 16:15:58,063 INFO: Bad action number: -10
+2026-09-10 16:16:10,567 INFO: Step 7
+2026-09-10 16:16:24,059 INFO: Step 8
+2026-09-10 16:16:25,079 ERROR: Error parsing response invalid literal for int() with base 10: 'go to the hallway'
+2026-09-10 16:16:25,079 INFO: Bad action number: -10
+2026-09-10 16:16:37,864 INFO: Step 9
+2026-09-10 16:16:38,865 ERROR: Error parsing response invalid literal for int() with base 10: 'go to step 1'
+2026-09-10 16:16:38,865 INFO: Bad action number: -10
+2026-09-10 16:16:51,232 INFO: Step 10
+2026-09-10 16:17:04,592 INFO: Step 11
+2026-09-10 16:17:05,576 ERROR: Error parsing response invalid literal for int() with base 10: 'go to the hallway'
+2026-09-10 16:17:05,576 INFO: Bad action number: -10
+2026-09-10 16:17:18,074 INFO: Step 12
+2026-09-10 16:17:19,066 ERROR: Error parsing response invalid literal for int() with base 10: 'go to step 1'
+2026-09-10 16:17:19,066 INFO: Bad action number: -10
+2026-09-10 16:17:31,523 INFO: Step 13
+2026-09-10 16:17:44,969 INFO: Step 14
+2026-09-10 16:17:45,965 ERROR: Error parsing response invalid literal for int() with base 10: 'go to step 1'
+2026-09-10 16:17:45,965 INFO: Bad action number: -10
+2026-09-10 16:17:58,559 INFO: Step 15
+2026-09-10 16:17:59,547 ERROR: Error parsing response invalid literal for int() with base 10: 'go to the door'
+2026-09-10 16:17:59,547 INFO: Bad action number: -10
+2026-09-10 16:18:12,238 INFO: Step 16
+2026-09-10 16:18:25,809 INFO: Step 17
+2026-09-10 16:18:39,296 INFO: Step 18
+2026-09-10 16:18:52,785 INFO: Step 19
+2026-09-10 16:19:06,141 INFO: Step 20
+2026-09-10 16:19:07,123 ERROR: Error parsing response invalid literal for int() with base 10: 'go_to_step_1'
+2026-09-10 16:19:07,123 INFO: Bad action number: -10
+2026-09-10 16:19:19,650 INFO: Step 21
+2026-09-10 16:19:20,722 ERROR: Error parsing response invalid literal for int() with base 10: 'go_to'
+2026-09-10 16:19:20,722 INFO: Bad action number: -10
+2026-09-10 16:19:33,139 INFO: Step 22
+2026-09-10 16:19:46,784 INFO: Step 23
+2026-09-10 16:20:00,142 INFO: Step 24
+2026-09-10 16:20:01,143 ERROR: Error parsing response invalid literal for int() with base 10: 'go to step 1'
+2026-09-10 16:20:01,144 INFO: Bad action number: -10
+2026-09-10 16:20:13,562 INFO: Step 25
+2026-09-10 16:20:14,587 ERROR: Error parsing response invalid literal for int() with base 10: 'go_to_location'
+2026-09-10 16:20:14,587 INFO: Bad action number: -10
+2026-09-10 16:20:26,996 INFO: Step 26
+2026-09-10 16:20:40,439 INFO: Step 27
+2026-09-10 16:20:41,509 ERROR: Error parsing response invalid literal for int() with base 10: 'go_to'
+2026-09-10 16:20:41,509 INFO: Bad action number: -10
+2026-09-10 16:20:53,817 INFO: Step 28
+2026-09-10 16:20:54,781 ERROR: Error parsing response invalid literal for int() with base 10: 'go to step 1'
+2026-09-10 16:20:54,781 INFO: Bad action number: -10
+2026-09-10 16:21:07,222 INFO: Step 29
+2026-09-10 16:21:20,370 INFO: Step 30
+2026-09-10 16:21:21,328 ERROR: Error parsing response invalid literal for int() with base 10: 'go to the door'
+2026-09-10 16:21:21,328 INFO: Bad action number: -10
+2026-09-10 16:21:33,565 INFO: Step 31
+2026-09-10 16:21:34,530 ERROR: Error parsing response invalid literal for int() with base 10: 'go to step 1'
+2026-09-10 16:21:34,530 INFO: Bad action number: -10
+2026-09-10 16:21:46,755 INFO: Step 32
+2026-09-10 16:21:47,708 ERROR: Error parsing response invalid literal for int() with base 10: 'TURN_AROUND'
+2026-09-10 16:21:47,709 INFO: Bad action number: -10
+2026-09-10 16:22:00,026 INFO: Step 33
+2026-09-10 16:22:13,460 INFO: Step 34
+2026-09-10 16:22:14,422 ERROR: Error parsing response invalid literal for int() with base 10: 'go to the door'
+2026-09-10 16:22:14,422 INFO: Bad action number: -10
+2026-09-10 16:22:26,732 INFO: Step 35
+2026-09-10 16:22:27,683 ERROR: Error parsing response invalid literal for int() with base 10: 'go to the door'
+2026-09-10 16:22:27,683 INFO: Bad action number: -10
+2026-09-10 16:22:40,047 INFO: Step 36
+2026-09-10 16:22:53,526 INFO: Step 37
+2026-09-10 16:23:06,550 INFO: Step 38
+2026-09-10 16:23:19,532 INFO: Step 39
+2026-09-10 16:23:21,545 INFO: Success: False
+2026-09-10 16:23:21,545 INFO: 
+===================RUN COMPLETE===================
+
+[ WARN:0@545.318] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step2/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.326] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step3/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.340] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step5/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.340] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step6/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.354] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step8/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.354] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step9/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.367] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step11/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.367] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step12/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.381] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step14/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.381] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step15/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.437] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step20/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.437] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step21/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.467] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step24/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.467] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step25/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.482] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step27/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.482] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step28/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.497] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step30/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.497] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step31/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.497] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step32/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.511] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step34/color_origin.png'): can't open/read file: check file path/integrity
+[ WARN:0@545.511] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step35/color_origin.png'): can't open/read file: check file path/integrity
+2026-09-10 16:23:22,061 INFO: Animation.save using <class 'matplotlib.animation.ImageMagickWriter'>
+2026-09-10 16:23:22,061 INFO: MovieWriter._run: running command: convert -size 640x480 -depth 8 -delay 60.0 -loop 0 rgba:- -layers OptimizePlus /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/animation.gif
+2026-09-10 16:23:26,386 INFO: GIF animation saved successfully!
+[ WARN:0@550.228] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step2/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.228] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step3/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.240] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step5/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.240] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step6/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.251] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step8/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.251] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step9/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.263] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step11/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.263] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step12/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.275] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step14/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.275] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step15/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.324] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step20/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.324] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step21/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.350] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step24/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.350] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step25/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.362] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step27/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.362] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step28/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.375] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step30/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.375] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step31/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.375] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step32/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.388] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step34/nav_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@550.388] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step35/nav_map.png'): can't open/read file: check file path/integrity
+2026-09-10 16:23:27,483 INFO: Animation.save using <class 'matplotlib.animation.ImageMagickWriter'>
+2026-09-10 16:23:27,484 INFO: MovieWriter._run: running command: convert -size 1800x1800 -depth 8 -delay 60.0 -loop 0 rgba:- -layers OptimizePlus /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/animation_nav_map.gif
+2026-09-10 16:23:33,629 INFO: GIF animation saved successfully!
+[ WARN:0@557.476] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step2/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.476] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step3/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.487] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step5/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.487] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step6/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.499] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step8/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.499] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step9/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.510] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step11/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.510] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step12/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.522] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step14/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.522] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step15/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.568] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step20/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.568] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step21/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.591] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step24/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.591] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step25/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.603] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step27/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.603] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step28/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.615] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step30/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.615] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step31/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.615] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step32/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.626] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step34/cvalue_map.png'): can't open/read file: check file path/integrity
+[ WARN:0@557.626] global loadsave.cpp:248 findDecoder imread_('/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/step35/cvalue_map.png'): can't open/read file: check file path/integrity
+2026-09-10 16:23:34,707 INFO: Animation.save using <class 'matplotlib.animation.ImageMagickWriter'>
+2026-09-10 16:23:34,707 INFO: MovieWriter._run: running command: convert -size 1800x1800 -depth 8 -delay 60.0 -loop 0 rgba:- -layers OptimizePlus /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_prompt/0_of_1/0_861/animation_cvalue_map.gif
+2026-09-10 16:23:40,799 INFO: GIF animation saved successfully!
+EXIT=0 16:23:41

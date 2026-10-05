@@ -1,0 +1,20 @@
+{
+ "n": 4,
+ "seed": 0,
+ "source": "floor/collision test 2",
+ "per_scene": {
+  "00800-TEEsavR23oF": [
+   14,
+   15,
+   9
+  ],
+  "00802-wcojb4TFT35": [
+   3
+  ]
+ },
+ "scene_keys": {
+  "00800-TEEsavR23oF": "TEEsavR23oF",
+  "00802-wcojb4TFT35": "wcojb4TFT35"
+ },
+ "episodes": []
+}

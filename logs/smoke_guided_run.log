@@ -1,0 +1,40 @@
+START 16:14:15 config=WMNav_guided name=smoke_guided
+2026-09-10 16:14:19,988 INFO: Simulator initialized!
+2026-09-10 16:14:19,989 INFO: RUNNING EPISODE 0 with toilet and 3 instances. GEODESIC DISTANCE: 14.84909
+2026-09-10 16:14:20,023 INFO: 
+===================STARTING RUN: 0_861 ===================
+
+2026-09-10 16:14:32,706 INFO: Step 0
+2026-09-10 16:14:47,378 INFO: Step 1
+2026-09-10 16:15:01,983 INFO: Step 2
+2026-09-10 16:15:16,595 INFO: Step 3
+2026-09-10 16:15:31,393 INFO: Step 4
+2026-09-10 16:15:45,023 INFO: Step 5
+2026-09-10 16:15:59,456 INFO: Step 6
+2026-09-10 16:16:13,635 INFO: Step 7
+2026-09-10 16:16:27,422 INFO: Step 8
+2026-09-10 16:16:41,784 INFO: Step 9
+2026-09-10 16:16:55,835 INFO: Step 10
+2026-09-10 16:17:09,955 INFO: Step 11
+2026-09-10 16:17:24,424 INFO: Step 12
+2026-09-10 16:17:38,191 INFO: Step 13
+2026-09-10 16:17:52,102 INFO: Step 14
+2026-09-10 16:18:06,317 INFO: Step 15
+2026-09-10 16:18:21,031 INFO: Step 16
+2026-09-10 16:18:35,848 INFO: Step 17
+2026-09-10 16:18:49,796 INFO: Step 18
+2026-09-10 16:18:50,595 INFO: Model called stop
+2026-09-10 16:18:51,643 INFO: Success: False
+2026-09-10 16:18:51,643 INFO: 
+===================RUN COMPLETE===================
+
+2026-09-10 16:18:52,145 INFO: Animation.save using <class 'matplotlib.animation.ImageMagickWriter'>
+2026-09-10 16:18:52,146 INFO: MovieWriter._run: running command: convert -size 640x480 -depth 8 -delay 60.0 -loop 0 rgba:- -layers OptimizePlus /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_guided/0_of_1/0_861/animation.gif
+2026-09-10 16:18:56,620 INFO: GIF animation saved successfully!
+2026-09-10 16:18:57,728 INFO: Animation.save using <class 'matplotlib.animation.ImageMagickWriter'>
+2026-09-10 16:18:57,728 INFO: MovieWriter._run: running command: convert -size 1800x1800 -depth 8 -delay 60.0 -loop 0 rgba:- -layers OptimizePlus /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_guided/0_of_1/0_861/animation_nav_map.gif
+2026-09-10 16:19:03,931 INFO: GIF animation saved successfully!
+2026-09-10 16:19:05,036 INFO: Animation.save using <class 'matplotlib.animation.ImageMagickWriter'>
+2026-09-10 16:19:05,036 INFO: MovieWriter._run: running command: convert -size 1800x1800 -depth 8 -delay 60.0 -loop 0 rgba:- -layers OptimizePlus /home/ailab/Desktop/habitat_wmNAV/habitat_wmNav/logs/ObjectNav_smoke_guided/0_of_1/0_861/animation_cvalue_map.gif
+2026-09-10 16:19:11,430 INFO: GIF animation saved successfully!
+EXIT=0 16:19:11

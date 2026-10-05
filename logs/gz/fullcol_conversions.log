@@ -1,0 +1,9 @@
+== 00815-h1zeeAwLh9Z
+loaded h1zeeAwLh9Z.glb: 280 geometries, 397362 faces in 0.1s
+collision mesh -> data/gazebo/models/00815-h1zeeAwLh9Z_fullcol/meshes/collision.obj: 397362 -> 397359 faces
+done: data/gazebo/models/00815-h1zeeAwLh9Z_fullcol
+== 00821-eF36g7L6Z9M
+loaded eF36g7L6Z9M.glb: 323 geometries, 442182 faces in 0.1s
+collision mesh -> data/gazebo/models/00821-eF36g7L6Z9M_fullcol/meshes/collision.obj: 442182 -> 442180 faces
+done: data/gazebo/models/00821-eF36g7L6Z9M_fullcol
+CONVERSIONS_DONE

@@ -1,0 +1,452 @@
+14:12:44 pair start detected (planner0 11.15GiB , planner2 11.92GiB ) -> restarting planners
+14:12:45 planners restarted
+14:35:43 pair start detected (planner0 2.947GiB , planner2 3.533GiB ) -> restarting planners
+14:35:44 planners restarted
+15:06:21 pair start detected (planner0 3.188GiB , planner2 3.183GiB ) -> restarting planners
+15:06:22 planners restarted
+15:35:21 pair start detected (planner0 2.923GiB , planner2 3.757GiB ) -> restarting planners
+15:35:21 planners restarted
+16:52:36 pair start detected (planner0 4.118GiB , planner2 3.397GiB ) -> restarting planners
+16:52:37 planners restarted
+17:13:46 pair start detected (planner0 2.95GiB , planner2 2.685GiB ) -> restarting planners
+17:13:46 planners restarted
+17:41:32 pair start detected (planner0 3.399GiB , planner2 3.384GiB ) -> restarting planners
+17:41:32 planners restarted
+18:19:43 pair start detected (planner0 3.36GiB , planner2 3.711GiB ) -> restarting planners
+18:19:43 planners restarted
+18:48:57 pair start detected (planner0 3.561GiB , planner2 3.758GiB ) -> restarting planners
+18:48:57 planners restarted
+19:11:37 pair start detected (planner0 3.059GiB , planner2 3.454GiB ) -> restarting planners
+19:11:38 planners restarted
+19:54:30 pair start detected (planner0 2.904GiB , planner2 3.463GiB ) -> restarting planners
+19:54:31 planners restarted
+20:22:19 pair start detected (planner0 3.801GiB , planner2 3.837GiB ) -> restarting planners
+20:22:19 planners restarted
+21:02:21 pair start detected (planner0 2.999GiB , planner2 3.836GiB ) -> restarting planners
+21:02:21 planners restarted
+23:08:17 pair start detected (planner0 5.413GiB , planner2 4.369GiB ) -> restarting planners
+23:08:17 planners restarted
+23:33:22 pair start detected (planner0 2.444GiB , planner2 4.109GiB ) -> restarting planners
+23:33:22 planners restarted
+00:21:20 pair start detected (planner0 3.505GiB , planner2 3.41GiB ) -> restarting planners
+00:21:20 planners restarted
+00:58:58 pair start detected (planner0 3.05GiB , planner2 3.552GiB ) -> restarting planners
+00:58:58 planners restarted
+01:51:09 pair start detected (planner0 2.641GiB , planner2 4.397GiB ) -> restarting planners
+01:51:09 planners restarted
+02:17:21 pair start detected (planner0 3.335GiB , planner2 3.741GiB ) -> restarting planners
+02:17:21 planners restarted
+02:38:40 pair start detected (planner0 3.334GiB , planner2 3.487GiB ) -> restarting planners
+02:38:40 planners restarted
+03:04:08 pair start detected (planner0 3.115GiB , planner2 3.335GiB ) -> restarting planners
+03:04:09 planners restarted
+03:25:13 pair start detected (planner0 2.928GiB , planner2 3.39GiB ) -> restarting planners
+03:25:13 planners restarted
+04:02:47 pair start detected (planner0 2.679GiB , planner2 3.834GiB ) -> restarting planners
+04:02:48 planners restarted
+04:28:46 pair start detected (planner0 3.044GiB , planner2 3.36GiB ) -> restarting planners
+04:28:47 planners restarted
+05:09:03 pair start detected (planner0 3.588GiB , planner2 3.431GiB ) -> restarting planners
+05:09:04 planners restarted
+05:40:02 pair start detected (planner0 3.429GiB , planner2 3.376GiB ) -> restarting planners
+05:40:03 planners restarted
+06:05:43 pair start detected (planner0 3.666GiB , planner2 2.711GiB ) -> restarting planners
+06:05:44 planners restarted
+06:50:23 pair start detected (planner0 2.653GiB , planner2 3.45GiB ) -> restarting planners
+06:50:23 planners restarted
+07:14:23 pair start detected (planner0 3.433GiB , planner2 3.799GiB ) -> restarting planners
+07:14:24 planners restarted
+07:31:02 pair start detected (planner0 3.389GiB , planner2 3.779GiB ) -> restarting planners
+07:31:02 planners restarted
+08:59:42 pair start detected (planner0 6.021GiB , planner2 4.076GiB ) -> restarting planners
+08:59:43 planners restarted
+09:15:58 pair start detected (planner0 2.075GiB , planner2 3.449GiB ) -> restarting planners
+09:15:58 planners restarted
+09:47:30 pair start detected (planner0 3.342GiB , planner2 3.219GiB ) -> restarting planners
+09:47:31 planners restarted
+10:20:42 pair start detected (planner0 2.689GiB , planner2 3.904GiB ) -> restarting planners
+10:20:42 planners restarted
+11:23:54 pair start detected (planner0 2.59GiB , planner2 3.628GiB ) -> restarting planners
+11:23:55 planners restarted
+11:50:12 pair start detected (planner0 2.966GiB , planner2 3.715GiB ) -> restarting planners
+11:50:13 planners restarted
+12:15:55 pair start detected (planner0 3.024GiB , planner2 3.426GiB ) -> restarting planners
+12:15:55 planners restarted
+12:41:32 pair start detected (planner0 2.766GiB , planner2 2.975GiB ) -> restarting planners
+12:41:32 planners restarted
+13:10:19 pair start detected (planner0 2.665GiB , planner2 3.735GiB ) -> restarting planners
+13:10:19 planners restarted
+13:43:13 pair start detected (planner0 2.666GiB , planner2 3.433GiB ) -> restarting planners
+13:43:13 planners restarted
+14:17:58 pair start detected (planner0 3.385GiB , planner2 3.824GiB ) -> restarting planners
+14:17:58 planners restarted
+14:49:28 pair start detected (planner0 2.903GiB , planner2 3.435GiB ) -> restarting planners
+14:49:28 planners restarted
+15:29:15 pair start detected (planner0 3.681GiB , planner2 4.071GiB ) -> restarting planners
+15:29:15 planners restarted
+15:57:05 pair start detected (planner0 3.564GiB , planner2 3.237GiB ) -> restarting planners
+15:57:05 planners restarted
+16:41:52 pair start detected (planner0 2.962GiB , planner2 3.585GiB ) -> restarting planners
+16:41:53 planners restarted
+17:06:33 pair start detected (planner0 3.805GiB , planner2 2.793GiB ) -> restarting planners
+17:06:34 planners restarted
+17:43:17 pair start detected (planner0 3.33GiB , planner2 3.777GiB ) -> restarting planners
+17:43:17 planners restarted
+19:05:25 pair start detected (planner0 6.147GiB , planner2 4.186GiB ) -> restarting planners
+19:05:25 planners restarted
+19:27:36 pair start detected (planner0 2.576GiB , planner2 3.731GiB ) -> restarting planners
+19:27:36 planners restarted
+19:56:12 pair start detected (planner0 2.951GiB , planner2 3.039GiB ) -> restarting planners
+19:56:12 planners restarted
+20:28:33 pair start detected (planner0 3.582GiB , planner2 4.126GiB ) -> restarting planners
+20:28:34 planners restarted
+21:02:22 pair start detected (planner0 3.212GiB , planner2 3.776GiB ) -> restarting planners
+21:02:22 planners restarted
+21:42:36 pair start detected (planner0 3.251GiB , planner2 4.239GiB ) -> restarting planners
+21:42:36 planners restarted
+22:11:54 pair start detected (planner0 3.44GiB , planner2 3.508GiB ) -> restarting planners
+22:11:54 planners restarted
+22:44:29 pair start detected (planner0 2.683GiB , planner2 3.04GiB ) -> restarting planners
+22:44:29 planners restarted
+23:16:40 pair start detected (planner0 2.858GiB , planner2 3.827GiB ) -> restarting planners
+23:16:40 planners restarted
+23:45:23 pair start detected (planner0 2.857GiB , planner2 3.592GiB ) -> restarting planners
+23:45:23 planners restarted
+00:20:27 pair start detected (planner0 2.85GiB , planner2 3.699GiB ) -> restarting planners
+00:20:27 planners restarted
+00:41:19 pair start detected (planner0 3.741GiB , planner2 3.471GiB ) -> restarting planners
+00:41:19 planners restarted
+01:13:31 pair start detected (planner0 3.344GiB , planner2 4.043GiB ) -> restarting planners
+01:13:31 planners restarted
+01:40:33 pair start detected (planner0 3.556GiB , planner2 3.452GiB ) -> restarting planners
+01:40:33 planners restarted
+02:24:38 pair start detected (planner0 2.933GiB , planner2 3.604GiB ) -> restarting planners
+02:24:38 planners restarted
+02:47:49 pair start detected (planner0 3.813GiB , planner2 3.506GiB ) -> restarting planners
+02:47:49 planners restarted
+03:06:58 pair start detected (planner0 3.364GiB , planner2 3.132GiB ) -> restarting planners
+03:06:59 planners restarted
+04:37:55 pair start detected (planner0 6.854GiB , planner2 5.457GiB ) -> restarting planners
+04:37:56 planners restarted
+06:23:09 pair start detected (planner0 5.82GiB , planner2 4.383GiB ) -> restarting planners
+06:23:09 planners restarted
+07:58:15 pair start detected (planner0 5.266GiB , planner2 4.062GiB ) -> restarting planners
+07:58:15 planners restarted
+09:27:54 pair start detected (planner0 5.811GiB , planner2 4.535GiB ) -> restarting planners
+09:27:54 planners restarted
+10:59:59 pair start detected (planner0 5.389GiB , planner2 4.627GiB ) -> restarting planners
+10:59:59 planners restarted
+12:42:14 pair start detected (planner0 5.714GiB , planner2 4.241GiB ) -> restarting planners
+12:42:15 planners restarted
+09:21:14 pair start detected (planner0 5.988GiB , planner2 2.609GiB ) -> restarting planners
+09:21:14 planners restarted
+09:41:04 pair start detected (planner0 2.614GiB , planner2 2.835GiB ) -> restarting planners
+09:41:04 planners restarted
+10:08:52 pair start detected (planner0 3.485GiB , planner2 3.353GiB ) -> restarting planners
+10:08:53 planners restarted
+10:43:29 pair start detected (planner0 3.39GiB , planner2 4.288GiB ) -> restarting planners
+10:43:29 planners restarted
+11:28:48 pair start detected (planner0 3.338GiB , planner2 4.468GiB ) -> restarting planners
+11:28:48 planners restarted
+11:56:43 pair start detected (planner0 3.332GiB , planner2 3.244GiB ) -> restarting planners
+11:56:43 planners restarted
+12:10:03 pair start detected (planner0 3.171GiB , planner2 3.491GiB ) -> restarting planners
+12:10:03 planners restarted
+12:33:43 pair start detected (planner0 3.06GiB , planner2 3.15GiB ) -> restarting planners
+12:33:43 planners restarted
+12:53:42 pair start detected (planner0 2.972GiB , planner2 3.392GiB ) -> restarting planners
+12:53:43 planners restarted
+13:21:45 pair start detected (planner0 2.893GiB , planner2 2.597GiB ) -> restarting planners
+13:21:45 planners restarted
+13:48:53 pair start detected (planner0 3.027GiB , planner2 3.341GiB ) -> restarting planners
+13:48:53 planners restarted
+14:22:47 pair start detected (planner0 3.864GiB , planner2 3.808GiB ) -> restarting planners
+14:22:47 planners restarted
+15:03:38 pair start detected (planner0 3.261GiB , planner2 4.078GiB ) -> restarting planners
+15:03:39 planners restarted
+15:21:52 pair start detected (planner0 3.658GiB , planner2 3.294GiB ) -> restarting planners
+15:21:52 planners restarted
+15:57:01 pair start detected (planner0 2.935GiB , planner2 3.569GiB ) -> restarting planners
+15:57:01 planners restarted
+16:18:31 pair start detected (planner0 3.443GiB , planner2 3.451GiB ) -> restarting planners
+16:18:32 planners restarted
+16:47:05 pair start detected (planner0 3.387GiB , planner2 3.272GiB ) -> restarting planners
+16:47:06 planners restarted
+17:13:52 pair start detected (planner0 3.767GiB , planner2 2.682GiB ) -> restarting planners
+17:13:53 planners restarted
+17:58:30 pair start detected (planner0 5.139GiB , planner2 2.943GiB ) -> restarting planners
+17:58:30 planners restarted
+18:22:20 pair start detected (planner0 2.627GiB , planner2 3.422GiB ) -> restarting planners
+18:22:21 planners restarted
+18:43:55 pair start detected (planner0 3.67GiB , planner2 3.201GiB ) -> restarting planners
+18:43:55 planners restarted
+19:21:07 pair start detected (planner0 3.394GiB , planner2 4.564GiB ) -> restarting planners
+19:21:08 planners restarted
+20:09:33 pair start detected (planner0 3.195GiB , planner2 3.924GiB ) -> restarting planners
+20:09:34 planners restarted
+20:31:42 pair start detected (planner0 3.299GiB , planner2 3.677GiB ) -> restarting planners
+20:31:42 planners restarted
+20:55:46 pair start detected (planner0 3.29GiB , planner2 3.403GiB ) -> restarting planners
+20:55:47 planners restarted
+21:26:06 pair start detected (planner0 2.804GiB , planner2 2.869GiB ) -> restarting planners
+21:26:06 planners restarted
+22:02:58 pair start detected (planner0 2.982GiB , planner2 3.365GiB ) -> restarting planners
+22:02:58 planners restarted
+22:32:35 pair start detected (planner0 3.395GiB , planner2 3.444GiB ) -> restarting planners
+22:32:36 planners restarted
+23:06:02 pair start detected (planner0 3.221GiB , planner2 3.612GiB ) -> restarting planners
+23:06:03 planners restarted
+23:40:27 pair start detected (planner0 3.74GiB , planner2 3.619GiB ) -> restarting planners
+23:40:28 planners restarted
+00:25:08 pair start detected (planner0 3.915GiB , planner2 3.612GiB ) -> restarting planners
+00:25:08 planners restarted
+00:55:32 pair start detected (planner0 2.899GiB , planner2 3.381GiB ) -> restarting planners
+00:55:33 planners restarted
+01:20:57 pair start detected (planner0 2.938GiB , planner2 3.451GiB ) -> restarting planners
+01:20:57 planners restarted
+01:42:48 pair start detected (planner0 3.807GiB , planner2 3.462GiB ) -> restarting planners
+01:42:48 planners restarted
+02:19:13 pair start detected (planner0 3.387GiB , planner2 3.272GiB ) -> restarting planners
+02:19:13 planners restarted
+03:22:40 pair start detected (planner0 6.371GiB , planner2 4.814GiB ) -> restarting planners
+03:22:40 planners restarted
+03:47:03 pair start detected (planner0 2.648GiB , planner2 3.843GiB ) -> restarting planners
+03:47:04 planners restarted
+04:13:02 pair start detected (planner0 3.503GiB , planner2 3.291GiB ) -> restarting planners
+04:13:03 planners restarted
+04:47:57 pair start detected (planner0 3.298GiB , planner2 4.434GiB ) -> restarting planners
+04:47:57 planners restarted
+05:52:11 pair start detected (planner0 3.397GiB , planner2 3.999GiB ) -> restarting planners
+05:52:12 planners restarted
+06:12:46 pair start detected (planner0 3.132GiB , planner2 3.702GiB ) -> restarting planners
+06:12:46 planners restarted
+06:36:49 pair start detected (planner0 3.39GiB , planner2 3.501GiB ) -> restarting planners
+06:36:49 planners restarted
+06:59:00 pair start detected (planner0 2.793GiB , planner2 3.495GiB ) -> restarting planners
+06:59:01 planners restarted
+07:23:07 pair start detected (planner0 2.443GiB , planner2 3.799GiB ) -> restarting planners
+07:23:08 planners restarted
+07:51:57 pair start detected (planner0 3.206GiB , planner2 3.441GiB ) -> restarting planners
+07:51:57 planners restarted
+08:28:11 pair start detected (planner0 3.344GiB , planner2 3.762GiB ) -> restarting planners
+08:28:12 planners restarted
+09:01:34 pair start detected (planner0 3.023GiB , planner2 3.692GiB ) -> restarting planners
+09:01:34 planners restarted
+09:38:52 pair start detected (planner0 3.842GiB , planner2 3.716GiB ) -> restarting planners
+09:38:53 planners restarted
+10:09:18 pair start detected (planner0 3.776GiB , planner2 3.467GiB ) -> restarting planners
+10:09:18 planners restarted
+10:59:57 pair start detected (planner0 2.972GiB , planner2 3.172GiB ) -> restarting planners
+10:59:58 planners restarted
+11:22:26 pair start detected (planner0 3.643GiB , planner2 2.921GiB ) -> restarting planners
+11:22:26 planners restarted
+11:59:04 pair start detected (planner0 3.402GiB , planner2 4.004GiB ) -> restarting planners
+11:59:05 planners restarted
+12:55:16 pair start detected (planner0 6.932GiB , planner2 4.547GiB ) -> restarting planners
+12:55:16 planners restarted
+13:13:00 pair start detected (planner0 2.594GiB , planner2 2.933GiB ) -> restarting planners
+13:13:01 planners restarted
+13:43:43 pair start detected (planner0 3.687GiB , planner2 3.408GiB ) -> restarting planners
+13:43:43 planners restarted
+14:37:18 pair start detected (planner0 2.876GiB , planner2 3.834GiB ) -> restarting planners
+14:37:19 planners restarted
+15:28:24 pair start detected (planner0 3.349GiB , planner2 4.089GiB ) -> restarting planners
+15:28:24 planners restarted
+15:57:17 pair start detected (planner0 3.34GiB , planner2 3.729GiB ) -> restarting planners
+15:57:18 planners restarted
+15:58:04 pair start detected (planner0 545.7MiB , planner2 546.6MiB ) -> restarting planners
+15:58:05 planners restarted
+15:58:51 pair start detected (planner0 545.6MiB , planner2 545.6MiB ) -> restarting planners
+15:58:52 planners restarted
+15:59:38 pair start detected (planner0 545.6MiB , planner2 545.6MiB ) -> restarting planners
+15:59:38 planners restarted
+16:00:25 pair start detected (planner0 545.6MiB , planner2 545.7MiB ) -> restarting planners
+16:00:25 planners restarted
+16:01:12 pair start detected (planner0 545.7MiB , planner2 545.8MiB ) -> restarting planners
+16:01:12 planners restarted
+16:01:59 pair start detected (planner0 545.7MiB , planner2 545.6MiB ) -> restarting planners
+16:01:59 planners restarted
+16:02:46 pair start detected (planner0 545.7MiB , planner2 545.6MiB ) -> restarting planners
+16:02:46 planners restarted
+16:03:33 pair start detected (planner0 546MiB , planner2 545.5MiB ) -> restarting planners
+16:03:33 planners restarted
+16:04:20 pair start detected (planner0 545.6MiB , planner2 545.9MiB ) -> restarting planners
+16:04:20 planners restarted
+16:05:07 pair start detected (planner0 545.8MiB , planner2 545.6MiB ) -> restarting planners
+16:05:07 planners restarted
+16:05:53 pair start detected (planner0 545.6MiB , planner2 545.5MiB ) -> restarting planners
+16:05:54 planners restarted
+16:06:41 pair start detected (planner0 545.8MiB , planner2 545.8MiB ) -> restarting planners
+16:06:41 planners restarted
+16:07:28 pair start detected (planner0 545.6MiB , planner2 545.7MiB ) -> restarting planners
+16:07:28 planners restarted
+16:08:15 pair start detected (planner0 545.6MiB , planner2 545.5MiB ) -> restarting planners
+16:08:15 planners restarted
+16:09:02 pair start detected (planner0 545.6MiB , planner2 545.8MiB ) -> restarting planners
+16:09:02 planners restarted
+16:09:48 pair start detected (planner0 545.5MiB , planner2 545.6MiB ) -> restarting planners
+16:09:49 planners restarted
+16:10:35 pair start detected (planner0 545.7MiB , planner2 545.5MiB ) -> restarting planners
+16:10:36 planners restarted
+16:11:22 pair start detected (planner0 545.7MiB , planner2 545.6MiB ) -> restarting planners
+16:11:23 planners restarted
+16:12:09 pair start detected (planner0 545.7MiB , planner2 546.3MiB ) -> restarting planners
+16:12:10 planners restarted
+16:12:56 pair start detected (planner0 545.7MiB , planner2 545.9MiB ) -> restarting planners
+16:12:56 planners restarted
+16:13:43 pair start detected (planner0 545.6MiB , planner2 545.9MiB ) -> restarting planners
+16:13:43 planners restarted
+16:14:30 pair start detected (planner0 545.6MiB , planner2 545.7MiB ) -> restarting planners
+16:14:30 planners restarted
+16:15:17 pair start detected (planner0 545.6MiB , planner2 545.6MiB ) -> restarting planners
+16:15:17 planners restarted
+16:16:04 pair start detected (planner0 545.8MiB , planner2 545.6MiB ) -> restarting planners
+16:16:05 planners restarted
+16:16:51 pair start detected (planner0 545.5MiB , planner2 545.7MiB ) -> restarting planners
+16:16:52 planners restarted
+16:17:38 pair start detected (planner0 545.5MiB , planner2 545.6MiB ) -> restarting planners
+16:17:38 planners restarted
+16:18:25 pair start detected (planner0 545.6MiB , planner2 546.8MiB ) -> restarting planners
+16:18:25 planners restarted
+16:19:12 pair start detected (planner0 545.8MiB , planner2 545.9MiB ) -> restarting planners
+16:19:12 planners restarted
+16:19:59 pair start detected (planner0 545.7MiB , planner2 545.5MiB ) -> restarting planners
+16:19:59 planners restarted
+16:20:46 pair start detected (planner0 545.6MiB , planner2 545.9MiB ) -> restarting planners
+16:20:46 planners restarted
+16:21:33 pair start detected (planner0 545.6MiB , planner2 545.7MiB ) -> restarting planners
+16:21:33 planners restarted
+16:22:20 pair start detected (planner0 545.7MiB , planner2 546MiB ) -> restarting planners
+16:22:20 planners restarted
+16:23:07 pair start detected (planner0 545.7MiB , planner2 545.7MiB ) -> restarting planners
+16:23:07 planners restarted
+16:23:54 pair start detected (planner0 545.7MiB , planner2 545.7MiB ) -> restarting planners
+16:23:54 planners restarted
+16:24:41 pair start detected (planner0 545.7MiB , planner2 545.8MiB ) -> restarting planners
+16:24:41 planners restarted
+22:25:54 pair start detected (planner0 553MiB , planner2 552.9MiB ) -> restarting planners
+22:25:54 planners restarted
+22:55:10 pair start detected (planner0 3.505GiB , planner2 3.528GiB ) -> restarting planners
+22:55:10 planners restarted
+23:18:16 pair start detected (planner0 3.254GiB , planner2 3.727GiB ) -> restarting planners
+23:18:16 planners restarted
+23:40:03 pair start detected (planner0 2.593GiB , planner2 3.781GiB ) -> restarting planners
+23:40:03 planners restarted
+00:15:09 pair start detected (planner0 3.308GiB , planner2 3.399GiB ) -> restarting planners
+00:15:10 planners restarted
+00:44:37 pair start detected (planner0 3.359GiB , planner2 3.738GiB ) -> restarting planners
+00:44:37 planners restarted
+01:18:50 pair start detected (planner0 3.95GiB , planner2 3.579GiB ) -> restarting planners
+01:18:50 planners restarted
+02:03:39 pair start detected (planner0 3.925GiB , planner2 3.815GiB ) -> restarting planners
+02:03:39 planners restarted
+02:28:06 pair start detected (planner0 3.386GiB , planner2 2.663GiB ) -> restarting planners
+02:28:07 planners restarted
+03:15:08 pair start detected (planner0 2.967GiB , planner2 3.161GiB ) -> restarting planners
+03:15:08 planners restarted
+03:36:28 pair start detected (planner0 3.818GiB , planner2 3.746GiB ) -> restarting planners
+03:36:29 planners restarted
+04:11:25 pair start detected (planner0 3.39GiB , planner2 3.282GiB ) -> restarting planners
+04:11:26 planners restarted
+05:28:55 pair start detected (planner0 6.929GiB , planner2 3.958GiB ) -> restarting planners
+05:28:55 planners restarted
+05:53:43 pair start detected (planner0 2.681GiB , planner2 3.837GiB ) -> restarting planners
+05:53:43 planners restarted
+06:30:58 pair start detected (planner0 3.344GiB , planner2 3.082GiB ) -> restarting planners
+06:30:59 planners restarted
+07:01:05 pair start detected (planner0 3.226GiB , planner2 3.524GiB ) -> restarting planners
+07:01:05 planners restarted
+08:05:42 pair start detected (planner0 3.386GiB , planner2 4.11GiB ) -> restarting planners
+08:05:42 planners restarted
+08:32:41 pair start detected (planner0 3.327GiB , planner2 3.26GiB ) -> restarting planners
+08:32:41 planners restarted
+08:57:28 pair start detected (planner0 3.462GiB , planner2 3.311GiB ) -> restarting planners
+08:57:28 planners restarted
+09:32:40 pair start detected (planner0 2.827GiB , planner2 3.613GiB ) -> restarting planners
+09:32:41 planners restarted
+10:00:02 pair start detected (planner0 3.038GiB , planner2 3.38GiB ) -> restarting planners
+10:00:02 planners restarted
+10:27:09 pair start detected (planner0 3.009GiB , planner2 3.866GiB ) -> restarting planners
+10:27:09 planners restarted
+10:54:59 pair start detected (planner0 3.239GiB , planner2 3.795GiB ) -> restarting planners
+10:54:59 planners restarted
+11:30:55 pair start detected (planner0 3.777GiB , planner2 3.481GiB ) -> restarting planners
+11:30:56 planners restarted
+12:20:24 pair start detected (planner0 3.464GiB , planner2 3.455GiB ) -> restarting planners
+12:20:24 planners restarted
+12:52:35 pair start detected (planner0 3.79GiB , planner2 3.427GiB ) -> restarting planners
+12:52:35 planners restarted
+13:53:23 pair start detected (planner0 2.803GiB , planner2 3.335GiB ) -> restarting planners
+13:53:23 planners restarted
+14:12:32 pair start detected (planner0 3.2GiB , planner2 3.863GiB ) -> restarting planners
+14:12:32 planners restarted
+14:40:52 pair start detected (planner0 3.333GiB , planner2 4.033GiB ) -> restarting planners
+14:40:52 planners restarted
+16:06:03 pair start detected (planner0 7.055GiB , planner2 4.876GiB ) -> restarting planners
+16:06:03 planners restarted
+16:36:39 pair start detected (planner0 2.521GiB , planner2 3.38GiB ) -> restarting planners
+16:36:40 planners restarted
+17:09:25 pair start detected (planner0 3.311GiB , planner2 3.314GiB ) -> restarting planners
+17:09:26 planners restarted
+17:57:17 pair start detected (planner0 3.287GiB , planner2 3.728GiB ) -> restarting planners
+17:57:17 planners restarted
+18:47:01 pair start detected (planner0 2.905GiB , planner2 4.396GiB ) -> restarting planners
+18:47:01 planners restarted
+19:19:42 pair start detected (planner0 3.256GiB , planner2 3.502GiB ) -> restarting planners
+19:19:42 planners restarted
+19:47:35 pair start detected (planner0 3.279GiB , planner2 3.3GiB ) -> restarting planners
+19:47:36 planners restarted
+20:37:46 pair start detected (planner0 3.011GiB , planner2 3.158GiB ) -> restarting planners
+20:37:46 planners restarted
+21:11:41 pair start detected (planner0 2.532GiB , planner2 3.652GiB ) -> restarting planners
+21:11:41 planners restarted
+21:47:33 pair start detected (planner0 2.931GiB , planner2 3.701GiB ) -> restarting planners
+21:47:34 planners restarted
+22:07:43 pair start detected (planner0 3.291GiB , planner2 3.484GiB ) -> restarting planners
+22:07:43 planners restarted
+22:46:43 pair start detected (planner0 3.342GiB , planner2 3.008GiB ) -> restarting planners
+22:46:44 planners restarted
+23:21:49 pair start detected (planner0 3.551GiB , planner2 4.007GiB ) -> restarting planners
+23:21:49 planners restarted
+23:48:59 pair start detected (planner0 3.139GiB , planner2 3.304GiB ) -> restarting planners
+23:48:59 planners restarted
+00:39:22 pair start detected (planner0 2.909GiB , planner2 3.704GiB ) -> restarting planners
+00:39:23 planners restarted
+01:03:45 pair start detected (planner0 3.656GiB , planner2 3.509GiB ) -> restarting planners
+01:03:45 planners restarted
+01:33:56 pair start detected (planner0 3.296GiB , planner2 3.692GiB ) -> restarting planners
+01:33:56 planners restarted
+02:40:11 pair start detected (planner0 5.106GiB , planner2 4.709GiB ) -> restarting planners
+02:40:11 planners restarted
+03:13:51 pair start detected (planner0 2.541GiB , planner2 3.681GiB ) -> restarting planners
+03:13:52 planners restarted
+03:39:43 pair start detected (planner0 3.609GiB , planner2 2.962GiB ) -> restarting planners
+03:39:43 planners restarted
+04:28:35 pair start detected (planner0 2.837GiB , planner2 4.062GiB ) -> restarting planners
+04:28:35 planners restarted
+05:32:21 pair start detected (planner0 3.288GiB , planner2 3.701GiB ) -> restarting planners
+05:32:22 planners restarted
+06:07:34 pair start detected (planner0 2.719GiB , planner2 3.647GiB ) -> restarting planners
+06:07:34 planners restarted
+06:33:56 pair start detected (planner0 2.824GiB , planner2 3.312GiB ) -> restarting planners
+06:33:56 planners restarted
+06:51:13 pair start detected (planner0 2.932GiB , planner2 3.253GiB ) -> restarting planners
+06:51:13 planners restarted
+07:24:33 pair start detected (planner0 2.903GiB , planner2 3.324GiB ) -> restarting planners
+07:24:34 planners restarted
+07:55:54 pair start detected (planner0 2.622GiB , planner2 3.54GiB ) -> restarting planners
+07:55:55 planners restarted
+08:19:29 pair start detected (planner0 2.949GiB , planner2 3.267GiB ) -> restarting planners
+08:19:29 planners restarted
+08:59:00 pair start detected (planner0 2.987GiB , planner2 3.015GiB ) -> restarting planners
+08:59:01 planners restarted
+09:47:38 pair start detected (planner0 3.383GiB , planner2 3.693GiB ) -> restarting planners
+09:47:38 planners restarted
+10:11:00 pair start detected (planner0 2.965GiB , planner2 3.249GiB ) -> restarting planners
+10:11:00 planners restarted
+11:06:23 pair start detected (planner0 2.913GiB , planner2 3.355GiB ) -> restarting planners
+11:06:24 planners restarted
+11:29:47 pair start detected (planner0 3.797GiB , planner2 3.136GiB ) -> restarting planners
+11:29:47 planners restarted
+11:45:55 pair start detected (planner0 2.946GiB , planner2 3.336GiB ) -> restarting planners
+11:45:55 planners restarted
