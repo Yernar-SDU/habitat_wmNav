@@ -80,6 +80,7 @@ class Runner(Node):
         # processes, while clouds_with_scores only carries frames with detections
         self.create_subscription(MultipleMasksWithConfidence, "/detector/clouds_with_scores", lambda m: setattr(self, "last_cloud_t", time.time()), RELIABLE)
         self.create_subscription(Float64, "/blip2/cosine_score", lambda m: setattr(self, "last_cloud_t", time.time()), RELIABLE)
+        self.create_subscription(Int32, "/agent/observed", lambda m: setattr(self, "last_cloud_t", time.time()), RELIABLE)   # other agents' heartbeat (gazebo_track/agents)
 
         self.pub_state = self.create_publisher(Int32, "/habitat/state", RELIABLE)
         self.pub_observe = self.create_publisher(Int32, "/evaluator/observe", RELIABLE)   # "action executed, observe now" (the bridge's per_step mode releases one observation on it)
@@ -93,7 +94,7 @@ class Runner(Node):
         dd = self.kin == "diffdrive"
         self.exe = Executor(self, self.pose2d, self.contact, lambda: self.tilt, block_mode=self.block_mode, kinematics=self.kin,
                             v=0.3 if dd else 0.5, w=1.0 if dd else 1.2, timeout=10.0 if dd else 8.0,   # TurtleBot 4 limits: 0.31 m/s, 1.9 rad/s
-                            hazard_fn=(lambda: abs(self.gt_rp[0]) > 0.2 or abs(self.gt_rp[1]) > 0.2) if dd else None,  # tilt hazard, 11.5 deg
+                            hazard_fn=(lambda: max(abs(self.gt_rp[0]), abs(self.gt_rp[1]))) if dd else None,  # body tilt for the hazard rule
                             attitude_fn=(lambda: (self.gt_rp[0], self.gt_rp[1], self.gt[2] if self.gt else 0.0)) if (self.block_mode != "contact" and self.attitude_hold and not dd) else None)
         self.get_logger().info(f"executor block_mode={self.block_mode} attitude_hold={self.attitude_hold}")
 
@@ -212,8 +213,8 @@ class Runner(Node):
         """navmesh floor height under the robot and 0.25 / 0.45 m ahead (None where the navmesh has no answer)"""
         x, y, z, yaw = self.gt
         here = self.nf.height(x, y, z)
-        if here is None:   # just off the eroded navmesh (near a wall): the robot's own floor contact + the mean navmesh offset
-            here = z + 0.036
+        if here is None:   # just off the eroded navmesh (near a wall): the robot's own floor contact (model origin = wheel contact)
+            here = z
         return here, [self.nf.height(x + d * math.cos(yaw), y + d * math.sin(yaw), z) for d in (0.25, 0.45)]
 
     def body_state(self, navmesh, z_spawn):
@@ -235,6 +236,9 @@ class Runner(Node):
         if os.path.exists(out):
             self.get_logger().info(f"episode {eid} done already, skipping"); return
         sx, sy, sz = ep["start_position_ros"]; syaw = ep["start_yaw_ros"]
+        if self.kin == "diffdrive":   # a wheeled robot stands on the scanned floor, not on the navmesh point of the episode start
+            fl = self.nf.height(sx, sy, sz, up=0.1, down=0.4)
+            if fl is not None: sz = fl
         view_pts = [vp for g in ep["goals"] for vp in g["view_points_hab"]]
         goal_pos_ros = [g["position_ros"] for g in ep["goals"]]
 
@@ -328,7 +332,11 @@ class Runner(Node):
 
         # metrics
         gx, gy, gz_, gyaw = self.gt if self.gt else (sx, sy, sz, syaw)
-        dist, ginfo = self.geodesic(navmesh, [gx, gy, gz_], view_pts)
+        gz_metric = gz_
+        if self.kin == "diffdrive":   # measure from the navmesh surface above the wheel contact, where Habitat's agent would stand
+            hn = self.nav.height(gx, gy, gz_, up=0.4, down=0.05)
+            if hn is not None: gz_metric = hn
+        dist, ginfo = self.geodesic(navmesh, [gx, gy, gz_metric], view_pts)
         dtg = dist if dist is not None else float("inf")
         success = bool(stopped and dist is not None and dist <= self.success_distance)
         eucl_obj = min(math.hypot(gx - p[0], gy - p[1]) for p in goal_pos_ros) if goal_pos_ros else float("inf")
@@ -383,7 +391,11 @@ class Runner(Node):
             navmesh = info["navmesh"]  # already a host path (written by the converter on the host)
         self.get_logger().info(f"{len(eps)} episodes (filter {self.only or 'all'}; indices 0..{len(meta['episodes'])-1}), world {self.world}, navmesh {navmesh}")
         if self.kin == "diffdrive":   # exact vertical navmesh heights for the cliff guard (navmesh_floor.py)
-            self.nf = NavmeshFloor(f"/data/gazebo/models/{self.navmesh_scene}/meshes/safety_floor_n.obj")
+            # scanned floor under the navmesh (the safety floor lies 3 cm below it) for the cliff guard, the spawn height and the fall
+            # check; the navmesh itself for the final-pose projection (Habitat's agent stands on the navmesh, which floats a median
+            # 4-17 cm above the scan depending on the scene: make_wheeled_worlds.py)
+            M = f"/data/gazebo/models/{self.navmesh_scene}/meshes"
+            self.nf = NavmeshFloor(f"{M}/safety_floor_n.obj", drop=0.03); self.nav = NavmeshFloor(f"{M}/navmesh_n.obj", drop=0.0)
         self.wait_until(lambda: self.gt is not None, 30.0)
         for ep in eps:
             self.run_episode(ep, navmesh)

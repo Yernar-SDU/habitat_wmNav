@@ -6,8 +6,10 @@
 # lockstep pairs, until every subset episode has a valid record (max 3 passes). Ends with aggregate tables.
 # Usage: bash gazebo_track/scripts/run_gz_subset_lockstep.sh <run_name> [pose_source gt|slam|gt_drift] [subset json] [world_variant _unlit]
 # Env: MAX_STEPS (500), SYNC (true), BLOCK_MODE (progress), ROBOT_MODEL, WORLD_SUFFIX, SCENE_LIMIT (debug: only first N scenes),
-#      EPS_LIMIT (debug: only first N episodes per scene), MAX_PASSES (3)
-# Prereqs: planner0 (domain 0, :9090) and planner2 (domain 2, :9092) running with the same CycloneDDS config as CDDS_URI below;
+#      EPS_LIMIT (debug: only first N episodes per scene), MAX_PASSES (3), AGENT (apexnav | vlfm), SLOT_A / SLOT_B (0 / 2: the two
+#      slots of this driver; a second driver can use another pair, e.g. 4 / 6)
+# Prereqs: planner$SLOT_A and planner$SLOT_B (domain = slot, rosbridge 9090+slot; run_planner_container.sh with the same AGENT) running
+#          with the same CycloneDDS config as CDDS_URI below;
 #          VLM servers up (start_vlm_servers.sh); geodesic server :8765.
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; cd "$ROOT"
@@ -17,6 +19,7 @@ export CDDS_URI="${CDDS_URI:-<CycloneDDS><Domain><General><Interfaces><NetworkIn
 LOG="$ROOT/logs/gz/$RUN"; mkdir -p "$LOG"; MAIN="$LOG/lockstep.log"
 log() { echo "$(date '+%m-%d %H:%M:%S') $*" | tee -a "$MAIN"; }
 E=run_epis   # split so pgrep patterns never match this script's own command line
+SA="${SLOT_A:-0}"; SB="${SLOT_B:-2}"; AG="${AGENT:-apexnav}"
 
 # remaining() -> lines "sid key idx,idx,..." of subset episodes without a valid record (quarantining invalid ones first)
 remaining() {
@@ -44,22 +47,22 @@ for sid, idxs in scenes:
 PY
 }
 
-run_pair() {  # $1 = "sid key idxs" for slot 0, $2 = same for slot 2 (may be empty)
+run_pair() {  # $1 = "sid key idxs" for slot A, $2 = same for slot B (may be empty)
   local a="$1" b="${2:-}"
   set -- $a; local s0=$1 k0=$2 i0=$3
-  log "slot0 -> $s0 eps $i0"
-  ( cd "$ROOT" && SLOT=0 bash gazebo_track/scripts/run_gz_episodes.sh "$s0" "$k0" "$RUN" "$POSE" "$i0" "$VARIANT" > "$LOG/$s0.slot0.log" 2>&1 ) &
+  log "slot$SA -> $s0 eps $i0"
+  ( cd "$ROOT" && SLOT=$SA bash gazebo_track/scripts/run_gz_episodes.sh "$s0" "$k0" "$RUN" "$POSE" "$i0" "$VARIANT" > "$LOG/$s0.slot$SA.log" 2>&1 ) &
   local p0=$!
   local p2=""
   if [ -n "$b" ]; then
     set -- $b; local s2=$1 k2=$2 i2=$3
-    sleep 5; log "slot2 -> $s2 eps $i2"
-    ( cd "$ROOT" && SLOT=2 bash gazebo_track/scripts/run_gz_episodes.sh "$s2" "$k2" "$RUN" "$POSE" "$i2" "$VARIANT" > "$LOG/$s2.slot2.log" 2>&1 ) &
+    sleep 5; log "slot$SB -> $s2 eps $i2"
+    ( cd "$ROOT" && SLOT=$SB bash gazebo_track/scripts/run_gz_episodes.sh "$s2" "$k2" "$RUN" "$POSE" "$i2" "$VARIANT" > "$LOG/$s2.slot$SB.log" 2>&1 ) &
     p2=$!
   fi
   wait $p0; [ -n "$p2" ] && wait $p2
-  # the launchers' perception subshells may linger: stop perception clients by PID
-  for pid in $(pgrep -f "hydra_slot[02]"); do kill "$pid" 2>/dev/null; done
+  # the launchers' agent subshells may linger: stop them
+  for s in $SA $SB; do bash "$ROOT/gazebo_track/agents/$AG/launch.sh" stop "slot$s"; done
   log "pair done"
 }
 
@@ -73,6 +76,6 @@ for pass in $(seq 1 "${MAX_PASSES:-3}"); do
     python3 "$ROOT/gazebo_track/analysis/aggregate.py" "$LOG" 2>/dev/null | sed -n 2p | cut -c1-160 | tee -a "$MAIN"
   done
 done
-docker stop gzsim0 gzsim2 >/dev/null 2>&1
+docker stop gzsim$SA gzsim$SB >/dev/null 2>&1
 log "===== $RUN finished ====="
 python3 "$ROOT/gazebo_track/analysis/aggregate.py" "$LOG" | tee -a "$MAIN" | head -12

@@ -1,0 +1,6 @@
+# slot pair 0/2. ApexNav on the TurtleBot 4 with camera mast (C4-ps), three repeats; then the third C2-ps repeat of the cylinder
+# robot, so the two bodies have three repeats each at the same perception cadence.
+c4s_subset200_r1 AGENT=apexnav ROBOT_MODEL=turtlebot4_mast
+c4s_subset200_r2 AGENT=apexnav ROBOT_MODEL=turtlebot4_mast
+c4s_subset200_r3 AGENT=apexnav ROBOT_MODEL=turtlebot4_mast
+c2s_subset200_r3 AGENT=apexnav ROBOT_MODEL=habitatbot

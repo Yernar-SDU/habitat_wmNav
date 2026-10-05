@@ -25,8 +25,9 @@ class Executor:
         #             'diffdrive' = wheeled robot under gravity (TurtleBot 4, condition C4): only linear.x / angular.z exist, no
         #                           attitude/height hold, and a blocked move is undone by reversing straight, then turning back.
         self.kinematics = kinematics
-        # hazard_fn() -> True when the base reports a hazard (wheeled robot: body tilted beyond the Create 3's tilt/wheel-drop
-        # limit); a forward is then treated as blocked and undone, as the real robot's hazard handling stops and backs off
+        # hazard_fn() -> current body tilt (rad, max of |roll|, |pitch|) of a wheeled robot. During a forward, a tilt that rises
+        # by > 0.12 rad above its value at the start of the move and exceeds 0.2 rad is a hazard (the Create 3's tilt / wheel-drop
+        # handling): the move is treated as blocked and undone. A static lean (robot spawned straddling a floor edge) is not.
         self.hazard_fn = hazard_fn
         self.n = node; self.pose = pose_fn; self.contact = contact_fn; self.tilt = tilt_fn
         self.block_mode = block_mode; self.stall_time = stall_time; self.stall_dist = stall_dist
@@ -98,6 +99,7 @@ class Executor:
 
     def _drive(self, dist):
         start = self.pose(); collided = False; traveled = 0.0; deadline = time.time() + self.timeout
+        tilt0 = self.hazard_fn() if self.hazard_fn is not None else 0.0
         t_mark = time.time(); d_mark = 0.0; touched = False
         while time.time() < deadline:
             p = self.pose()
@@ -105,7 +107,7 @@ class Executor:
             if traveled >= dist - 0.004:
                 break
             c = self.contact()
-            if self.hazard_fn is not None and self.hazard_fn():
+            if self.hazard_fn is not None and (lambda tl: tl > 0.2 and tl - tilt0 > 0.12)(self.hazard_fn()):
                 collided = True; touched = True; self.stats["collisions"] += 1; self.stats["hazards"] = self.stats.get("hazards", 0) + 1; break
             if self.block_mode == "contact":
                 if c:
@@ -173,8 +175,6 @@ class Executor:
             remaining = abs(angle) - sign * turned
             if remaining <= math.radians(0.3):
                 break
-            if self.hazard_fn is not None and self.hazard_fn():   # wheeled base tilting while turning in place: stop
-                self.stats["hazards"] = self.stats.get("hazards", 0) + 1; break
             if self.kinematics == "diffdrive":                   # pinned base: no rotation progress for 1 s -> stop trying
                 if abs(turned - stall_ref) > math.radians(0.5): stall_ref, stall_t = turned, time.time()
                 elif time.time() - stall_t > 1.0:
@@ -184,7 +184,7 @@ class Executor:
             self._settle(0.3); deadline = time.time() + 2.0
             while time.time() < deadline:
                 err = sign * abs(angle) - wrap(self.pose()[2] - start_yaw)
-                if abs(err) <= math.radians(1.0) or (self.hazard_fn is not None and self.hazard_fn()):
+                if abs(err) <= math.radians(1.0):
                     break
                 self._cmd(0.0, math.copysign(min(0.4, max(0.12, 2.0 * abs(err))), err)); self._spin(self.dt)
             self._cmd(0.0, 0.0); turned = wrap(self.pose()[2] - start_yaw)

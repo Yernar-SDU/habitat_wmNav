@@ -1,0 +1,4 @@
+# slot pair 4/6. VLFM on the cylinder robot, one observation per action (its Habitat cadence), three repeats.
+vlfm_c2s_subset200_r1 AGENT=vlfm ROBOT_MODEL=habitatbot
+vlfm_c2s_subset200_r2 AGENT=vlfm ROBOT_MODEL=habitatbot
+vlfm_c2s_subset200_r3 AGENT=vlfm ROBOT_MODEL=habitatbot

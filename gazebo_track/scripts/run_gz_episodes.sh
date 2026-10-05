@@ -1,9 +1,10 @@
 #!/bin/bash
-# Run ApexNav ObjectNav episodes in Gazebo for one scene (discrete-action protocol, Habitat handshake).
+# Run ObjectNav episodes of one agent in Gazebo for one scene (discrete-action protocol, Habitat handshake).
 # Usage: bash gazebo_track/scripts/run_gz_episodes.sh <scene_id e.g. 00861-GLAQ4DNUx5U> <scene_key e.g. GLAQ4DNUx5U> [run_name] [pose_source gt|slam|gt_drift] [episode indices e.g. 0,1,2] [world_variant _unlit]
 # Env: MAX_STEPS (500), SYNC (true), SUCCESS_DIST (0.2), ROBOT_MODEL (habitatbot | habitatbot_c20 | turtlebot4_mast: wheeled robot, condition C4), WORLD_SUFFIX (e.g. _fullcol), RGB_GAIN (1.0; exposure-matched condition 1.65), RENDER_SWAP (0|1: Habitat renderer via render_server.py), PUBLISH_MODE (continuous|per_step: one observation per action, Habitat's cadence),
 #      BLOCK_MODE (contact | progress: executor MOVE_FORWARD blocking semantics, see executor.py), ATTITUDE_HOLD (true | false: ablation without the attitude/height hold)
 #      SLOT (0..n: sim container gzsim$SLOT on ROS_DOMAIN_ID $SLOT, planner container planner$SLOT with rosbridge on 9090+$SLOT)
+#      AGENT (apexnav | vlfm: host process from gazebo_track/agents/$AGENT/launch.sh; start planner$SLOT with the same AGENT)
 # Requires on the host: perception servers (start_vlm_servers.sh), geodesic server (:8765), planner container planner0 (domain 0, rosbridge :9090).
 set -euo pipefail
 # The whole body is a function so bash parses the file completely before executing: the script can then be edited
@@ -51,17 +52,12 @@ start_sim() {
 start_sim
 echo "$GZ started ($WORLD, pose_source=$POSE, domain $SLOT); waiting 30 s for sensors"; sleep 30
 
-# 2. Perception node on the host (ApexNav's real-world node, unmodified, via ros2shim -> rosbridge :9090)
-# The host shell sources ROS 2 Humble (Python 3.10); strip it so it cannot shadow the py3.9 env or the ros2shim
-unset PYTHONPATH AMENT_PREFIX_PATH CMAKE_PREFIX_PATH COLCON_PREFIX_PATH ROS_DISTRO ROS_VERSION ROS_PYTHON_VERSION ROS_LOCALHOST_ONLY RMW_IMPLEMENTATION
-export LD_LIBRARY_PATH="$(echo "${LD_LIBRARY_PATH:-}" | tr ':' '\n' | grep -v '/opt/ros' | paste -sd: -)"
-set +u; source "$HOME/miniconda3/etc/profile.d/conda.sh"; conda activate apexnav; set -u 2>/dev/null || true
-export PYTHONPATH="$ROOT/gazebo_track/ros2shim/shadow:$ROOT/gazebo_track/ros2shim:$A:${PYTHONPATH:-}" ROS2SHIM_HOST=localhost ROS2SHIM_PORT=$RB
-export APEXNAV_LOCKDIR="$A/lockfiles_slot$SLOT"   # per-slot VLM-client lock files (see vlm/server_wrapper.py)
-pkill -f "real_world_test_habitat.py.*slot$SLOT" 2>/dev/null || true
-( cd "$A" && nohup python real_world_test_example/real_world_test_habitat.py llm.llm_answer_path=llm/answers/llm_answer_hm3d.txt hydra.run.dir=/tmp/hydra_slot$SLOT \
-    > "$ROOT/logs/gz/$RUN/$SCENE/perception.log" 2>&1 & )
-sleep 8; grep -qi "error\|traceback" "$ROOT/logs/gz/$RUN/$SCENE/perception.log" && { echo "perception node failed:"; tail -20 "$ROOT/logs/gz/$RUN/$SCENE/perception.log"; exit 1; } || echo "perception node up"
+# 2. The agent's host process via ros2shim -> rosbridge :9090+SLOT (gazebo_track/agents/$AGENT/launch.sh; ApexNav: its ROS
+#    perception node, unmodified, the planner being in planner$SLOT; VLFM: the whole agent). The launcher strips the host's ROS 2
+#    Humble environment (Python 3.10) so it cannot shadow the py3.9 env or the ros2shim.
+AGENT="${AGENT:-apexnav}"; AL="$ROOT/gazebo_track/agents/$AGENT/launch.sh"
+ALOG="$ROOT/logs/gz/$RUN/$SCENE/$([ "$AGENT" = apexnav ] && echo perception || echo agent).log"
+bash "$AL" start "$SLOT" "slot$SLOT" "$ALOG" || exit 1
 
 # 2b. Reset the planner FSM in case a previous run was interrupted mid-episode (it would otherwise wait for ACTION_FINISH)
 docker exec "$GZ" /entrypoint.sh bash -c "timeout 5 ros2 topic pub --once /habitat/state std_msgs/msg/Int32 '{data: 3}' >/dev/null 2>&1" || true
@@ -82,17 +78,15 @@ while true; do
   [ "$rc" -ne 3 ] && break
   restarts=$((restarts+1))
   if [ "$restarts" -gt "${MAX_RESTARTS:-3}" ]; then echo "infra failure #$restarts: giving up"; break; fi
-  echo "infra failure #$restarts: restarting $GZ + perception and resuming"
-  pkill -f "real_world_test_habitat.py.*slot$SLOT" 2>/dev/null || true
+  echo "infra failure #$restarts: restarting $GZ + agent ($AGENT) and resuming"
+  bash "$AL" stop "slot$SLOT"
   start_sim
   sleep 30
-  ( cd "$A" && nohup python real_world_test_example/real_world_test_habitat.py llm.llm_answer_path=llm/answers/llm_answer_hm3d.txt hydra.run.dir=/tmp/hydra_slot$SLOT \
-      >> "$ROOT/logs/gz/$RUN/$SCENE/perception.log" 2>&1 & )
-  sleep 8
+  bash "$AL" start "$SLOT" "slot$SLOT" "$ALOG" || true
   docker exec "$GZ" /entrypoint.sh bash -c "timeout 5 ros2 topic pub --once /habitat/state std_msgs/msg/Int32 '{data: 3}' >/dev/null 2>&1" || true
   sleep 2
 done
-pkill -f "real_world_test_habitat.py.*slot$SLOT" 2>/dev/null || true
+bash "$AL" stop "slot$SLOT"
 [ -n "$RENDER_URL" ] && for pid in $(pgrep -f "render_server.py --scene-id .* --port $((8770+SLOT))\$"); do kill "$pid" 2>/dev/null; done
 echo "results: $ROOT/logs/gz/$RUN/$SCENE/ep_*.json"
 

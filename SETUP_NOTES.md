@@ -1324,3 +1324,36 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
   **Smoke v12 (final configuration), 00861, 6 subset episodes, per-step cadence:** 3/6 successes (eps 24, 26, 27; SPL 0.45, 0.66,
   0.78), failures all planner "stuck" verdicts (ep 23 with 27 tilt hazards); 0 physics faults, 0 tip-overs, 0 cliff blocks;
   1.7–1.9 s per step (cylinder 1.6). Same episodes on the cylinder: C2-ps 6/6 (r1) and 4/6 (r2). Ready for full runs (C4-ps).
+
+## 2026-10-06
+
+- **Smoke v13 (TurtleBot, 00802 eps 1,3,6,8,17) failed on turning**, not on falls: ep 8 slid 0.25 m during its first in-place
+  turns and then every turn achieved ~0 rad for 85 actions; ep 17 jumped 180° in one turn and wedged after three colliding
+  forwards. 1/5 success vs 5/5 and 4/5 for the cylinder (C2-ps r1/r2) on the same episodes. The v12 "ready" verdict was premature.
+- **Cause: the safety floor was above the real floor.** It was the recomputed navmesh lowered by 6 cm, assuming the navmesh sits
+  ~3.6 cm above the scan. Habitat's default navmesh (cell height 0.2 m) floats a **median 8.4 cm above the scanned floor across the
+  36 scenes (2–18 cm by scene; 00802: 16.9 cm, 86 % of samples > 6 cm)**, so in 00802 the "safety" plane was ~9 cm above the floor:
+  the TurtleBot rode on an invisible, tilted, faceted plane (turn probe at the ep-8 spawn: 0.13–0.29 rad per commanded 0.52,
+  2.5–4.5 cm drift per turn, pitch up to 14°). Scan floor under the spawn is flat (−2 cm everywhere within 0.3 m, nothing up to 1 m).
+  Earlier body-clearance tuning (1.5 / 3 / 4 cm) was confounded by this plane.
+- **Fix (make_wheeled_worlds.py):** the safety floor is now the navmesh subdivided to ≤ 0.3 m edges with each vertex ray-cast
+  (open3d) onto the full-resolution scan and placed 3 cm below the floor it hits (scene-median offset where the scan has a hole:
+  ≤ 0.11 % of vertices); storey slabs 6 cm below the 10th-percentile scan floor of their storey; `navmesh_n.obj` exported for the
+  evaluator. Per-scene offsets: `logs/gz/navmesh_floor_offset.json`. Turn probe after the fix: robot flat (pitch −0.002), 0.49 rad
+  per commanded turn, ≤ 1 cm drift. Evaluator (diffdrive): floor lookups read the scan floor (`drop=0.03`), the near-wall fallback
+  is the robot's own contact height, the robot spawns on the scan floor, and the final pose is projected vertically onto the
+  navmesh before the geodesic query (Habitat's agent stands on the navmesh).
+- **Not a confound for the published C0/C2 comparison:** habitat-lab 0.3.1 rebuilds the navmesh at evaluation time with the same
+  default settings (`default_agent_navmesh=True`, `habitat_simulator.py:355`), so native Habitat's agent and the hovering cylinder
+  (which follows `/snap` navmesh heights; C2-ps 00802 `floor_dz_max` median 0.10 m) ride the same surface. It IS a difference for the
+  wheeled robot: its camera is 0.88 m above the real floor, i.e. a median 8.4 cm lower than Habitat's — report it with C4.
+- **VLFM agent** (`gazebo_track/agents/vlfm`, README there): VLFM's HM3D policy without habitat-lab in venv `~/venvs/vlfm` (over env
+  `apexnav` + frontier_exploration, depth_camera_filtering). VLFM's HM3D eval already uses its own depth frontiers
+  (`compute_frontiers` defaults to True) — so the wrapper is VLFM as published. PointNav checkpoint pickles a habitat config →
+  `export_pointnav_sd.py` saves the state_dict; VLFM's habitat-free net with `discrete_actions=True` + a categorical head loads it
+  with no missing keys. Direct habitat-sim loop on 00800 eps 3,9,10: 2/3; through the Habitat ROS server: 2/3, ep 3 identical
+  (94 steps). Runners are agent-agnostic now (`AGENT=apexnav|vlfm`, `gazebo_track/agents/<agent>/launch.sh`; the planner container
+  runs rosbridge only for non-ApexNav agents; the Gazebo evaluator accepts the `/agent/observed` heartbeat).
+- **PIRLNav cannot be run:** all released checkpoints (habitat-on-web S3) return 404; Ram81/pirlnav issue #11, no mirror.
+- Runs started: `gz-vlfm-hab` (VLFM through the Habitat server, slot 3, `logs/gz/vlfm_hab_r1`); `gz-habsrv` continues (ApexNav
+  through the Habitat server, slot 1). Smoke v14 (TurtleBot, fixed floor, same 8 episodes, slot 4) and VLFM Gazebo smoke (slot 0).

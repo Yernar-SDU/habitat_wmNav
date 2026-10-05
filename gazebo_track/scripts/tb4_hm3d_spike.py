@@ -14,14 +14,16 @@ key = scene.split("-", 1)[1]
 ep = json.load(open(f"/repo/data/gazebo/episodes/{key}.json"))["episodes"][ep_idx]
 (x, y, z), yaw = ep["start_position_ros"], ep["start_yaw_ros"]
 # dartsim needs a collision mesh with normals (hm3d2gz/add_obj_normals.py); physics only, so no visual
-coll = f"/repo/data/gazebo/models/{scene}/meshes/collision_n.obj"
-scene_model = (f'<model name="{scene}"><static>true</static><link name="l"><collision name="c"><geometry><mesh><uri>file://{coll}</uri></mesh></geometry></collision></link></model>'
+M = f"/repo/data/gazebo/models/{scene}/meshes"   # same collision set as the wheeled worlds (make_wheeled_worlds.py)
+scene_model = (f'<model name="{scene}"><static>true</static><link name="l">' + "".join(
+                   f'<collision name="c{i}"><geometry><mesh><uri>file://{M}/{f}</uri></mesh></geometry></collision>'
+                   for i, f in enumerate(("collision_full_n.obj", "safety_floor_n.obj", "storey_planes_n.obj"))) + '</link></model>'
                if engine == "dartsim" else f"<include><uri>model://{scene}</uri></include>")
 world = f"""<?xml version="1.0"?>
 <sdf version="1.9">
   <world name="{scene}">
     <gravity>0 0 -9.81</gravity>
-    <physics name="4ms" type="ignored"><max_step_size>0.004</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <physics name="dt" type="ignored"><max_step_size>0.002</max_step_size><real_time_factor>1.0</real_time_factor></physics>
     <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"><engine><filename>gz-physics-{engine}-plugin</filename></engine></plugin>
     <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
     <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
@@ -47,8 +49,16 @@ try:
     if n.p is None:
         res["error"] = f"no pose (server exit code {sim.poll()})"
     else:
-        n.spin_for(4.0); p0 = dict(n.p); res["settled"] = p0
+        n.spin_for(4.0); p0 = dict(n.p); res["settled"] = p0; print("settled", {k: round(v, 3) for k, v in p0.items()}, flush=True)
         res["tests"]["settle_dz"] = p0["z"] - z
+        if os.environ.get("TURN_TEST"):   # N in-place 30 deg turns (0.8 rad/s), pose after each: does the body drift / wedge?
+            turns = []
+            for k in range(int(os.environ["TURN_TEST"])):
+                pa = dict(n.p); n.drive(0.0, 0.8, 0.655); n.drive(0.0, 0.0, 0.4); pb = dict(n.p)
+                t = dict(dyaw=math.atan2(math.sin(pb["yaw"] - pa["yaw"]), math.cos(pb["yaw"] - pa["yaw"])), dxy=math.hypot(pb["x"] - pa["x"], pb["y"] - pa["y"]),
+                         z=pb["z"], pitch=pb["pitch"], wheels=dict(n.wheels))
+                turns.append(t); print("turn", k, {a: (round(b, 3) if isinstance(b, float) else b) for a, b in t.items()}, flush=True)
+            res["tests"]["turns"] = turns
         wv = n.drive(0.2, 0.0, 2.0); p1 = dict(n.p); res["tests"]["forward"] = dict(d=math.hypot(p1["x"] - p0["x"], p1["y"] - p0["y"]), wheel_vel=wv, pitch=p1["pitch"])
         wv = n.drive(0.0, 0.8, 2.0); p2 = dict(n.p)
         res["tests"]["turn"] = dict(dyaw=math.atan2(math.sin(p2["yaw"] - p1["yaw"]), math.cos(p2["yaw"] - p1["yaw"])), dxy=math.hypot(p2["x"] - p1["x"], p2["y"] - p1["y"]), wheel_vel=wv)
