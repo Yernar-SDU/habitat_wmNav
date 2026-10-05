@@ -1381,6 +1381,6 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
 - Chase camera for the TurtleBot clips moved to 1.0 m behind / 1.64 m up / 0.8 rad down / HFoV 1.6 (1.9 m behind ended up inside
   walls in small rooms).
 - 02:45 **Smoke v17 (final worlds), 9 episodes: 6 successes, 0 tip-overs, 0 faults, 0 invalid**; every turn achieved its 30°. The
-  three failures are planner false-positive stops (expl_state 4) or a 500-step-free early stop, not body physics: 00800 ep 3 (dent
-  episode, now no wedge), 00802 ep 3, 00861 ep 24. C4-ps queue restarted (`gz-queue-main`, slots 4/6) and the TurtleBot clips
+  three failures are all planner false-positive stops (expl_state 4, STOP 2.2–8.9 m from the goal), not body physics: 00800 ep 3
+  (the dent episode: no wedge now), 00802 ep 3 (8 cliff blocks at the top of the stairs, then turned away), 00861 ep 24. C4-ps queue restarted (`gz-queue-main`, slots 4/6) and the TurtleBot clips
   (`gz-tb4-clips`, slot 8).
