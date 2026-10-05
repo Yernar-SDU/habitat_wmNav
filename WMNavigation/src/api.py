@@ -31,7 +31,7 @@ class GeminiVLM:
     A specific implementation of a VLM using the Gemini API for image and text inference.
     """
 
-    def __init__(self, model="gemini-2.0-flash", system_instruction=None):
+    def __init__(self, model="gemini-2.0-flash", system_instruction=None, reasoning_effort=None, **kwargs):
         """
         Initialize the Gemini model with specified configuration.
 
@@ -57,11 +57,23 @@ class GeminiVLM:
         elif '1.5-pro' in self.name:
             self.cost_per_input_token = 1.25 / 1_000_000
             self.cost_per_output_token = 5 / 1_000_000
+        elif '2.5-flash-lite' in self.name or '3.1-flash-lite' in self.name:
+            self.cost_per_input_token = 0.1 / 1_000_000
+            self.cost_per_output_token = 0.4 / 1_000_000
+        elif '2.5-flash' in self.name:
+            self.cost_per_input_token = 0.3 / 1_000_000
+            self.cost_per_output_token = 2.5 / 1_000_000
+        elif '2.5-pro' in self.name:
+            self.cost_per_input_token = 1.25 / 1_000_000
+            self.cost_per_output_token = 10 / 1_000_000
         else:
             self.cost_per_input_token = 0.1 / 1_000_000
             self.cost_per_output_token = 0.4 / 1_000_000
+        # Gemini 2.5 thinks by default and bills thoughts as output tokens; 'none' turns it off on flash models.
+        # Passed through the OpenAI-compatible endpoint as reasoning_effort (verify once the API quota is available).
+        self._extra = {"reasoning_effort": reasoning_effort} if reasoning_effort else {}
 
-    def call_chat(self, image: list[np.array], text_prompt: str):
+    def call_chat(self, image: list[np.array], text_prompt: str, json_schema: dict = None):
         base64_image = encode_image(image[0])
         try:
             response = self.client.chat.completions.create(
@@ -85,7 +97,8 @@ class GeminiVLM:
                 max_tokens=500,
                 temperature=0,
                 top_p=1,
-                stream=False  # 是否开启流式输出
+                stream=False,
+                **self._extra
             )
             self.spend += (response.usage.prompt_tokens * self.cost_per_input_token +
                            response.usage.completion_tokens * self.cost_per_output_token)
@@ -94,7 +107,7 @@ class GeminiVLM:
             return "GEMINI API ERROR"
         return response.choices[0].message.content
 
-    def call(self, image: list[np.array], text_prompt: str):
+    def call(self, image: list[np.array], text_prompt: str, json_schema: dict = None):
         base64_image = encode_image(image[0])
         try:
             response = self.client.chat.completions.create(
@@ -114,7 +127,8 @@ class GeminiVLM:
                 max_tokens=500,
                 temperature=0,
                 top_p=1,
-                stream=False  # 是否开启流式输出
+                stream=False,
+                **self._extra
             )
             self.spend += (response.usage.prompt_tokens * self.cost_per_input_token +
                            response.usage.completion_tokens * self.cost_per_output_token)
@@ -140,7 +154,7 @@ class QwenVLM:
     A specific implementation of a VLM using the Qwen API for image and text inference.
     """
 
-    def __init__(self, model="Qwen/Qwen2.5-VL-7B-Instruct", system_instruction=None):
+    def __init__(self, model="Qwen/Qwen2.5-VL-7B-Instruct", system_instruction=None, guided_json=False):
         """
         Initialize the Qwen model with specified configuration.
 
@@ -158,10 +172,18 @@ class QwenVLM:
         )
 
         self.system_instruction = system_instruction
+        # When True and a json_schema is supplied per call, ask vLLM for schema-constrained decoding
+        # (extra_body={"guided_json": schema}); fixes small-model format failures. Off by default.
+        self.guided_json = guided_json
 
         self.spend = 0
 
-    def call_chat(self, image: list[np.array], text_prompt: str):
+    def _extra(self, json_schema):
+        if self.guided_json and json_schema is not None:
+            return {"extra_body": {"guided_json": json_schema}}
+        return {}
+
+    def call_chat(self, image: list[np.array], text_prompt: str, json_schema: dict = None):
         base64_image = encode_image(image[0])
         try:
             response = self.client.chat.completions.create(
@@ -187,7 +209,8 @@ class QwenVLM:
                 max_tokens=500,
                 temperature=0,
                 top_p=1,
-                stream=False  # 是否开启流式输出
+                stream=False,
+                **self._extra(json_schema)
             )
             self.spend += (response.usage.prompt_tokens + response.usage.completion_tokens)
 
@@ -196,7 +219,7 @@ class QwenVLM:
             return "GEMINI API ERROR"
         return response.choices[0].message.content
 
-    def call(self, image: list[np.array], text_prompt: str):
+    def call(self, image: list[np.array], text_prompt: str, json_schema: dict = None):
         base64_image = encode_image(image[0])
         try:
             response = self.client.chat.completions.create(
@@ -218,7 +241,8 @@ class QwenVLM:
                 max_tokens=500,
                 temperature=0,
                 top_p=1,
-                stream=False  # 是否开启流式输出
+                stream=False,
+                **self._extra(json_schema)
             )
             self.spend += (response.usage.prompt_tokens + response.usage.completion_tokens)
         except Exception as e:

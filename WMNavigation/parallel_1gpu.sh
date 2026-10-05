@@ -3,15 +3,15 @@
 # Usage: bash parallel_1gpu.sh [NAME] [DATASET] [INSTANCES] [EPISODES_PER_INSTANCE]
 # Requires: tmux, wandb login, vLLM server already running if using QwenVLM.
 
-ROOT_DIR=/home/yernar/Desktop/habitat_wmNav/WMNavigation
-CONDA_PATH=/home/yernar/miniconda3/etc/profile.d/conda.sh
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"      # this WMNavigation/ dir
+CONDA_PATH="$HOME/miniconda3/etc/profile.d/conda.sh"
 NAME="${1:-repro-hm3dv2}"
 DATASET="${2:-hm3d_v0.2}"        # [hm3d_v0.1 (2000 eps), hm3d_v0.2 (1000 eps), mp3d (2195 eps)]
 INSTANCES="${3:-10}"             # CPU-bound; start at 8-10 on 24C/32T, tune with htop
 NUM_EPISODES_PER_INSTANCE="${4:-100}"   # 1000/10 for hm3d_v0.2; 200 for v0.1; 220 for mp3d
 MAX_STEPS_PER_EPISODE=40
 TASK="ObjectNav"
-CFG="WMNav"
+CFG="${CFG:-WMNav}"           # override: CFG=WMNav_guided bash parallel_1gpu.sh ...
 PROJECT_NAME="WMNav"
 VENV_NAME="wmnav"
 GPU_LIST=(0)
@@ -24,7 +24,7 @@ SESSION_NAMES=()
 AGGREGATOR_SESSION="aggregator_${NAME}"
 
 tmux new-session -d -s "$AGGREGATOR_SESSION"
-tmux send-keys -t "$AGGREGATOR_SESSION" "source ${CONDA_PATH} && conda activate ${VENV_NAME} && cd ${ROOT_DIR} && python scripts/aggregator.py --name ${TASK}_${NAME} --project ${PROJECT_NAME} --sleep ${SLEEP_INTERVAL} --config ${CFG} --port ${PORT}" C-m
+tmux send-keys -t "$AGGREGATOR_SESSION" "source ${CONDA_PATH} && conda activate ${VENV_NAME} && cd ${ROOT_DIR} && WANDB_MODE=${WANDB_MODE:-offline} python scripts/aggregator.py --name ${TASK}_${NAME} --project ${PROJECT_NAME} --sleep ${SLEEP_INTERVAL} --config ${CFG} --port ${PORT}" C-m
 SESSION_NAMES+=("$AGGREGATOR_SESSION")
 
 cleanup() {

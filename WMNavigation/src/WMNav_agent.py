@@ -1088,7 +1088,7 @@ class WMNavAgent(VLMNavAgent):
         if 'goal_image' in images:
             prompt_images.append(images['goal_image'])
 
-        response = self.ActionVLM.call_chat(prompt_images, action_prompt)
+        response = self.ActionVLM.call_chat(prompt_images, action_prompt, json_schema=self._response_schema('action'))
 
         logging_data = {}
         try:
@@ -1107,12 +1107,17 @@ class WMNavAgent(VLMNavAgent):
     def _goal_module(self, goal_image: np.array, a_goal, goal):
         """Determines if the agent should stop."""
         location_prompt = self._construct_prompt(goal, 'goal', num_actions=len(a_goal))
-        location_response = self.GoalVLM.call([goal_image], location_prompt)
+        location_response = self.GoalVLM.call([goal_image], location_prompt, json_schema=self._response_schema('goal', num_actions=len(a_goal)))
         dct = self._eval_response(location_response)
 
         try:
             number = int(dct['Number'])
         except:
+            number = None
+        # Upstream bug: a number that is not one of the proposed arrows made _get_goal_position raise
+        # (unbound 'r') on every subsequent step, so the episode could never stop. Treat it as "no answer".
+        if number is not None and number != 0 and number not in a_goal.values():
+            logging.warning(f'GoalVLM returned {number}, not among proposed arrows {sorted(a_goal.values())}; ignoring')
             number = None
 
         return number, location_response
@@ -1183,9 +1188,40 @@ class WMNavAgent(VLMNavAgent):
         }
         return agent_action, metadata
 
+    @staticmethod
+    def _response_schema(prompt_type: str, num_actions: int = None):
+        """JSON schema per VLM role, used for vLLM guided decoding when vlm_cfg.model_kwargs.guided_json is true.
+        num_actions bounds the 'goal' Number to the arrows actually drawn (0 = goal not visible)."""
+        direction = {'type': 'object',
+                     'properties': {'Score': {'type': 'integer', 'minimum': 0, 'maximum': 10},
+                                    'Explanation': {'type': 'string'}},
+                     'required': ['Score', 'Explanation']}
+        schemas = {
+            'action': {'type': 'object',
+                       'properties': {'explanation': {'type': 'string'}, 'action': {'type': 'integer', 'minimum': 0}},
+                       'required': ['explanation', 'action']},
+            'goal': {'type': 'object',
+                     'properties': {'Number': {'type': 'integer', 'minimum': 0,
+                                               **({'maximum': num_actions} if num_actions else {})}},
+                     'required': ['Number']},
+            'planning': {'type': 'object',
+                         'properties': {'Subtask': {'type': 'string'}, 'Flag': {'type': 'boolean'}},
+                         'required': ['Subtask', 'Flag']},
+            'predicting': {'type': 'object',
+                           'properties': {a: direction for a in ['30', '90', '150', '210', '270', '330']},
+                           'required': ['30', '90', '150', '210', '270', '330']},
+        }
+        return schemas[prompt_type]
+
     def _eval_response(self, response: str):
         """Converts the VLM response string into a dictionary, if possible"""
-        import re
+        import re, json
+        try:  # strict JSON (guided decoding output) first
+            parsed = json.loads(response)
+            if isinstance(parsed, dict):
+                return parsed
+        except (ValueError, TypeError):
+            pass
         result = re.sub(r"(?<=[a-zA-Z])'(?=[a-zA-Z])", "\\'", response)
         try:
             eval_resp = ast.literal_eval(result[result.index('{') + 1:result.rindex('}')]) # {{}}
@@ -1208,7 +1244,7 @@ class WMNavAgent(VLMNavAgent):
     def _planning_module(self, planning_image: list[np.array], previous_subtask, goal_reason: str, goal):
         """Determines if the agent should stop."""
         planning_prompt = self._construct_prompt(goal, 'planning', previous_subtask, goal_reason)
-        planning_response = self.PlanVLM.call([planning_image], planning_prompt)
+        planning_response = self.PlanVLM.call([planning_image], planning_prompt, json_schema=self._response_schema('planning'))
         planning_response = planning_response.replace('false', 'False').replace('true', 'True')
         dct = self._eval_response(planning_response)
 
@@ -1217,7 +1253,7 @@ class WMNavAgent(VLMNavAgent):
     def _predicting_module(self, evaluator_image, goal):
         """Determines if the agent should stop."""
         evaluator_prompt = self._construct_prompt(goal, 'predicting')
-        evaluator_response = self.PredictVLM.call([evaluator_image], evaluator_prompt)
+        evaluator_response = self.PredictVLM.call([evaluator_image], evaluator_prompt, json_schema=self._response_schema('predicting'))
         dct = self._eval_response(evaluator_response)
 
         return dct
@@ -1358,7 +1394,10 @@ class WMNavAgent(VLMNavAgent):
             f'(2) If the {goal} is found, assign a score of 10.  ' 
             f'(3) If there is a way to move to another area, assign a score based on your estimate of the likelihood of finding a {goal}, using your common sense. Moving to another area means there is a turn in the corner, an open door, a hallway, etc. Note you CANNOT GO THROUGH CLOSED DOORS. CLOSED DOORS and GOING UP OR DOWN STAIRS are not considered. '
             "For each direction, provide an explanation for your assigned score. Format your answer in the json {'30': {'Score': <The score(from 0 to 10) of angle 30>, 'Explanation': <An explanation for your assigned score.>}, '90': {...}, '150': {...}, '210': {...}, '270': {...}, '330': {...}}. "
-            "Answer Example: {'30': {'Score': 0, 'Explanation': 'Dead end with a recliner. No sign of a bed or any other room.'}, '90': {'Score': 2, 'Explanation': 'Dining area. It is possible there is a doorway leading to other rooms, but bedrooms are less likely to be directly adjacent to dining areas.'}, ..., '330': {'Score': 2, 'Explanation': 'Living room area with a recliner.  Similar to 270, there is a possibility of other rooms, but no strong indication of a bedroom.'}}")
+            )
+            if not self.cfg.get('prompt_fixes', False):
+                # Small models copy this bedroom-specific example verbatim; prompt_fixes drops it.
+                evaluator_prompt += ("Answer Example: {'30': {'Score': 0, 'Explanation': 'Dead end with a recliner. No sign of a bed or any other room.'}, '90': {'Score': 2, 'Explanation': 'Dining area. It is possible there is a doorway leading to other rooms, but bedrooms are less likely to be directly adjacent to dining areas.'}, ..., '330': {'Score': 2, 'Explanation': 'Living room area with a recliner.  Similar to 270, there is a possibility of other rooms, but no strong indication of a bedroom.'}}")
             return evaluator_prompt
         if prompt_type == 'planning':
             if reason != '' and subtask != '{}':
@@ -1398,6 +1437,9 @@ class WMNavAgent(VLMNavAgent):
                     f"First, tell me what you see in your sensor observation, and if you have any leads on finding the {goal.upper()}. Second, tell me which general direction you should go in. "
                     "Lastly, explain which action acheives that best, and return it as {{'action': <action_key>}}. Note you CANNOT GO THROUGH CLOSED DOORS, and you DO NOT NEED TO GO UP OR DOWN STAIRS"
                 )
+            if self.cfg.get('prompt_fixes', False):
+                # upstream literal '{{' reaches the model doubled (the line is not an f-string)
+                action_prompt = action_prompt.replace("{{'action': <action_key>}}", "{'action': <action_key>}")
             return action_prompt
 
         raise ValueError('Prompt type must be goal, predicting, planning, or action')

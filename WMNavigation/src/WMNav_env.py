@@ -92,6 +92,15 @@ class Env:
 
         for episode_ndx in range(start_ndx, min(start_ndx + self.cfg['num_episodes'], end_ndx)):
 
+            # Resume support: skip episodes whose results already exist (df_results.pkl) so a killed sweep can be relaunched
+            # with the same NAME/INSTANCES without redoing or overwriting finished episodes.
+            if self.cfg.get('skip_done', True):
+                done_path = os.path.join(os.environ.get("LOG_DIR"), self.outer_run_name, self.inner_run_name,
+                                         f"{episode_ndx}_{self._scene_id_of(episode_ndx)}", 'df_results.pkl')
+                if os.path.exists(done_path):
+                    logging.info(f'SKIPPING EPISODE {episode_ndx}: results exist at {done_path}')
+                    continue
+
             self.wandb_log_data = {
                 'episode_ndx': episode_ndx,  # 0
                 'instance': self.inner_run_name,  # 0_of_1
@@ -107,6 +116,10 @@ class Env:
             except Exception as e:
                 log_exception(e)
                 self.simWrapper.reset()
+
+        # all episodes of this instance done: release the (possibly reused) simulator
+        if getattr(self, 'simWrapper', None) is not None:
+            self.simWrapper.close()
 
 
     def _run_episode(self, episode_ndx: int):
@@ -217,9 +230,9 @@ class Env:
                     im = Image.fromarray(im[:, :, 0:3], mode='RGB')
                     im.save(f'{path}/{name}.png')
             with open(f'{path}/details.txt', 'w') as file:
-                if step_metadata['success']:
-                    for k, v in logging_data.items():
-                        file.write(f'{k}\n{v}\n\n')
+                # written on ERROR steps too, so the raw failed VLM response is not lost
+                for k, v in logging_data.items():
+                    file.write(f'{k}\n{v}\n\n')
 
     def _calculate_metrics(self, agent_state: habitat_sim.AgentState, agent_action: PolarAction, geodesic_path: int, max_steps: int):
         """
@@ -294,6 +307,27 @@ class WMNavEnv(Env):
 
         self.num_episodes = len(self.all_episodes)
 
+    def _scene_id_of(self, episode_ndx: int) -> str:
+        """Scene id string used in run names (same derivation as _initialize_episode), computed without a simulator."""
+        episode = self.all_episodes[episode_ndx]
+        if 'hm3d' in self.cfg['dataset']:
+            return episode['scene_id'].split('/')[1:][1][2:5]
+        return episode['scene_id'].split('/')[1]
+
+    def _get_sim_wrapper(self):
+        """Create the simulator, or reuse the existing one when the scene is unchanged and cfg['reuse_simulator'] is on.
+        habitat-sim 0.3.1 does not free everything on close(); per-episode recreation leaked ~1 GB/h per instance."""
+        reuse = self.cfg.get('reuse_simulator', True)
+        current = getattr(self, 'simWrapper', None)
+        if reuse and current is not None and getattr(current, 'scene_path', None) == self.sim_cfg['scene_path']:
+            return current
+        if current is not None:
+            current.close()
+        self.simWrapper = SimWrapper(self.sim_cfg)
+        self.simWrapper.scene_path = self.sim_cfg['scene_path']
+        self.simWrapper.keep_alive = reuse
+        return self.simWrapper
+
     def _initialize_episode(self, episode_ndx: int):
         """
         Initializes the episode for the BASE task.
@@ -307,14 +341,14 @@ class WMNavEnv(Env):
             f = episode['scene_id'].split('/')[1:]
             self.sim_cfg['scene_id'] = f[1][2:5]
             self.sim_cfg['scene_path'] = os.path.join(os.environ.get("DATASET_ROOT"), 'hm3d_v0.1' if self.cfg['dataset'] == 'hm3d_v0.1' else 'hm3d_v0.2', f'{self.cfg["split"]}/{f[1]}/{f[2]}')
-            self.simWrapper = SimWrapper(self.sim_cfg)
+            self._get_sim_wrapper()
 
             goals = self.goals[f[1][6:]]
             all_objects = goals[f'{f[-1]}_{episode["object_category"]}']
         elif 'mp3d' in self.cfg['dataset']:
             self.sim_cfg['scene_id'] = episode['scene_id'].split('/')[1]
             self.sim_cfg['scene_path'] = os.path.join(os.environ.get("DATASET_ROOT"), f'{episode["scene_id"]}')
-            self.simWrapper = SimWrapper(self.sim_cfg)
+            self._get_sim_wrapper()
 
             goals = self.goals[self.sim_cfg['scene_id']]
             all_objects = goals[f'{episode["scene_id"].split("/")[2]}_{episode["object_category"]}']

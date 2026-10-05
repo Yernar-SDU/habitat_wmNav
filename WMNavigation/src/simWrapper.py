@@ -237,9 +237,17 @@ class SimWrapper:
 
     def reset(self):
         """
-        Close the simulator to clean up memory.
+        Close the simulator to clean up memory — unless the environment reuses the simulator across episodes of the
+        same scene (set by WMNav_env when cfg['reuse_simulator'] is true), in which case this is a no-op and
+        close() is called explicitly on scene change / at the end. Recreating habitat_sim.Simulator per episode
+        leaked ~1 GB/h per instance (SETUP_NOTES 2026-09-11).
         """
+        if getattr(self, 'keep_alive', False):
+            return
+        self.close()
+
+    def close(self):
         try:
             self.sim.close()
-        except:
+        except Exception:
             pass

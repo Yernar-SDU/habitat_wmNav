@@ -138,10 +138,10 @@ A degraded Raptor Lake chip typically fails within the first 10 minutes of a `--
 ### 4.3 Test B: mixed load that mimics WMNav, 20 min
 
 ```bash
-stress-ng --cpu 24 --fork 8 --sched 8 --switch 8 --yield 8 --timeout 20m --verify
+stress-ng --cpu 24 --fork 8 --schedpolicy 8 --switch 8 --yield 8 --timeout 20m --verify
 ```
 
-`--fork/--sched/--switch/--yield` hammer the scheduler paths where freeze 2 died. Same failure
+`--fork/--schedpolicy/--switch/--yield` hammer the scheduler paths where freeze 2 died. Same failure
 criteria as Test A.
 
 ### 4.4 Test C: memory, overnight
