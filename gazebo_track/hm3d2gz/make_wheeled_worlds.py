@@ -50,6 +50,10 @@ WORLD = """<?xml version="1.0"?>
           <geometry><mesh><uri>model://{scene}/meshes/safety_floor_n.obj</uri></mesh></geometry>
           <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
         </collision>
+        <collision name="storey_planes">
+          <geometry><mesh><uri>model://{scene}/meshes/storey_planes_n.obj</uri></mesh></geometry>
+          <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+        </collision>
       </link>
     </model>
   </world>
@@ -74,6 +78,38 @@ def safety_floor(scene, drop=0.06):
     return len(tri)
 
 
+def storey_planes(scene, drop=0.06, thick=0.02, pad=0.5, min_area=5.0):
+    """One thin slab per storey, under the whole storey footprint: the scans have no floor under tables and beds (not on the
+    navmesh, so the navmesh safety net has holes there too) and a wheeled robot that drives under a table fell through
+    (00861, three times). Storeys = navmesh height clusters with >= min_area m2, more than 1.8 m apart."""
+    import habitat_sim
+    pf = habitat_sim.PathFinder(); assert pf.load_nav_mesh(f"{ROOT}/data/gazebo/navmesh/{scene}.navmesh")
+    v = np.asarray(pf.build_navmesh_vertices(), dtype=np.float64); ros = np.stack([-v[:, 2], -v[:, 0], v[:, 1]], axis=1).reshape(-1, 3, 3)
+    zc = ros[:, :, 2].mean(axis=1); area = 0.5 * np.linalg.norm(np.cross(ros[:, 1] - ros[:, 0], ros[:, 2] - ros[:, 0]), axis=1)
+    bins = np.round(zc / 0.1).astype(int); levels = []
+    for b in sorted(set(bins)):
+        sel = np.abs(zc - b * 0.1) < 0.15
+        # true storeys only: a level within 1.8 m above the last kept one is a split level / raised area of the same storey,
+        # and a slab under it would float inside the storey below it (an invisible wall for the robot body). Each slab sits
+        # under the LOWEST level of its storey, so it is below everything the robot can stand on in that storey.
+        if area[sel].sum() >= min_area and (not levels or b * 0.1 - levels[-1][0] > 1.8):
+            levels.append((b * 0.1, sel))
+    V, F = [], []
+    for h, sel in levels:
+        pts = ros[sel].reshape(-1, 3); x0, y0 = pts[:, :2].min(axis=0) - pad; x1, y1 = pts[:, :2].max(axis=0) + pad
+        z1 = float(np.median(pts[:, 2])) - drop; z0 = z1 - thick; k = len(V)
+        V += [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
+        for a, b, c in ((4, 5, 6), (4, 6, 7), (0, 2, 1), (0, 3, 2), (0, 1, 5), (0, 5, 4), (1, 2, 6), (1, 6, 5), (2, 3, 7), (2, 7, 6), (3, 0, 4), (3, 4, 7)):
+            F.append((k + a, k + b, k + c))
+    out = f"{MODELS}/{scene}/meshes/storey_planes_n.obj"
+    with open(out, "w") as f:
+        f.write(f"# storey slabs of {scene}: {[round(h, 2) for h, _ in levels]} (make_wheeled_worlds.py)\n")
+        f.writelines(f"v {a:.4f} {b:.4f} {c:.4f}\n" for a, b, c in V)
+        f.write("vn 0 0 1\n")
+        f.writelines(f"f {a+1}//1 {b+1}//1 {c+1}//1\n" for a, b, c in F)
+    return [round(h, 2) for h, _ in levels]
+
+
 def main(scenes, step="0.002"):   # 2 ms: contact blow-ups pushed the 3.3 kg robot through the floor at 4 ms (00861, 2026-10-05)
     scenes = scenes or sorted(os.path.basename(d) for d in glob.glob(f"{MODELS}/0*-*") if "_" not in os.path.basename(d) and os.path.isfile(f"{d}/meshes/collision.obj"))
     os.makedirs(WORLDS, exist_ok=True)
@@ -83,7 +119,7 @@ def main(scenes, step="0.002"):   # 2 ms: contact blow-ups pushed the 3.3 kg rob
         src = f"{MODELS}/{s}_fullcol/meshes/collision.obj"; dst = f"{MODELS}/{s}/meshes/collision_full_n.obj"
         if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
             add_normals(src, dst)
-        safety_floor(s)
+        safety_floor(s); lv = storey_planes(s); print(s, "storeys", lv)
         open(f"{WORLDS}/{s}_wheeled_unlit.sdf", "w").write(WORLD.format(scene=s, step=step))
     print(f"{len(scenes)} wheeled worlds in {WORLDS}")
 

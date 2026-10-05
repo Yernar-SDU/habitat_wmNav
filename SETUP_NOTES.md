@@ -1314,3 +1314,13 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
      from the world's safety-floor OBJ); cliff threshold 5 cm.
   Smoke v9 (before fix 6): TurtleBot 3/6 successes (eps 8, 23, 26; SPL 0.73/0.43/0.52) vs cylinder C2-ps 6/6 and 4/6 on the same
   episodes; 1.8–1.9 s per step (cylinder 1.6).
+  7. Smoke v11: the robot drove under the dining table of 00861 (body 0.35 m tall, mast and camera without collision) with the
+     camera inside the tabletop and jammed there; the falls through the floor were in the same area (no scanned floor under a
+     table, no navmesh there either). Fixes: mast and camera collide and report contacts (topic `/habitatbot/contacts`);
+     per-storey safety slabs (`storey_planes_n.obj`: navmesh levels ≥ 5 m², > 1.8 m apart, under the lowest level of each
+     storey, 6 cm down, padded 0.5 m); turns stop after 1 s without rotation progress; navmesh height lookups bounded to
+     [z − 0.5, z + 0.3] (an unbounded lookup next to a wall returned the storey below: fake fall / fake cliff); the fall check
+     is now "more than 0.6 m below the spawn height" only.
+  **Smoke v12 (final configuration), 00861, 6 subset episodes, per-step cadence:** 3/6 successes (eps 24, 26, 27; SPL 0.45, 0.66,
+  0.78), failures all planner "stuck" verdicts (ep 23 with 27 tilt hazards); 0 physics faults, 0 tip-overs, 0 cliff blocks;
+  1.7–1.9 s per step (cylinder 1.6). Same episodes on the cylinder: C2-ps 6/6 (r1) and 4/6 (r2). Ready for full runs (C4-ps).

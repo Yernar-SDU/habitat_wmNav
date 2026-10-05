@@ -223,8 +223,6 @@ class Runner(Node):
         if self.gt is None: return "ok"
         x, y, z, _ = self.gt; roll, pitch = self.gt_rp
         if not all(map(math.isfinite, (x, y, z, roll, pitch))) or z < z_spawn - 0.6: return "fault"
-        h = self.nf.height(x, y, z, up=0.6)
-        if h is not None and abs(z - h) > 0.5: return "fault"
         if abs(roll) > 1.0 or abs(pitch) > 1.0:     # confirm: a contact impulse can spike the reported attitude for a moment
             self.wait_until(lambda: False, 0.5); roll, pitch = self.gt_rp; z = self.gt[2]
             self.last_tilt = (round(roll, 3), round(pitch, 3), round(z - z_spawn, 3))

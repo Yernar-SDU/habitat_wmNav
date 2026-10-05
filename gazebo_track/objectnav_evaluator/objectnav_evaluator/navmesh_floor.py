@@ -27,8 +27,10 @@ class NavmeshFloor:
                 for gy in range(int(math.floor(a[1] / cell)), int(math.floor(b[1] / cell)) + 1):
                     self.grid.setdefault((gx, gy), []).append(i)
 
-    def height(self, x, y, z, up=0.3):
-        """highest navmesh surface at (x, y) that is at most `up` above z (the robot's floor contact); None if there is none"""
+    def height(self, x, y, z, up=0.3, down=0.5):
+        """highest navmesh surface at (x, y) within [z - down, z + up] of the robot's floor contact z; None if there is none.
+        The band matters: next to a wall the point is off the (radius-eroded) navmesh of the robot's storey, and an unbounded
+        lookup returned the storey below (2.75 m down) — a fake fall / fake cliff (00861 ep 24, 2026-10-05)."""
         best = None
         for i in self.grid.get((int(math.floor(x / self.cell)), int(math.floor(y / self.cell))), ()):
             (x1, y1, z1), (x2, y2, z2), (x3, y3, z3) = self.T[i]
@@ -41,6 +43,6 @@ class NavmeshFloor:
             if min(l1, l2, l3) < -1e-6:
                 continue
             h = l1 * z1 + l2 * z2 + l3 * z3
-            if h <= z + up and (best is None or h > best):
+            if z - down <= h <= z + up and (best is None or h > best):
                 best = h
         return best

@@ -167,6 +167,7 @@ class Executor:
 
     def _rotate(self, angle):
         start_yaw = self.pose()[2]; turned = 0.0; sign = 1.0 if angle > 0 else -1.0; deadline = time.time() + self.timeout
+        stall_ref, stall_t = 0.0, time.time(); stalled = False
         while time.time() < deadline:
             turned = wrap(self.pose()[2] - start_yaw)
             remaining = abs(angle) - sign * turned
@@ -174,8 +175,12 @@ class Executor:
                 break
             if self.hazard_fn is not None and self.hazard_fn():   # wheeled base tilting while turning in place: stop
                 self.stats["hazards"] = self.stats.get("hazards", 0) + 1; break
+            if self.kinematics == "diffdrive":                   # pinned base: no rotation progress for 1 s -> stop trying
+                if abs(turned - stall_ref) > math.radians(0.5): stall_ref, stall_t = turned, time.time()
+                elif time.time() - stall_t > 1.0:
+                    self.stats["turn_stalls"] = self.stats.get("turn_stalls", 0) + 1; stalled = True; break
             self._cmd(0.0, sign * min(self.w, max(0.12, 3.0 * remaining))); self._spin(self.dt)
-        if self.kinematics == "diffdrive":   # a wheeled base coasts after the stop command: let it stop, then correct the residual
+        if self.kinematics == "diffdrive" and not stalled:   # a wheeled base coasts past the target: settle, then correct
             self._settle(0.3); deadline = time.time() + 2.0
             while time.time() < deadline:
                 err = sign * abs(angle) - wrap(self.pose()[2] - start_yaw)
