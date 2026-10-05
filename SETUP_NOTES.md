@@ -1253,3 +1253,64 @@ Pre-review sources are kept in `docs/paper/backup_2026-09-29_pre_review/` (draft
   build path; RA-L keywords. Overleaf package: `docs/paper/overleaf/` and `docs/paper/overleaf_does_it_survive_physics_2026-09-29.zip`
   (ASCII-only TeX, compiles standalone). Still open: author list/affiliations, acknowledgements, the html reading page
   (`make_html.py` not updated for the new structure).
+
+## 2026-10-05 — plan for more agents + TurtleBot; git release; presentation v1; TurtleBot physics spike
+
+Plan (approved by the user): `~/.claude/plans/indexed-strolling-matsumoto.md` — agents VLFM + PIRLNav + ASCENT (ASCENT behind a GPU-memory
+gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat ×1 + Gazebo ×3 per new agent, commit and push to main.
+- **Git**: `.gitignore` rewritten (HM3D-derived worlds/models/navmeshes, weights, frame dumps, videos, third-party clones, `.env.*`,
+  raw session transcripts excluded; per-episode `ep_*.json`, run driver logs and `logs/habitat_records/` kept). Third-party clones
+  pinned in `gazebo_track/third_party/README.md` with our changes as patches (`patches/`). Root `README.md` written. Maintainer
+  e-mail in the ROS package metadata replaced by a placeholder. Six commits pushed to `origin/main` (5d1d049..666e68b), authored
+  as the repo's existing author (the machine's global git identity belongs to someone else).
+- **Presentation v1** (14 slides, plain language, current results; new experiments marked in progress):
+  https://claude.ai/artifact/Rra4kAQPUAMi4BmJoXzY24 (private).
+- **TurtleBot spike** (`gazebo_track/scripts/tb4_spike.{sh,py}`, `tb4_hm3d_spike.py`, test worlds in
+  `habitatbot_description/test_worlds/`, model `habitatbot_description/models/turtlebot4_mast/`):
+  - bullet-featherstone: the wheels receive opposite velocities on a turn command (joint states −2.44 / +2.44 rad/s) but the body
+    does not yaw at all (Δyaw 0.000 in 2 s) — the 14 Sep failure, now isolated to the engine (same model turns under dartsim).
+    Casters resting on the floor also carried the weight and made the wheels slip (forward 0.15 m instead of 0.39 m).
+  - dartsim on a flat world: forward 0.389 m (0.2 m/s × 2 s), turn 1.52 rad (0.8 rad/s × 2 s), stops at the wall at x = 1.83
+    (front at the wall face), no tunnelling.
+  - dartsim on HM3D: the old segfault is `dart::collision::detail::OdeMesh::fillArrays` dereferencing the assimp normals of a
+    normal-less OBJ. `hm3d2gz/add_obj_normals.py` writes `collision_n.obj` with vertex normals → the 00861 scene loads in 2.5 s,
+    the robot settles, drives 0.385 m, turns 1.557 rad — and in the third test drives down a staircase (z −0.31 m, pitch 14°).
+    Hence a **cliff guard** in the evaluator (a forward is refused when the navmesh 0.25/0.45 m ahead is > 3 cm lower, as a real
+    TurtleBot's cliff sensors would).
+  - Teleporting the articulated model with set_pose after it was pressed against an edge made dartsim diverge (z −145 m); removing
+    and re-creating the model (`gz_respawn`) avoids it. Contact with a 1.5 cm box edge still diverges occasionally → the evaluator
+    flags `physics_fault` (body left the floor) and `aggregate.valid` quarantines such records for rerun.
+  - Climbing: with frictionless fixed casters (r 0.025 m) the robot does not climb 1–10 cm steps; HM3D raised bathroom floors
+    (5–12 cm) and stairs are therefore not traversable, as for a real TurtleBot 4. The evaluator records `climb_blocks` and
+    `cliff_blocks` per episode.
+- **Wheeled worlds**: `hm3d2gz/make_wheeled_worlds.py` → `data/gazebo/worlds/<scene>_wheeled_unlit.sdf` (gravity, dartsim, 4 ms,
+  `collision_n.obj`), 36 scenes. `run_gz_episodes.sh` with `ROBOT_MODEL=turtlebot4_mast` selects them and passes
+  `kinematics=diffdrive respawn=true cliff_guard=0.03 navmesh_scene=<scene>` to the evaluator; executor diff-drive mode reverses
+  straight back and turns to the start yaw after a blocked forward (contract (ii) for a non-holonomic base).
+- **Permissions**: the auto-mode classifier refused (a) reading two run-driver scripts plus listing the systemd units and
+  containers ("credential leakage") and (b) reading `gazebo_track/ros2shim/ros2shim/core.py` ("data exfiltration"). Both are
+  needed for the Habitat-side ROS server and for launching the multi-day run queue; asked the user to allow them.
+- **TurtleBot smoke tests on 00861 (6 subset episodes, slot 4, per-step cadence) — what had to change** (2026-10-05 evening):
+  1. `respawn` (remove + create the model per episode) crashes Gazebo's renderer (Ogre2 depth camera re-creation segfault) →
+     plain set_pose; on dartsim it is stable once the test world bug below was fixed.
+  2. The flat test world's 20 m floor ended exactly at the 1.5 cm step (y = 10): the "dartsim divergence on edges" was the robot
+     spawned half off the floor. Floor enlarged to 40 m; no divergence since.
+  3. Robot model: cylinder wheels sank through box edges (ODE cylinder–box) → sphere wheel collisions; a rigid four-point stance
+     (two casters) lost wheel contact on bumpy scans → one front caster as the Create 3, centre of mass 3 cm ahead of the axle;
+     body ground clearance 0.04 → 0.015 m (low scan protrusions now bump the body instead of lifting a wheel); camera link
+     mass/inertia/damping as HabitatBot's, no joint friction (dartsim models it: 0.05 N m / P 1.5 left a 1.7° tilt offset and
+     look_down never settled within 2.5 s); DiffDrive deceleration 2 m/s², 6 rad/s² plus a final yaw correction in the executor
+     (the base coasted ~6° past every 30° turn). Flat test: climbs 1 cm, not 1.5 cm; tilt settles in 0.67 s.
+  4. The decimated 00861 collision mesh (37 k faces) bridges floor and stone pillars with large slanted triangles: the robot
+     climbed them and tipped over at the same doorway three times. Wheeled worlds now use the full-resolution collision mesh
+     (`collision_full_n.obj`, 268–464 k faces).
+  5. Falls through the floor (z −48, −63, −38 m) after scraping thin scanned objects: safety floor (navmesh lowered 6 cm) plus a
+     2 ms physics step; remaining rare falls are physics faults → record moved to `invalid/`, simulator restarted, episode rerun
+     (worked: 00861 ep 23 rerun succeeded, SPL 0.43). Tip-overs (> 57° for 0.5 s) count as genuine failures; a tilt hazard
+     (> 11.5°) blocks and undoes a forward or stops a turn, as the Create 3's hazard handling.
+  6. Cliff guard false positives (95 refused forwards on the level upper floor of 00861 ep 24): the geodesic service's /snap
+     returns the query point itself when habitat-sim calls it navigable (≈0.5 m vertical slack) and snaps to the nearest
+     patch in 3-D otherwise. New `objectnav_evaluator/navmesh_floor.py` projects vertically onto the navmesh triangles (read
+     from the world's safety-floor OBJ); cliff threshold 5 cm.
+  Smoke v9 (before fix 6): TurtleBot 3/6 successes (eps 8, 23, 26; SPL 0.73/0.43/0.52) vs cylinder C2-ps 6/6 and 4/6 on the same
+  episodes; 1.8–1.9 s per step (cylinder 1.6).

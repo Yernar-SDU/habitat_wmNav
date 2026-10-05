@@ -24,6 +24,7 @@ from ros_gz_interfaces.msg import Contacts
 from plan_env.msg import MultipleMasksWithConfidence
 from tf_transformations import quaternion_from_euler, euler_from_quaternion
 from .executor import Executor, STOP, NAMES
+from .navmesh_floor import NavmeshFloor
 
 
 class InfraFailure(RuntimeError):
@@ -50,9 +51,10 @@ class Runner(Node):
                          sync_perception=True, perception_timeout=15.0, episode_wall_timeout=1500.0, robot="habitatbot",
                          spawn_z_offset=0.0, episode_ids="", host_repo="/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav", frame_every=10,
                          block_mode="progress", attitude_hold=True,
-                         # wheeled robot (condition C4): kinematics=diffdrive, respawn the articulated model at every episode start
-                         # (set_pose on it made dartsim diverge), cliff guard like a real robot's cliff sensors, navmesh of the base scene
-                         kinematics="holonomic", respawn=False, model_sdf="", navmesh_scene="", cliff_guard=0.03).items():
+                         # wheeled robot (condition C4): kinematics=diffdrive, cliff guard like a real robot's cliff sensors, navmesh of the
+                         # base scene. respawn (remove + create the model) is NOT usable with camera sensors: Ogre2 segfaults re-creating
+                         # the depth camera (2026-10-05); plain set_pose is stable on dartsim.
+                         kinematics="holonomic", respawn=False, model_sdf="", navmesh_scene="", cliff_guard=0.05).items():
             self.declare_parameter(k, v, ParameterDescriptor(dynamic_typing=True))  # accept 5 or '5' from the CLI
         g = lambda k: self.get_parameter(k).value
         self.episodes_file = g("episodes"); self.world = g("world"); self.out_dir = g("out_dir"); self.max_steps = int(g("max_steps"))
@@ -91,6 +93,7 @@ class Runner(Node):
         dd = self.kin == "diffdrive"
         self.exe = Executor(self, self.pose2d, self.contact, lambda: self.tilt, block_mode=self.block_mode, kinematics=self.kin,
                             v=0.3 if dd else 0.5, w=1.0 if dd else 1.2, timeout=10.0 if dd else 8.0,   # TurtleBot 4 limits: 0.31 m/s, 1.9 rad/s
+                            hazard_fn=(lambda: abs(self.gt_rp[0]) > 0.2 or abs(self.gt_rp[1]) > 0.2) if dd else None,  # tilt hazard, 11.5 deg
                             attitude_fn=(lambda: (self.gt_rp[0], self.gt_rp[1], self.gt[2] if self.gt else 0.0)) if (self.block_mode != "contact" and self.attitude_hold and not dd) else None)
         self.get_logger().info(f"executor block_mode={self.block_mode} attitude_hold={self.attitude_hold}")
 
@@ -208,16 +211,25 @@ class Runner(Node):
     def ahead_heights(self, navmesh):
         """navmesh floor height under the robot and 0.25 / 0.45 m ahead (None where the navmesh has no answer)"""
         x, y, z, yaw = self.gt
-        here = self.navmesh_height(navmesh, x, y, z)
-        return here, [self.navmesh_height(navmesh, x + d * math.cos(yaw), y + d * math.sin(yaw), z) for d in (0.25, 0.45)]
+        here = self.nf.height(x, y, z)
+        if here is None:   # just off the eroded navmesh (near a wall): the robot's own floor contact + the mean navmesh offset
+            here = z + 0.036
+        return here, [self.nf.height(x + d * math.cos(yaw), y + d * math.sin(yaw), z) for d in (0.25, 0.45)]
 
-    def physics_fault(self, navmesh):
-        """a wheeled body that left the floor (solver divergence, tumble): no valid episode can continue"""
-        if self.gt is None: return False
+    def body_state(self, navmesh, z_spawn):
+        """wheeled robot: 'ok' | 'tipped' (rolled or pitched beyond 57 deg near the floor: a genuine failure, as on a real robot) |
+        'fault' (non-finite pose, or more than 0.6 m below the spawn height: fell through the scan below the safety floor or the
+        solver diverged -> infrastructure fault, episode rerun). The cliff guard keeps the robot on its start floor."""
+        if self.gt is None: return "ok"
         x, y, z, _ = self.gt; roll, pitch = self.gt_rp
-        if not all(map(math.isfinite, (x, y, z, roll, pitch))) or abs(roll) > 1.0 or abs(pitch) > 1.0: return True
-        h = self.navmesh_height(navmesh, x, y, z)
-        return h is not None and abs(z - h) > 0.5
+        if not all(map(math.isfinite, (x, y, z, roll, pitch))) or z < z_spawn - 0.6: return "fault"
+        h = self.nf.height(x, y, z, up=0.6)
+        if h is not None and abs(z - h) > 0.5: return "fault"
+        if abs(roll) > 1.0 or abs(pitch) > 1.0:     # confirm: a contact impulse can spike the reported attitude for a moment
+            self.wait_until(lambda: False, 0.5); roll, pitch = self.gt_rp; z = self.gt[2]
+            self.last_tilt = (round(roll, 3), round(pitch, 3), round(z - z_spawn, 3))
+            return "tipped" if (abs(roll) > 1.0 or abs(pitch) > 1.0) else "ok"
+        return "ok"
 
     # ---------------------------------------------------------------- episode
     def run_episode(self, ep, navmesh):
@@ -251,7 +263,7 @@ class Runner(Node):
         # let perception see the first frames before triggering
         time.sleep(1.5); self.spin(0.5)
         t_start = time.time(); steps = 0; stopped = False; actions = []; floor_dz_max = 0.0
-        cliff_blocks = 0; climb_blocks = 0; phys_fault = False
+        cliff_blocks = 0; climb_blocks = 0; phys_fault = False; tipped = False
         # Trigger like habitat_evaluation.py does: keep publishing the trigger while the planner is INIT/WAIT_TRIGGER
         # (it needs odom + the perception node's confidence threshold before it accepts a trigger).
         self.pub_state.publish(Int32(data=HAB_READY))
@@ -290,8 +302,12 @@ class Runner(Node):
             else:
                 res = self.exe.execute(a)
             steps += 1
-            if self.kin == "diffdrive" and self.physics_fault(navmesh):
+            bs = self.body_state(navmesh, sz) if self.kin == "diffdrive" else "ok"
+            if bs == "fault":
                 phys_fault = True; self.get_logger().error(f"ep {eid}: physics fault (body left the floor) at step {steps}; episode invalid")
+                break
+            if bs == "tipped":
+                tipped = True; self.get_logger().warn(f"ep {eid}: robot tipped over at step {steps} (roll, pitch, dz = {getattr(self, 'last_tilt', None)}); episode ends as a failure")
                 break
             self.pub_observe.publish(Int32(data=steps))   # post-action observation request (per_step bridge mode); no-op in continuous mode
             if steps % 20 == 0:
@@ -328,8 +344,13 @@ class Runner(Node):
                    final_pose_ros=[gx, gy, gz_, gyaw], actions=actions, geodesic_info=ginfo, success_distance=self.success_distance,
                    rgb_frames=self.rgb_n, rgb_distinct=self.rgb_distinct, block_mode=self.block_mode, perception_timeout=self.perc_timeout,
                    floor_dz_max=round(floor_dz_max, 3), kinematics=self.kin, cliff_blocks=cliff_blocks, climb_blocks=climb_blocks,
-                   physics_fault=phys_fault,
+                   physics_fault=phys_fault, tipped=tipped, hazards=self.exe.stats.get("hazards", 0),
                    perc_timeouts=sum(1 for x in actions if x[4] >= self.perc_timeout - 0.05))
+        if phys_fault:   # keep the evidence, but out of the results: restart the simulator (fresh physics state) and rerun this episode
+            os.makedirs(os.path.join(self.out_dir, "invalid"), exist_ok=True)
+            json.dump(rec, open(os.path.join(self.out_dir, "invalid", f"ep_{eid}_physics_{int(time.time())}.json"), "w"), indent=1)
+            self.pub_state.publish(Int32(data=HAB_EPISODE_FINISH))
+            raise InfraFailure(f"episode {eid}: physics fault (wheeled body left the floor)")
         json.dump(rec, open(out, "w"), indent=1)
         if steps >= 20 and self.rgb_distinct < 0.3 * steps:
             self.get_logger().error(f"ep {eid}: only {self.rgb_distinct} distinct RGB frames over {steps} steps ({self.rgb_n} received) -> STALE RGB suspected")
@@ -363,6 +384,8 @@ class Runner(Node):
             info = json.load(open(f"/data/gazebo/models/{self.navmesh_scene}/scene_info.json"))
             navmesh = info["navmesh"]  # already a host path (written by the converter on the host)
         self.get_logger().info(f"{len(eps)} episodes (filter {self.only or 'all'}; indices 0..{len(meta['episodes'])-1}), world {self.world}, navmesh {navmesh}")
+        if self.kin == "diffdrive":   # exact vertical navmesh heights for the cliff guard (navmesh_floor.py)
+            self.nf = NavmeshFloor(f"/data/gazebo/models/{self.navmesh_scene}/meshes/safety_floor_n.obj")
         self.wait_until(lambda: self.gt is not None, 30.0)
         for ep in eps:
             self.run_episode(ep, navmesh)

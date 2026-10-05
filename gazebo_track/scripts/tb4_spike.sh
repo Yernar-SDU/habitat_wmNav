@@ -11,5 +11,5 @@ else
   CMD="python3 /repo/gazebo_track/scripts/tb4_spike.py '${1:-/repo/gazebo_track/habitatbot_description/test_worlds/tb4_flat.sdf}'"
 fi
 docker rm -f tb4spike >/dev/null 2>&1 || true
-docker run --rm --name tb4spike --gpus all -e NVIDIA_DRIVER_CAPABILITIES=all -e GZ_PARTITION=tb4spike -e RESPAWN="${RESPAWN:-0}" --network host \
+docker run --rm --name tb4spike --gpus all -e NVIDIA_DRIVER_CAPABILITIES=all -e GZ_PARTITION=tb4spike -e RESPAWN="${RESPAWN:-0}" -e LIFT="${LIFT:-0}" --network host \
   -v "$ROOT":/repo -w /repo apexnav-jazzy:latest bash -lc "source /opt/ros/jazzy/setup.bash; $CMD"

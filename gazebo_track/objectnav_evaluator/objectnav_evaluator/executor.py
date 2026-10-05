@@ -16,7 +16,7 @@ def wrap(a):
 class Executor:
     def __init__(self, node, pose_fn, contact_fn, tilt_fn, cmd_topic="/habitatbot/cmd_vel", tilt_topic="/habitatbot/camera_tilt/cmd_pos",
                  forward=0.25, turn_deg=30.0, tilt_deg=30.0, v=0.5, w=1.2, rate_hz=25.0, timeout=8.0, block_mode="contact",
-                 stall_time=0.15, stall_dist=0.005, attitude_fn=None, k_att=4.0, k_z=3.0, kinematics="holonomic"):
+                 stall_time=0.15, stall_dist=0.005, attitude_fn=None, k_att=4.0, k_z=3.0, kinematics="holonomic", hazard_fn=None):
         """block_mode: 'contact'  = abort a MOVE_FORWARD on the first contact-sensor report (original behaviour; a body resting
                                     against a wall after one bump then reports 0.000 m for every later forward in any heading);
                        'progress' = abort only when a contact coincides with no forward progress (< stall_dist over stall_time),
@@ -25,6 +25,9 @@ class Executor:
         #             'diffdrive' = wheeled robot under gravity (TurtleBot 4, condition C4): only linear.x / angular.z exist, no
         #                           attitude/height hold, and a blocked move is undone by reversing straight, then turning back.
         self.kinematics = kinematics
+        # hazard_fn() -> True when the base reports a hazard (wheeled robot: body tilted beyond the Create 3's tilt/wheel-drop
+        # limit); a forward is then treated as blocked and undone, as the real robot's hazard handling stops and backs off
+        self.hazard_fn = hazard_fn
         self.n = node; self.pose = pose_fn; self.contact = contact_fn; self.tilt = tilt_fn
         self.block_mode = block_mode; self.stall_time = stall_time; self.stall_dist = stall_dist
         # attitude/height hold: the hovering zero-gravity body is only velocity-controlled in x/yaw; contact impulses tilt it and
@@ -102,6 +105,8 @@ class Executor:
             if traveled >= dist - 0.004:
                 break
             c = self.contact()
+            if self.hazard_fn is not None and self.hazard_fn():
+                collided = True; touched = True; self.stats["collisions"] += 1; self.stats["hazards"] = self.stats.get("hazards", 0) + 1; break
             if self.block_mode == "contact":
                 if c:
                     collided = True; self.stats["collisions"] += 1; break
@@ -167,7 +172,17 @@ class Executor:
             remaining = abs(angle) - sign * turned
             if remaining <= math.radians(0.3):
                 break
+            if self.hazard_fn is not None and self.hazard_fn():   # wheeled base tilting while turning in place: stop
+                self.stats["hazards"] = self.stats.get("hazards", 0) + 1; break
             self._cmd(0.0, sign * min(self.w, max(0.12, 3.0 * remaining))); self._spin(self.dt)
+        if self.kinematics == "diffdrive":   # a wheeled base coasts after the stop command: let it stop, then correct the residual
+            self._settle(0.3); deadline = time.time() + 2.0
+            while time.time() < deadline:
+                err = sign * abs(angle) - wrap(self.pose()[2] - start_yaw)
+                if abs(err) <= math.radians(1.0) or (self.hazard_fn is not None and self.hazard_fn()):
+                    break
+                self._cmd(0.0, math.copysign(min(0.4, max(0.12, 2.0 * abs(err))), err)); self._spin(self.dt)
+            self._cmd(0.0, 0.0); turned = wrap(self.pose()[2] - start_yaw)
         self.stats["rot_equiv_steps"] += abs(turned) / self.turn
         return {"achieved": turned, "collided": False}
 

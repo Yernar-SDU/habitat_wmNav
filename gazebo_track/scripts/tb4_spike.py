@@ -11,6 +11,7 @@ from rclpy.node import Node
 from geometry_msgs.msg import Twist
 from tf2_msgs.msg import TFMessage
 from sensor_msgs.msg import JointState
+from std_msgs.msg import Float64
 
 WORLD_FILE = sys.argv[1] if len(sys.argv) > 1 else "/repo/gazebo_track/habitatbot_description/test_worlds/tb4_flat.sdf"
 WORLD = "tb4_flat"; OUT = "/repo/logs/gz/tb4_spike"; os.makedirs(OUT, exist_ok=True)
@@ -26,6 +27,7 @@ class Spike(Node):
     def __init__(self):
         super().__init__("tb4_spike")
         self.pub = self.create_publisher(Twist, "/habitatbot/cmd_vel", 10)
+        self.tilt_pub = self.create_publisher(Float64, "/habitatbot/camera_tilt/cmd_pos", 10); self.tilt = None
         self.p = None; self.wheels = {}
         self.create_subscription(TFMessage, "/model/habitatbot/pose", self.on_pose, 10)
         self.create_subscription(JointState, "/habitatbot/joint_states", self.on_js, 10)
@@ -39,6 +41,7 @@ class Spike(Node):
     def on_js(self, m):
         for n, v in zip(m.name, m.velocity):
             if n.startswith("wheel_"): self.wheels[n] = v
+        if "camera_tilt_joint" in m.name: self.tilt = m.position[m.name.index("camera_tilt_joint")]
 
     def spin_for(self, s):
         end = time.time() + s
@@ -73,6 +76,12 @@ def respawn(x, y, z, yaw):
 def set_pose(x, y, z, yaw):
     if os.environ.get("RESPAWN", "0") == "1":
         return respawn(x, y, z, yaw)
+    if os.environ.get("LIFT", "0") == "1":   # break every contact first: teleport 0.3 m above the target, then down onto it
+        _set_pose(x, y, z + 0.3, yaw); time.sleep(0.5)
+    _set_pose(x, y, z, yaw)
+
+
+def _set_pose(x, y, z, yaw):
     q = (math.cos(yaw / 2), math.sin(yaw / 2))
     req = f'name: "habitatbot", position {{x: {x}, y: {y}, z: {z}}}, orientation {{x: 0, y: 0, z: {q[1]}, w: {q[0]}}}'
     subprocess.run(["gz", "service", "-s", f"/world/{WORLD}/set_pose", "--reqtype", "gz.msgs.Pose", "--reptype", "gz.msgs.Boolean",
@@ -84,13 +93,20 @@ def main():
     bridge = subprocess.Popen(["ros2", "run", "ros_gz_bridge", "parameter_bridge",
                                "/habitatbot/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist",
                                "/model/habitatbot/pose@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V",
-                               "/habitatbot/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                               "/habitatbot/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model",
+                               "/habitatbot/camera_tilt/cmd_pos@std_msgs/msg/Float64]gz.msgs.Double"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     rclpy.init(); n = Spike(); res = {"world": WORLD_FILE, "tests": {}}
     try:
         t0 = time.time()
         while n.p is None and time.time() - t0 < 90: n.spin_for(0.5)
         n.spin_for(3.0); res["settled"] = dict(n.p) if n.p else None; print("settled", res["settled"], flush=True)
         if n.p is None: res["error"] = "no pose"; return
+        t0 = time.time(); trace = []   # camera tilt: command +0.524 rad (look down 30 deg) and time the settling within 1.5 deg
+        while time.time() - t0 < 3.0:
+            n.tilt_pub.publish(Float64(data=0.524)); n.spin_for(0.05); trace.append((round(time.time() - t0, 2), n.tilt))
+        settled = next((tt for tt, v in trace if v is not None and abs(v - 0.524) < math.radians(1.5)), None)
+        res["tests"]["tilt_look_down"] = dict(settle_s=settled, final=trace[-1][1])
+        for _ in range(20): n.tilt_pub.publish(Float64(data=0.0)); n.spin_for(0.05)
         p0 = dict(n.p); wv = n.drive(0.2, 0.0, 2.0); p1 = dict(n.p)
         res["tests"]["forward_0.2mps_2s"] = dict(dx=p1["x"] - p0["x"], dy=p1["y"] - p0["y"], dyaw=p1["yaw"] - p0["yaw"], pitch=p1["pitch"], wheel_vel=wv)
         wv = n.drive(0.0, 0.8, 2.0); p2 = dict(n.p)
