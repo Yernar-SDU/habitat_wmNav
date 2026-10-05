@@ -1,0 +1,157 @@
+"""Closed-loop execution of Habitat's discrete actions on a diff-drive robot in Gazebo (no sliding: contact stops motion)."""
+import math, time
+from geometry_msgs.msg import Twist
+from std_msgs.msg import Float64
+
+# ApexNav planner action indices (exploration_fsm.h): STOP, MOVE_FORWARD, TURN_LEFT, TURN_RIGHT, TURN_DOWN, TURN_UP
+STOP, MOVE_FORWARD, TURN_LEFT, TURN_RIGHT, TURN_DOWN, TURN_UP = range(6)
+NAMES = ["stop", "move_forward", "turn_left", "turn_right", "look_down", "look_up"]
+
+
+def wrap(a):
+    return (a + math.pi) % (2 * math.pi) - math.pi
+
+
+class Executor:
+    def __init__(self, node, pose_fn, contact_fn, tilt_fn, cmd_topic="/habitatbot/cmd_vel", tilt_topic="/habitatbot/camera_tilt/cmd_pos",
+                 forward=0.25, turn_deg=30.0, tilt_deg=30.0, v=0.5, w=1.2, rate_hz=25.0, timeout=8.0, block_mode="contact",
+                 stall_time=0.15, stall_dist=0.005, attitude_fn=None, k_att=4.0, k_z=3.0):
+        """block_mode: 'contact'  = abort a MOVE_FORWARD on the first contact-sensor report (original behaviour; a body resting
+                                    against a wall after one bump then reports 0.000 m for every later forward in any heading);
+                       'progress' = abort only when a contact coincides with no forward progress (< stall_dist over stall_time),
+                                    i.e. Habitat's no-sliding semantics: a resting side/back contact does not veto moving away."""
+        self.n = node; self.pose = pose_fn; self.contact = contact_fn; self.tilt = tilt_fn
+        self.block_mode = block_mode; self.stall_time = stall_time; self.stall_dist = stall_dist
+        # attitude/height hold: the hovering zero-gravity body is only velocity-controlled in x/yaw; contact impulses tilt it and
+        # it can ride up walls (pitch 76 deg after 18 blocked pushes, 2026-09-15). attitude_fn() -> (roll, pitch, z) lets _cmd add
+        # corrective body-frame angular x/y and linear z velocities so the body behaves like Habitat's upright cylinder.
+        self.attitude = attitude_fn; self.k_att = k_att; self.k_z = k_z; self.z_ref = None
+        self.pub = node.create_publisher(Twist, cmd_topic, 10)
+        self.tilt_pub = node.create_publisher(Float64, tilt_topic, 10)
+        self.forward = forward; self.turn = math.radians(turn_deg); self.tilt_step = math.radians(tilt_deg)
+        self.v = v; self.w = w; self.dt = 1.0 / rate_hz; self.timeout = timeout
+        self.tilt_target = 0.0
+        self.stats = {"collisions": 0, "blocked_forward": 0, "path_length": 0.0, "rot_equiv_steps": 0.0}
+
+    def _spin(self, dt):
+        import rclpy
+        rclpy.spin_once(self.n, timeout_sec=dt)
+
+    def set_z_ref(self, z):
+        """Height the body should hold: the navmesh floor height under/ahead of the robot (Habitat's agent follows the navmesh
+        height; a hovering body that keeps its spawn height treats a 10 cm floor step as a wall — seen on scenes 00800/00802)."""
+        self.z_ref = float(z)
+
+    def settle_z(self, tol=0.01, max_t=0.6):
+        """Let the height hold move the body to z_ref before the next planar command (steps up/down)."""
+        if self.attitude is None or self.z_ref is None:
+            return
+        deadline = time.time() + max_t
+        while time.time() < deadline:
+            if abs(self.attitude()[2] - self.z_ref) < tol:
+                break
+            self._cmd(0.0, 0.0); self._spin(self.dt)
+
+    def _cmd(self, v, w, vy=0.0):
+        t = Twist(); t.linear.x = float(v); t.linear.y = float(vy); t.angular.z = float(w)
+        if self.attitude is not None:
+            roll, pitch, z = self.attitude()
+            t.angular.x = float(max(-1.5, min(1.5, -self.k_att * roll)))
+            t.angular.y = float(max(-1.5, min(1.5, -self.k_att * pitch)))
+            if self.z_ref is not None:
+                t.linear.z = float(max(-0.5, min(0.5, -self.k_z * (z - self.z_ref))))
+        self.pub.publish(t)
+
+    def reset(self):
+        self.tilt_target = 0.0; self.tilt_pub.publish(Float64(data=0.0)); self._cmd(0, 0)
+        self.stats = {"collisions": 0, "blocked_forward": 0, "path_length": 0.0, "rot_equiv_steps": 0.0}
+
+    def execute(self, action):
+        """Blocking. Returns dict(action, achieved, collided, duration)."""
+        t0 = time.time()
+        if action == MOVE_FORWARD:
+            res = self._drive(self.forward)
+        elif action in (TURN_LEFT, TURN_RIGHT):
+            res = self._rotate(self.turn if action == TURN_LEFT else -self.turn)
+        elif action in (TURN_DOWN, TURN_UP):
+            res = self._tilt(self.tilt_step if action == TURN_DOWN else -self.tilt_step)
+        else:
+            res = {"achieved": 0.0, "collided": False}
+        self._cmd(0, 0); self._settle(0.10)
+        res.update(action=NAMES[action] if 0 <= action < 6 else str(action), duration=time.time() - t0)
+        return res
+
+    def _settle(self, s):
+        end = time.time() + s
+        while time.time() < end:
+            self._cmd(0, 0); self._spin(self.dt)
+
+    def _drive(self, dist):
+        start = self.pose(); collided = False; traveled = 0.0; deadline = time.time() + self.timeout
+        t_mark = time.time(); d_mark = 0.0; touched = False
+        while time.time() < deadline:
+            p = self.pose()
+            traveled = math.hypot(p[0] - start[0], p[1] - start[1])
+            if traveled >= dist - 0.004:
+                break
+            c = self.contact()
+            if self.block_mode == "contact":
+                if c:
+                    collided = True; self.stats["collisions"] += 1; break
+            else:
+                touched = touched or c
+                if traveled - d_mark >= self.stall_dist:            # still progressing -> reset the stall window
+                    t_mark = time.time(); d_mark = traveled
+                elif touched and time.time() - t_mark >= self.stall_time:   # in contact and not progressing -> blocked
+                    collided = True; self.stats["collisions"] += 1; break
+            # slow down near the target for a clean stop
+            self._cmd(min(self.v, max(0.06, 2.5 * (dist - traveled))), 0.0); self._spin(self.dt)
+        if self.block_mode != "contact" and touched and not collided:
+            collided = True; self.stats["collisions"] += 1                    # grazing contact, move completed (Habitat would count a collision)
+        if self.block_mode != "contact" and collided and traveled < dist - 0.004:
+            self._release(start)                                              # undo the contact creep so repeated blocked moves cannot tunnel
+            p = self.pose(); traveled = math.hypot(p[0] - start[0], p[1] - start[1])
+        if traveled < 0.05:
+            self.stats["blocked_forward"] += 1
+        self.stats["path_length"] += traveled
+        return {"achieved": traveled, "collided": collided}
+
+    def _release(self, start, tol_xy=0.004, tol_yaw=math.radians(0.5), max_time=1.5, gain=6.0, v_min=0.05, v_max=0.3, w_min=0.15, w_max=1.0):
+        """After a blocked MOVE_FORWARD: return to the pre-action pose (x, y, yaw) — Habitat's no-sliding semantics ("a blocked
+        move changes nothing"). Uses the hovering body's holonomic velocity command (linear x/y + yaw); also undoes the contact
+        creep and the yaw drift that pushing against a wall induces, so repeated blocked commands cannot tunnel or spin.
+        Proportional control with a speed floor so small residuals are removed within the time budget."""
+        deadline = time.time() + max_time
+        while time.time() < deadline:
+            x, y, yaw = self.pose()
+            ex, ey = start[0] - x, start[1] - y; eyaw = wrap(start[2] - yaw); e = math.hypot(ex, ey)
+            if e < tol_xy and abs(eyaw) < tol_yaw:
+                break
+            c, s_ = math.cos(yaw), math.sin(yaw)
+            bx, by = c * ex + s_ * ey, -s_ * ex + c * ey                 # error in the body frame
+            speed = min(v_max, max(v_min, gain * e)) if e >= tol_xy else 0.0
+            vx, vy = (speed * bx / e, speed * by / e) if e >= tol_xy else (0.0, 0.0)
+            wz = math.copysign(min(w_max, max(w_min, gain * abs(eyaw))), eyaw) if abs(eyaw) >= tol_yaw else 0.0
+            self._cmd(vx, wz, vy=vy); self._spin(self.dt)
+        self._cmd(0.0, 0.0); self.stats["releases"] = self.stats.get("releases", 0) + 1
+
+    def _rotate(self, angle):
+        start_yaw = self.pose()[2]; turned = 0.0; sign = 1.0 if angle > 0 else -1.0; deadline = time.time() + self.timeout
+        while time.time() < deadline:
+            turned = wrap(self.pose()[2] - start_yaw)
+            remaining = abs(angle) - sign * turned
+            if remaining <= math.radians(0.3):
+                break
+            self._cmd(0.0, sign * min(self.w, max(0.12, 3.0 * remaining))); self._spin(self.dt)
+        self.stats["rot_equiv_steps"] += abs(turned) / self.turn
+        return {"achieved": turned, "collided": False}
+
+    def _tilt(self, delta):
+        self.tilt_target = max(-1.0, min(1.0, self.tilt_target + delta))
+        self.tilt_pub.publish(Float64(data=float(self.tilt_target)))
+        deadline = time.time() + 2.5
+        while time.time() < deadline:
+            if abs(self.tilt() - self.tilt_target) < math.radians(1.5):
+                break
+            self._spin(self.dt)
+        return {"achieved": self.tilt_target, "collided": False}

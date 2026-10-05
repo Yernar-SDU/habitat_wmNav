@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>habitatbot_gz</name>
+  <version>0.1.0</version>
+  <description>Launch files for HabitatBot in converted HM3D worlds on Gazebo Harmonic: gz server, robot spawn, ros_gz bridge, habitat_iface_bridge, optional slam_toolbox.</description>
+  <maintainer email="maintainer@example.com">ailab</maintainer>
+  <license>Apache-2.0</license>
+  <exec_depend>ros_gz_sim</exec_depend><exec_depend>ros_gz_bridge</exec_depend><exec_depend>habitat_iface_bridge</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend><exec_depend>tf2_ros</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

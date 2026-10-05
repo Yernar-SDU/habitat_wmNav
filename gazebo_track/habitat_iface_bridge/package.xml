@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>habitat_iface_bridge</name>
+  <version>0.1.0</version>
+  <description>Republishes Gazebo (ros_gz) sensor and pose topics as the Habitat topic contract consumed by ApexNav's planner: /habitat/camera_rgb, /habitat/camera_depth (normalized), /habitat/odom, /habitat/sensor_pose. Selectable pose source (gt | slam | gt_drift), episode-start-relative frame like Habitat's GPS+compass.</description>
+  <maintainer email="maintainer@example.com">ailab</maintainer>
+  <license>Apache-2.0</license>
+  <depend>rclpy</depend><depend>sensor_msgs</depend><depend>nav_msgs</depend><depend>geometry_msgs</depend>
+  <depend>tf2_msgs</depend><depend>tf2_ros</depend><depend>std_msgs</depend><depend>cv_bridge</depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

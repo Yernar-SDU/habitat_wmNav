@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>objectnav_evaluator</name>
+  <version>0.1.0</version>
+  <description>Plays Habitat's role for ApexNav's planner inside Gazebo: episode reset, /detector/label, trigger, discrete-action execution with the /habitat/state handshake, step budget, and Habitat-compatible metrics (success via geodesic distance to goal view points, SPL, SoftSPL, DTG, collisions, times).</description>
+  <maintainer email="maintainer@example.com">ailab</maintainer>
+  <license>Apache-2.0</license>
+  <depend>rclpy</depend><depend>std_msgs</depend><depend>geometry_msgs</depend><depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend><depend>tf2_msgs</depend><depend>ros_gz_interfaces</depend><depend>plan_env</depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

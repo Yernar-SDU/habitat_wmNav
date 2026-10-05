@@ -1,0 +1,5 @@
+# keep the build context small: only third_party/ApexNav/src and docker/ are needed by the Dockerfile
+*
+!docker/
+!third_party/ApexNav/src/
+third_party/ApexNav/src/**/__pycache__

@@ -1,0 +1,78 @@
+#!/bin/bash
+# Run the frozen subset (data/gazebo/subset200.json) in Gazebo on TWO slots in lockstep: scenes are processed in pairs, slot 0
+# takes one scene and slot 2 the other, both containers start together (so neither slot is mid-episode when the other's
+# Gazebo/planner start — container starts stall perception for ~2 min), then we wait for both. Afterwards, finisher passes:
+# records failing the validity filter (stale RGB / perception stalls) are quarantined and the missing episodes rerun, again in
+# lockstep pairs, until every subset episode has a valid record (max 3 passes). Ends with aggregate tables.
+# Usage: bash gazebo_track/scripts/run_gz_subset_lockstep.sh <run_name> [pose_source gt|slam|gt_drift] [subset json] [world_variant _unlit]
+# Env: MAX_STEPS (500), SYNC (true), BLOCK_MODE (progress), ROBOT_MODEL, WORLD_SUFFIX, SCENE_LIMIT (debug: only first N scenes),
+#      EPS_LIMIT (debug: only first N episodes per scene), MAX_PASSES (3)
+# Prereqs: planner0 (domain 0, :9090) and planner2 (domain 2, :9092) running with the same CycloneDDS config as CDDS_URI below;
+#          VLM servers up (start_vlm_servers.sh); geodesic server :8765.
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; cd "$ROOT"
+RUN="${1:?run name}"; POSE="${2:-gt}"; SUB="${3:-$ROOT/data/gazebo/subset200.json}"; VARIANT="${4:-_unlit}"
+export BLOCK_MODE="${BLOCK_MODE:-progress}" MAX_STEPS="${MAX_STEPS:-500}" SYNC="${SYNC:-true}"
+export CDDS_URI="${CDDS_URI:-<CycloneDDS><Domain><General><Interfaces><NetworkInterface name=\"lo\"/></Interfaces><AllowMulticast>false</AllowMulticast></General><Discovery><Peers><Peer address=\"127.0.0.1\"/></Peers><ParticipantIndex>auto</ParticipantIndex><MaxAutoParticipantIndex>60</MaxAutoParticipantIndex></Discovery><Internal><SocketReceiveBufferSize min=\"32MB\"/></Internal></Domain></CycloneDDS>}"
+LOG="$ROOT/logs/gz/$RUN"; mkdir -p "$LOG"; MAIN="$LOG/lockstep.log"
+log() { echo "$(date '+%m-%d %H:%M:%S') $*" | tee -a "$MAIN"; }
+E=run_epis   # split so pgrep patterns never match this script's own command line
+
+# remaining() -> lines "sid key idx,idx,..." of subset episodes without a valid record (quarantining invalid ones first)
+remaining() {
+  python3 - "$SUB" "$LOG" "${SCENE_LIMIT:-0}" "${EPS_LIMIT:-0}" <<'PY'
+import json, os, shutil, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])) if False else 'gazebo_track/analysis')); from aggregate import load
+sub = json.load(open(sys.argv[1])); logdir = sys.argv[2]; sl = int(sys.argv[3]); el = int(sys.argv[4])
+scenes = sorted(sub["per_scene"].items())
+if sl: scenes = scenes[:sl]
+# quarantine invalid records
+valid = {}
+if os.path.isdir(logdir):
+    for r in load(logdir):
+        if r["_valid"]:
+            valid.setdefault(r["_scene"], set()).add(int(r["index"]))
+        else:
+            d = os.path.dirname(r["_file"]); q = os.path.join(d, "invalid"); os.makedirs(q, exist_ok=True); k = 1
+            base = os.path.basename(r["_file"])
+            while os.path.exists(os.path.join(q, base.replace(".json", f"_run{k}.json"))): k += 1
+            shutil.move(r["_file"], os.path.join(q, base.replace(".json", f"_run{k}.json"))); print("QUARANTINE", r["_scene"], base, file=sys.stderr)
+for sid, idxs in scenes:
+    if el: idxs = idxs[:el]
+    need = [i for i in idxs if i not in valid.get(sid, set())]
+    if need: print(sid, sub["scene_keys"][sid], ",".join(map(str, need)))
+PY
+}
+
+run_pair() {  # $1 = "sid key idxs" for slot 0, $2 = same for slot 2 (may be empty)
+  local a="$1" b="${2:-}"
+  set -- $a; local s0=$1 k0=$2 i0=$3
+  log "slot0 -> $s0 eps $i0"
+  ( cd "$ROOT" && SLOT=0 bash gazebo_track/scripts/run_gz_episodes.sh "$s0" "$k0" "$RUN" "$POSE" "$i0" "$VARIANT" > "$LOG/$s0.slot0.log" 2>&1 ) &
+  local p0=$!
+  local p2=""
+  if [ -n "$b" ]; then
+    set -- $b; local s2=$1 k2=$2 i2=$3
+    sleep 5; log "slot2 -> $s2 eps $i2"
+    ( cd "$ROOT" && SLOT=2 bash gazebo_track/scripts/run_gz_episodes.sh "$s2" "$k2" "$RUN" "$POSE" "$i2" "$VARIANT" > "$LOG/$s2.slot2.log" 2>&1 ) &
+    p2=$!
+  fi
+  wait $p0; [ -n "$p2" ] && wait $p2
+  # the launchers' perception subshells may linger: stop perception clients by PID
+  for pid in $(pgrep -f "hydra_slot[02]"); do kill "$pid" 2>/dev/null; done
+  log "pair done"
+}
+
+for pass in $(seq 1 "${MAX_PASSES:-3}"); do
+  mapfile -t TODO < <(remaining 2>>"$MAIN")
+  n=${#TODO[@]}; log "pass $pass: $n scene(s) with missing/invalid episodes"
+  [ "$n" -eq 0 ] && break
+  i=0
+  while [ $i -lt $n ]; do
+    run_pair "${TODO[$i]}" "${TODO[$((i+1))]:-}"; i=$((i+2))
+    python3 "$ROOT/gazebo_track/analysis/aggregate.py" "$LOG" 2>/dev/null | sed -n 2p | cut -c1-160 | tee -a "$MAIN"
+  done
+done
+docker stop gzsim0 gzsim2 >/dev/null 2>&1
+log "===== $RUN finished ====="
+python3 "$ROOT/gazebo_track/analysis/aggregate.py" "$LOG" | tee -a "$MAIN" | head -12

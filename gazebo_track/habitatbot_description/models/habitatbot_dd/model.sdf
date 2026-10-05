@@ -1,0 +1,152 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="habitatbot_dd">
+    <!-- Habitat agent parity: radius 0.18 m, height 0.88 m; camera at 0.88 m, 79 deg HFoV, 640x480 -->
+    <link name="base_link">
+      <pose>0 0 0.05 0 0 0</pose>
+      <inertial>
+        <mass>20.0</mass>
+        <inertia><ixx>1.3</ixx><iyy>1.3</iyy><izz>0.33</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+        <pose>0 0 0.25 0 0 0</pose>
+      </inertial>
+      <!-- body collision: one cylinder from z=0.05 to z=0.88 (Habitat's agent cylinder) -->
+      <visual name="base_visual">
+        <pose>0 0 0.10 0 0 0</pose>
+        <geometry><cylinder><radius>0.18</radius><length>0.20</length></cylinder></geometry>
+        <material><ambient>0.2 0.3 0.4 1</ambient><diffuse>0.2 0.3 0.4 1</diffuse></material>
+      </visual>
+      <visual name="mast_visual">
+        <pose>0 0 0.50 0 0 0</pose>
+        <geometry><cylinder><radius>0.02</radius><length>0.60</length></cylinder></geometry>
+        <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material>
+      </visual>
+      <!-- contact sensor over the body collision: counts collisions with the scene -->
+      <!-- 2D LiDAR for slam_toolbox only (never exposed to the agents) -->
+      <sensor name="lidar" type="gpu_lidar">
+        <pose>0 0 0.25 0 0 0</pose>
+        <topic>/habitatbot/scan</topic>
+        <gz_frame_id>lidar_link</gz_frame_id>
+        <update_rate>10</update_rate>
+        <lidar>
+          <scan><horizontal><samples>720</samples><resolution>1</resolution><min_angle>-3.14159</min_angle><max_angle>3.14159</max_angle></horizontal></scan>
+          <range><min>0.15</min><max>12.0</max><resolution>0.01</resolution></range>
+          <noise><type>gaussian</type><mean>0</mean><stddev>0.01</stddev></noise>
+        </lidar>
+        <always_on>true</always_on><visualize>false</visualize>
+      </sensor>
+    </link>
+
+    <!-- body as its own link: collision at the link origin (no <pose> offset inside the collision) -->
+    <link name="body_link">
+      <pose>0 0 0.49 0 0 0</pose>
+      <inertial><mass>1.0</mass><inertia><ixx>0.05</ixx><iyy>0.05</iyy><izz>0.02</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <collision name="body_collision">
+        <geometry><cylinder><radius>0.18</radius><length>0.78</length></cylinder></geometry>
+        <surface><friction><ode><mu>0.1</mu><mu2>0.1</mu2></ode></friction></surface>
+      </collision>
+      <sensor name="body_contact" type="contact">
+        <contact><collision>body_collision</collision><topic>/habitatbot/contacts</topic></contact>
+        <update_rate>20</update_rate><always_on>true</always_on>
+      </sensor>
+    </link>
+    <joint name="body_joint" type="fixed"><parent>base_link</parent><child>body_link</child></joint>
+
+    <!-- casters as their own links (collision at link origin; bullet-featherstone ignores collision pose offsets) -->
+    <link name="caster_front"><pose>0.14 0 0.03 0 0 0</pose>
+      <inertial><mass>0.1</mass><inertia><ixx>4e-5</ixx><iyy>4e-5</iyy><izz>4e-5</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <collision name="c"><geometry><sphere><radius>0.03</radius></sphere></geometry><surface><friction><ode><mu>0</mu><mu2>0</mu2></ode></friction></surface></collision></link>
+    <joint name="caster_front_joint" type="fixed"><parent>base_link</parent><child>caster_front</child></joint>
+    <link name="caster_back"><pose>-0.14 0 0.03 0 0 0</pose>
+      <inertial><mass>0.1</mass><inertia><ixx>4e-5</ixx><iyy>4e-5</iyy><izz>4e-5</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <collision name="c"><geometry><sphere><radius>0.03</radius></sphere></geometry><surface><friction><ode><mu>0</mu><mu2>0</mu2></ode></friction></surface></collision></link>
+    <joint name="caster_back_joint" type="fixed"><parent>base_link</parent><child>caster_back</child></joint>
+
+    <!-- driven wheels -->
+    <link name="left_wheel">
+      <pose>0 0.16 0.05 -1.5708 0 0</pose>
+      <inertial><mass>0.5</mass><inertia><ixx>0.0005</ixx><iyy>0.0005</iyy><izz>0.0006</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <collision name="c"><geometry><cylinder><radius>0.05</radius><length>0.03</length></cylinder></geometry>
+        <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="v"><geometry><cylinder><radius>0.05</radius><length>0.03</length></cylinder></geometry>
+        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+    </link>
+    <link name="right_wheel">
+      <pose>0 -0.16 0.05 -1.5708 0 0</pose>
+      <inertial><mass>0.5</mass><inertia><ixx>0.0005</ixx><iyy>0.0005</iyy><izz>0.0006</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <collision name="c"><geometry><cylinder><radius>0.05</radius><length>0.03</length></cylinder></geometry>
+        <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="v"><geometry><cylinder><radius>0.05</radius><length>0.03</length></cylinder></geometry>
+        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+    </link>
+    <joint name="left_wheel_joint" type="revolute">
+      <parent>base_link</parent><child>left_wheel</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><damping>0.3</damping><friction>0.2</friction></dynamics></axis>
+    </joint>
+    <joint name="right_wheel_joint" type="revolute">
+      <parent>base_link</parent><child>right_wheel</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><damping>0.3</damping><friction>0.2</friction></dynamics></axis>
+    </joint>
+
+    <!-- camera on a tilt joint at 0.88 m; +pitch = look down (ROS convention, y axis) -->
+    <link name="camera_link">
+      <pose>0 0 0.88 0 0 0</pose>
+      <inertial><mass>0.4</mass><inertia><ixx>4e-3</ixx><iyy>4e-3</iyy><izz>4e-3</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <visual name="v"><geometry><box><size>0.04 0.10 0.03</size></box></geometry>
+        <material><ambient>0.6 0.1 0.1 1</ambient><diffuse>0.6 0.1 0.1 1</diffuse></material></visual>
+      <sensor name="rgbd" type="rgbd_camera">
+        <topic>/habitatbot/camera</topic>
+        <gz_frame_id>camera_link</gz_frame_id>
+        <update_rate>10</update_rate>
+        <camera>
+          <horizontal_fov>1.37881</horizontal_fov>   <!-- 79 deg -->
+          <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+          <clip><near>0.05</near><far>10.0</far></clip>
+          <depth_camera><clip><near>0.05</near><far>10.0</far></clip></depth_camera>
+        </camera>
+        <always_on>true</always_on><visualize>false</visualize>
+      </sensor>
+    </link>
+    <joint name="camera_tilt_joint" type="revolute">
+      <parent>base_link</parent><child>camera_link</child>
+      <axis><xyz>0 1 0</xyz><limit><lower>-1.0</lower><upper>1.0</upper><effort>2</effort><velocity>2</velocity></limit>
+        <dynamics><damping>0.2</damping><friction>0.05</friction></dynamics></axis>
+    </joint>
+
+    <!-- plugins -->
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.32</wheel_separation>
+      <wheel_radius>0.05</wheel_radius>
+      <max_linear_velocity>0.6</max_linear_velocity>
+      <max_angular_velocity>1.2</max_angular_velocity>
+      <max_linear_acceleration>1.0</max_linear_acceleration>
+      <max_angular_acceleration>2.0</max_angular_acceleration>
+      <topic>/habitatbot/cmd_vel</topic>
+      <odom_topic>/habitatbot/odom</odom_topic>
+      <tf_topic>/habitatbot/tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+      <odom_publish_frequency>30</odom_publish_frequency>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>camera_tilt_joint</joint_name>
+      <topic>/habitatbot/camera_tilt/cmd_pos</topic>
+      <p_gain>1.5</p_gain><i_gain>0.05</i_gain><d_gain>0.15</d_gain>
+      <i_max>0.2</i_max><i_min>-0.2</i_min>
+      <cmd_max>1.0</cmd_max><cmd_min>-1.0</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/habitatbot/joint_states</topic>
+    </plugin>
+    <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+      <publish_link_pose>false</publish_link_pose>
+      <publish_model_pose>true</publish_model_pose>
+      <publish_nested_model_pose>false</publish_nested_model_pose>
+      <use_pose_vector_msg>true</use_pose_vector_msg>
+      <update_frequency>30</update_frequency>
+    </plugin>
+  </model>
+</sdf>
