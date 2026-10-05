@@ -54,7 +54,7 @@ class Runner(Node):
                          # wheeled robot (condition C4): kinematics=diffdrive, cliff guard like a real robot's cliff sensors, navmesh of the
                          # base scene. respawn (remove + create the model) is NOT usable with camera sensors: Ogre2 segfaults re-creating
                          # the depth camera (2026-10-05); plain set_pose is stable on dartsim.
-                         kinematics="holonomic", respawn=False, model_sdf="", navmesh_scene="", cliff_guard=0.05).items():
+                         kinematics="holonomic", respawn=False, model_sdf="", navmesh_scene="", cliff_guard=0.05, agent="apexnav").items():
             self.declare_parameter(k, v, ParameterDescriptor(dynamic_typing=True))  # accept 5 or '5' from the CLI
         g = lambda k: self.get_parameter(k).value
         self.episodes_file = g("episodes"); self.world = g("world"); self.out_dir = g("out_dir"); self.max_steps = int(g("max_steps"))
@@ -210,12 +210,27 @@ class Runner(Node):
         return ok
 
     def ahead_heights(self, navmesh):
-        """navmesh floor height under the robot and 0.25 / 0.45 m ahead (None where the navmesh has no answer)"""
+        """Scanned floor under the robot's centre, and under its footprint (centre + front half-rings of r 0.10 / 0.17 m) half
+        way through and at the end of a 0.25 m forward move: a Create 3 has cliff sensors around the front of its bumper. The earlier
+        centre-line check at 0.25 / 0.45 m on the navmesh net missed a stair edge beside the heading; the body ended up overhanging
+        the top step and tipped down the stairs while turning (smoke v14, 00802 ep 3). A point without scan floor within 0.6 m below is a
+        void (-inf: blocks) when it is also off the navmesh, else a scan hole inside the walkable area (None: ignored; the safety net
+        is under it)."""
         x, y, z, yaw = self.gt
-        here = self.nf.height(x, y, z)
-        if here is None:   # just off the eroded navmesh (near a wall): the robot's own floor contact (model origin = wheel contact)
-            here = z
-        return here, [self.nf.height(x + d * math.cos(yaw), y + d * math.sin(yaw), z) for d in (0.25, 0.45)]
+        here = self.scan.height(x, y, z, up=0.10, down=0.10)
+        if here is None:
+            here = z   # the robot's own floor contact (model origin = wheel contact)
+        c, s = math.cos(yaw), math.sin(yaw)   # front half of the footprint and its sides (-90..+90 deg from the heading): a drop behind
+        ring = [(r * math.cos(yaw + a), r * math.sin(yaw + a)) for r in (0.10, 0.17) for a in (-math.pi / 2, -math.pi / 4, 0.0, math.pi / 4, math.pi / 2)]
+        ahead = []
+        for d in (0.125, 0.25):
+            for ox, oy in [(0.0, 0.0)] + ring:
+                px, py = x + d * c + ox, y + d * s + oy
+                h = self.scan.height(px, py, here, up=0.10, down=0.6)
+                if h is None and self.nav.height(px, py, here, up=0.4, down=0.6) is None:
+                    h = -math.inf   # no scanned floor and off the walkable navmesh: a void (00861 ep 7, smoke v14: drove into one and tipped)
+                ahead.append(h)
+        return here, ahead
 
     def body_state(self, navmesh, z_spawn):
         """wheeled robot: 'ok' | 'tipped' (rolled or pitched beyond 57 deg near the floor: a genuine failure, as on a real robot) |
@@ -349,7 +364,7 @@ class Runner(Node):
                    wall_time=time.time() - t_start, expl_state=self.expl_state, expl_result=self.expl_result,
                    final_pose_ros=[gx, gy, gz_, gyaw], actions=actions, geodesic_info=ginfo, success_distance=self.success_distance,
                    rgb_frames=self.rgb_n, rgb_distinct=self.rgb_distinct, block_mode=self.block_mode, perception_timeout=self.perc_timeout,
-                   floor_dz_max=round(floor_dz_max, 3), kinematics=self.kin, cliff_blocks=cliff_blocks, climb_blocks=climb_blocks,
+                   floor_dz_max=round(floor_dz_max, 3), kinematics=self.kin, cliff_blocks=cliff_blocks, climb_blocks=climb_blocks, agent=str(self.get_parameter("agent").value),
                    physics_fault=phys_fault, tipped=tipped, hazards=self.exe.stats.get("hazards", 0),
                    perc_timeouts=sum(1 for x in actions if x[4] >= self.perc_timeout - 0.05))
         if phys_fault:   # keep the evidence, but out of the results: restart the simulator (fresh physics state) and rerun this episode
@@ -396,6 +411,7 @@ class Runner(Node):
             # 4-17 cm above the scan depending on the scene: make_wheeled_worlds.py)
             M = f"/data/gazebo/models/{self.navmesh_scene}/meshes"
             self.nf = NavmeshFloor(f"{M}/safety_floor_n.obj", drop=0.03); self.nav = NavmeshFloor(f"{M}/navmesh_n.obj", drop=0.0)
+            self.scan = NavmeshFloor(f"{M}/collision_full_n.obj", drop=0.0, cell=0.25)   # the scan itself, for the footprint cliff guard
         self.wait_until(lambda: self.gt is not None, 30.0)
         for ep in eps:
             self.run_episode(ep, navmesh)

@@ -68,7 +68,7 @@ sleep 2
 run_evaluator() {
   docker exec "$GZ" /entrypoint.sh ros2 run objectnav_evaluator run_episodes --ros-args -p episodes:="$EPFILE" -p world:="${SCENE}${WSUF}" \
     -p out_dir:="$OUT" -p max_steps:=${MAX_STEPS:-500} -p success_distance:=${SUCCESS_DIST:-0.2} -p geodesic_url:=http://localhost:8765 -p sync_perception:=${SYNC:-true} \
-    ${EPS:+-p episode_ids:="$EPS"} -p host_repo:="$ROOT" -p block_mode:="${BLOCK_MODE:-contact}" -p attitude_hold:="${ATTITUDE_HOLD:-true}" -p frame_every:="${FRAME_EVERY:-10}" "${WHEELED_ARGS[@]}" 2>&1 | tee -a "$ROOT/logs/gz/$RUN/$SCENE/evaluator.log"
+    ${EPS:+-p episode_ids:="$EPS"} -p host_repo:="$ROOT" -p block_mode:="${BLOCK_MODE:-contact}" -p attitude_hold:="${ATTITUDE_HOLD:-true}" -p frame_every:="${FRAME_EVERY:-10}" -p agent:="${AGENT:-apexnav}" "${WHEELED_ARGS[@]}" 2>&1 | tee -a "$ROOT/logs/gz/$RUN/$SCENE/evaluator.log"
   return "${PIPESTATUS[0]}"
 }
 restarts=0

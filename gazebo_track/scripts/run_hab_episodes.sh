@@ -18,7 +18,7 @@ export MAGNUM_LOG=quiet HABITAT_SIM_LOG=quiet GLOG_minloglevel=2
 AL="$ROOT/gazebo_track/agents/$AGENT/launch.sh"; ALOG="$OUT/$([ "$AGENT" = apexnav ] && echo perception || echo agent).log"
 bash "$AL" start "$SLOT" "hslot$SLOT" "$ALOG" || exit 1
 cd "$ROOT"; rc=0
-python gazebo_track/habitat_iface_sim/habitat_ros_server.py --scene "$SCENE" --out "$OUT" ${EPS:+--ids "$EPS"} 2>&1 | tee -a "$OUT/server.log" || rc=$?
+python gazebo_track/habitat_iface_sim/habitat_ros_server.py --scene "$SCENE" --out "$OUT" --agent "$AGENT" ${EPS:+--ids "$EPS"} 2>&1 | tee -a "$OUT/server.log" || rc=$?
 bash "$AL" stop "hslot$SLOT"
 echo "results: $OUT/ep_*.json (exit $rc)"
 }

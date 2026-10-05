@@ -70,6 +70,34 @@ PYTHONPATH=gazebo_track/third_party/vlfm ~/miniconda3/envs/apexnav/bin/python ga
 Checks (2026-10-06): a direct habitat-sim loop (no ROS) and the ROS agent through the Habitat server give the same
 trajectory on 00800 episode 3 (bed, 94 steps, success); 2 of 3 smoke episodes succeed in both.
 
+## ASCENT (`ascent/`)
+
+[ASCENT](https://github.com/Zeying-Gong/ascent) (Gong et al. 2025, "Stairway to Success") at commit `8f7bbf9`, MIT licence, cloned
+with its submodules into `gazebo_track/third_party/ascent`. `ascent_node.py` builds ASCENT's own `Ascent_Policy` from its own
+`experiments/eval_ascent_hm3d.yaml` (habitat-lab 0.3.1, the version ASCENT targets) and feeds it habitat-baselines TensorDicts made
+from the ROS observation. Checked: the policy builds with ASCENT's HM3D settings (500 steps, LLM top-3 frontiers within 3 m, 30°
+tilt, camera 0.88 m, depth 0.5–5 m, HFoV 79°, 640 px).
+
+Two deviations, both in the model servers and forced by one 24 GB GPU: Qwen2.5-7B-Instruct runs 4-bit NF4 (`qwen_server.py`;
+5.4 GB instead of ~15 GB, ~2 s per decision, greedy as in ASCENT), and GroundingDINO / MobileSAM / BLIP-2 ITM are the benchmark's
+shared servers (same checkpoints) behind thin client adapters. ASCENT's own RAM++ and D-FINE servers run unchanged
+(`servers.sh`). Action ids 4/5 are swapped (habitat-lab: 4 look_up; the contract: 4 look_down).
+
+Setup (once):
+
+```bash
+~/miniconda3/envs/apexnav/bin/python -m venv --system-site-packages ~/venvs/ascent
+~/venvs/ascent/bin/pip install "transformers==4.46.3" "bitsandbytes>=0.43" faster_coco_eval calflops "supervision==0.25.1" openpyxl gdown huggingface_hub
+cd gazebo_track/third_party/ascent && mkdir -p pretrained_weights && cd pretrained_weights
+curl -LO https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_x_obj2coco.pth
+curl -LO http://places2.csail.mit.edu/models_places365/resnet50_places365.pth.tar
+~/venvs/ascent/bin/gdown 1U0dS44DIPZ22nTjw0RfO431zV-lMPcvv -O rednet_semmap_mp3d_40.pth
+~/venvs/ascent/bin/python -c "from huggingface_hub import hf_hub_download as d, snapshot_download as s; \
+  d('xinyu1205/recognize-anything-plus-model', 'ram_plus_swin_large_14m.pth', local_dir='.'); s('Qwen/Qwen2.5-7B-Instruct', local_dir='Qwen2.5-7b')"
+```
+
+`TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1` is set by the launchers: ASCENT was written for torch 2.1 and loads pickled checkpoints.
+
 ## PIRLNav — not available
 
 The released PIRLNav checkpoints (`objectnav_rl_ft_hd.ckpt`, `objectnav_il_hd.ckpt`, and the OVRL encoder

@@ -73,18 +73,25 @@ def hab_class(result):
     if "stucking" in s: return "stuck"
     return "other"
 
+def agent_of(r):
+    """agent that produced a record (field `agent` since 2026-10-06; earlier VLFM runs are recognised by their run name)"""
+    return r.get("agent") or ("vlfm" if "/vlfm_" in r.get("_file", "") else "apexnav")
+
 def gz_class(r):
     o = outcome(r)
     if o == "success": return "success"
     if o == "timeout": return "step_budget"
     if o == "false_stop":
+        if agent_of(r) == "vlfm":   # VLFM's stop reason (/ros/expl_result): 1 target within its PointNav stop radius, 2 no frontier, 3 map edge
+            return {1: "false_positive", 2: "no_frontier", 3: "other"}.get(r.get("expl_result"), "false_positive")
         return {4: "false_positive", 2: "stuck", 3: "no_frontier"}.get(r.get("expl_state"), "false_positive")
     return "other"
 
 def gz_norm(r, scene):  # common per-episode row
     return dict(scene=scene, index=int(r["index"]), category=r["category"], success=bool(r["success"]), spl=float(r["spl"]),
                 soft_spl=float(r["soft_spl"]), dtg=min(float(r["distance_to_goal"]), 99.0), steps=r["steps"], collisions=r["collisions"],
-                blocked=r.get("blocked_forward", 0), wall=r["wall_time"], cls=gz_class(r), wedge=r.get("blocked_forward", 0) >= 10)
+                blocked=r.get("blocked_forward", 0), wall=r["wall_time"], cls=gz_class(r), wedge=r.get("blocked_forward", 0) >= 10,
+                agent=agent_of(r), tipped=bool(r.get("tipped")), climb_blocks=r.get("climb_blocks", 0), cliff_blocks=r.get("cliff_blocks", 0))
 
 def hab_norm(r, scene, index):
     return dict(scene=scene, index=index, category=r["category"], success=bool(r["success"]), spl=float(r["spl"]), soft_spl=float(r["soft_spl"]),

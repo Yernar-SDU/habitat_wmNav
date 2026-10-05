@@ -214,7 +214,7 @@ class Server(Node):
                    stopped=stopped, steps=steps, path_length=L, geodesic_start=geo0, collisions=collisions, blocked_forward=blocked,
                    wall_time=time.time() - t_start, expl_state=self.expl_state, expl_result=self.expl_result, final_pose_ros=[*map(float, p), yaw],
                    actions=actions, success_distance=self.a.success, rgb_frames=steps + 1, rgb_distinct=self.rgb_distinct, block_mode="habitat",
-                   perception_timeout=self.a.perception_timeout, simulator="habitat", kinematics="habitat",
+                   perception_timeout=self.a.perception_timeout, simulator="habitat", kinematics="habitat", agent=self.a.agent,
                    perc_timeouts=sum(1 for x in actions if x[4] >= self.a.perception_timeout - 0.05))
         os.makedirs(self.a.out, exist_ok=True); json.dump(rec, open(out, "w"), indent=1)
         self.get_logger().info(f"ep {eid} [{ep['category']}] success={success} spl={spl:.3f} dtg={dtg:.2f} steps={steps} t={rec['wall_time']:.0f}s")
@@ -233,7 +233,7 @@ def main():
     ap.add_argument("--scene", required=True); ap.add_argument("--ids", default=""); ap.add_argument("--out", required=True)
     ap.add_argument("--max-steps", type=int, default=500); ap.add_argument("--success", type=float, default=0.2)
     ap.add_argument("--sync", type=int, default=1); ap.add_argument("--perception-timeout", type=float, default=15.0)
-    ap.add_argument("--wall-timeout", type=float, default=1500.0)
+    ap.add_argument("--wall-timeout", type=float, default=1500.0); ap.add_argument("--agent", default="apexnav")   # stored in each record
     a = ap.parse_args(); rclpy.init(); n = Server(a)
     try:
         n.run()
