@@ -200,3 +200,6 @@ Paper changes (stay at 8 pages; `make_agents.py` → T13/T14 → `build_tex.py`)
 5. Limitations: drop "one agent family" and "the body hovers"; add "4-bit LLM for ASCENT", "TurtleBot cannot climb (13.5 % of
    episodes have no drivable shortest path)". Abstract / intro / contributions / conclusion updated last.
 6. Cuts to stay at 8 pages: move Table III per-repeat detail and the C3 row discussion to the supplement if needed.
+7. Limitation to add (6 Oct): in the published cylinder model the mast top is cut by the camera's near-clip plane when ApexNav looks
+   down (1.9 % of the image, depth 0.05–0.1 m, mapped). Ablation `c2s_mastback_r1` (queues/after_vlfm.txt) measures it; one sentence
+   + the number. The TurtleBot condition is free of it (mast behind the lens; tested with `scripts/tb4_camtest.py`).
