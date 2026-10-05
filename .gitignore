@@ -1,12 +1,85 @@
-# --- Only things GitHub cannot physically accept (100 MB per-file hard limit) ---
-# 7.1 GB Qwen2.5-VL-3B weights; re-download with: huggingface-cli download Qwen/Qwen2.5-VL-3B-Instruct
+# ============================================================================================
+# What is NOT in git and why (see README.md "Data and licences"):
+#  - HM3D scenes and anything converted from them (HM3D licence forbids redistribution)
+#  - model weights and caches (re-downloaded by the setup scripts)
+#  - raw frame dumps and large logs (tens of GB); the per-episode result records ARE committed
+#  - third-party clones (pinned by commit; our local changes are in gazebo_track/third_party/patches)
+#  - API keys
+# ============================================================================================
+
+# --- weights, caches, archives -----------------------------------------------------------------
 hf_cache/
-# 133-249 MB dataset archives; already extracted into data/, re-download from habitat-lab dataset links
 data/_zips/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
 
-# backup of the upstream WMNavigation clone's .git (not a nested repo anymore)
+# --- HM3D scenes and HM3D-derived Gazebo assets ---------------------------------------------------
+data/_hm3d_dl/
+data/hm3d_v0.2/val/*
+data/hm3d_v0.1/val/
+!data/hm3d_v0.2/val/00861-GLAQ4DNUx5U
+data/gazebo/models/
+data/gazebo/worlds/
+data/gazebo/navmesh/
+data/gazebo/worlds_*/
+
+# --- logs: keep per-episode records, run summaries and driver logs; drop frames and server logs --
+log/
+logs/gz/**
+!logs/gz/**/
+!logs/gz/**/ep_*.json
+!logs/gz/**/*.csv
+!logs/gz/*.log
+!logs/gz/*.md
+logs/eb/**
+!logs/eb/**/
+!logs/eb/**/*.json
+logs/ObjectNav_*/
+logs/vllm_server*.log
+gazebo_track/logs/
+gazebo_track/log/
+lockfiles/
+lockfiles_slot*/
+
+# --- third-party clones (see gazebo_track/third_party/README.md) ---------------------------------
+gazebo_track/third_party/ApexNav/
+gazebo_track/third_party/GroundingDINO/
+gazebo_track/third_party/habitat-lab/
+gazebo_track/third_party/yolov7/
+gazebo_track/third_party/vlfm/
+gazebo_track/third_party/pirlnav/
+gazebo_track/third_party/ascent/
+
+# --- paper build by-products and large media -------------------------------------------------------
+docs/paper/videos/
+docs/paper/backup_*/
+docs/paper/overleaf_*.zip
+docs/paper/latex/*.log
+docs/paper/latex/*.blg
+docs/paper/latex/*.aux
+docs/paper/latex/page-*.png
+docs/paper/latex/spage-*.png
+docs/paper/latex/p5-05.png
+docs/paper/latex/main.txt
+docs/gazebo_track_2026-09/session/
+
+# --- secrets --------------------------------------------------------------------------------------
+.env.*
+**/.env.*
+!**/.env.example
+
+# --- WMNavigation clone leftovers -------------------------------------------------------------------
 WMNavigation/.git.upstream-backup/
+*.bak-*
 
-# python build junk
+# --- colcon build products -------------------------------------------------------------------------
+gazebo_track/.colcon/
+build/
+install/
+
+# --- python / editor junk ---------------------------------------------------------------------------
 __pycache__/
 *.egg-info/
+.ipynb_checkpoints/

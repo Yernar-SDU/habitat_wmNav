@@ -1,0 +1,74 @@
+diff --git a/habitat_evaluation.py b/habitat_evaluation.py
+index 4493368..dc26629 100644
+--- a/habitat_evaluation.py
++++ b/habitat_evaluation.py
+@@ -362,6 +362,7 @@ def main(cfg: DictConfig, node: HabitatEvalNode, step_delay: float = 0.0) -> Non
+ 
+         print("Agent is ready to go!!!!")
+ 
++        t_last_progress = time.time()   # gazebo_track 2026-09-15: handshake watchdog (a lost /habitat/plan_action deadlocked the loop)
+         while rclpy.ok() and not env.episode_over:
+             # Process ROS callbacks
+             rclpy.spin_once(node, timeout_sec=0.1)
+@@ -408,8 +409,13 @@ def main(cfg: DictConfig, node: HabitatEvalNode, step_delay: float = 0.0) -> Non
+                 node.global_action = None
+ 
+             if action is None:
++                if time.time() - t_last_progress > 60.0:
++                    print(f"[watchdog] no planner action for 60 s (ROS state {node.ros_state}); re-sending ACTION_FINISH to nudge the FSM")
++                    node.publish_int32(node.state_pub, HABITAT_STATE.ACTION_FINISH)
++                    t_last_progress = time.time()
+                 continue
+ 
++            t_last_progress = time.time()
+             count_steps += 1
+             print(f"\n--------------Step: {count_steps}--------------")
+             print(f"Finding [{label}]; Action: {action};")
+diff --git a/vlm/server_wrapper.py b/vlm/server_wrapper.py
+index a5be09b..9b9efad 100644
+--- a/vlm/server_wrapper.py
++++ b/vlm/server_wrapper.py
+@@ -30,7 +30,9 @@ def host_model(model: Any, name: str, port: int = 5000) -> None:
+         payload = request.json
+         return jsonify(model.process_payload(payload))
+ 
+-    app.run(host="localhost", port=port)
++    # gazebo_track 2026-09-15: serve strictly one request at a time. GroundingDINO's forward keeps per-call state on the module
++    # (self.poss) and SAM's predictor keeps the set image, so concurrent requests from two evaluation slots raced and returned 500s.
++    app.run(host="localhost", port=port, threaded=False)
+ 
+ 
+ def bool_arr_to_str(arr: np.ndarray) -> str:
+@@ -84,7 +86,9 @@ def send_request(url: str, **kwargs: Any) -> dict:
+ 
+ 
+ def _send_request(url: str, **kwargs: Any) -> dict:
+-    lockfiles_dir = "lockfiles"
++    # gazebo_track 2026-09-15: per-process lock directory (env APEXNAV_LOCKDIR) so two evaluation slots sharing the servers do
++    # not serialise/starve each other through one set of lock files; default = the original shared "lockfiles".
++    lockfiles_dir = os.environ.get("APEXNAV_LOCKDIR", "lockfiles")
+     if not os.path.exists(lockfiles_dir):
+         os.makedirs(lockfiles_dir)
+     filename = url.replace("/", "_").replace(":", "_") + ".lock"
+@@ -130,7 +134,9 @@ def _send_request(url: str, **kwargs: Any) -> dict:
+         start_time = time.time()
+         while True:
+             try:
+-                resp = requests.post(url, headers=headers, json=payload, timeout=1)
++                # gazebo_track 2026-09-15: 1 s made every busy-server moment a retry storm (each retry re-sends the full image)
++                # and, after 20 s, a failed frame; 10 s waits for the result instead. Latency only, results unchanged.
++                resp = requests.post(url, headers=headers, json=payload, timeout=10)
+                 if resp.status_code == 200:
+                     result = resp.json()
+                     break
+@@ -141,8 +147,8 @@ def _send_request(url: str, **kwargs: Any) -> dict:
+                 requests.exceptions.RequestException,
+             ) as e:
+                 print(e)
+-                if time.time() - start_time > 20:
+-                    raise Exception("Request timed out after 20 seconds")
++                if time.time() - start_time > 60:
++                    raise Exception("Request timed out after 60 seconds")
+ 
+         try:
+             # Delete the lock file
