@@ -91,7 +91,8 @@ def gz_norm(r, scene):  # common per-episode row
     return dict(scene=scene, index=int(r["index"]), category=r["category"], success=bool(r["success"]), spl=float(r["spl"]),
                 soft_spl=float(r["soft_spl"]), dtg=min(float(r["distance_to_goal"]), 99.0), steps=r["steps"], collisions=r["collisions"],
                 blocked=r.get("blocked_forward", 0), wall=r["wall_time"], cls=gz_class(r), wedge=r.get("blocked_forward", 0) >= 10,
-                agent=agent_of(r), tipped=bool(r.get("tipped")), climb_blocks=r.get("climb_blocks", 0), cliff_blocks=r.get("cliff_blocks", 0))
+                agent=agent_of(r), tipped=bool(r.get("tipped")), fell=bool(r.get("fell")), climb_blocks=r.get("climb_blocks", 0), cliff_blocks=r.get("cliff_blocks", 0),
+                turn_cliff_blocks=r.get("turn_cliff_blocks", 0))
 
 def hab_norm(r, scene, index):
     return dict(scene=scene, index=index, category=r["category"], success=bool(r["success"]), spl=float(r["spl"]), soft_spl=float(r["soft_spl"]),

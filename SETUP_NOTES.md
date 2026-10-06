@@ -1417,3 +1417,14 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
   missing in 11–16 steps per episode, ITM missing in 22–27). New server option `--sync-all` / `HAB_SYNC_ALL=1` waits for both.
   Running: `gz-habsrv-sync` (slot 3, sync-all, threshold 0.5) and `gz-habsrv-syncthr` (slot 1, sync-all + LLM threshold).
   Same applies to all published Gazebo conditions (shared front end; decomposition steps unaffected).
+- 09:30 **C4-ps r1 paused and repaired.** (a) Physics "fault" 00844 ep 15 was a genuine fall: held at a stair edge by the forward guard
+  (39 cliff blocks), the robot turned in place, swung its caster over the edge and fell ~0.8 m onto scanned stairs. A Create 3's
+  cliff sensors stay active while it rotates → **turn guard**: a 30° turn is refused if its swept front arc (r 0.10/0.17 m, every
+  5°) passes over a drop > 5 cm or a void; and a drop > 0.6 m onto scanned floor is now **`fell`** (episode failure, like `tipped`),
+  only a drop with nothing scanned below stays a physics fault. (b) While checking, the **void rule produced false cliffs at walls**:
+  a point inside a wall has no floor under it and is off the eroded navmesh, so forwards were refused up to ~0.4 m before walls
+  (00823 ep 25: 103 "cliff" blocks beside a wall). A void now also needs open air at body height (`NavmeshFloor.occupied`: no scan
+  geometry 0.05–0.5 m above the floor within 5 cm). Offline check: the wall spot is free in all headings; stair edges, the 00861
+  void and the 00844 pre-fall pose still blocked. **27 of 107 r1 episodes quarantined** (`invalid/*_preturnguard.json`: every
+  episode with ≥ 1 cliff block, i.e. every one the guards touched, + the fall) and rerun by the queue's finisher; the 80 kept never
+  triggered a guard. Queue restarted 09:5x.

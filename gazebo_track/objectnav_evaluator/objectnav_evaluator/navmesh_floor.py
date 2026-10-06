@@ -21,6 +21,7 @@ class NavmeshFloor:
         F = np.unique(np.sort(F, axis=1), axis=0)             # both windings were written: keep one
         self.T = V[F]; self.T[:, :, 2] += drop                 # back to the navmesh surface
         self.cell = cell; self.grid = {}
+        self.bmin = self.T.min(axis=1); self.bmax = self.T.max(axis=1)   # per-triangle bounding boxes (occupied())
         lo = self.T[:, :, :2].min(axis=1); hi = self.T[:, :, :2].max(axis=1)
         for i, (a, b) in enumerate(zip(lo, hi)):
             for gx in range(int(math.floor(a[0] / cell)), int(math.floor(b[0] / cell)) + 1):
@@ -46,3 +47,16 @@ class NavmeshFloor:
             if z - down <= h <= z + up and (best is None or h > best):
                 best = h
         return best
+
+    def occupied(self, x, y, z0, z1, r=0.05):
+        """True if any mesh triangle's bounding box reaches into the box [x±r] x [y±r] x [z0, z1]: there is scanned geometry (a wall,
+        furniture) there. Used to tell a point inside an obstacle (no floor under it either, e.g. a wall) from an open void."""
+        cand = set()
+        for gx in range(int(math.floor((x - r) / self.cell)), int(math.floor((x + r) / self.cell)) + 1):
+            for gy in range(int(math.floor((y - r) / self.cell)), int(math.floor((y + r) / self.cell)) + 1):
+                cand.update(self.grid.get((gx, gy), ()))
+        if not cand:
+            return False
+        idx = np.fromiter(cand, dtype=np.int64); lo = self.bmin[idx]; hi = self.bmax[idx]
+        hit = (lo[:, 0] <= x + r) & (hi[:, 0] >= x - r) & (lo[:, 1] <= y + r) & (hi[:, 1] >= y - r) & (lo[:, 2] <= z1) & (hi[:, 2] >= z0)
+        return bool(hit.any())

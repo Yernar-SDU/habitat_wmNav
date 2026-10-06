@@ -227,10 +227,32 @@ class Runner(Node):
             for ox, oy in [(0.0, 0.0)] + ring:
                 px, py = x + d * c + ox, y + d * s + oy
                 h = self.scan.height(px, py, here, up=0.10, down=0.6)
-                if h is None and self.nav.height(px, py, here, up=0.4, down=0.6) is None:
-                    h = -math.inf   # no scanned floor and off the walkable navmesh: a void (00861 ep 7, smoke v14: drove into one and tipped)
+                if h is None and self.is_void(px, py, here):
+                    h = -math.inf   # an open void (00861 ep 7, smoke v14: drove into one and tipped)
                 ahead.append(h)
         return here, ahead
+
+    def is_void(self, px, py, here):
+        """No scanned floor within 0.6 m below (checked by the caller), off the walkable navmesh, AND open air at body height (no scan
+        geometry 0.05-0.5 m above the floor within 5 cm): a real drop or an unscanned region. A point inside a wall or furniture has no
+        floor under it either; without the open-air test the guards refused forwards up to ~0.4 m before every wall (C4-ps r1)."""
+        return self.nav.height(px, py, here, up=0.4, down=0.6) is None and not self.scan.occupied(px, py, here + 0.05, here + 0.5)
+
+    def turn_arc_blocked(self, sign):
+        """A Create 3's cliff sensors (front arc) stay active while it rotates: refuse a 30 deg in-place turn whose swept front arc
+        (r 0.10 / 0.17 m, every 5 deg) passes over a drop > cliff_guard or a void (no scan floor and off the navmesh). Without it the
+        robot, held at a stair edge by the forward guard, turned its caster over the edge and fell (00844 ep 15, C4-ps r1)."""
+        x, y, z, yaw = self.gt
+        here = self.scan.height(x, y, z, up=0.10, down=0.10)
+        if here is None: here = z
+        for k in range(1, 7):
+            a = yaw + sign * math.radians(5 * k)
+            for r in (0.10, 0.17):
+                px, py = x + r * math.cos(a), y + r * math.sin(a)
+                h = self.scan.height(px, py, here, up=0.10, down=0.6)
+                if h is None and self.is_void(px, py, here): return True
+                if h is not None and h < here - self.cliff: return True
+        return False
 
     def body_state(self, navmesh, z_spawn):
         """wheeled robot: 'ok' | 'tipped' (rolled or pitched beyond 57 deg near the floor: a genuine failure, as on a real robot) |
@@ -238,7 +260,9 @@ class Runner(Node):
         solver diverged -> infrastructure fault, episode rerun). The cliff guard keeps the robot on its start floor."""
         if self.gt is None: return "ok"
         x, y, z, _ = self.gt; roll, pitch = self.gt_rp
-        if not all(map(math.isfinite, (x, y, z, roll, pitch))) or z < z_spawn - 0.6: return "fault"
+        if not all(map(math.isfinite, (x, y, z, roll, pitch))): return "fault"
+        if z < z_spawn - 0.6:   # down a real drop onto scanned floor (stairs): a genuine failure; nothing scanned there: through the scan
+            return "fell" if self.scan.height(x, y, z, up=0.4, down=0.4) is not None else "fault"
         if abs(roll) > 1.0 or abs(pitch) > 1.0:     # confirm: a contact impulse can spike the reported attitude for a moment
             self.wait_until(lambda: False, 0.5); roll, pitch = self.gt_rp; z = self.gt[2]
             self.last_tilt = (round(roll, 3), round(pitch, 3), round(z - z_spawn, 3))
@@ -280,7 +304,7 @@ class Runner(Node):
         # let perception see the first frames before triggering
         time.sleep(1.5); self.spin(0.5)
         t_start = time.time(); steps = 0; stopped = False; actions = []; floor_dz_max = 0.0
-        cliff_blocks = 0; climb_blocks = 0; phys_fault = False; tipped = False
+        cliff_blocks = 0; climb_blocks = 0; phys_fault = False; tipped = False; fell = False; turn_cliff_blocks = 0
         # Trigger like habitat_evaluation.py does: keep publishing the trigger while the planner is INIT/WAIT_TRIGGER
         # (it needs odom + the perception node's confidence threshold before it accepts a trigger).
         self.pub_state.publish(Int32(data=HAB_READY))
@@ -307,7 +331,10 @@ class Runner(Node):
             t_wait_plan = time.time() - t_step0 if steps > 0 else 0.0
             zr = self.follow_floor(navmesh, a, sz + self.spawn_dz)
             if zr is not None: floor_dz_max = max(floor_dz_max, abs(zr - (sz + self.spawn_dz)))
-            if self.kin == "diffdrive" and a == 1 and self.gt is not None:   # cliff guard: never drive off a drop (stairs down)
+            if self.kin == "diffdrive" and a in (2, 3) and self.gt is not None and self.turn_arc_blocked(1 if a == 2 else -1):
+                turn_cliff_blocks += 1   # turn guard: the swept front arc would pass over a drop / void
+                res = dict(action="turn_left" if a == 2 else "turn_right", achieved=0.0, collided=False, duration=0.0, cliff=True)
+            elif self.kin == "diffdrive" and a == 1 and self.gt is not None:   # cliff guard: never drive off a drop (stairs down)
                 here, ahead = self.ahead_heights(navmesh)
                 if here is not None and any(h is not None and h < here - self.cliff for h in ahead):
                     cliff_blocks += 1; self.exe.stats["blocked_forward"] += 1
@@ -322,6 +349,9 @@ class Runner(Node):
             bs = self.body_state(navmesh, sz) if self.kin == "diffdrive" else "ok"
             if bs == "fault":
                 phys_fault = True; self.get_logger().error(f"ep {eid}: physics fault (body left the floor) at step {steps}; episode invalid")
+                break
+            if bs == "fell":
+                fell = True; self.get_logger().warn(f"ep {eid}: robot fell down a drop at step {steps} (z {self.gt[2]:.2f}, spawn {sz:.2f}); episode ends as a failure")
                 break
             if bs == "tipped":
                 tipped = True; self.get_logger().warn(f"ep {eid}: robot tipped over at step {steps} (roll, pitch, dz = {getattr(self, 'last_tilt', None)}); episode ends as a failure")
@@ -365,6 +395,7 @@ class Runner(Node):
                    final_pose_ros=[gx, gy, gz_, gyaw], actions=actions, geodesic_info=ginfo, success_distance=self.success_distance,
                    rgb_frames=self.rgb_n, rgb_distinct=self.rgb_distinct, block_mode=self.block_mode, perception_timeout=self.perc_timeout,
                    floor_dz_max=round(floor_dz_max, 3), kinematics=self.kin, cliff_blocks=cliff_blocks, climb_blocks=climb_blocks, agent=str(self.get_parameter("agent").value),
+                   fell=fell, turn_cliff_blocks=turn_cliff_blocks,
                    physics_fault=phys_fault, tipped=tipped, hazards=self.exe.stats.get("hazards", 0),
                    perc_timeouts=sum(1 for x in actions if x[4] >= self.perc_timeout - 0.05))
         if phys_fault:   # keep the evidence, but out of the results: restart the simulator (fresh physics state) and rerun this episode

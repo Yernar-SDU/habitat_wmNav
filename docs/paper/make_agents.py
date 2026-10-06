@@ -90,12 +90,13 @@ if c2 and c4:
         rows14.append([lab, str(len(keys)), ms([sr(r, keys) for r in c2]), ms([sr(r, keys) for r in c4]), f"{f1(d, True)} [{f1(lo, True)}, {f1(hi, True)}]",
                        ms([spl(r, keys) for r in c2]), ms([spl(r, keys) for r in c4])])
     out["turtlebot"] = dict(n_drivable=len(drivable), rows=rows14,
-                            tipped=[count(r, lambda v: v["tipped"]) for r in c4], wedged_c2=[count(r, lambda v: v["wedge"]) for r in c2],
+                            tipped=[count(r, lambda v: v["tipped"]) for r in c4], fell=[count(r, lambda v: v.get("fell")) for r in c4],
+                            wedged_c2=[count(r, lambda v: v["wedge"]) for r in c2],
                             wedged_c4=[count(r, lambda v: v["wedge"]) for r in c4],
                             climb_blocks=[sum(r[k]["climb_blocks"] for k in KEYS) for r in c4], cliff_blocks=[sum(r[k]["cliff_blocks"] for k in KEYS) for r in c4])
 H14 = ["episodes", "n", "C2-ps SR % (cylinder)", "C4-ps SR % (TurtleBot)", "ΔSR pp [95 % CI]", "C2-ps SPL %", "C4-ps SPL %"]
 open("docs/paper/tables/T14_turtlebot.md", "w").write("# T14 Wheeled body: ApexNav, cylinder (C2-ps) vs TurtleBot 4 with camera mast (C4-ps)\n\n" +
-    (md(H14, rows14) + (f"\n\nTip-overs per repeat: {out['turtlebot']['tipped']}; wedged episodes C2-ps {out['turtlebot']['wedged_c2']}, C4-ps "
+    (md(H14, rows14) + (f"\n\nTip-overs per repeat: {out['turtlebot']['tipped']}; falls down a drop: {out['turtlebot']['fell']}; wedged episodes C2-ps {out['turtlebot']['wedged_c2']}, C4-ps "
                         f"{out['turtlebot']['wedged_c4']}; climb blocks {out['turtlebot']['climb_blocks']}; cliff blocks {out['turtlebot']['cliff_blocks']}.")
      if rows14 else "pending") + "\n")
 json.dump(out, open("docs/paper/tables/numbers_agents.json", "w"), indent=1, default=float)
