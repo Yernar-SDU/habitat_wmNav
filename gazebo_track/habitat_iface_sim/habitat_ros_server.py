@@ -85,8 +85,9 @@ class Server(Node):
         self.create_subscription(Int32, "/ros/expl_state", lambda m: setattr(self, "expl_state", m.data), rel)
         self.create_subscription(Int32, "/ros/expl_result", lambda m: setattr(self, "expl_result", m.data), rel)
         hb = lambda m: setattr(self, "last_obs_t", time.time())   # "the agent processed an observation"
-        self.create_subscription(Float64, "/blip2/cosine_score", hb, rel)
-        self.create_subscription(MultipleMasksWithConfidence, "/detector/clouds_with_scores", hb, rel)
+        self.last_cos_t = 0.0; self.last_cld_t = 0.0   # per-topic arrival (diagnostics; --sync-all waits for both, as habitat_evaluation.py does)
+        self.create_subscription(Float64, "/blip2/cosine_score", lambda m: (hb(m), setattr(self, "last_cos_t", time.time())), rel)
+        self.create_subscription(MultipleMasksWithConfidence, "/detector/clouds_with_scores", lambda m: (hb(m), setattr(self, "last_cld_t", time.time())), rel)
         self.create_subscription(Int32, "/agent/observed", hb, rel)
         self.pub_rgb = self.create_publisher(Image, "/habitat/camera_rgb", SENSOR_QOS)
         self.pub_depth = self.create_publisher(Image, "/habitat/camera_depth", SENSOR_QOS)
@@ -162,7 +163,7 @@ class Server(Node):
         if self.ros_state not in (ROS_INIT, ROS_WAIT_TRIGGER):
             self.pub_state.publish(Int32(data=HAB_EPISODE_FINISH)); self.wait_until(lambda: self.ros_state in (ROS_INIT, ROS_WAIT_TRIGGER), 20.0)
         time.sleep(1.0); self.spin(0.3)
-        t_start = time.time(); steps = 0; stopped = False; actions = []; path_len = 0.0; collisions = 0; blocked = 0
+        t_start = time.time(); steps = 0; stopped = False; actions = []; path_len = 0.0; collisions = 0; blocked = 0; sync_state = []
         self.pub_state.publish(Int32(data=HAB_READY)); self.publish_observation()
         t_trig = time.time()
         while self.plan_action is None and time.time() - t_trig < 120.0:
@@ -195,7 +196,10 @@ class Server(Node):
             self.pub_observe.publish(Int32(data=steps)); perc_wait = 0.0
             if a != STOP:
                 t_after = time.time(); self.publish_observation()
-                if self.a.sync: self.wait_until(lambda: self.last_obs_t > t_after, self.a.perception_timeout)
+                if self.a.sync_all:   # ApexNav's Habitat evaluation publishes the ITM score AND the detections before the planner acts
+                    self.wait_until(lambda: self.last_cos_t > t_after and self.last_cld_t > t_after, self.a.perception_timeout)
+                elif self.a.sync: self.wait_until(lambda: self.last_obs_t > t_after, self.a.perception_timeout)
+                sync_state.append([int(self.last_cos_t > t_after), int(self.last_cld_t > t_after)])   # which results were in when the planner was released
                 perc_wait = time.time() - t_after
             actions.append([a, round(achieved, 3), coll, round(exec_t, 2), round(perc_wait, 2), round(t_wait_plan, 2)])
             if steps % 20 == 0: self.pub_label.publish(String(data=label))
@@ -215,7 +219,8 @@ class Server(Node):
                    wall_time=time.time() - t_start, expl_state=self.expl_state, expl_result=self.expl_result, final_pose_ros=[*map(float, p), yaw],
                    actions=actions, success_distance=self.a.success, rgb_frames=steps + 1, rgb_distinct=self.rgb_distinct, block_mode="habitat",
                    perception_timeout=self.a.perception_timeout, simulator="habitat", kinematics="habitat", agent=self.a.agent,
-                   perc_timeouts=sum(1 for x in actions if x[4] >= self.a.perception_timeout - 0.05))
+                   perc_timeouts=sum(1 for x in actions if x[4] >= self.a.perception_timeout - 0.05),
+                   sync_all=bool(self.a.sync_all), sync_state=sync_state)
         os.makedirs(self.a.out, exist_ok=True); json.dump(rec, open(out, "w"), indent=1)
         self.get_logger().info(f"ep {eid} [{ep['category']}] success={success} spl={spl:.3f} dtg={dtg:.2f} steps={steps} t={rec['wall_time']:.0f}s")
         self.pub_state.publish(Int32(data=HAB_EPISODE_FINISH)); self.wait_until(lambda: self.ros_state in (ROS_INIT, ROS_WAIT_TRIGGER), 20.0)
@@ -234,6 +239,7 @@ def main():
     ap.add_argument("--max-steps", type=int, default=500); ap.add_argument("--success", type=float, default=0.2)
     ap.add_argument("--sync", type=int, default=1); ap.add_argument("--perception-timeout", type=float, default=15.0)
     ap.add_argument("--wall-timeout", type=float, default=1500.0); ap.add_argument("--agent", default="apexnav")   # stored in each record
+    ap.add_argument("--sync-all", type=int, default=int(os.environ.get("HAB_SYNC_ALL", "0")))   # 1: wait for the ITM score and the detections
     a = ap.parse_args(); rclpy.init(); n = Server(a)
     try:
         n.run()

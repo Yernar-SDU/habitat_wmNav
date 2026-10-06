@@ -1407,3 +1407,13 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
   threshold) is unchanged; tv (stricter) gains step-budget failures (3→7). Causal test running: `gz-habsrv-thr`
   (`hab_apexnav_srv_llmthr_r1`, same server, node switch `APEXNAV_THRESHOLD_FROM_LLM=1`, verified on the topic: bed → 0.65).
   The switch defaults off, so all running/queued ApexNav conditions keep the published node behaviour.
+- 07:50 **Correction — the fixed threshold is only a minor part.** Causal test `hab_apexnav_srv_llmthr_r1` (node publishes the
+  per-category LLM threshold, verified on the topic): **SR 71.0 %** vs 69.0 % with the fixed 0.5 (+2.0 pp [−2.5, +7.0], n.s.); bed/couch
+  false-positive stops only 9→7 / 10→9. Still −5.5 pp vs native (p = 0.071). The 03:55 entry's "strong evidence" overstated it.
+- 08:10 **Second front-end difference: asynchronous perception.** ApexNav's Habitat evaluation computes the ITM score and the detections
+  for each new observation and publishes both before the planner may act. Our Habitat server — and the Gazebo evaluator, same rule —
+  release the planner on the FIRST perception message. Diagnostic (`hab_syncdiag`, 00800 eps 3/9/10, new per-step `sync_state` in the
+  server records): the planner was released with only one of the two results in 30–47 % of steps (detections of the current frame
+  missing in 11–16 steps per episode, ITM missing in 22–27). New server option `--sync-all` / `HAB_SYNC_ALL=1` waits for both.
+  Running: `gz-habsrv-sync` (slot 3, sync-all, threshold 0.5) and `gz-habsrv-syncthr` (slot 1, sync-all + LLM threshold).
+  Same applies to all published Gazebo conditions (shared front end; decomposition steps unaffected).
