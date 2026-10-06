@@ -10,11 +10,13 @@ export TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1   # torch 2.6 defaults torch.load(weig
 up() { curl -sf "http://localhost:$1/$2" >/dev/null 2>&1; }
 start_all() {
   unset PYTHONPATH; cd "$AS"
-  up 13181 qwen2_5 || nohup "$PY" "$ROOT/gazebo_track/agents/ascent/qwen_server.py" --port 13181 >> "$L/qwen.log" 2>&1 &
+  # only the server process itself goes to the background, with every stream redirected (a backgrounded `a || b &` list kept the
+  # caller's stdout open, so `servers.sh start | tail` never returned)
+  if ! up 13181 qwen2_5; then nohup "$PY" "$ROOT/gazebo_track/agents/ascent/qwen_server.py" --port 13181 >> "$L/qwen.log" 2>&1 < /dev/null & fi
   # ASCENT_AUX_DEVICE=cpu: RAM++ and D-FINE on the CPU (smoke tests while the GPU is busy with other runs; slower, same models)
   local AUX="$ROOT/gazebo_track/agents/ascent/aux_server.py" DEV="${ASCENT_AUX_DEVICE:-cuda}"
-  up 13185 ram || nohup "$PY" "$AUX" ram --port 13185 --device "$DEV" >> "$L/ram.log" 2>&1 &
-  up 13186 dfine || nohup "$PY" "$AUX" dfine --port 13186 --device "$DEV" >> "$L/dfine.log" 2>&1 &
+  if ! up 13185 ram; then nohup "$PY" "$AUX" ram --port 13185 --device "$DEV" >> "$L/ram.log" 2>&1 < /dev/null & fi
+  if ! up 13186 dfine; then nohup "$PY" "$AUX" dfine --port 13186 --device "$DEV" >> "$L/dfine.log" 2>&1 < /dev/null & fi
   for i in $(seq 1 90); do up 13181 qwen2_5 && up 13185 ram && up 13186 dfine && { echo "ascent servers up"; return 0; }; sleep 2; done
   echo "ascent servers failed to start:"; tail -5 "$L"/*.log; return 1
 }

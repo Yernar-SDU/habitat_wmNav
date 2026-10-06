@@ -1439,3 +1439,10 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
   stalls at 15 s during the crowded first scene) was quarantined and rerun (success, 0 stalls). Pending: sync-only run (0.5
   threshold) to complete the split. Paper consequence: with the published node, Gazebo C2-ps (73.3) ≥ Habitat via the same node
   (69.0) — physics + rendering ≈ 0 once executor and cadence match; the old "remainder" is the deployment front end.
+- 14:55 **Front-end split complete.** Sync-only run (`hab_apexnav_srv_syncall_r1`, node's fixed 0.5 threshold): **SR 74.5 %** —
+  +5.5 pp vs the published asynchronous release [+1.0, +10.5], p = 0.035; −2.0 vs native (n.s.). The LLM threshold adds nothing on
+  top (sync + LLM 73.0). → **Asynchronous perception is the front-end effect; the fixed threshold is not.**
+  VLFM r1 Gazebo C2-ps complete: 67.5 % vs VLFM Habitat server 63.5 % (+4.0 [−2.5, +10.5], n.s.).
+  C4-ps r1 at 156/200 valid, SR 64.7 %, 2 tip-overs. ASCENT smoke deferred: its servers hung the chain (`a || b &` in servers.sh
+  kept the pipe open; fixed) and with Qwen loaded the GPU reached 21.9 / 24.5 GB while both queues run — too close for the shared
+  perception servers; run it when a queue pair is idle.
