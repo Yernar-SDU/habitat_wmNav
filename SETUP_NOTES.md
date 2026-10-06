@@ -1446,3 +1446,12 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
   C4-ps r1 at 156/200 valid, SR 64.7 %, 2 tip-overs. ASCENT smoke deferred: its servers hung the chain (`a || b &` in servers.sh
   kept the pipe open; fixed) and with Qwen loaded the GPU reached 21.9 / 24.5 GB while both queues run — too close for the shared
   perception servers; run it when a queue pair is idle.
+- 15:30 **TurtleBot videos redone** (user: "still cylinder", "why slow"). The measured model draws the body as plain cylinders (its
+  camera never sees it); the video model `turtlebot4_mast_chase` now uses the official TurtleBot 4 meshes (nav2_minimal_tb4_description,
+  Apache-2.0, official poses) — physics, sensors and joints verified identical to `turtlebot4_mast` (visuals and chase camera stripped,
+  byte-equal); robot-camera self-view 0 % at 0° and 30° (`tb4_camtest.py`, now also saves the chase view). "Slow": Gazebo runs at
+  real-time factor 1.00 (142 s sim / 143 s wall); the videos were choppy because chase frames were saved at 3.9 Hz (target 5) and
+  rendered as if 5 Hz at x2 (= x2.5). Now: chase camera 30 Hz, 0.75 m behind / 0.75 m up, saver 20 Hz (15 Hz delivered), playback rate
+  from the measured capture rate, x1 real time, trimmed to start 2 s before the first step. Time budget (bed episode, 58 actions in
+  107 s): driving/turning 90 s at TurtleBot 4 speed (0.3 m/s), perception 14 s, planner 1 s — the stop-and-go is the agents' discrete
+  Habitat action protocol (25 cm / 30° per decision, full stop, observe, decide), not the simulator.

@@ -26,9 +26,11 @@ wf = f"{OUT}/camtest_{tag}.sdf"; open(wf, "w").write(world)
 log = open(f"{OUT}/camtest_{tag}_server.log", "w")
 sim = subprocess.Popen(["gz", "sim", "-s", "-r", "--headless-rendering", wf], stdout=log, stderr=log)
 br = subprocess.Popen(["ros2", "run", "ros_gz_bridge", "parameter_bridge", "/habitatbot/camera/image@sensor_msgs/msg/Image[gz.msgs.Image",
+                       "/habitatbot/chase/image@sensor_msgs/msg/Image[gz.msgs.Image",
                        "/habitatbot/camera_tilt/cmd_pos@std_msgs/msg/Float64]gz.msgs.Double"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 rclpy.init(); n = Node("camtest"); last = {}
 n.create_subscription(Image, "/habitatbot/camera/image", lambda m: last.__setitem__("img", m), 5)
+n.create_subscription(Image, "/habitatbot/chase/image", lambda m: last.__setitem__("chase", m), 5)   # chase-camera models only
 pub = n.create_publisher(Float64, "/habitatbot/camera_tilt/cmd_pos", 10)
 
 
@@ -56,5 +58,9 @@ try:
         except Exception:
             from PIL import Image as P; P.fromarray(rgb).save(path)
         print("saved", path, flush=True)
+    m = last.get("chase")
+    if m is not None:   # third-person view (chase variants)
+        rgb = np.frombuffer(bytes(m.data), np.uint8).reshape(m.height, m.width, 3)
+        from PIL import Image as P; P.fromarray(rgb).save(f"{OUT}/{tag}_chase.png"); print("saved chase view", flush=True)
 finally:
     br.terminate(); sim.terminate(); rclpy.shutdown()

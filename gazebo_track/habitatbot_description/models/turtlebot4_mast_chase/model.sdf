@@ -18,11 +18,11 @@
     <link name="base_link">
       <pose>0 0 0.19 0 0 0</pose>
       <inertial><pose>0.03 0 0 0 0 0</pose><mass>3.3</mass><inertia><ixx>0.050</ixx><iyy>0.050</iyy><izz>0.048</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
-      <!-- chase-camera variant for videos only (2026-10-06): identical physics; a third-person camera 1.0 m behind and 1.64 m above
-           the floor, pitched down 0.8 rad (1.9 m behind put it inside walls in small rooms), rides on the body (so body pitch/roll shows). Never use for measured conditions. -->
+      <!-- chase-camera variant for videos only (2026-10-06): identical physics; a third-person camera 0.75 m behind and 0.75 m above
+           the floor, pitched down 0.42 rad, 30 Hz, so the TurtleBot's side profile fills the frame (1.9 m behind put it inside walls), rides on the body (so body pitch/roll shows). Never use for measured conditions. -->
       <sensor name="chase" type="camera">
-        <pose>-1.0 0 1.45 0 0.80 0</pose><topic>/habitatbot/chase/image</topic><update_rate>10</update_rate>
-        <camera><horizontal_fov>1.60</horizontal_fov><image><width>960</width><height>720</height><format>R8G8B8</format></image><clip><near>0.1</near><far>20.0</far></clip></camera>
+        <pose>-0.75 0 0.56 0 0.42 0</pose><topic>/habitatbot/chase/image</topic><update_rate>30</update_rate>
+        <camera><horizontal_fov>1.50</horizontal_fov><image><width>960</width><height>720</height><format>R8G8B8</format></image><clip><near>0.1</near><far>20.0</far></clip></camera>
         <always_on>true</always_on><visualize>false</visualize>
       </sensor>
       <collision name="body_collision"><geometry><cylinder><radius>0.17</radius><length>0.32</length></cylinder></geometry>
@@ -36,12 +36,20 @@
       <sensor name="mast_contact" type="contact"><contact><collision>mast_collision</collision><topic>/habitatbot/contacts</topic></contact>
         <update_rate>20</update_rate><always_on>true</always_on></sensor>
       <!-- visuals: Create 3 base (dark), TurtleBot 4 shell plate (light grey), mast -->
-      <visual name="base_visual"><pose>0 0 -0.105 0 0 0</pose><geometry><cylinder><radius>0.171</radius><length>0.10</length></cylinder></geometry>
-        <material><ambient>0.12 0.12 0.13 1</ambient><diffuse>0.15 0.15 0.16 1</diffuse></material></visual>
-      <visual name="shell_visual"><pose>0 0 0.03 0 0 0</pose><geometry><cylinder><radius>0.165</radius><length>0.16</length></cylinder></geometry>
-        <material><ambient>0.75 0.75 0.73 1</ambient><diffuse>0.85 0.85 0.83 1</diffuse></material></visual>
-      <visual name="top_plate"><pose>0 0 0.15 0 0 0</pose><geometry><cylinder><radius>0.15</radius><length>0.006</length></cylinder></geometry>
-        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+      <!-- the official TurtleBot 4 meshes (nav2_minimal_tb4_description, Apache-2.0, in the apexnav-jazzy image) at the official poses,
+           for the videos only; collision, inertia and the camera are those of turtlebot4_mast (the measured model draws the same
+           body as plain cylinders: neither is visible to the robot's camera at the agents' tilts, see scripts/tb4_camtest.py) -->
+      <visual name="tb4_body"><pose>0 0 -0.1508 0 0 1.5707963267948966</pose><geometry><mesh><uri>file:///opt/ros/jazzy/share/nav2_minimal_tb4_description/meshes/body_visual.dae</uri></mesh></geometry></visual>
+      <visual name="tb4_bumper"><pose>0 0 -0.1508 0 0 0</pose><geometry><mesh><uri>file:///opt/ros/jazzy/share/nav2_minimal_tb4_description/meshes/bumper_visual.dae</uri></mesh></geometry></visual>
+      <visual name="tb4_shell"><pose>0 0 -0.0958 1.5707963267948966 0 1.5707963267948966</pose><geometry><mesh><uri>file:///opt/ros/jazzy/share/nav2_minimal_tb4_description/meshes/shell.dae</uri></mesh></geometry></visual>
+      <visual name="tb4_standoff_fl"><pose>0.03063 0.11431 0.05177 0 1.5707963267948966 0</pose><geometry><mesh><uri>file:///opt/ros/jazzy/share/nav2_minimal_tb4_description/meshes/tower_standoff.dae</uri></mesh></geometry></visual>
+      <visual name="tb4_standoff_fr"><pose>0.03063 -0.11431 0.05177 0 1.5707963267948966 0</pose><geometry><mesh><uri>file:///opt/ros/jazzy/share/nav2_minimal_tb4_description/meshes/tower_standoff.dae</uri></mesh></geometry></visual>
+      <visual name="tb4_standoff_rl"><pose>-0.07607 0.09066 0.05177 0 1.5707963267948966 0</pose><geometry><mesh><uri>file:///opt/ros/jazzy/share/nav2_minimal_tb4_description/meshes/tower_standoff.dae</uri></mesh></geometry></visual>
+      <visual name="tb4_standoff_rr"><pose>-0.07607 -0.09066 0.05177 0 1.5707963267948966 0</pose><geometry><mesh><uri>file:///opt/ros/jazzy/share/nav2_minimal_tb4_description/meshes/tower_standoff.dae</uri></mesh></geometry></visual>
+      <visual name="tb4_sensor_plate"><pose>0 0 0.15677 0 0 0</pose><geometry><mesh><uri>file:///opt/ros/jazzy/share/nav2_minimal_tb4_description/meshes/tower_sensor_plate.dae</uri></mesh></geometry></visual>
+      <visual name="tb4_rplidar"><pose>-0.04 0 0.00292 0 0 1.5707963267948966</pose><geometry><mesh><uri>file:///opt/ros/jazzy/share/nav2_minimal_tb4_description/meshes/rplidar.dae</uri></mesh></geometry></visual>
+      <visual name="tb4_camera_bracket"><pose>-0.118 0 -0.04323 0 0 0</pose><geometry><mesh><uri>file:///opt/ros/jazzy/share/nav2_minimal_tb4_description/meshes/camera_bracket.dae</uri></mesh></geometry></visual>
+      <visual name="tb4_oakd"><pose>-0.0596 0 0.05353 0 0 0</pose><geometry><mesh><uri>file:///opt/ros/jazzy/share/nav2_minimal_tb4_description/meshes/oakd_pro.dae</uri></mesh></geometry></visual>
       <visual name="mast_visual"><pose>-0.05 0 0.405 0 0 0</pose><geometry><cylinder><radius>0.012</radius><length>0.50</length></cylinder></geometry>
         <material><ambient>0.35 0.35 0.35 1</ambient><diffuse>0.4 0.4 0.4 1</diffuse></material></visual>
       <!-- mast 5 cm BEHIND the lens with a short bracket (2026-10-06): a mast directly under the camera (top 5 mm below the lens) was

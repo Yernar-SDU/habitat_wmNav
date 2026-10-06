@@ -56,10 +56,17 @@ def png_at(t):
     return png_t[png_times[k]] if k >= 0 else None
 try: font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 17); font_b = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 20); font_s = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15)
 except Exception: font = font_b = font_s = ImageFont.load_default()
-INS = (VW // 3, (VW // 3) * 3 // 4); PAD = 12; fps = 5 * SPEED; out = f"{OUT}/physics_{NAME}.mp4"
+# playback rate from the MEASURED capture rate (the saver's target rate is a maximum: 5 Hz delivered 3.9 Hz, so "x2" was x2.5)
+t_first, t_last = host[int(rows[0][0])], host[int(rows[-1][0])]
+cap_hz = (len(rows) - 1) / max(t_last - t_first, 1e-6) if len(rows) > 1 else 5.0
+INS = (VW // 3, (VW // 3) * 3 // 4); PAD = 12; fps = cap_hz * SPEED; out = f"{OUT}/physics_{NAME}.mp4"
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{VW}x{VH}", "-framerate", str(fps), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "22", out], stdin=subprocess.PIPE)
-n_written = 0; s0 = sim_t[0] if sim_t else 0
+# start 2 s before the episode's first step: earlier frames show the robot at the simulator's spawn pose (another episode's start,
+# possibly another storey) before the evaluator moves it to this episode's start
+i0 = next((i for i in range(len(frames)) if host.get(i, 0) >= t_ep0 - 2.0), 0)
+n_written = 0; s0 = sim_t.get(i0, sim_t[0] if sim_t else 0)
 for i, f in enumerate(frames):
+    if i < i0: continue
     try: im = Image.open(f).convert("RGB")
     except OSError: continue
     if im.size != (VW, VH): im = im.resize((VW, VH), Image.BILINEAR)
@@ -74,7 +81,7 @@ for i, f in enumerate(frames):
         ins = Image.open(ins_p).convert("RGB").resize(INS); im.paste(ins, (VW - INS[0] - PAD, PAD)); d.rectangle([VW - INS[0] - PAD - 2, PAD - 2, VW - PAD + 2, PAD + INS[1] + 2], outline="white", width=2)
         d.text((VW - INS[0] - PAD + 6, PAD + 4), "robot camera", fill="white", font=font_s)
     lines = [(f"{title}  —  HM3D scene {scene}, find a {rec['category'].replace('_', ' ')}", font_b), (subtitle, font_s),
-             (f"step {k}/{len(acts)}   {aname}   contacts {contacts}   blocked forwards {blocked}" + (f"   pitch {p[5]:+.1f}°   height {p[3] - z0:+.2f} m" if p else "") + f"   t = {sim_t.get(i, s0) - s0:5.1f} s sim   x{SPEED:.0f}", font)]
+             (f"step {k}/{len(acts)}   {aname}   contacts {contacts}   blocked forwards {blocked}" + (f"   pitch {p[5]:+.1f}°   height {p[3] - z0:+.2f} m" if p else "") + f"   t = {sim_t.get(i, s0) - s0:5.1f} s sim   x{SPEED:g}", font)]
     y = VH - PAD - 3 * 26
     for l, fn in lines:
         d.rectangle([PAD - 6, y - 3, PAD + d.textlength(l, font=fn) + 6, y + 23], fill=(0, 0, 0)); d.text((PAD, y), l, fill="white", font=fn); y += 26
@@ -83,5 +90,5 @@ for i, f in enumerate(frames):
         d.rectangle([PAD - 6, PAD - 4, PAD + d.textlength(msg, font=font_b) + 6, PAD + 24], fill=(0, 110, 60) if rec["success"] else (150, 30, 30)); d.text((PAD, PAD), msg, fill="white", font=font_b)
     ff.stdin.write(im.tobytes()); n_written += 1
 ff.stdin.close(); ff.wait()
-print(f"{out}: {n_written} frames, {n_written/fps:.0f} s at x{SPEED:.0f}; success={rec['success']} steps={len(acts)} contacts={rec['collisions']} blocked={sum(1 for a in acts if a[0]==1 and a[1]<0.05)}"
+print(f"{out}: {n_written} frames at {fps:.1f} fps (capture {cap_hz:.1f} Hz), {n_written/fps:.0f} s at x{SPEED:g}; success={rec['success']} steps={len(acts)} contacts={rec['collisions']} blocked={sum(1 for a in acts if a[0]==1 and a[1]<0.05)}"
       + (f" max|pitch|={max(abs(q[5]) for q in ep_pose):.1f}° max dz={max(q[3]-z0 for q in ep_pose):+.2f} m" if pose else ""))

@@ -15,7 +15,7 @@ start_recorders() {
   done
   docker exec -d "$GZ" /entrypoint.sh ros2 run ros_gz_bridge parameter_bridge "/habitatbot/chase/image@sensor_msgs/msg/Image[gz.msgs.Image"
   sleep 3
-  docker exec -d "$GZ" /entrypoint.sh python3 /repo/gazebo_track/scripts/save_image_topic.py /habitatbot/chase/image "/repo/logs/gz/physics_clips/$name/chase" 5
+  docker exec -d "$GZ" /entrypoint.sh python3 /repo/gazebo_track/scripts/save_image_topic.py /habitatbot/chase/image "/repo/logs/gz/physics_clips/$name/chase" "${CHASE_HZ:-20}"
   docker exec -d "$GZ" /entrypoint.sh python3 /repo/gazebo_track/scripts/log_pose_topic.py "/repo/logs/gz/physics_clips/$name/pose.csv" habitatbot 10
   echo "$(date +%T) recorders started for $name"
 }
