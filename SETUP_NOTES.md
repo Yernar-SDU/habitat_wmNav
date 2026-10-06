@@ -1428,3 +1428,7 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
   void and the 00844 pre-fall pose still blocked. **27 of 107 r1 episodes quarantined** (`invalid/*_preturnguard.json`: every
   episode with ≥ 1 cliff block, i.e. every one the guards touched, + the fall) and rerun by the queue's finisher; the 80 kept never
   triggered a guard. Queue restarted 09:5x.
+- 11:41 C4-ps r1, 00843 ep 4 (rerun): physics fault at step 200 — the body went from the upper storey (z 3.3) to the fall net (z −11.5).
+  It had been pinned for ~65 steps among obstacles around (5.9, 7.1), off the walkable navmesh (scan floor present, no safety net
+  there): contact forces pushed it through the floor mesh (solver artifact) → correctly an infrastructure fault, rerun by the
+  finisher. Rate so far ≈ 1 per 200 episodes; if an episode faults in all three passes it will be reported as such.
