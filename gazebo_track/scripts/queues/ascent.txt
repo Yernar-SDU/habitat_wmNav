@@ -1,0 +1,5 @@
+# ASCENT C2-ps, three repeats (its servers start on demand via agents/ascent/launch.sh). Start only with GPU headroom: Qwen 4-bit
+# 5.4 GB + RAM++/D-FINE (GPU, or ASCENT_AUX_DEVICE=cpu) + two agents; not next to two other Gazebo slot pairs on one 24 GB GPU.
+ascent_c2s_subset200_r1 AGENT=ascent ROBOT_MODEL=habitatbot
+ascent_c2s_subset200_r2 AGENT=ascent ROBOT_MODEL=habitatbot
+ascent_c2s_subset200_r3 AGENT=ascent ROBOT_MODEL=habitatbot

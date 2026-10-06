@@ -1,7 +1,0 @@
-# slot pair 0/2 after queues/vlfm.txt. (1) Ablation: ApexNav C2-ps on the cylinder with the mast visual behind the lens — in the
-# published cylinder model the mast top (3 cm under the lens) is cut by the near-clip plane when the camera looks down (an arc over
-# ~2 % of the image, depth ~0.05-0.1 m, taken into ApexNav's map). (2) ASCENT C2-ps, three repeats (its servers start on demand).
-c2s_mastback_r1 AGENT=apexnav ROBOT_MODEL=habitatbot_mastback
-ascent_c2s_subset200_r1 AGENT=ascent ROBOT_MODEL=habitatbot
-ascent_c2s_subset200_r2 AGENT=ascent ROBOT_MODEL=habitatbot
-ascent_c2s_subset200_r3 AGENT=ascent ROBOT_MODEL=habitatbot

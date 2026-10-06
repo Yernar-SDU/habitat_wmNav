@@ -1394,7 +1394,7 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
 - **Same artifact, small, in the published cylinder model:** its mast top is 3 cm under the lens → an arc over **1.9 % of the
   image** (bottom centre, depth ~0.05–0.1 m) while looking down; ApexNav's mapper uses depth from 0 m, so it enters its map.
   VLFM never tilts → unaffected. Kept unchanged for C2-ps r3 (comparability with r1/r2); ablation model `habitatbot_mastback`
-  (mast 6 cm behind the lens, 0 % self-view) queued as `c2s_mastback_r1` (`queues/after_vlfm.txt`) to measure its effect; report
+  (mast 6 cm behind the lens, 0 % self-view) queued as `c2s_mastback_r1` (`queues/ablation.txt`, auto-starts after the VLFM queue) to measure its effect; report
   in the paper's limitations either way.
 - 03:55 **ApexNav through the Habitat ROS server (`hab_apexnav_srv_r1`, 200/200 valid): SR 69.0 % vs native C0 76.5 %** — ΔSR
   −7.5 pp [−12.5, −2.5], agreement 84.5 %, native-only 23 / server-only 8, McNemar p = 0.011 (native vs its repeat: −2.0, n.s.).
