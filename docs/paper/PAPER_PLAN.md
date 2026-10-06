@@ -206,7 +206,7 @@ Paper changes (stay at 8 pages; `make_agents.py` → T13/T14 → `build_tex.py`)
 8. **Front-end finding (6 Oct, central):** ApexNav through the Habitat ROS server = 69.0 % vs native C0 76.5 % (−7.5 pp, p = 0.011):
    two front-end differences of the ROS perception node every Gazebo condition uses: a fixed 0.5 detection threshold instead of
    the per-category LLM threshold (causal test: +2.0 pp, n.s.), and asynchronous release of the planner on the first perception
-   message (30–47 % of steps without one of the two results; sync-all runs pending). With the same front end, Gazebo C2-ps is
+   message (30–47 % of steps without one of the two results). Both fixed: ROS-routed ApexNav 73.0 vs native 76.5 (n.s.). With the same front end, Gazebo C2-ps is
    +2.5/+6.0 pp vs Habitat (n.s.) — physics+rendering ≈ 0 once executor and cadence match. The decomposition steps (Gazebo vs
    Gazebo) are unaffected; the "remainder" becomes "front end". Causal check `hab_apexnav_srv_llmthr_r1` (threshold switch on).
    Paper: one row each in the headline table (Habitat via ROS front end; + LLM threshold), §6 paragraph, abstract sentence,

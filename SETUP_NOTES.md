@@ -1432,3 +1432,10 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
   It had been pinned for ~65 steps among obstacles around (5.9, 7.1), off the walkable navmesh (scan floor present, no safety net
   there): contact forces pushed it through the floor mesh (solver artifact) → correctly an infrastructure fault, rerun by the
   finisher. Rate so far ≈ 1 per 200 episodes; if an episode faults in all three passes it will be reported as such.
+- 12:55 **Front end resolved (in Habitat, same 200 episodes):** native C0 76.5 / repeat 74.5; ApexNav through the Habitat ROS server
+  with the published node: 69.0 (−7.5, p = 0.011); + per-category LLM threshold: 71.0; + synchronous perception (`--sync-all`):
+  **73.0 (−3.5 [−9.0, +2.0] vs native, p = 0.28; −1.5 vs the native repeat)** — FP stops 40 → 36 → 32 (native 24). Each fix ≈ +2 pp,
+  individually n.s.; together the ROS front end is no longer distinguishable from native. One record (00800 ep 10, 3 perception
+  stalls at 15 s during the crowded first scene) was quarantined and rerun (success, 0 stalls). Pending: sync-only run (0.5
+  threshold) to complete the split. Paper consequence: with the published node, Gazebo C2-ps (73.3) ≥ Habitat via the same node
+  (69.0) — physics + rendering ≈ 0 once executor and cadence match; the old "remainder" is the deployment front end.
