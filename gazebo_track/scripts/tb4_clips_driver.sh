@@ -15,7 +15,11 @@ start_recorders() {
   done
   docker exec -d "$GZ" /entrypoint.sh ros2 run ros_gz_bridge parameter_bridge "/habitatbot/chase/image@sensor_msgs/msg/Image[gz.msgs.Image"
   sleep 3
-  docker exec -d "$GZ" /entrypoint.sh python3 /repo/gazebo_track/scripts/save_image_topic.py /habitatbot/chase/image "/repo/logs/gz/physics_clips/$name/chase" "${CHASE_HZ:-20}"
+  docker exec -d "$GZ" /entrypoint.sh python3 /repo/gazebo_track/scripts/save_image_topic.py /habitatbot/chase/image "/repo/logs/gz/physics_clips/$name/chase" "${CHASE_HZ:-30}" jpg
+  # the robot's raw camera at its own 10 Hz (the agent still receives one image per action: the video marks those moments)
+  docker exec -d "$GZ" /entrypoint.sh python3 /repo/gazebo_track/scripts/save_image_topic.py /habitatbot/camera/image "/repo/logs/gz/physics_clips/$name/robotcam" 10 jpg
+  # the images the agent actually receives (one per action, Habitat protocol): exact timestamps for the video's step counter
+  docker exec -d "$GZ" /entrypoint.sh python3 /repo/gazebo_track/scripts/save_image_topic.py /habitat/camera_rgb "/repo/logs/gz/physics_clips/$name/agentobs" 0 jpg
   docker exec -d "$GZ" /entrypoint.sh python3 /repo/gazebo_track/scripts/log_pose_topic.py "/repo/logs/gz/physics_clips/$name/pose.csv" habitatbot 10
   echo "$(date +%T) recorders started for $name"
 }
@@ -27,7 +31,7 @@ run_clip() {   # name scene key episode max_steps
   start_recorders "$name" &
   SLOT=$SLOT ROBOT_MODEL=turtlebot4_mast_chase BLOCK_MODE=progress PUBLISH_MODE=per_step SYNC=true MAX_STEPS=$maxs FRAME_EVERY=2 \
     bash gazebo_track/scripts/run_gz_episodes.sh "$scene" "$key" "clip_$name" gt "$ep"
-  echo "=== $(date +%T) clip $name done (rc $?), chase frames: $(ls logs/gz/physics_clips/$name/chase 2>/dev/null | grep -c png) ==="
+  echo "=== $(date +%T) clip $name done (rc $?), chase frames: $(ls logs/gz/physics_clips/$name/chase 2>/dev/null | grep -c "png\|jpg") ==="
   wait
   docker rm -f "$GZ" >/dev/null 2>&1 || true
 }

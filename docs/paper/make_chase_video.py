@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Third-person "physics evidence" clip from a chase-camera recording (gazebo_track/scripts/physics_clips_driver.sh):
-chase frames (5 Hz) + robot-camera inset + live counters (step, contacts, blocked forwards, body pitch and height) + a red
+chase frames (up to 30 Hz) + robot-camera inset (live 10 Hz stream when recorded, green flash = image handed to the agent) + live counters (step, contacts, blocked forwards, body pitch and height) + a red
 frame flash on every contact. Usage (apexnav env python):  python docs/paper/make_chase_video.py <clip name> [speed]
   -> docs/paper/videos/physics_<name>.mp4 ; clip names and titles are in TITLES below."""
 import os, sys, json, glob, subprocess, csv, re, math
@@ -26,7 +26,14 @@ rec_path = sorted(glob.glob(f"{RUN}/ep_*.json"))[0]; rec = json.load(open(rec_pa
 scene = rec["scene"].split("/")[2][:5]; acts = rec["actions"]; NAMES = ["stop", "forward", "turn_left", "turn_right", "look_down", "look_up"]
 pngs = sorted(glob.glob(f"{RUN}/frames_{eid}/step_*.png")); png_t = {os.path.getmtime(p): p for p in pngs}; png_times = sorted(png_t)
 rows = [r for r in csv.reader(open(f"{CL}/chase/times.csv")) if r]; host = {int(r[0]): float(r[2]) for r in rows}; sim_t = {int(r[0]): float(r[1]) for r in rows}
-frames = sorted(glob.glob(f"{CL}/chase/frame_*.png"))
+frames = sorted(glob.glob(f"{CL}/chase/frame_*.png") + glob.glob(f"{CL}/chase/frame_*.jpg"))
+def _cam(dirname):   # (host time, path) of a recorded camera stream, if the clip has one
+    f = f"{CL}/{dirname}/times.csv"
+    if not os.path.exists(f): return []
+    files = {int(os.path.basename(p)[6:11]): p for p in glob.glob(f"{CL}/{dirname}/frame_*.*")}
+    return sorted((float(r[2]), files[int(r[0])]) for r in csv.reader(open(f)) if r and int(r[0]) in files)
+robotcam = _cam("robotcam")     # the robot's raw camera at its own 10 Hz
+agentobs = _cam("agentobs")     # the images the agent received: one per action (+ the first one at the episode start)
 pose = [(float(r[0]), float(r[1]), float(r[2]), float(r[3]), float(r[4]), float(r[5]), float(r[6])) for r in csv.reader(open(f"{CL}/pose.csv")) if r]
 log = open(f"{RUN}/evaluator.log").read()
 LOG = [(float(m.group(1)), int(m.group(2))) for m in re.finditer(r"\[INFO\] \[(\d+\.\d+)\] \[objectnav_evaluator\]: step +(\d+) ", log)]
@@ -70,16 +77,24 @@ for i, f in enumerate(frames):
     try: im = Image.open(f).convert("RGB")
     except OSError: continue
     if im.size != (VW, VH): im = im.resize((VW, VH), Image.BILINEAR)
-    t = host.get(i, 0); k = min(step_at(t), len(acts)); d = ImageDraw.Draw(im)
+    t = host.get(i, 0); d = ImageDraw.Draw(im)
+    k = min(max(sum(1 for tt, _ in agentobs if tt <= t) - 1, 0), len(acts)) if agentobs else min(step_at(t), len(acts))
     contacts = sum(1 for a in acts[:k] if a[2]); blocked = sum(1 for a in acts[:k] if a[0] == 1 and a[1] < 0.05)
     cur = acts[k - 1] if 0 < k <= len(acts) else None; aname = NAMES[cur[0]] if cur else "start"
     if cur and cur[2]: d.rectangle([0, 0, VW - 1, VH - 1], outline=(255, 40, 40), width=10)   # contact during the current action
     if cur and cur[0] == 1 and cur[1] < 0.05: d.text((VW // 2 - 60, PAD), "BLOCKED", fill=(255, 60, 60), font=font_b)
     p = pose_at(t)
-    ins_p = png_at(t)
+    if robotcam:   # live robot camera; green flash when an image is handed to the agent
+        ins_p = next((q for tt, q in reversed(robotcam) if tt <= t), None)
+        obs_t = [tt for tt, _ in agentobs if tt <= t]
+        flash = bool(obs_t) and t - obs_t[-1] < 0.5
+    else:
+        ins_p = png_at(t); flash = False
     if ins_p:
-        ins = Image.open(ins_p).convert("RGB").resize(INS); im.paste(ins, (VW - INS[0] - PAD, PAD)); d.rectangle([VW - INS[0] - PAD - 2, PAD - 2, VW - PAD + 2, PAD + INS[1] + 2], outline="white", width=2)
-        d.text((VW - INS[0] - PAD + 6, PAD + 4), "robot camera", fill="white", font=font_s)
+        ins = Image.open(ins_p).convert("RGB").resize(INS); im.paste(ins, (VW - INS[0] - PAD, PAD))
+        d.rectangle([VW - INS[0] - PAD - 3, PAD - 3, VW - PAD + 3, PAD + INS[1] + 3], outline=(60, 220, 90) if flash else "white", width=6 if flash else 2)
+        d.text((VW - INS[0] - PAD + 6, PAD + 4), "robot camera (live)" if robotcam else "robot camera", fill="white", font=font_s)
+        if flash: d.text((VW - INS[0] - PAD + 6, PAD + INS[1] - 22), "image sent to the agent", fill=(90, 240, 120), font=font_s)
     lines = [(f"{title}  —  HM3D scene {scene}, find a {rec['category'].replace('_', ' ')}", font_b), (subtitle, font_s),
              (f"step {k}/{len(acts)}   {aname}   contacts {contacts}   blocked forwards {blocked}" + (f"   pitch {p[5]:+.1f}°   height {p[3] - z0:+.2f} m" if p else "") + f"   t = {sim_t.get(i, s0) - s0:5.1f} s sim   x{SPEED:g}", font)]
     y = VH - PAD - 3 * 26
