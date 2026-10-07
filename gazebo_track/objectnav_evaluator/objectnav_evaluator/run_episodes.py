@@ -226,11 +226,28 @@ class Runner(Node):
         for d in (0.125, 0.25):
             for ox, oy in [(0.0, 0.0)] + ring:
                 px, py = x + d * c + ox, y + d * s + oy
-                h = self.scan.height(px, py, here, up=0.10, down=0.6)
-                if h is None and self.is_void(px, py, here):
-                    h = -math.inf   # an open void (00861 ep 7, smoke v14: drove into one and tipped)
+                h = self.hazard(px, py, here)   # -inf: an open void (00861 ep 7, smoke v14: drove into one and tipped)
+                if h is not None and h < here - self.cliff and not self.hazard_extends(x, y, px, py, here):
+                    h = None   # a slit, not a drop: ignored
                 ahead.append(h)
         return here, ahead
+
+    def hazard(self, px, py, here):
+        """scanned floor height at (px, py) within [here - 0.6, here + 0.1]; -inf for an open void (is_void); None for a scan hole that
+        is not a void (inside the walkable area, or inside an obstacle)."""
+        h = self.scan.height(px, py, here, up=0.10, down=0.6)
+        if h is None and self.is_void(px, py, here):
+            return -math.inf
+        return h
+
+    def hazard_extends(self, x, y, px, py, here, ext=0.08):
+        """A drop or void at (px, py) counts only if it continues `ext` further out, on the ray from the robot's centre (x, y) through it.
+        Narrow unscanned slits (glass partitions, cracks between floor and wall pieces) are voids under the rule above but a wheel rolls
+        over them; they boxed the robot in: 00843 ep 19 (C4-ps r2) stood next to a 5 cm slit with 264 refused turns. A stair edge, the
+        00861 void and the 00844 edge continue beyond 8 cm and stay blocked (offline check 2026-10-07)."""
+        dx, dy = px - x, py - y; n = math.hypot(dx, dy) or 1.0
+        h = self.hazard(px + ext * dx / n, py + ext * dy / n, here)
+        return h is not None and h < here - self.cliff
 
     def is_void(self, px, py, here):
         """No scanned floor within 0.6 m below (checked by the caller), off the walkable navmesh, AND open air at body height (no scan
@@ -240,7 +257,7 @@ class Runner(Node):
 
     def turn_arc_blocked(self, sign):
         """A Create 3's cliff sensors (front arc) stay active while it rotates: refuse a 30 deg in-place turn whose swept front arc
-        (r 0.10 / 0.17 m, every 5 deg) passes over a drop > cliff_guard or a void (no scan floor and off the navmesh). Without it the
+        (r 0.10 / 0.17 m, every 5 deg) passes over a drop > cliff_guard or a void (no scan floor and off the navmesh) that continues 8 cm further out. Without it the
         robot, held at a stair edge by the forward guard, turned its caster over the edge and fell (00844 ep 15, C4-ps r1)."""
         x, y, z, yaw = self.gt
         here = self.scan.height(x, y, z, up=0.10, down=0.10)
@@ -249,9 +266,8 @@ class Runner(Node):
             a = yaw + sign * math.radians(5 * k)
             for r in (0.10, 0.17):
                 px, py = x + r * math.cos(a), y + r * math.sin(a)
-                h = self.scan.height(px, py, here, up=0.10, down=0.6)
-                if h is None and self.is_void(px, py, here): return True
-                if h is not None and h < here - self.cliff: return True
+                h = self.hazard(px, py, here)
+                if h is not None and h < here - self.cliff and self.hazard_extends(x, y, px, py, here): return True
         return False
 
     def body_state(self, navmesh, z_spawn):
@@ -400,6 +416,10 @@ class Runner(Node):
                    perc_timeouts=sum(1 for x in actions if x[4] >= self.perc_timeout - 0.05))
         if phys_fault:   # keep the evidence, but out of the results: restart the simulator (fresh physics state) and rerun this episode
             os.makedirs(os.path.join(self.out_dir, "invalid"), exist_ok=True)
+            try:   # the container runs as root: let the host-side quarantine (run_gz_subset_lockstep.sh) move files in here too
+                os.chmod(os.path.join(self.out_dir, "invalid"), 0o777)
+            except OSError:
+                pass
             json.dump(rec, open(os.path.join(self.out_dir, "invalid", f"ep_{eid}_physics_{int(time.time())}.json"), "w"), indent=1)
             self.pub_state.publish(Int32(data=HAB_EPISODE_FINISH))
             raise InfraFailure(f"episode {eid}: physics fault (wheeled body left the floor)")

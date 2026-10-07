@@ -19,15 +19,18 @@ def perc_stalls(r, grace=10):
     return sum(1 for i, x in enumerate(r.get("actions", [])) if i >= grace and len(x) > 4 and x[4] >= 14.9)
 
 def valid(r):
-    """Stale-RGB check (incident 2026-09-15): distinct RGB frames must scale with the number of steps.
+    """Stale-RGB check (incident 2026-09-15): distinct RGB frames must scale with the number of steps that moved the camera.
     Perception-stall check (2026-09-16): >= 3 steps at the 15 s sync cap -> the episode was planned on stale detections.
     Physics-fault check (2026-10-05, wheeled robot): the evaluator flags a body that left the floor."""
     if perc_stalls(r) >= 3:
         return False
     if r.get("physics_fault"):   # wheeled body left the floor (dartsim divergence): infrastructure fault, rerun the episode
         return False
-    if r.get("rgb_frames") is not None:
-        return not (r["steps"] >= 20 and r.get("rgb_distinct", 0) < 0.3 * r["steps"])
+    if r.get("rgb_frames") is not None:   # count only steps that moved the camera: a refused action (wheeled robot's cliff / turn guard,
+        # blocked forward) legitimately repeats the view; 00843 ep 19 (C4-ps r2) had 276 refused actions and was flagged stale
+        acts = r.get("actions") or []
+        moved = sum(1 for x in acts if len(x) > 1 and abs(x[1]) > 0.01) if acts else r["steps"]
+        return not (moved >= 20 and r.get("rgb_distinct", 0) < 0.3 * moved)
     fr = r.get("_frame_distinct")
     return fr is None or fr >= 0.5
 

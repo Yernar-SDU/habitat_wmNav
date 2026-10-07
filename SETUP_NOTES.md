@@ -1455,3 +1455,22 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
   from the measured capture rate, x1 real time, trimmed to start 2 s before the first step. Time budget (bed episode, 58 actions in
   107 s): driving/turning 90 s at TurtleBot 4 speed (0.3 m/s), perception 14 s, planner 1 s — the stop-and-go is the agents' discrete
   Habitat action protocol (25 cm / 30° per decision, full stop, observe, decide), not the simulator.
+
+## 2026-10-07 — TurtleBot guard repair (slits), quarantine crash, stale-RGB rule
+
+- **False voids at unscanned slits boxed the TurtleBot in.** 00843 ep 19 (C4-ps r2): 264 refused turns + 10 refused forwards next to
+  a 5 cm unscanned slit (probably a glass shower partition: no floor, no ceiling, floor on both sides) — the void rule (no scan floor,
+  off the navmesh, open air at body height) blocked the turn arc both ways. **Fix (`run_episodes.py` `hazard` / `hazard_extends`):**
+  a drop or void counts only if it continues 8 cm further out along the ray from the robot's centre; a wheel rolls over a narrower
+  slit. The new rule can only remove blocks, so an episode in which no guard fired replays identically. Offline check of the
+  evaluator's own functions (scratchpad `guard_check_real.py`): 00843 spot turns free (forward still blocked by the real 15 cm hole
+  ahead), 00823 wall spot free, 00861 void / 00802 stairs (2 poses + control) / 00844 edge still blocked. Guard-touched episodes had
+  SR 31–35 % vs 71–77 % untouched → **121 C4-ps records quarantined** (r1 41, r2 51, r3 29; `invalid*/…_preslitfix.json`), queue
+  `gz-queue-main` (slots 4/6) restarted 15:3x: reruns them, then r3, then `c2s_subset200_r3`.
+- **Silent quarantine crash.** The container evaluator creates `invalid/` as root (physics faults); the lockstep runner's
+  `remaining()` then hit PermissionError moving a stale record there, printed nothing to the TODO list, and the run was logged as
+  finished with 00843 ep 19 unquarantined (r2 only). Fix: falls back to `invalid_host/` (skipped by `aggregate.load` like `invalid/`),
+  the runner stops with "remaining() FAILED" instead of finishing, and the evaluator chmods `invalid/` 0777.
+- **Stale-RGB rule made movement-aware** (`aggregate.valid`): distinct frames are compared with the steps that moved the camera
+  (|achieved| > 0.01), not all steps — refused actions legitimately repeat the view. Over all 4,779 Gazebo records only 00843 ep 19
+  changes validity (stale → valid); every published run is unchanged.

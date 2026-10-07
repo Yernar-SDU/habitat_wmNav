@@ -36,10 +36,20 @@ if os.path.isdir(logdir):
         if r["_valid"]:
             valid.setdefault(r["_scene"], set()).add(int(r["index"]))
         else:
-            d = os.path.dirname(r["_file"]); q = os.path.join(d, "invalid"); os.makedirs(q, exist_ok=True); k = 1
-            base = os.path.basename(r["_file"])
-            while os.path.exists(os.path.join(q, base.replace(".json", f"_run{k}.json"))): k += 1
-            shutil.move(r["_file"], os.path.join(q, base.replace(".json", f"_run{k}.json"))); print("QUARANTINE", r["_scene"], base, file=sys.stderr)
+            # invalid/ may have been created by the container's evaluator (physics faults) and be owned by root: fall back to
+            # invalid_host/ (also skipped by aggregate.load). An uncaught PermissionError here once ended a run early (C4-ps r2).
+            d = os.path.dirname(r["_file"]); base = os.path.basename(r["_file"])
+            for sub_dir in ("invalid", "invalid_host"):
+                q = os.path.join(d, sub_dir); k = 1
+                try:
+                    os.makedirs(q, exist_ok=True)
+                    while os.path.exists(os.path.join(q, base.replace(".json", f"_run{k}.json"))): k += 1
+                    shutil.move(r["_file"], os.path.join(q, base.replace(".json", f"_run{k}.json"))); break
+                except PermissionError:
+                    continue
+            else:
+                raise SystemExit(f"cannot quarantine {r['_file']}")
+            print("QUARANTINE", r["_scene"], base, "->", sub_dir, file=sys.stderr)
 for sid, idxs in scenes:
     if el: idxs = idxs[:el]
     need = [i for i in idxs if i not in valid.get(sid, set())]
@@ -67,7 +77,8 @@ run_pair() {  # $1 = "sid key idxs" for slot A, $2 = same for slot B (may be emp
 }
 
 for pass in $(seq 1 "${MAX_PASSES:-3}"); do
-  mapfile -t TODO < <(remaining 2>>"$MAIN")
+  remaining > "$LOG/.todo" 2>>"$MAIN" || { log "remaining() FAILED (see above): stopping instead of marking the run done"; exit 1; }
+  mapfile -t TODO < "$LOG/.todo"
   n=${#TODO[@]}; log "pass $pass: $n scene(s) with missing/invalid episodes"
   [ "$n" -eq 0 ] && break
   i=0
