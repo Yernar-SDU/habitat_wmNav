@@ -1474,3 +1474,14 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
 - **Stale-RGB rule made movement-aware** (`aggregate.valid`): distinct frames are compared with the steps that moved the camera
   (|achieved| > 0.01), not all steps — refused actions legitimately repeat the view. Over all 4,779 Gazebo records only 00843 ep 19
   changes validity (stale → valid); every published run is unchanged.
+- 2026-10-08 **All queues finished.** C4-ps r1/r2/r3 (after the slit-fix reruns of 121 records): 64.5 / 64.5 / 65.5 % (64.8 ± 0.6);
+  C2-ps r3 71.5 % (C2-ps 72.7 ± 2.0 over three repeats); mast ablation `c2s_mastback_r1` 75.0 % (mast arc not a cost on the
+  cylinder). The slit fix changed the rerun episodes' SR by 0 / +9.8 / 0 pp (r1 / r2 / r3). `make_agents.py` → T14: TurtleBot vs
+  cylinder −7.8 [−13.5, −2.2] overall; −4.2 [−9.2, +1.0] on the 173 episodes whose shortest path is drivable; −30.9 [−50.6, −9.9]
+  on the 27 that need a step (> 1.5 cm up / > 5 cm down) → about half of the body cost is non-climbable steps. Tip-overs 5/3/2,
+  one fall; wedged episodes 26/23/26 vs 12/10/14. Remaining refused turns (19 episode-runs with ≥ 30) checked at their final
+  poses: real hazards in the simulated world (00862: 7–9 cm sunken floor; 00839/00876: wide unscanned areas with no floor) — and
+  ApexNav repeats a refused turn instead of trying the other direction (00869 ep 20: right was free, 158 refused lefts).
+  `c2s_mastback_r1` lockstep exited 2 after finishing (script edited while bash was reading it; data complete); its gzsim0/2 and
+  idle planner0–3 containers stopped by hand. ASCENT servers up (`gz-ascent-servers`, GPU 17.8 GB with the shared servers);
+  Habitat smoke `ascent_hab_smoke` (00800 eps 3, 9, 10, slot 1) started 21:1x.
