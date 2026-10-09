@@ -36,6 +36,7 @@ native = habitat_subset(f"{APEX}/c0_subset200/record.txt", sub); KEYS = sorted(n
 AGENTS = [  # name, Habitat-server runs, Gazebo C2-ps runs, native Habitat reference (or None)
     ("ApexNav", runs("logs/gz/hab_apexnav_srv_r*", "ApexNav Habitat server"), runs("logs/gz/c2s_subset200_r*", "ApexNav C2-ps"), native),
     ("VLFM", runs("logs/gz/vlfm_hab_r*", "VLFM Habitat server"), runs("logs/gz/vlfm_c2s_subset200_r*", "VLFM C2-ps"), None),
+    ("ASCENT", runs("logs/gz/ascent_hab_r*", "ASCENT Habitat server"), runs("logs/gz/ascent_c2s_subset200_r*", "ASCENT C2-ps"), None),
 ]
 
 def sr(r, keys=None): keys = keys or KEYS; return 100 * st.mean(float(r[k]["success"]) for k in keys)
@@ -55,7 +56,14 @@ def per_repeat(ref, test_runs, keys):
 
 out = {"pending": pending}; rows = []
 for name, hab, gz, nat in AGENTS:
-    if not hab or not gz:
+    if not gz:
+        continue
+    if not hab:   # Gazebo repeats done, Habitat run still pending: Gazebo columns only
+        o = dict(gz_SR=[sr(r) for r in gz], gz_SPL=[spl(r) for r in gz], FP_gz=[count(r, lambda v: v["cls"] == "false_positive") for r in gz],
+                 wedged=[count(r, lambda v: v["wedge"]) for r in gz], contacts=st.mean(st.mean(r[k]["collisions"] for k in KEYS) for r in gz))
+        out[name] = o
+        rows.append([name, "pending", "pending", str(len(gz)), ms(o["gz_SR"]), ms(o["gz_SPL"]), "pending", "—", "—",
+                     f"— → {' / '.join(map(str, o['FP_gz']))}", " / ".join(map(str, o["wedged"])), f1(o["contacts"])])
         continue
     href = hab[0]; d, lo, hi = paired(hab, gz, KEYS); ag, pm = per_repeat(href, gz, KEYS)
     o = dict(hab_SR=sr(href), hab_SPL=spl(href), gz_SR=[sr(r) for r in gz], gz_SPL=[spl(r) for r in gz], dSR=d, dSR_ci=[lo, hi],
@@ -100,4 +108,27 @@ open("docs/paper/tables/T14_turtlebot.md", "w").write("# T14 Wheeled body: ApexN
                         f"{out['turtlebot']['wedged_c4']}; climb blocks {out['turtlebot']['climb_blocks']}; cliff blocks {out['turtlebot']['cliff_blocks']}.")
      if rows14 else "pending") + "\n")
 json.dump(out, open("docs/paper/tables/numbers_agents.json", "w"), indent=1, default=float)
+
+# ---------------------------------------------------------------- T13c: compact main-paper table (agents + wheeled body)
+def rng(xs): return str(min(xs)) if min(xs) == max(xs) else f"{min(xs)}–{max(xs)}"
+crow = []
+for name, *_ in AGENTS:
+    o = out.get(name)
+    if not o: continue
+    hab = f1(o["hab_SR"]) if "hab_SR" in o else "pending"
+    gzs = ms(o["gz_SR"]) + ("" if len(o["gz_SR"]) > 1 else f" ({len(o['gz_SR'])} rep.)")
+    dsr = f"{f1(o['dSR'], True)} [{f1(o['dSR_ci'][0], True)}, {f1(o['dSR_ci'][1], True)}]" if "dSR" in o else "pending"
+    crow.append([f"{name}: Habitat → Gazebo", hab, gzs, dsr, (f"{o['FP_hab']} → " if "FP_hab" in o else "— → ") + rng(o["FP_gz"]), rng(o["wedged"])])
+if rows14:
+    tb = out["turtlebot"]
+    for lab, n_, a, b, d, *_ in rows14:
+        short = {"all episodes": "ApexNav: cylinder → TurtleBot", "drivable shortest path": "of which drivable path", "blocked shortest path": "of which a step on the path"}[lab]
+        crow.append([f"{short} ({n_})", a.split(" ±")[0], b, d,
+                     "" if lab != "all episodes" else rng([count(r, lambda v: v["cls"] == "false_positive") for r in c2]) + " → " + rng([count(r, lambda v: v["cls"] == "false_positive") for r in c4]),
+                     "" if lab != "all episodes" else rng(tb["wedged_c2"]) + " → " + rng(tb["wedged_c4"])])
+HC = ["agent: comparison (episodes)", "reference SR %", "test SR %", "ΔSR pp [95 % CI]", "FP stops", "wedged"]
+open("docs/paper/tables/T13c_generalisation.md", "w").write("# T13c Other agents and a wheeled body (compact, main paper)\n\n" + md(HC, crow) + "\n\n"
+    "Reference / test: Habitat (the agent's process through the Habitat ROS server) / Gazebo C2-ps (cylinder, one observation per action), "
+    "and cylinder C2-ps / TurtleBot 4 C4-ps for ApexNav. Test SR mean ± sd over repeats; ΔSR paired over episodes, per-episode success "
+    "averaged over repeats. FP stops and wedged episodes per repeat (range).\n")
 print(open("docs/paper/tables/T13_agents.md").read()); print(open("docs/paper/tables/T14_turtlebot.md").read())

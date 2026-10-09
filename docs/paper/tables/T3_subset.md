@@ -18,6 +18,7 @@ Each Gazebo repeat is summarised on its own valid records; paired columns use th
 | Gazebo C2-hr, Habitat renderer (render swap) r1 | 200 | 62.5 [55.5, 69.0] | 33.0 [28.5, 37.6] | 36.9 | 4.59 | 4.2 | 3.6 | 284 | 200 | 77.0 | 37 / 9 | <0.001 | 0.002 |
 | Gazebo C2-ps, one observation per step r1 | 200 | 71.5 [65.5, 77.5] | 36.3 [31.9, 40.4] | 39.6 | 2.88 | 2.8 | 2.2 | 285 | 200 | 82.0 | 23 / 13 | 0.132 | 0.247 |
 | Gazebo C2-ps, one observation per step r2 | 200 | 75.0 [69.0, 80.5] | 37.0 [32.9, 41.0] | 40.1 | 2.78 | 2.7 | 2.1 | 283 | 200 | 79.5 | 22 / 19 | 0.755 | 0.164 |
+| Gazebo C2-ps, one observation per step r3 | 200 | 71.5 [65.0, 78.0] | 35.3 [31.2, 39.7] | 39.7 | 2.29 | 2.8 | 2.3 | 292 | 200 | 80.0 | 25 / 15 | 0.154 | 0.116 |
 
 # T4 — Per-category success on the paired episodes
 
@@ -36,14 +37,14 @@ Habitat classes come from ApexNav's own `result` string (its `[stepout]/[stuckin
 
 | failure class | Habitat C0 | Gazebo C2 (r1 / r2 / r3) | Gazebo C3 slam | Gz contact-abort | Gz C2 exposure-matched | Gz C2-hr Habitat render | Gz C2-ps 1 obs/step |
 |---|---|---|---|---|---|---|---|
-| success | 153 | 128 / 130 / 126 | 103 | 107 | 128 / 130 / 133 | 125 | 143 / 150 |
-| false-positive stop | 24 | 48 / 43 / 45 | 60 | 35 | 44 / 45 / 43 | 45 | 37 / 39 |
-| no frontier left | 7 | 0 / 0 / 0 | 1 | 0 | 0 / 0 / 0 | 1 | 0 / 0 |
-| stuck (planner) | 4 | 13 / 15 / 12 | 23 | 53 | 15 / 12 / 13 | 10 | 6 / 2 |
-| step budget exhausted | 11 | 11 / 12 / 16 | 12 | 5 | 13 / 12 / 11 | 19 | 13 / 9 |
-| other / infeasible | 1 | 0 / 0 / 1 | 1 | 0 | 0 / 1 / 0 | 0 | 1 / 0 |
-| *wedged episodes, any outcome (≥10 blocked fwd)* | — | 20 / 18 / 18 | 35 | 54 | 17 / 18 / 16 | 18 | 12 / 10 |
-| **n** | 200 | 200 / 200 / 200 | 200 | 200 | 200 / 200 / 200 | 200 | 200 / 200 |
+| success | 153 | 128 / 130 / 126 | 103 | 107 | 128 / 130 / 133 | 125 | 143 / 150 / 143 |
+| false-positive stop | 24 | 48 / 43 / 45 | 60 | 35 | 44 / 45 / 43 | 45 | 37 / 39 / 39 |
+| no frontier left | 7 | 0 / 0 / 0 | 1 | 0 | 0 / 0 / 0 | 1 | 0 / 0 / 0 |
+| stuck (planner) | 4 | 13 / 15 / 12 | 23 | 53 | 15 / 12 / 13 | 10 | 6 / 2 / 6 |
+| step budget exhausted | 11 | 11 / 12 / 16 | 12 | 5 | 13 / 12 / 11 | 19 | 13 / 9 / 12 |
+| other / infeasible | 1 | 0 / 0 / 1 | 1 | 0 | 0 / 1 / 0 | 0 | 1 / 0 / 0 |
+| *wedged episodes, any outcome (≥10 blocked fwd)* | — | 20 / 18 / 18 | 35 | 54 | 17 / 18 / 16 | 18 | 12 / 10 / 14 |
+| **n** | 200 | 200 / 200 / 200 | 200 | 200 | 200 / 200 / 200 | 200 | 200 / 200 / 200 |
 
 # T9 — Repeatability across Gazebo repeats
 

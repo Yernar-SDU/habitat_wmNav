@@ -1,5 +1,8 @@
 {
- "pending": [],
+ "pending": [
+  "ASCENT Habitat server: not started",
+  "ASCENT C2-ps: ascent_c2s_subset200_r2 (11/200)"
+ ],
  "ApexNav": {
   "hab_SR": 69.0,
   "hab_SPL": 32.747253203199584,
@@ -88,6 +91,21 @@
    9
   ],
   "contacts": 2.585
+ },
+ "ASCENT": {
+  "gz_SR": [
+   65.0
+  ],
+  "gz_SPL": [
+   31.228746455439527
+  ],
+  "FP_gz": [
+   68
+  ],
+  "wedged": [
+   40
+  ],
+  "contacts": 8.445
  },
  "turtlebot": {
   "n_drivable": 173,

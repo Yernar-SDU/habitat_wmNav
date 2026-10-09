@@ -18,6 +18,10 @@ def gz(pattern): return [r for r in (gazebo_run(d) for d in sorted(glob.glob(pat
 COND = [  # code, label in the table, label in the figure, runs, parent condition (for the decomposition arrows)
     ("C0", "Habitat C0", "Habitat C0", [ref], None),
     ("C0rep", "Habitat C0 repeat", "Habitat C0, repeat", hab_rep, None),
+    # the same agent process through the Habitat ROS server (habitat_iface_sim): ApexNav's ROS perception node, as in every Gazebo
+    # condition (planner released on the first perception message), and with synchronous release (both results awaited)
+    ("hros", "Habitat, ApexNav ROS node", "Habitat, ROS front end", gz("logs/gz/hab_apexnav_srv_r1"), "C0"),
+    ("hsync", "Habitat, ROS node, synchronous", "Habitat, ROS front end, sync", gz("logs/gz/hab_apexnav_srv_syncall_r1"), "hros"),
     ("abort", "Gz contact-abort executor", "Gz contact-abort", gz("logs/gz/c2c_subset200_r*"), None),
     ("C2", "Gz C2 (final executor)", "Gz C2 (final executor)", gz("logs/gz/c2p_subset200_r*"), "abort"),
     ("exp", "C2, exposure-matched", "C2 + exposure match", gz("logs/gz/c2g_subset200_r*"), "C2"),
@@ -51,7 +55,7 @@ for code, lab, flab, runs, parent in COND:
     for r in runs:
         a = [ref[k]["success"] for k in keys]; b = [r[k]["success"] for k in keys]
         ag.append(100 * st.mean(x == y for x, y in zip(a, b))); ho.append(sum(x and not y for x, y in zip(a, b))); go.append(sum(y and not x for x, y in zip(a, b))); pm.append(mcnemar_p(ho[-1], go[-1]))
-    phys = runs[0][keys[0]].get("collisions") is not None
+    phys = runs[0][keys[0]].get("collisions") is not None and code not in ("hros", "hsync")   # Habitat-server runs: no physical body
     o = dict(k=len(runs), SR=sr, SR_mean=st.mean(sr), SR_sd=st.stdev(sr) if len(sr) > 1 else None, SR_ci=ci_sr, SPL_mean=st.mean(spl), SPL_sd=st.stdev(spl) if len(spl) > 1 else None,
              dSR=100 * st.mean(d), dSR_ci=ci_d, agree=ag, hab_only=ho, gz_only=go, mcnemar=pm, FP=[fp(r) for r in runs])
     if phys: o.update(contacts=st.mean(st.mean(v["collisions"] for v in r.values()) for r in runs), blocked=st.mean(st.mean(v["blocked"] for v in r.values()) for r in runs), wedged=[wedged(r) for r in runs])
@@ -63,7 +67,7 @@ for code, lab, flab, runs, parent in COND:
                  "—" if code == "C0" else (fmt_p(max(pm)) if max(pm) < 0.001 or len(pm) == 1 else f"{fmt_p(min(pm))}–{fmt_p(max(pm))}")])
 # paired differences between Gazebo conditions (the decomposition steps)
 steps = {}
-for a, b in [("abort", "C2"), ("C2", "ps"), ("C2", "exp"), ("C2", "hr"), ("C2", "C3")]:
+for a, b in [("abort", "C2"), ("C2", "ps"), ("C2", "exp"), ("C2", "hr"), ("C2", "C3"), ("C0", "hros"), ("hros", "hsync"), ("hros", "ps")]:
     ga, gb = ep_success(dict((c, r) for c, _, _, r, _ in COND)[a]), ep_success(dict((c, r) for c, _, _, r, _ in COND)[b])
     d = [y - x for x, y in zip(ga, gb)]; steps[f"{b}-{a}"] = dict(d=100 * st.mean(d), ci=[100 * x for x in boot(d)])
 out["steps"] = steps
@@ -78,17 +82,18 @@ open("docs/paper/tables/T3c_headline.md", "w").write("\n".join(md) + "\n"); json
 print("\n".join(md))
 
 # ------------------------------------------------------------------ Fig. 3: decomposition (single column, drawn at print width)
-FIG = COND; lab_of = {c[0]: c[2] for c in COND}; par_of = {c[0]: c[4] for c in COND}
-COL = {"C0": "#1f4e79", "C0rep": "#5b7fa6", "abort": "#c0392b", "C2": "#1b7f6b", "exp": "#6c9a8b", "hr": "#6c9a8b", "ps": "#1b7f6b", "C3": "#6f6f6f"}
+FIG = [c for c in COND if c[0] not in ("hsync", "C0rep")]; lab_of = {c[0]: c[2] for c in COND}; par_of = {c[0]: c[4] for c in COND}
+COL = {"C0": "#1f4e79", "C0rep": "#5b7fa6", "hros": "#5b7fa6", "abort": "#c0392b", "C2": "#1b7f6b", "exp": "#6c9a8b", "hr": "#6c9a8b", "ps": "#1b7f6b", "C3": "#6f6f6f"}
 fig = plt.figure(figsize=(3.45, 2.25)); ax = fig.add_axes([0.335, 0.17, 0.335, 0.74]); ys = {c[0]: len(FIG) - 1 - i for i, c in enumerate(FIG)}
 hab = out["C0"]["SR_mean"]; ax.axvline(hab, color="#1f4e79", lw=0.8, ls="--", zorder=1)
-note = {"C2": ("executor", "C2-abort"), "ps": ("cadence", "ps-C2"), "C3": ("pose", "C3-C2"), "exp": ("exposure", "exp-C2"), "hr": ("renderer", "hr-C2")}
+note = {"hros": ("front end", "hros-C0"), "C2": ("executor", "C2-abort"), "ps": ("cadence", "ps-C2"), "C3": ("pose", "C3-C2"), "exp": ("exposure", "exp-C2"), "hr": ("renderer", "hr-C2")}
 for code, _, _, runs, parent in FIG:
     o = out[code]; y = ys[code]
     if parent:   # arrow from the parent condition's mean: the effect of the one thing this condition changes
         p = out[parent]["SR_mean"]; ax.annotate("", xy=(o["SR_mean"], y), xytext=(p, y), arrowprops=dict(arrowstyle="-|>", lw=0.7, color="#9a9a9a", shrinkA=0, shrinkB=3.2), zorder=2)
         name, sk = note[code]; big = abs(o["SR_mean"] - p) > 5
-        ax.text((o["SR_mean"] + p) / 2, y + 0.2, f"{name} {f1(steps[sk]['d'], 1)}".replace("-", "−"), ha="center", va="bottom", fontsize=5.8, color="#555555")
+        lx, ha = ((p - 0.9), "right") if abs(p - hab) < 1e-9 else ((o["SR_mean"] + p) / 2, "center")   # keep labels clear of the dashed C0 line
+        ax.text(lx, y + 0.2, f"{name} {f1(steps[sk]['d'], 1)}".replace("-", "−"), ha=ha, va="bottom", fontsize=5.8, color="#555555")
     if o["k"] > 1: ax.plot(o["SR"], [y] * o["k"], "|", ms=4.5, mew=0.8, color="#222222", zorder=3)
     ax.plot(o["SR_mean"], y, "o", ms=4.0, color=COL[code], zorder=4)
     txt = "reference" if code == "C0" else f"{f1(o['dSR'], 1)} [{f1(o['dSR_ci'][0], 1)}, {f1(o['dSR_ci'][1], 1)}]".replace("-", "−")

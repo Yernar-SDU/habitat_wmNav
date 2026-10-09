@@ -211,3 +211,12 @@ Paper changes (stay at 8 pages; `make_agents.py` → T13/T14 → `build_tex.py`)
    Gazebo) are unaffected; the "remainder" becomes "front end". Causal check `hab_apexnav_srv_llmthr_r1` (threshold switch on).
    Paper: one row each in the headline table (Habitat via ROS front end; + LLM threshold), §6 paragraph, abstract sentence,
    recommendation 7: "evaluate the deployment front end in the source simulator too".
+
+**Status 9 Oct 2026 (paper updated, 8 pages, check_paper PASS; Overleaf `overleaf_does_it_survive_physics_2026-10-09(.zip)`, PDFs
+`DRAFT_*_2026-10-09.pdf`, pre-edit backup `backup_2026-10-09_pre_extension/`):** items 1–5, 7, 8 done. Main paper: Table III =
+compact T13c (agents + TurtleBot; `make_agents.py`), full T13/T14 → supplement S11/S12; headline table + Fig. 2 gain the H-ROS rows
+(`make_headline.py`: `hros`, `hsync`); C2-ps now three repeats (72.7 ± 2.0; cadence +8.7 [4.2, 13.0]; remainder −3.8 [−8.7, 1.3]);
+new §6.7; §7.1–7.3, abstract, intro, conclusion rewritten; refs `ascent`, `pirlnav` added. Cuts to stay at 8 pages: §6.1, §6.3
+category list, §6.4 ITM/exposure detail, §6.6 timing/ablation numbers, §4.1 wall-test detail, §3.3 record sentence.
+**Open:** ASCENT row (Habitat run + r2/r3 pending; text says "pending" — update §6.7, intro/abstract if it changes the story, T13c);
+Fig. 1 still shows only the cylinder; html reading page not updated.

@@ -1485,3 +1485,10 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
   `c2s_mastback_r1` lockstep exited 2 after finishing (script edited while bash was reading it; data complete); its gzsim0/2 and
   idle planner0–3 containers stopped by hand. ASCENT servers up (`gz-ascent-servers`, GPU 17.8 GB with the shared servers);
   Habitat smoke `ascent_hab_smoke` (00800 eps 3, 9, 10, slot 1) started 21:1x.
+- 21:15 **ASCENT started.** Habitat smoke (`ascent_hab_smoke`, 00800 eps 3/9/10): 1/3 success (bed, 202 steps, 2 cm), 0 stalls, max
+  perception wait 2.5 s. Gazebo queue `gz-queue-ascent` (slots 0/2, `queues/ascent.txt`, three C2-ps repeats) running; first two
+  episodes 0/2 (500-step budget, 46 collisions each; ASCENT also had 27 collisions in its Habitat success — its own "Force Move"
+  stuck recovery — so not a Gazebo artefact; too early to judge). ~2 s per step in Gazebo vs 0.8 s in Habitat. GPU 22.7 / 24.5 GB
+  (shared servers 5.6 GB after stopping YOLOv7, which only ApexNav uses — restart with `start_vlm_servers.sh start`; Qwen 6.2 GB;
+  RAM++/D-FINE 3.5 GB; two ASCENT agents ~2 GB each; two Gazebo renderers) → the ASCENT Habitat run can't run alongside: chained
+  after the Gazebo queue (`gz-chain-ascent-hab` → `ascent_hab_r1`, slot 1).

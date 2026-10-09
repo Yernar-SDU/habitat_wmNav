@@ -210,6 +210,25 @@
     "other": 0
    }
   },
+  "perstep_r3": {
+   "n_valid": 200,
+   "SR": 71.5,
+   "SPL": 35.3,
+   "wedged": 14,
+   "blocked_per_ep": 2.2,
+   "contacts_per_ep": 2.8,
+   "agree": 80.0,
+   "hab_only": 25,
+   "gz_only": 15,
+   "classes": {
+    "success": 143,
+    "false_positive": 39,
+    "no_frontier": 0,
+    "stuck": 6,
+    "step_budget": 12,
+    "other": 0
+   }
+  },
   "scene_rho_c2": 0.608,
   "scene_rho_n": 36,
   "scene_rho_c3": 0.481

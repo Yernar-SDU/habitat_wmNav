@@ -25,7 +25,7 @@ def texttt(t):
     return r"\texttt{" + t + "}"
 
 SUPP_FIGS = {k: f"S{i}" for i, k in enumerate(["fig2", "fig4", "fig5", "fig12", "fig7", "fig11", "fig6", "fig9", "fig10"], 1)}
-SUPP_TABS = {k: f"S{i}" for i, k in enumerate(["tab:t1", "tab:t10", "tab:t2", "tab:t8", "tab:t7", "tab:t6", "tab:t9", "tab:t11", "tab:t12", "tab:t4"], 1)}
+SUPP_TABS = {k: f"S{i}" for i, k in enumerate(["tab:t1", "tab:t10", "tab:t2", "tab:t8", "tab:t7", "tab:t6", "tab:t9", "tab:t11", "tab:t12", "tab:t4", "tab:t14", "tab:t15"], 1)}
 SUPP_MODE = False
 BIBKEYS = set(re.findall(r"^@\w+\{([^,]+),", open("docs/paper/refs.bib").read(), re.M)); MISSING = set()
 def inline(t):
@@ -66,8 +66,11 @@ SHORT_LABEL = [("Gazebo, contact-abort executor (ablation) r1", "Gz contact-abor
                ("Gazebo, final executor", "Gz final executor"), ("Habitat C0 (sliding off)", "Habitat C0"), ("Habitat C1 (sliding on)", "Habitat C1 (sliding)")]
 SHORT_HEAD = {"SSIM raw / brightness-matched": "SSIM raw / matched", "BLIP-2 ABSDCOS raw / matched": r"BLIP-2 $|\Delta\cos|$ raw / matched", "BLIP-2 corr raw / matched": "BLIP-2 $r$ raw / matched", "gain Gz→Hab": r"gain Gz$\rightarrow$Hab",
               "failure class": "outcome class", "Gazebo C2 (r1 / r2 / r3)": "C2 (r1 / r2 / r3)", "Gazebo C3 slam": "C3 (slam pose)", "Gz contact-abort": "contact-abort",
-              "Gz C2 exposure-matched": "C2 exposure-matched", "Gz C2-hr Habitat render": "C2-hr", "Gz C2-ps 1 obs/step": "C2-ps (r1 / r2)",
-              "false-positive stops": "FP stops", "agree with C0 %": r"agree C0 \%", "ΔSR vs C0 [95 % CI]": r"$\Delta$SR vs C0 [95\,\% CI]", "McNemar p vs C0": "McNemar $p$", "blocked/ep": "blocked", "SR %": r"SR \%", "SPL %": r"SPL \%", "identical label sets %": r"identical sets \%", "YOLO label Jaccard": "YOLO Jaccard", "SR % [95 % CI]": r"SR \% [95\,\% CI]", "SPL % [95 % CI]": r"SPL \%", "contacts/ep": "contacts", "agree %": r"agree \%", "Hab-only / Gz-only": "Hab / Gz only", "McNemar p": "McNemar $p$", "Wilcoxon p (SPL)": "Wilcoxon $p$"}   # raw TeX: emitted verbatim, so every % must be escaped here
+              "Gz C2 exposure-matched": "C2 exposure-matched", "Gz C2-hr Habitat render": "C2-hr", "Gz C2-ps 1 obs/step": "C2-ps (r1 / r2 / r3)",
+              "false-positive stops": "FP stops", "agree with C0 %": r"agree C0 \%", "ΔSR vs C0 [95 % CI]": r"$\Delta$SR vs C0 [95\,\% CI]", "McNemar p vs C0": "McNemar $p$", "blocked/ep": "blocked", "SR %": r"SR \%", "SPL %": r"SPL \%", "identical label sets %": r"identical sets \%", "YOLO label Jaccard": "YOLO Jaccard", "SR % [95 % CI]": r"SR \% [95\,\% CI]", "SPL % [95 % CI]": r"SPL \%", "contacts/ep": "contacts", "agree %": r"agree \%", "Hab-only / Gz-only": "Hab / Gz only", "McNemar p": "McNemar $p$", "Wilcoxon p (SPL)": "Wilcoxon $p$",
+              "Habitat SR % (native)": r"Hab.\ SR \%", "Habitat SPL %": r"Hab.\ SPL", "Gz repeats": "rep.", "Gz SR % (mean ± sd)": r"Gz SR \%", "Gz SPL %": "Gz SPL",
+              "ΔSR pp [95 % CI]": r"$\Delta$SR [95\,\% CI]", "agree % per repeat": r"agree \%", "McNemar p per repeat": "McNemar $p$", "FP stops Hab → Gz": r"FP stops", "wedged eps": "wedged",
+              "C2-ps SR % (cylinder)": r"C2-ps SR \%", "C4-ps SR % (TurtleBot)": r"C4-ps SR \%", "C2-ps SPL %": "C2-ps SPL", "C4-ps SPL %": "C4-ps SPL"}   # raw TeX: emitted verbatim, so every % must be escaped here
 def num(c):
     """typeset a signed number with a real minus sign (hyphen-minus is not a minus)"""
     return re.sub(r"(?<![^\s\[(])-(?=\d)", r"$-$", c)   # only a leading or bracketed minus; en dashes (--) and hyphenated words stay
@@ -142,13 +145,16 @@ T.update(tables_from_md("docs/paper/tables/T3_subset.md", {"T3": ("tab:t11", "Fr
                                                            "T7": ("tab:t7", "Pose source: C3 (slam\\_toolbox) against each C2 repeat (ground-truth pose) on identical episodes.")}))
 T.update(tables_from_md("docs/paper/tables/T6_collision.md", {"T6": ("tab:t6", "Collision-model ablation on 22 episodes of three scenes (progress executor, ground-truth pose, three repeats each). Baseline rows are the same episodes from the three C2 repeats.")}))
 T.update(tables_from_md("docs/paper/tables/T8_renderer.md", {"T8": ("tab:t8", "Renderer comparison at identical poses (20 scenes $\\times$ 12 poses): SSIM raw and after matching Gazebo's brightness to Habitat by one global gain, BLIP-2 ITM score agreement (mean per-prompt $|\\Delta\\cos|$ and Pearson $r$), YOLOv7 label-set agreement.")}))
+T.update(tables_from_md("docs/paper/tables/T13c_generalisation.md", {"T13c": ("tab:t13", "Other agents and a wheeled body. Top: each agent's own process in Habitat (through the Habitat ROS server) and in Gazebo C2-ps (cylinder, one observation per action). Bottom: ApexNav on the cylinder (C2-ps) and on the TurtleBot~4 (C4-ps), split by whether the episode's shortest path contains a step the TurtleBot cannot drive. Test SR: mean $\\pm$ sd over three repeats; $\\Delta$SR: paired over episodes with 95\\,\\% bootstrap CI; FP stops and wedged episodes per repeat (range).")}))
+T.update(tables_from_md("docs/paper/tables/T13_agents.md", {"T13 ": ("tab:t14", "Transfer across agents, full detail: Habitat through the Habitat ROS server (ApexNav: native habitat-lab C0 in parentheses) against Gazebo C2-ps, per-repeat agreement and exact McNemar $p$, false-positive stops, wedged episodes and contacts per episode.")}))
+T.update(tables_from_md("docs/paper/tables/T14_turtlebot.md", {"T14": ("tab:t15", "Wheeled body, full detail: ApexNav on the cylinder (C2-ps) and on the TurtleBot~4 with camera mast (C4-ps), all episodes and split by the drivability of the shortest path (no rise $>$1.5\\,cm, no drop $>$5\\,cm), with SPL.")}))
 t9 = tables_from_md("docs/paper/tables/T3_subset.md", {"T9": ("tab:t9", "Repeatability: pairwise outcome agreement (\\%) between the three Gazebo C2 repeats on the 200 common episodes.")})
 T.update(t9)
-ORDER = ["tab:t2", "tab:t3", "tab:t4", "tab:t5", "tab:t6", "tab:t7", "tab:t8", "tab:t9", "tab:t11", "tab:t12"]
+ORDER = ["tab:t2", "tab:t3", "tab:t4", "tab:t5", "tab:t6", "tab:t7", "tab:t8", "tab:t9", "tab:t11", "tab:t12", "tab:t13", "tab:t14", "tab:t15"]
 for lab in ORDER:
     if lab not in T: print("WARNING: table missing", lab)
 # narrow tables as single-column floats
-for lab in ("tab:t4", "tab:t9", "tab:t7", "tab:t12"):
+for lab in ("tab:t4", "tab:t9", "tab:t7", "tab:t12", "tab:t13"):
     # prose tables size their p{} columns in \textwidth; in a one-column float that overflows (350 pt overfull box)
     if lab in T: T[lab] = (T[lab].replace(r"\begin{table*}", r"\begin{table}").replace(r"\end{table*}", r"\end{table}")
                            .replace(r"max width=\textwidth", r"max width=\columnwidth").replace(r"\textwidth}p{", r"\columnwidth}p{")
@@ -157,11 +163,11 @@ for lab in ("tab:t4", "tab:t9", "tab:t7", "tab:t12"):
 # ------------------------------------------------------------------ figures
 FIGS = {  # key: (file stem, wide, caption)
  "fig1": ("fig1_overview", True, "One planner, two worlds. The same ApexNav planner process and perception servers serve Habitat (C0, C1) and Gazebo (C2, C3; conditions defined in Sec.~III-A) through one ROS~2 topic contract. What differs is the world and motion model, and which node plays Habitat's role: in Habitat, ApexNav's evaluation script queries perception once per step; in Gazebo, ApexNav's ROS perception node processes every frame the bridge publishes."),
- "fig13": ("fig13_decomposition", False, "Decomposition of the Habitat$\\rightarrow$Gazebo gap on the 200-episode subset. Dots: success rate (mean over repeats; ticks: individual repeats); arrows: the one change from the parent condition, with its paired effect in points. Right: paired difference to Habitat C0 with 95\\,\\% bootstrap CI."),
+ "fig13": ("fig13_decomposition", False, "Decomposition of the Habitat$\\rightarrow$Gazebo gap on the 200-episode subset. Dots: success rate (mean over repeats; ticks: individual repeats); arrows: the one change from the parent condition, with its paired effect in points; ``Habitat, ROS front end'' runs ApexNav's ROS perception node, used by every Gazebo condition, inside Habitat. Right: paired difference to Habitat C0 with 95\\,\\% bootstrap CI."),
  "fig2": ("fig2_matching", True, "The same scene, episode and poses in both simulators: navmesh of scene 00861 at one episode's start floor with the start, goal instances and view points (left); three identical poses rendered by Habitat (left half) and Gazebo (right half)."),
  "fig3": ("fig3_executor", True, "The executor is a variable. (a) Contact-abort wedge on scene 00861: after one grazing contact at step 57, every forward in every heading is vetoed. (b) Floor test on three bathroom episodes with 10\\,cm raised floors: blocked forwards with a fixed spawn height and with navmesh floor following. (c) The executor contract used in all C2 and C3 conditions."),
  "fig4": ("figA_00861_outcomes", True, "Scene 00861: per-episode outcomes (green = success) under four conditions, and SR/SPL with 95\\,\\% bootstrap confidence intervals."),
- "fig5": ("figB_subset_per_category", True, "Per-category success rate on the 200 paired episodes: Habitat C0, Gazebo C2 (mean of three repeats) and C2-ps (one observation per action, mean of two repeats)."),
+ "fig5": ("figB_subset_per_category", True, "Per-category success rate on the 200 paired episodes: Habitat C0, Gazebo C2 (mean of three repeats) and C2-ps (one observation per action, mean of three repeats)."),
  "fig6": ("fig6_agreement", True, "Paired Habitat C0 and Gazebo C2 outcomes for each repeat (2$\\times$2 contingency with agreement and discordant counts) and per-episode SPL (Gazebo: mean of three repeats)."),
  "fig7": ("fig7_repeatability_col", False, "Run-to-run variance across the three C2 repeats: number of repeats in which each episode succeeded, split by the Habitat outcome (top); per-episode SPL spread against mean SPL (bottom)."),
  "fig8": ("fig8_renderer", True, "Rendering at identical poses (condition R, 20 scenes $\\times$ 12 poses). Left: BLIP-2 ITM cosine scores for six prompts, raw and after matching Gazebo's brightness. Middle: YOLOv7 label-set agreement per pose. Right: two example pose pairs. Brightness matching aligns the ITM scores, but detector labels still differ on half of the poses."),
@@ -183,7 +189,7 @@ def figure(key):
     return f"\\begin{{{env}}}[!t]\n\\centering\n\\typeout{{FIGPLACE {key} figures/{stem}.pdf {width}}}\n\\includegraphics[width={width}]{{figures/{stem}.pdf}}\n\\caption{{{cap}}}\n\\label{{{key}}}\n\\end{{{env}}}\n"
 
 # where floats are injected: at the start of the section/subsection whose heading starts with the key text
-FLOATS_AT = {"1. Introduction": ["fig1"], "2. Related work": ["fig13"], "4. Executor semantics": ["fig3"], "6.2": ["tab:t3"], "6.3": ["tab:t5"], "6.4": ["fig8"]}
+FLOATS_AT = {"1. Introduction": ["fig1"], "2. Related work": ["fig13"], "4. Executor semantics": ["fig3"], "6.2": ["tab:t3"], "6.3": ["tab:t5"], "6.4": ["fig8"], "6.7": ["tab:t13"]}
 
 # ------------------------------------------------------------------ prose
 def convert_body(md):
@@ -269,7 +275,7 @@ open(f"{OUT}/main.tex", "w").write(main); shutil.copy("docs/paper/refs.bib", f"{
 SUPP_DESC = {"tab:t1": "benchmark parity checklist", "tab:t10": "infrastructure faults, detectors and validity rules", "tab:t2": "reference scene 00861: executor conditions",
              "tab:t8": "renderer comparison per scene", "tab:t7": "pose source: C3 against each C2 repeat", "tab:t6": "collision-model ablation",
              "tab:t9": "pairwise agreement between the C2 repeats", "tab:t11": "every repeat of every subset condition", "tab:t12": "composition of the success-rate gap",
-             "tab:t4": "per-category success and SPL", "fig2": "scene and episode matching", "fig4": "per-episode outcomes on scene 00861", "fig5": "per-category success",
+             "tab:t4": "per-category success and SPL", "tab:t14": "transfer across agents, full detail", "tab:t15": "wheeled body, full detail", "fig2": "scene and episode matching", "fig4": "per-episode outcomes on scene 00861", "fig5": "per-category success",
              "fig12": "per-scene transfer gap", "fig7": "run-to-run variance", "fig11": "step timing", "fig6": "paired outcome tables and per-episode SPL",
              "fig9": "outcome classes per condition", "fig10": "collision-model ablation"}
 SUPP_TOC = ("Tables: " + "; ".join(f"{v}~{SUPP_DESC[k]}" for k, v in SUPP_TABS.items()) + ". Figures: " + "; ".join(f"{v}~{SUPP_DESC[k]}" for k, v in SUPP_FIGS.items())
