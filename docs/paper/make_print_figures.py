@@ -13,31 +13,48 @@ def save(fig, stem): fig.savefig(f"{OUT}/{stem}_print.pdf", bbox_inches="tight",
 
 # ============================ Fig. 1 — overview ============================
 def fig1():
-    fig, ax = plt.subplots(figsize=(W, 3.2)); ax.set_xlim(-0.5, 100.5); ax.set_ylim(-0.5, 48); ax.axis("off")
+    """overview: one agent process, two worlds; the Gazebo box shows both bodies (chase-camera crops from docs/presentation/img,
+    the frames of docs/paper/videos/physics_final.mp4 and physics_tb4_chair.mp4)"""
+    from PIL import Image, ImageEnhance
+    fig, ax = plt.subplots(figsize=(W, 3.2)); ax.axis("off")
     C = dict(hab="#cfe3f3", gz="#d9ead3", shared="#fff2cc", grey="#f0f0f0")
-    def box(x, y, w, h, title, lines, fc, ls=6.0, lh=3.3, tf=6.5):
+    def box(x, y, w, h, title, lines=(), fc="#ffffff", ls=6.0, lh=3.3, tf=6.5, top=4.7):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=0.8", fc=fc, ec="#333333", lw=0.8))
         ax.text(x + w / 2, y + h - 1.2, title, ha="center", va="top", fontsize=tf, fontweight="bold")
-        for k, l in enumerate(lines): ax.text(x + 0.9, y + h - 4.7 - lh * k, l, ha="left", va="top", fontsize=ls)
+        for k, l in enumerate(lines): ax.text(x + 0.9, y + h - top - lh * k, l, ha="left", va="top", fontsize=ls)
     def arrow(p, q, ls="-", color="#333333"): ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=7, lw=0.8, ls=ls, color=color, shrinkA=1, shrinkB=1))
     lab = dict(ha="center", fontsize=5.8, linespacing=1.25, color="#1f4e79")
-    box(0.5, 25, 25.5, 19, "Habitat-Sim (C0, C1)", ["kinematic cylinder on navmesh", "0.25 m teleports, 30° turns", "sliding off (C0) / on (C1)", "noiseless GPS + compass"], C["hab"])
-    box(0.5, 2, 25.5, 19, "Gazebo Harmonic (C2, C3)", ["HM3D scan → static Z-up world,", "triangle-mesh collision", "rigid body, r 0.18 m, hovering", "velocity control, contact sensor", "navmesh height hold"], C["gz"], lh=3.0)
-    box(28.8, 25, 27.6, 19, "ApexNav Habitat evaluation", ["ApexNav's own script: steps", "Habitat-Sim, applies the success", "rule, writes the episode record;", "queries the perception servers", "once per step"], C["hab"], lh=3.0)
-    box(28.8, 2, 27.6, 19, "Bridge + evaluator (ours)", ["sensors → Habitat conventions", "(depth / 5 m, relative pose)", "executor (Sec. IV), geodesic success,", "SPL, validity counters, timing", "frames at 4 Hz (C2) or 1 per action"], C["gz"], lh=3.0)
-    box(77.6, 13, 22.0, 31, "Shared in both worlds", ["ApexNav ROS 2 planner", "  (one process, unmodified)", "perception servers:", "  G-DINO, YOLOv7,", "  MobileSAM, BLIP-2", "LLM priors pre-generated", "36 HM3D v0.2 scenes,", "  frozen 200-episode subset"], C["shared"], lh=2.95, ls=5.9)
+    # column 1: the world and the body
+    box(0.5, 25, 25.5, 19, "Habitat-Sim (C0, C1, H-ROS)", tf=6.1, lines= ["kinematic cylinder on navmesh", "0.25 m teleports, 30° turns", "sliding off (C0) / on (C1)", "noiseless GPS + compass"], fc=C["hab"])
+    box(0.5, 2, 25.5, 19, "Gazebo Harmonic (C2–C4)", ["HM3D scan → static world"], C["gz"], ls=5.8)
+    for x0, f, cap in ((1.5, "thumb_cylinder", "hovering cylinder\n(C2, C2-ps, C3)"), (14.4, "thumb_turtlebot", "TurtleBot 4\n(C4-ps)")):
+        im = ImageEnhance.Brightness(Image.open(f"docs/paper/figures/{f}.png").convert("RGB")).enhance(1.3); iw, ih = im.size
+        h = 9.0; w = h * (iw / ih) * (3.2 / 48.5) / (W / 101.0)   # keep the image's aspect ratio in data units
+        ax.imshow(np.asarray(im), extent=(x0, x0 + w, 5.6, 5.6 + h), aspect="auto", zorder=3, interpolation="lanczos")
+        ax.add_patch(Rectangle((x0, 5.6), w, h, fill=False, ec="#555555", lw=0.5, zorder=4))
+        ax.text(x0 + w / 2, 5.2, cap, ha="center", va="top", fontsize=5.0, linespacing=1.15, color="#222222")
+    # column 2: who plays Habitat's role
+    box(28.8, 35.4, 27.6, 8.6, "ApexNav eval. script (C0, C1)", ["steps Habitat-Sim, queries the", "perception servers once per step"], C["hab"], tf=6.1, lh=2.6, top=4.2, ls=5.8)
+    box(28.8, 25, 27.6, 8.6, "Habitat ROS server (H-ROS)", ["ours: the bridge's topics from", "Habitat-Sim, for any agent"], C["hab"], tf=6.1, lh=2.6, top=4.2, ls=5.8)
+    box(28.8, 2, 27.6, 19, "Bridge + evaluator (ours)", ["sensors → Habitat conventions", "executor (Sec. IV), geodesic", "success, SPL, validity counters", "frames at 4 Hz (C2) or 1 per action", "cliff and turn guards (C4-ps)"], C["gz"], lh=2.85, ls=5.8)
+    # column 3: held fixed
+    box(77.6, 13, 22.0, 31, "Shared in both worlds", ["agent process, unmodified:", "  ApexNav, VLFM or ASCENT", "perception servers:", "  G-DINO, YOLOv7,", "  MobileSAM, BLIP-2", "ASCENT only: Qwen2.5-7B", "  (4-bit), RAM++, D-FINE", "36 HM3D v0.2 scenes,", "  frozen 200-episode subset"], C["shared"], lh=2.85, ls=5.7)
     box(77.6, 1.2, 22.0, 8.6, "Geodesic service (host)", ["habitat-sim PathFinder,", "Habitat's success metric"], C["grey"], lh=2.6, ls=5.8, tf=6.4)
-    arrow((26.0, 34.5), (28.8, 34.5)); arrow((26.0, 11.5), (28.8, 11.5))
-    arrow((56.4, 37.0), (77.6, 37.0)); arrow((77.6, 33.0), (56.4, 33.0))
+    arrow((26.0, 39.7), (28.8, 39.7)); arrow((26.0, 29.3), (28.8, 29.3)); arrow((26.0, 11.5), (28.8, 11.5))
+    arrow((56.4, 41.0), (77.6, 41.0)); arrow((77.6, 38.4), (56.4, 38.4))
+    ax.text(67.0, 41.7, "RGB-D, pose, detections,\nITM scores: once per step", va="bottom", **lab)
+    ax.text(67.0, 37.7, "action, state handshake", va="top", **lab)
+    arrow((56.4, 30.6), (77.6, 30.6)); arrow((77.6, 28.0), (56.4, 28.0))
+    ax.text(67.0, 31.3, "same topics as in Gazebo", va="bottom", **lab)
+    ax.text(67.0, 27.3, "same planner topics", va="top", style="italic", **lab)
     arrow((56.4, 18.0), (77.6, 18.0)); arrow((77.6, 15.0), (56.4, 15.0))
-    ax.text(67.0, 38.0, "RGB-D, pose, detections,\nITM scores: once per step", va="bottom", **lab)
-    ax.text(67.0, 32.2, "action, state handshake", va="top", **lab)
-    ax.text(67.0, 19.0, "RGB-D, pose, goal category\n→ ApexNav ROS perception\nnode (every frame)", va="bottom", **lab)
+    ax.text(67.0, 18.7, "RGB-D, pose, goal\n→ agent's ROS perception\n(4 Hz or 1 per action)", va="bottom", **lab)
     ax.text(67.0, 14.2, "same planner topics", va="top", style="italic", **lab)
     arrow((56.4, 5.5), (77.6, 5.5), ls=":", color="#666666"); ax.text(67.0, 6.3, "geodesic queries", ha="center", va="bottom", fontsize=5.9, color="#666666")
-    ax.text(13.2, 46.3, "differs: world, motion model", ha="center", fontsize=6.4, color="#1f4e79", fontweight="bold")
-    ax.text(43.4, 46.3, "differs: who plays Habitat's role", ha="center", fontsize=6.4, color="#1f4e79", fontweight="bold")
+    ax.text(13.2, 46.3, "differs: world and body", ha="center", fontsize=6.4, color="#1f4e79", fontweight="bold")
+    ax.text(42.6, 46.3, "differs: who plays Habitat's role", ha="center", fontsize=6.4, color="#1f4e79", fontweight="bold")
     ax.text(88.6, 46.3, "held fixed", ha="center", fontsize=6.4, color="#7f6000", fontweight="bold")
+    ax.set_xlim(-0.5, 100.5); ax.set_ylim(-0.5, 48)   # after imshow, which resets the limits
     save(fig, "fig1_overview")
 
 # ============================ Fig. 3 — executor ============================

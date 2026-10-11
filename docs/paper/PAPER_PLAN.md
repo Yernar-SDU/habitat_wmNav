@@ -224,4 +224,4 @@ Fig. 1 still shows only the cylinder; html reading page not updated.
 **Status 11 Oct 2026:** ASCENT complete — Habitat server 68.0 %, Gazebo C2-ps 65.0 / 68.5 / 69.0 (67.5 ± 2.2), ΔSR −0.5 [−6.8, 5.8],
 McNemar p ≥ 0.48; blocked 21/ep in Habitat vs 5–7 for the other agents (its own behaviour). Written into T13c, §6.7, intro, abstract,
 conclusion; 8 pages, check PASS; Overleaf `overleaf_does_it_survive_physics_2026-10-11(.zip)`, PDFs `DRAFT_*_2026-10-11.pdf`.
-Remaining: author list, acknowledgements, Fig. 1 (shows only the cylinder), html reading page.
+Remaining: author list, acknowledgements, html reading page. Fig. 1 redrawn 11 Oct (both bodies with chase-camera thumbnails, H-ROS box, three agents; caption shortened to stay at 8 pages).

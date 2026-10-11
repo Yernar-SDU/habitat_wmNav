@@ -102,10 +102,10 @@ text(s, M, Inches(5.75), W - 2 * M, Inches(0.8), "Question: how much of the publ
 footer(s, 2); notes(s, "Habitat is excellent for training and fast evaluation, but it abstracts away everything physical. Nobody had measured this for the new vision-language ObjectNav agents.")
 
 # 3 setup ----------------------------------------------------------------------------------------------------------------------
-s = new(); title(s, "One agent, two worlds", "Same planner process, same perception models; only the world changes")
+s = new(); title(s, "One agent, two worlds", "Same agent process, same perception models; the world and the body change")
 picture(s, f"{FIG}/fig1_overview_print.png", M, Inches(1.75), W - 2 * M, Inches(4.6))
 text(s, M, Inches(6.55), W - 2 * M, Inches(0.4), "36 HM3D houses · 200 frozen episodes with identical starts and goals · Habitat's exact success metric", size=16, color=GREY)
-footer(s, 3); notes(s, "Left: what differs (the world and motion model). Middle: who plays Habitat's role. Right: what is shared — the planner process, the perception models (GroundingDINO, YOLOv7, MobileSAM, BLIP-2), the houses and episodes, and a geodesic service so success is measured exactly as in Habitat.")
+footer(s, 3); notes(s, "Left: what differs, the world and the body (a hovering cylinder or a wheeled TurtleBot 4). Middle: who plays Habitat's role: ApexNav's own evaluation script, our Habitat ROS server, or our Gazebo bridge and evaluator. Right: what is shared: the agent process (ApexNav, VLFM or ASCENT), the perception models, the houses and episodes, and a geodesic service so success is measured exactly as in Habitat.")
 
 # 4 robots ---------------------------------------------------------------------------------------------------------------------
 s = new(); title(s, "Two robot bodies", "Both carry the same camera at 0.88 m; inset: the robot's own view")

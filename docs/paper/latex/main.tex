@@ -20,7 +20,7 @@ Vision-based navigation, performance evaluation and benchmarking, simulation and
 \centering
 \typeout{FIGPLACE fig1 figures/fig1_overview_print.pdf 5.54in}
 \includegraphics[width=5.54in]{figures/fig1_overview_print.pdf}
-\caption{One planner, two worlds. The same ApexNav planner process and perception servers serve Habitat (C0, C1) and Gazebo (C2, C3; conditions defined in Sec.~III-A) through one ROS~2 topic contract. What differs is the world and motion model, and which node plays Habitat's role: in Habitat, ApexNav's evaluation script queries perception once per step; in Gazebo, ApexNav's ROS perception node processes every frame the bridge publishes.}
+\caption{One agent process, two worlds. The same agent process (ApexNav, VLFM or ASCENT) and perception servers serve Habitat and Gazebo through one ROS~2 topic contract (conditions in Sec.~III-A). What differs is the world, the body --- a hovering cylinder or a wheeled TurtleBot~4 --- and which node plays Habitat's role.}
 \label{fig1}
 \end{figure*}
 
