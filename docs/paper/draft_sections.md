@@ -34,7 +34,7 @@ feeds one, and restoring one observation per action recovers another 8.7 points.
 *deployment front end* rather than physics: ApexNav's ROS perception node, which every Gazebo condition uses, costs 7.5 points inside
 Habitat itself, because it releases the planner before both perception results have arrived; with that node in both worlds, Gazebo
 is level with Habitat (+3.7, n.s.). Rendering is not among the parts: equalising exposure and rendering Gazebo's frames with Habitat's
-own renderer both leave the result unchanged. VLFM transfers the same way (+3.5, n.s.). A TurtleBot 4 loses 7.8 points against the
+own renderer both leave the result unchanged. VLFM and ASCENT transfer the same way (+3.5 and −0.5, n.s.). A TurtleBot 4 loses 7.8 points against the
 cylinder, mostly on the 27 episodes whose shortest path has a step it cannot climb, and estimated pose costs 12.5.
 
 Our contributions are: **(i)** an open Habitat→Gazebo transfer benchmark for ObjectNav — an HM3D scene converter, a Habitat-equivalent
@@ -266,9 +266,10 @@ per episode against Habitat's 61 s, almost all of it motion: a forward takes 1.3
 ### 6.7 Other agents and a wheeled body
 Table 13 repeats the central comparison for two more agents and a wheeled body (full detail in Tables 14 and 15). VLFM, run through the
 Habitat ROS server, reaches 63.5 % in Habitat and 67.0 ± 0.9 % in C2-ps (+3.5 [−2.0, 9.2]; McNemar p ≥ 0.27 in each repeat) with
-unchanged false-positive stops (28 → 27–29): like ApexNav, it loses nothing measurable once executor and cadence follow
-Habitat's protocol. ASCENT reaches 65.0 % in its first C2-ps repeat, with more contacts
-(8.4 per episode) and wedged episodes (40) than the other agents; its Habitat run and two further repeats are pending. On the
+unchanged false-positive stops (28 → 27–29). ASCENT, which consults a language model at frontier decisions, reaches 68.0 % in
+Habitat and 67.5 ± 2.2 % in C2-ps (−0.5 [−6.8, 5.8]; McNemar p ≥ 0.48). It is blocked far more often than the other agents in both worlds
+(21 blocked moves per episode in Habitat against 5–7; 7 against 2 in Gazebo), so its contacts are its own behaviour, not Gazebo's.
+Like ApexNav, neither agent loses anything measurable once executor and cadence follow Habitat's protocol. On the
 TurtleBot 4, ApexNav reaches 64.8 ± 0.6 % against 72.7 % on the cylinder (−7.8 [−13.5, −2.2]). On the 27 episodes whose shortest path
 contains a rise above 1.5 cm or a drop deeper than 5 cm — thresholds, raised bathroom floors, stairs — it falls to 34.6 % (−30.9); on the
 other 173 the difference is −4.2 [−9.2, 1.0]. Wedged episodes double (10–14 → 23–26), 2–5 episodes per repeat end tipped over, and
@@ -313,7 +314,7 @@ We ran zero-shot VLM object navigators unmodified in Habitat and in a physics si
 transfer gap with paired, repeated measurements. For ApexNav a naive port loses 23.0 success points. An executor that obeys the
 benchmark's blocked-move semantics recovers 10.5; one observation per action instead of about five recovers 8.7; the remaining 3.8 are
 the deployed perception front end, which costs as much inside Habitat; rendering contributes nothing measurable; estimated pose costs
-a further 12.5. VLFM transfers without loss under the same protocol, and a wheeled TurtleBot 4 loses 7.8 points, mostly to steps it
+a further 12.5. VLFM and ASCENT transfer without loss under the same protocol, and a wheeled TurtleBot 4 loses 7.8 points, mostly to steps it
 cannot climb. We release the pipeline, the executor contract and the protocol so that physical evaluations of VLM navigators can be
 compared with the kinematic numbers they extend.
 
@@ -327,7 +328,7 @@ executor that implements Habitat's blocked-move semantics and navmesh height fol
 rendering explains none: matching exposure and rendering the frames with Habitat's own renderer both leave the result unchanged.
 Perception cadence explains most: restoring Habitat's one observation per action, against about five, recovers 8.7 points. The last
 3.8 are the deployed perception front end, which costs as much when run inside Habitat; with the same front end in both worlds the
-difference vanishes, and VLFM transfers without loss as well. A wheeled body costs 7.8 points, mostly on episodes with steps it cannot
+difference vanishes, and VLFM and ASCENT transfer without loss as well. A wheeled body costs 7.8 points, mostly on episodes with steps it cannot
 climb; estimated pose costs 12.5, and identical episodes flip outcome in one repeat of five. We argue that executor contracts, stated
 perception cadence and front end, repeats and multi-scene evaluation must accompany physics-grounded navigation results, and release
 the benchmark.

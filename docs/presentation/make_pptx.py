@@ -11,7 +11,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
 FIG = "docs/paper/latex/figures"; IMG = os.environ.get("IMGDIR", "docs/presentation/img")
-DATE = "2026-10-09"; OUT = f"docs/presentation/Does_It_Survive_Physics_{DATE}.pptx"
+DATE = "2026-10-11"; OUT = f"docs/presentation/Does_It_Survive_Physics_{DATE}.pptx"
 NAVY, TEXT, GREY, LIGHT = RGBColor(0x14, 0x21, 0x3D), RGBColor(0x2E, 0x37, 0x45), RGBColor(0x6A, 0x71, 0x79), RGBColor(0xEE, 0xF1, 0xEE)
 TEAL, RED, WHITE = RGBColor(0x1B, 0x7F, 0x6B), RGBColor(0xB4, 0x47, 0x2A), RGBColor(0xFF, 0xFF, 0xFF)
 FONT = "Calibri"
@@ -165,10 +165,10 @@ footer(s, 9); notes(s, "Every Gazebo run uses the ROS perception node ApexNav's 
 # 10 agents --------------------------------------------------------------------------------------------------------------------
 s = new(); title(s, "Other agents transfer the same way", "Habitat: the agent's own ROS process via our Habitat server. Gazebo: cylinder robot, one image per action, 3 repeats")
 rows = [["agent", "Habitat", "Gazebo", "difference"], ["ApexNav (RA-L 2025)", "69.0 %", "72.7 %", "+3.7, not significant"], ["VLFM (ICRA 2024)", "63.5 %", "67.0 %", "+3.5, not significant"],
-        ["ASCENT (RA-L 2026)", "running", "65.0 %", "repeat 1 of 3 done; Habitat run follows"], ["PIRLNav (CVPR 2023)", "—", "—", "dropped: weights no longer downloadable"]]
+        ["ASCENT (RA-L 2026)", "68.0 %", "67.5 %", "−0.5, not significant"], ["PIRLNav (CVPR 2023)", "—", "—", "dropped: weights no longer downloadable"]]
 table(s, M, Inches(2.0), W - 2 * M, rows, [0.28, 0.14, 0.14, 0.44], size=20, row_h=Inches(0.62), colors={(4, 3): RED}, aligns=[PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT, PP_ALIGN.LEFT])
-text(s, M, Inches(5.5), W - 2 * M, Inches(0.9), "With the same software in both worlds and one image per action, neither ApexNav nor VLFM loses anything measurable to physics.", size=22, color=TEAL, bold=True)
-footer(s, 10); notes(s, "Each agent runs with its own published configuration; the wrappers only change how it receives images and sends actions. ASCENT's 7-billion-parameter language model runs in 4-bit precision to fit our 24 GB GPU (a reported deviation). PIRLNav's checkpoints are hosted on a bucket that now returns 'not found'.")
+text(s, M, Inches(5.5), W - 2 * M, Inches(0.9), "With the same software in both worlds and one image per action, none of the three agents loses anything measurable to physics.", size=22, color=TEAL, bold=True)
+footer(s, 10); notes(s, "Each agent runs with its own published configuration; the wrappers only change how it receives images and sends actions. ASCENT is blocked far more often than the other agents in both worlds (21 blocked moves per episode in Habitat against 5 to 7), so its bumping is its own behaviour, not Gazebo's. ASCENT's 7-billion-parameter language model runs in 4-bit precision to fit our 24 GB GPU (a reported deviation). PIRLNav's checkpoints are hosted on a bucket that now returns 'not found'.")
 
 # 11 turtlebot -----------------------------------------------------------------------------------------------------------------
 s = new(); title(s, "TurtleBot 4: −8 points, mostly on steps", "ApexNav, one image per action, 3 repeats per body")
@@ -194,9 +194,9 @@ footer(s, 12); notes(s, "The recommendations of the paper. Number 6 comes from o
 
 # 13 status --------------------------------------------------------------------------------------------------------------------
 s = new(); title(s, "Where the project stands")
-rows = [["when", "what"], ["done", "VLFM: one Habitat run, three Gazebo repeats"], ["done", "ApexNav on the TurtleBot: three repeats; third cylinder repeat; mast check"],
-        ["done, 9 Oct", "paper updated: new table, front-end finding, still 8 pages"], ["running", "ASCENT: Gazebo repeat 2 (repeat 1: 65.0 %)"],
-        ["about 11 Oct", "ASCENT: Gazebo repeat 3, then its Habitat run; its row goes into the paper"]]
+rows = [["when", "what"], ["done", "VLFM and ASCENT: one Habitat run and three Gazebo repeats each"], ["done", "ApexNav on the TurtleBot: three repeats; third cylinder repeat; mast check"],
+        ["done, 11 Oct", "paper complete with all three agents and the TurtleBot, still 8 pages"],
+        ["next", "author list, acknowledgements, Fig. 1 with the TurtleBot, final read"], ["target", "RA-L / IROS 2027 (deadline about 1 March 2027)"]]
 table(s, M, Inches(1.6), W - 2 * M, rows, [0.2, 0.8], size=20, row_h=Inches(0.62), colors={(4, 0): TEAL, (5, 0): TEAL})
 text(s, M, Inches(5.6), W - 2 * M, Inches(0.8), "Each Gazebo repeat takes 10–16 hours on one 24 GB GPU. Code, run records and the paper are in the project's GitHub repository.", size=18, color=GREY)
 footer(s, 13); notes(s, "Every run resumes where it stopped if interrupted, and every episode record is checked for frozen camera frames, perception stalls and physics faults; invalid episodes are rerun automatically.")
@@ -211,6 +211,6 @@ for k, (num, lab, col) in enumerate([("+10.5", "executor contract", RGBColor(0x7
     x = M + k * (cw + Inches(0.3))
     text(s, x, Inches(4.2), cw, Inches(0.9), num, size=42, color=col, bold=True)
     text(s, x, Inches(5.15), cw, Inches(0.9), lab, size=18, color=RGBColor(0xC9, 0xD3, 0xDF))
-notes(s, "Two fixes win back most of the naive port's loss; ApexNav's own ROS software costs 7.5 points even inside Habitat; rendering costs nothing; a real wheeled body costs about 8 points, mostly where it cannot climb a step. VLFM transfers the same way.")
+notes(s, "Two fixes win back most of the naive port's loss; ApexNav's own ROS software costs 7.5 points even inside Habitat; rendering costs nothing; a real wheeled body costs about 8 points, mostly where it cannot climb a step. VLFM and ASCENT transfer the same way.")
 
 prs.save(OUT); print("wrote", OUT, len(prs.slides), "slides")

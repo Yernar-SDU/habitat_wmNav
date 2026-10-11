@@ -1492,3 +1492,15 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
   (shared servers 5.6 GB after stopping YOLOv7, which only ApexNav uses — restart with `start_vlm_servers.sh start`; Qwen 6.2 GB;
   RAM++/D-FINE 3.5 GB; two ASCENT agents ~2 GB each; two Gazebo renderers) → the ASCENT Habitat run can't run alongside: chained
   after the Gazebo queue (`gz-chain-ascent-hab` → `ascent_hab_r1`, slot 1).
+
+## 2026-10-11 — ASCENT complete; paper and decks final for the extension
+
+- ASCENT Gazebo C2-ps r1/r2/r3 65.0 / 68.5 / 69.0 % (67.5 ± 2.2; r2 done 10 Oct 03:23, r3 19:20), Habitat ROS server
+  `ascent_hab_r1` 68.0 % (done 11 Oct 04:38; 200/200 valid). ΔSR −0.5 [−6.8, 5.8], McNemar p 0.488 / 1.000 / 0.888. Blocked moves per
+  episode: ASCENT 20.9 in Habitat vs ApexNav 4.6 / VLFM 6.6; in Gazebo 6.9–7.5 vs 2.1–2.2 → its contacts are its own behaviour.
+  All three agents transfer without measurable loss once executor, cadence and front end match.
+- Paper: ASCENT row in Table III (T13c), §6.7, intro, abstract, conclusion; 8 pages, check PASS; `DRAFT_*_2026-10-11.pdf`,
+  Overleaf `overleaf_does_it_survive_physics_2026-10-11(.zip)`. Web deck (slides `next`, `timeline`, `summary`) and PowerPoint
+  `docs/presentation/Does_It_Survive_Physics_2026-10-11.pptx` (`make_pptx.py`) updated.
+- Housekeeping: `gz-ascent-servers` stopped (Qwen/RAM++/D-FINE, ~10 GB); YOLOv7 restarted (unit `gz-vlm-yolo`, RemainAfterExit) so
+  the shared server set is complete again for ApexNav; idle planner0–2 containers stopped. GPU 9.3 GB (shared servers only).

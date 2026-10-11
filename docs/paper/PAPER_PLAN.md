@@ -220,3 +220,8 @@ new §6.7; §7.1–7.3, abstract, intro, conclusion rewritten; refs `ascent`, `p
 category list, §6.4 ITM/exposure detail, §6.6 timing/ablation numbers, §4.1 wall-test detail, §3.3 record sentence.
 **Open:** ASCENT row (Habitat run + r2/r3 pending; text says "pending" — update §6.7, intro/abstract if it changes the story, T13c);
 Fig. 1 still shows only the cylinder; html reading page not updated.
+
+**Status 11 Oct 2026:** ASCENT complete — Habitat server 68.0 %, Gazebo C2-ps 65.0 / 68.5 / 69.0 (67.5 ± 2.2), ΔSR −0.5 [−6.8, 5.8],
+McNemar p ≥ 0.48; blocked 21/ep in Habitat vs 5–7 for the other agents (its own behaviour). Written into T13c, §6.7, intro, abstract,
+conclusion; 8 pages, check PASS; Overleaf `overleaf_does_it_survive_physics_2026-10-11(.zip)`, PDFs `DRAFT_*_2026-10-11.pdf`.
+Remaining: author list, acknowledgements, Fig. 1 (shows only the cylinder), html reading page.
