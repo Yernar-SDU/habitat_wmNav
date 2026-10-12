@@ -48,7 +48,7 @@ class Runner(Node):
     def __init__(self):
         super().__init__("objectnav_evaluator")
         for k, v in dict(episodes="", world="", out_dir="/tmp/gz_eval", max_steps=500, success_distance=0.2, geodesic_url="http://localhost:8765",
-                         sync_perception=True, perception_timeout=15.0, episode_wall_timeout=1500.0, robot="habitatbot",
+                         sync_perception=True, sync_all=False, perception_timeout=15.0, episode_wall_timeout=1500.0, robot="habitatbot",
                          spawn_z_offset=0.0, episode_ids="", host_repo="/home/ailab/Desktop/habitat_wmNAV/habitat_wmNav", frame_every=10,
                          block_mode="progress", attitude_hold=True,
                          # wheeled robot (condition C4): kinematics=diffdrive, cliff guard like a real robot's cliff sensors, navmesh of the
@@ -58,7 +58,7 @@ class Runner(Node):
             self.declare_parameter(k, v, ParameterDescriptor(dynamic_typing=True))  # accept 5 or '5' from the CLI
         g = lambda k: self.get_parameter(k).value
         self.episodes_file = g("episodes"); self.world = g("world"); self.out_dir = g("out_dir"); self.max_steps = int(g("max_steps"))
-        self.success_distance = float(g("success_distance")); self.geo = g("geodesic_url"); self.sync = bool(g("sync_perception"))
+        self.success_distance = float(g("success_distance")); self.geo = g("geodesic_url"); self.sync = bool(g("sync_perception")); self.sync_all = bool(g("sync_all"))
         self.perc_timeout = float(g("perception_timeout")); self.wall_timeout = float(g("episode_wall_timeout")); self.robot = g("robot")
         self.spawn_dz = float(g("spawn_z_offset")); self.only = [int(x) for x in str(g("episode_ids")).split(",") if x.strip()]
         os.makedirs(self.out_dir, exist_ok=True)
@@ -76,10 +76,12 @@ class Runner(Node):
         self.create_subscription(Int32, "/ros/state", lambda m: setattr(self, "ros_state", m.data), RELIABLE)
         self.create_subscription(Int32, "/ros/expl_state", lambda m: setattr(self, "expl_state", m.data), RELIABLE)
         self.create_subscription(Int32, "/ros/expl_result", lambda m: setattr(self, "expl_result", m.data), RELIABLE)
-        # "perception processed a new frame" signal: the perception node publishes the BLIP-2 cosine score for every frame it
-        # processes, while clouds_with_scores only carries frames with detections
-        self.create_subscription(MultipleMasksWithConfidence, "/detector/clouds_with_scores", lambda m: setattr(self, "last_cloud_t", time.time()), RELIABLE)
-        self.create_subscription(Float64, "/blip2/cosine_score", lambda m: setattr(self, "last_cloud_t", time.time()), RELIABLE)
+        # "perception processed a new frame" signals: ApexNav's ROS perception node publishes the detections (clouds_with_scores) and
+        # the BLIP-2 cosine score as two separate messages for every processed frame. Default: the planner is released on the FIRST
+        # of them (last_cloud_t); sync_all waits for both, as ApexNav's Habitat evaluation does (condition C2-ps-sync, 2026-10-13).
+        self.last_cos_t = 0.0; self.last_cld_t = 0.0
+        self.create_subscription(MultipleMasksWithConfidence, "/detector/clouds_with_scores", lambda m: (setattr(self, "last_cloud_t", time.time()), setattr(self, "last_cld_t", time.time())), RELIABLE)
+        self.create_subscription(Float64, "/blip2/cosine_score", lambda m: (setattr(self, "last_cloud_t", time.time()), setattr(self, "last_cos_t", time.time())), RELIABLE)
         self.create_subscription(Int32, "/agent/observed", lambda m: setattr(self, "last_cloud_t", time.time()), RELIABLE)   # other agents' heartbeat (gazebo_track/agents)
 
         self.pub_state = self.create_publisher(Int32, "/habitat/state", RELIABLE)
@@ -320,7 +322,7 @@ class Runner(Node):
         # let perception see the first frames before triggering
         time.sleep(1.5); self.spin(0.5)
         t_start = time.time(); steps = 0; stopped = False; actions = []; floor_dz_max = 0.0
-        cliff_blocks = 0; climb_blocks = 0; phys_fault = False; tipped = False; fell = False; turn_cliff_blocks = 0
+        cliff_blocks = 0; climb_blocks = 0; phys_fault = False; tipped = False; fell = False; turn_cliff_blocks = 0; sync_state = []
         # Trigger like habitat_evaluation.py does: keep publishing the trigger while the planner is INIT/WAIT_TRIGGER
         # (it needs odom + the perception node's confidence threshold before it accepts a trigger).
         self.pub_state.publish(Int32(data=HAB_READY))
@@ -376,8 +378,12 @@ class Runner(Node):
             if steps % 20 == 0:
                 self.pub_label.publish(String(data=ep.get("label", ep["category"])))
             perc_wait = 0.0
-            if a != STOP and self.sync:  # wait for one perception result on the post-action frame (Habitat-mode parity)
-                t_after = time.time(); self.wait_until(lambda: self.last_cloud_t > t_after, self.perc_timeout); perc_wait = time.time() - t_after
+            if a != STOP and self.sync:  # wait for the perception result(s) of the post-action frame (Habitat-mode parity)
+                t_after = time.time()
+                if self.sync_all: self.wait_until(lambda: self.last_cos_t > t_after and self.last_cld_t > t_after, self.perc_timeout)
+                else: self.wait_until(lambda: self.last_cloud_t > t_after, self.perc_timeout)
+                perc_wait = time.time() - t_after
+                sync_state.append([int(self.last_cos_t > t_after), int(self.last_cld_t > t_after)])   # which results were in at release
             if self.frame_every and (steps % self.frame_every == 1 or a == STOP) and self.last_rgb is not None:   # post-action frame
                 self.save_frame(os.path.join(self.out_dir, f"frames_{eid}"), steps)
             actions.append([a, round(res["achieved"], 3), res["collided"], round(res["duration"], 2), round(perc_wait, 2), round(t_wait_plan, 2)])
@@ -411,7 +417,7 @@ class Runner(Node):
                    final_pose_ros=[gx, gy, gz_, gyaw], actions=actions, geodesic_info=ginfo, success_distance=self.success_distance,
                    rgb_frames=self.rgb_n, rgb_distinct=self.rgb_distinct, block_mode=self.block_mode, perception_timeout=self.perc_timeout,
                    floor_dz_max=round(floor_dz_max, 3), kinematics=self.kin, cliff_blocks=cliff_blocks, climb_blocks=climb_blocks, agent=str(self.get_parameter("agent").value),
-                   fell=fell, turn_cliff_blocks=turn_cliff_blocks,
+                   fell=fell, turn_cliff_blocks=turn_cliff_blocks, sync_all=self.sync_all, sync_state=sync_state,
                    physics_fault=phys_fault, tipped=tipped, hazards=self.exe.stats.get("hazards", 0),
                    perc_timeouts=sum(1 for x in actions if x[4] >= self.perc_timeout - 0.05))
         if phys_fault:   # keep the evidence, but out of the results: restart the simulator (fresh physics state) and rerun this episode

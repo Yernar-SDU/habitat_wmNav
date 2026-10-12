@@ -1,0 +1,5 @@
+# slot pair 0/2. ApexNav on the cylinder, one observation per action, planner released only when BOTH perception results (detections
+# and ITM score) are in, as in ApexNav's Habitat evaluation (condition C2-ps-sync, 2026-10-13): tests "the C2-ps remainder is the front end".
+c2y_subset200_r1 AGENT=apexnav ROBOT_MODEL=habitatbot SYNC_ALL=true
+c2y_subset200_r2 AGENT=apexnav ROBOT_MODEL=habitatbot SYNC_ALL=true
+c2y_subset200_r3 AGENT=apexnav ROBOT_MODEL=habitatbot SYNC_ALL=true

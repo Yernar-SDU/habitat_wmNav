@@ -1,7 +1,7 @@
 #!/bin/bash
 # Run ObjectNav episodes of one agent in Gazebo for one scene (discrete-action protocol, Habitat handshake).
 # Usage: bash gazebo_track/scripts/run_gz_episodes.sh <scene_id e.g. 00861-GLAQ4DNUx5U> <scene_key e.g. GLAQ4DNUx5U> [run_name] [pose_source gt|slam|gt_drift] [episode indices e.g. 0,1,2] [world_variant _unlit]
-# Env: MAX_STEPS (500), SYNC (true), SUCCESS_DIST (0.2), ROBOT_MODEL (habitatbot | habitatbot_c20 | turtlebot4_mast: wheeled robot, condition C4), WORLD_SUFFIX (e.g. _fullcol), RGB_GAIN (1.0; exposure-matched condition 1.65), RENDER_SWAP (0|1: Habitat renderer via render_server.py), PUBLISH_MODE (continuous|per_step: one observation per action, Habitat's cadence),
+# Env: MAX_STEPS (500), SYNC (true), SUCCESS_DIST (0.2), ROBOT_MODEL (habitatbot | habitatbot_c20 | turtlebot4_mast: wheeled robot, condition C4), WORLD_SUFFIX (e.g. _fullcol), RGB_GAIN (1.0; exposure-matched condition 1.65), RENDER_SWAP (0|1: Habitat renderer via render_server.py), PUBLISH_MODE (continuous|per_step: one observation per action, Habitat's cadence), SYNC_ALL (false|true: release the planner only when both perception results are in),
 #      BLOCK_MODE (contact | progress: executor MOVE_FORWARD blocking semantics, see executor.py), ATTITUDE_HOLD (true | false: ablation without the attitude/height hold)
 #      SLOT (0..n: sim container gzsim$SLOT on ROS_DOMAIN_ID $SLOT, planner container planner$SLOT with rosbridge on 9090+$SLOT)
 #      AGENT (apexnav | vlfm: host process from gazebo_track/agents/$AGENT/launch.sh; start planner$SLOT with the same AGENT)
@@ -67,7 +67,7 @@ sleep 2
 #    (bridge/planner dead): restart the simulator + perception and resume (done episodes are skipped), at most MAX_RESTARTS times.
 run_evaluator() {
   docker exec "$GZ" /entrypoint.sh ros2 run objectnav_evaluator run_episodes --ros-args -p episodes:="$EPFILE" -p world:="${SCENE}${WSUF}" \
-    -p out_dir:="$OUT" -p max_steps:=${MAX_STEPS:-500} -p success_distance:=${SUCCESS_DIST:-0.2} -p geodesic_url:=http://localhost:8765 -p sync_perception:=${SYNC:-true} \
+    -p out_dir:="$OUT" -p max_steps:=${MAX_STEPS:-500} -p success_distance:=${SUCCESS_DIST:-0.2} -p geodesic_url:=http://localhost:8765 -p sync_perception:=${SYNC:-true} -p sync_all:=${SYNC_ALL:-false} \
     ${EPS:+-p episode_ids:="$EPS"} -p host_repo:="$ROOT" -p block_mode:="${BLOCK_MODE:-contact}" -p attitude_hold:="${ATTITUDE_HOLD:-true}" -p frame_every:="${FRAME_EVERY:-10}" -p agent:="${AGENT:-apexnav}" "${WHEELED_ARGS[@]}" 2>&1 | tee -a "$ROOT/logs/gz/$RUN/$SCENE/evaluator.log"
   return "${PIPESTATUS[0]}"
 }

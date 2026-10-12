@@ -1538,3 +1538,20 @@ pre-review copy `docs/paper/backup_2026-10-12_pre_review/`; PDFs `DRAFT_*_2026-1
 - Optional runs that would remove the remaining caveats (not started): fresh C4-ps ×3 under the final guard code (≈36 h; removes the
   rerun-selection bias); Gazebo C2-ps with synchronous release (sync-all) ×1–3 (≈10–30 h; tests "remainder = front end" directly);
   an H-ROS repeat (≈3 h; the front-end numbers are single runs); a 200-episode geodesic parity check vs habitat-lab (CPU, ~1 h).
+
+## 2026-10-13 — Bias-removing runs started; geodesic parity on all 200 episodes
+
+- **Geodesic parity, all 200 subset episodes** (`gazebo_track/analysis/geodesic_parity.py` → `logs/gz/geodesic_parity.csv`):
+  habitat-lab's `distance_to_goal` at reset (ApexNav's `habitat_eval_hm3dv2` config, patch_config) equals our geodesic service on
+  `data/gazebo/navmesh/<scene>.navmesh` on 200/200 (max |diff| < 0.1 mm), so Gazebo success uses exactly Habitat's criterion. Paper
+  §3.2 and Table S1 now say "all 200". Note: the subset's `episode_id` repeats within a scene (first attempt matched only 131) —
+  `index` (position in the scene's episode list, ApexNav's order) is the episode key.
+- **Evaluator option `sync_all`** (run_episodes.py; runner env `SYNC_ALL=true`): release the planner only when both perception
+  results (detections and ITM score) of the post-action frame are in, as ApexNav's Habitat evaluation does; default off (all
+  existing conditions unchanged). Every Gazebo record now also stores `sync_state` (which results were in at each release).
+  The old comment "clouds_with_scores only carries frames with detections" was wrong: H-ROS sync-all waited 0.34 s median, 5
+  timeouts in 39,233 steps. Smoke `c2y_smoke` (2 eps): both successes, all releases (1,1), max wait 0.93 s.
+- Running (systemd user units): `gz-queue-c2y` (slots 0/2, `queues/c2sync.txt`: C2-ps-sync ×3, `c2y_subset200_r*`),
+  `gz-queue-c4f` (slots 4/6, `queues/c4fresh.txt`: fresh C4-ps ×3 under the final guard code, `c4f_subset200_r*`),
+  `gz-habsrv-r2` (slot 1, `hab_apexnav_srv_r2`) and `gz-habsrv-sync-r2` (slot 3, HAB_SYNC_ALL=1, `hab_apexnav_srv_syncall_r2`).
+  The roslibpy "fragment" exception in the H-ROS logs also occurred in r1 and causes no stalls.

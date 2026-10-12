@@ -1,0 +1,5 @@
+# slot pair 4/6. ApexNav on the TurtleBot 4 (C4-ps), three FRESH repeats under the final guard code (2026-10-13). The earlier
+# c4s_subset200_r* reran only guard-touched episodes after each guard correction (selection bias ≈ +1.7 pp; SETUP_NOTES 2026-10-12).
+c4f_subset200_r1 AGENT=apexnav ROBOT_MODEL=turtlebot4_mast
+c4f_subset200_r2 AGENT=apexnav ROBOT_MODEL=turtlebot4_mast
+c4f_subset200_r3 AGENT=apexnav ROBOT_MODEL=turtlebot4_mast

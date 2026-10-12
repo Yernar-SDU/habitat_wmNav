@@ -107,7 +107,7 @@ move over a drop or an open void. Habitat's navmesh floats a median 8.4 cm (2–
 camera, and the cylinder's that follows the navmesh, sits that much higher than a wheeled robot's. Episodes are the ObjectNav v2 episodes
 `[hm3d-objectnav]`; we freeze a stratified 200-episode subset (3–8 per scene, 33–34 per category) with identical start poses, goal view
 points and geodesic reference lengths in both simulators (Fig. 2). The geodesic navmesh is recomputed with the agent parameters (radius
-0.18 m, height 0.88 m, maximum climb 0.2 m) and matches habitat-lab's `distance_to_goal` to the millimetre on the three episodes checked.
+0.18 m, height 0.88 m, maximum climb 0.2 m) and matches habitat-lab's `distance_to_goal` at reset to the millimetre on all 200 subset episodes.
 
 ### 3.3 Protocol nodes and metric parity
 ApexNav's ROS 2 planner consumes RGB, depth, odometry and sensor-pose topics under `/habitat/` plus detection and
@@ -372,7 +372,7 @@ Table 1 lists, item by item, what is held fixed between the two simulators and w
 | Depth | 0–5 m, normalised `/5` before the planner | same normalisation in the bridge | yes |
 | Pose | noiseless GPS + compass, episode-relative | ground-truth model pose (C2) or slam_toolbox (C3), episode-relative | yes for C2; varied in C3 |
 | Perception front end | ApexNav's Habitat script queries the perception servers once per step | ApexNav's ROS perception node queries the same servers for every received frame (4 Hz, ≈5 per action); the evaluator waits for the post-action result (15 s cap) | models yes; cadence differs (one per action in C2-ps); the ROS node also runs in Habitat (H-ROS) |
-| Success | STOP within 0.2 m geodesic of a goal view point (ApexNav's setting; habitat-lab default 0.1 m) | same rule; geodesic from habitat-sim's PathFinder on the recomputed navmesh (identical on 28 checked episodes) | yes |
+| Success | STOP within 0.2 m geodesic of a goal view point (ApexNav's setting; habitat-lab default 0.1 m) | same rule; geodesic from habitat-sim's PathFinder on the recomputed navmesh (identical to habitat-lab's `distance_to_goal` on all 200 episodes) | yes |
 | SPL / Soft-SPL / DTG | habitat-lab | same formulas from the stored geodesic reference | yes |
 | Planner | ApexNav ROS 2 planner, authors' public release (version pinned in the artifact) | same binary, same container image | yes |
 | Perception servers | GroundingDINO, YOLOv7, MobileSAM, BLIP-2 ITM | same processes, shared | yes |

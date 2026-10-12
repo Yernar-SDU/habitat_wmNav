@@ -1,0 +1,1 @@
+c2y_smoke AGENT=apexnav ROBOT_MODEL=habitatbot SYNC_ALL=true SCENE_LIMIT=2 EPS_LIMIT=1
