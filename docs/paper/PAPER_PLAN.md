@@ -9,9 +9,9 @@ complete; every table/figure names its data source so it can be regenerated. Tar
 
 **Thesis (final wording, 29 Sep 2026 review; numbers in `tables/T3c_headline.md`).** A naive port (contact-abort executor) is 23.0
 SR points below Habitat (53.5 vs 76.5 %). The gap has three parts, none of which is rendering: (1) *executor semantics* +10.5
-[5.0, 15.8] (39.3 on scene 00861) — blocked move changes nothing, navmesh height following; (2) *perception cadence* +9.3
-[4.4, 13.9] — one observation per action (C2-ps 73.3 ± 2.5 % over two repeats) instead of ≈5 frames per action; (3) a remainder
-of 3.3 points, not significant (paired CI [−8.5, +2.0]). Rendering is excluded causally (exposure-matched +1.2 [−2.7, 4.8];
+[5.0, 15.8] (39.3 on scene 00861) — blocked move changes nothing, navmesh height following; (2) *perception cadence* +8.7
+[4.2, 13.0] — one observation per action (C2-ps 72.7 ± 2.0 % over three repeats) instead of ≈5 frames per action; (3) a remainder
+of 3.8 points, not significant (paired CI [−8.7, +1.3]), consistent with the ROS front end (H-ROS −7.5; Gazebo vs H-ROS +3.7 n.s.). Rendering is excluded causally (exposure-matched +1.2 [−2.7, 4.8];
 Habitat renderer −1.5 [−7.5, 4.2]). Estimated pose costs a further 12.5 [−19.7, −5.7]. The decomposition is sequential.
 Identical episodes flip in ≈19 % of Gazebo repeats vs 6 % in Habitat; condition means are stable to ≈1 point; 00861 is one of
 5/36 scenes where Gazebo beats Habitat.

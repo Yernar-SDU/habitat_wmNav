@@ -1504,3 +1504,37 @@ gate), physical TurtleBot 4 with a camera mast at 0.88 m (condition C4), Habitat
   `docs/presentation/Does_It_Survive_Physics_2026-10-11.pptx` (`make_pptx.py`) updated.
 - Housekeeping: `gz-ascent-servers` stopped (Qwen/RAM++/D-FINE, ~10 GB); YOLOv7 restarted (unit `gz-vlm-yolo`, RemainAfterExit) so
   the shared server set is complete again for ApexNav; idle planner0–2 containers stopped. GPU 9.3 GB (shared servers only).
+
+## 2026-10-12 — Full review pass (paper, decks, docs, methods)
+
+Independent number audit (~330 claims vs tables/raw records) + method checks. Fixed (paper still 8 pp, check PASS;
+pre-review copy `docs/paper/backup_2026-10-12_pre_review/`; PDFs `DRAFT_*_2026-10-12.pdf`, Overleaf `..._2026-10-12`):
+- Errors: §4.1 "9 of its 13 failures are wedges" → 7 (9 wedged in all, 2 succeeded); §6.1 sliding "the direction reported for
+  other agents" → the opposite (ApexNav assumes a blocked move does not displace the agent); App. C.2 Spearman Habitat vs C2-ps mean
+  0.58 → 0.62 (three repeats); Fig. S3 legend "mean of 2" → 3; range/bound endpoints: VLFM p ≥ 0.27 → 0.26, exposure p ≥ 0.35 → 0.34,
+  C2-hr p ≥ 0.57 → 0.56, nine pairings p ≤ 0.072 → 0.073, guard refusals 520–650 → 524–651; two perception-stall quarantines (not
+  one; the second in `hab_apexnav_srv_llmthr_syncall_r1`); "32 cores" → 24 (32 threads); "no language model is queried" scoped to
+  ApexNav; "matches distance_to_goal on 28 of 28" → the three episodes actually checked (2026-09-14 22:22 entry); Table S2 caption;
+  C.2 no longer claims Table 4 has a C2-ps column (Fig. 5 has it).
+- Overstatements: "the front end costs as much" → "alone costs 7.5"; the release-on-first-message rule is the evaluator's (both the
+  Gazebo evaluator and the Habitat server release on the first of /detector/clouds_with_scores or /blip2/cosine_score — same rule in
+  both worlds, verified in code), not something ApexNav's node does; "the remainder is the front end" → "consistent with";
+  rendering "explains none / unchanged / inconsequential" → "no measurable effect" (CIs allow several points); "transfer without
+  loss" → "without measurable loss"; "mostly on steps" → "about half" (27 step episodes carry 46–53 % of the 7.8); flip-rate
+  attribution now mentions the asynchronous release; "means stable to about one point" → sd 0.6–2.2; contact-free statistic now
+  the matching one (Habitat-solved & C2-failed: 56–64 % no contact); Spearman comparison like-for-like; abstract "every published
+  benchmark success rate"; 00861 "adds 39.3"; collision ablation "cannot rule out an effect where the gap is".
+- New findings from the method checks: (1) TurtleBot "wedged episodes double" was cliff refusals counted as blocked forwards — wall
+  wedges 12–15/repeat vs cylinder 10–14; 11–14/repeat are held at drops by the cliff guard. (2) The guard corrections reran only
+  guard-touched episodes (26 + 121 records): selection gives those a fresh draw while others keep their first; estimated upward bias
+  of C4-ps SR ≈ 1.7 pp (episodes touched 0/1/2/3 times of 3: 136/26/19/19; SR untouched 71.8 vs reruns 37.2). Disclosed in §3.4,
+  §6.7, App. A. (3) Camera height confound C2-ps vs C4-ps: the cylinder's camera follows the navmesh (median 8.4 cm above the scan),
+  the TurtleBot's the scanned floor; now stated in §3.2/§6.7. (4) A 1500 s wall cap ended 3 cylinder episodes (1 ApexNav, 2 ASCENT)
+  before 500 steps; disclosed in App. A.
+- Moved to the supplement to stay at 8 pages: the 30-episode anatomy sentence and the C0-mean sensitivity (App. C.1); trimmed §2.3,
+  §3.2, §5, §6.4–6.6 details.
+- Docs: root README (headline table, extension results, links), docs/paper/README, PAPER_PLAN thesis values; both decks (TurtleBot
+  slide, front-end wording, summary). Correction to the 2026-10-05 note: the TurtleBot climbs 1.5 cm (tb4_spike result.json), not 1 cm.
+- Optional runs that would remove the remaining caveats (not started): fresh C4-ps ×3 under the final guard code (≈36 h; removes the
+  rerun-selection bias); Gazebo C2-ps with synchronous release (sync-all) ×1–3 (≈10–30 h; tests "remainder = front end" directly);
+  an H-ROS repeat (≈3 h; the front-end numbers are single runs); a 200-episode geodesic parity check vs habitat-lab (CPU, ~1 h).

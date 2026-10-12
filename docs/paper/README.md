@@ -1,9 +1,12 @@
-# Paper draft — where everything is (29 Sep 2026)
+# Paper draft — where everything is (12 Oct 2026)
 
 **Read these first**
-- Browser version (private artifact, all figures/tables/videos inline): https://claude.ai/artifact/GnUj9FrrAzH1WnHpNjQThx — rebuilt by `make_html.py` (`html/draft.html`).
-- `DRAFT_main_2026-09-22.pdf` — the manuscript (IEEEtran journal format, 10 pages incl. references; RA-L limit 8 + 2).
-- `DRAFT_supplementary_2026-09-22.pdf` — supplementary tables S1–S6 and figures S1–S5 (7 pages).
+- `DRAFT_main_2026-10-12.pdf` — the manuscript (IEEEtran journal format, 8 pages incl. references = RA-L limit).
+- `DRAFT_supplementary_2026-10-12.pdf` — supplementary tables S1–S12 and figures S1–S9 (9 pages).
+- Overleaf package: `overleaf/` and `overleaf_does_it_survive_physics_2026-10-12.zip` (regenerate after every rebuild).
+- Presentation: `../presentation/Does_It_Survive_Physics_2026-10-11.pptx` (built by `make_pptx.py`) and the web deck
+  https://claude.ai/artifact/Rra4kAQPUAMi4BmJoXzY24.
+- The browser reading version (https://claude.ai/artifact/GnUj9FrrAzH1WnHpNjQThx, `make_html.py`) is from 29 Sep and outdated.
 
 **Editing master (Markdown, all prose)** — `draft_sections.md` (§1 Introduction … §8 Conclusion, Abstract, Appendix A).
 Everything in the PDFs is generated from it plus the generated tables; edit here, never in `latex/main.tex`.
@@ -29,7 +32,8 @@ python3 docs/paper/latex/build_tex.py && (cd docs/paper/latex && ~/miniconda3/en
 - `ARTIFACT_RELEASE.md` — code/data release checklist.
 - `../../SETUP_NOTES.md` — dated evidence trail of every run and fix; `../../GAZEBO_TRACK_PLAN.md` — protocol and conditions.
 
-**Status**: results final except the render-swap condition (repeat 1 finishes ≈ 15:00 today, repeat 2 ≈ 01:30 tomorrow); then
-author list, an internal review read, and the release checklist remain.
+**Status (12 Oct 2026)**: all experiments done (ApexNav, VLFM, ASCENT; cylinder and TurtleBot 4). Review pass 12 Oct corrected the
+items listed in `../../SETUP_NOTES.md` (2026-10-12); pre-review copy in `backup_2026-10-12_pre_review/`. Open: author list,
+acknowledgements, and the decisions on the optional extra runs listed there.
 
 **29 Sep 2026 review**: main paper 8 pages incl. references (RA-L limit), supplement 7 pages; Overleaf package `overleaf/` + `overleaf_does_it_survive_physics_2026-09-29.zip` (regenerate after every rebuild). Pre-review state in `backup_2026-09-29_pre_review/`. The html reading page (`make_html.py`) has not been updated to the new structure.

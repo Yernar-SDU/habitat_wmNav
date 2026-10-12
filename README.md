@@ -1,39 +1,47 @@
 # Does It Survive Physics? — a Habitat → Gazebo transfer benchmark for zero-shot ObjectNav
 
-This repository moves a state-of-the-art zero-shot object-goal navigator (ApexNav, RA-L 2025) from the kinematic simulator
-Habitat into the physics simulator Gazebo Harmonic + ROS 2, on the **same HM3D scenes, the same episodes and the same metrics**,
-and measures what changes. The agent's planner runs unmodified in both worlds through one ROS 2 topic contract; we replace only
-the world (scene converter, a Habitat-equivalent robot, a bridge, and an evaluator that plays habitat-lab's role).
+This repository moves state-of-the-art zero-shot object-goal navigators (ApexNav, RA-L 2025; VLFM, ICRA 2024; ASCENT, RA-L 2026)
+from the kinematic simulator Habitat into the physics simulator Gazebo Harmonic + ROS 2, on the **same HM3D scenes, the same episodes and the same metrics**,
+and measures what changes. Each agent runs unmodified in both worlds through one ROS 2 topic contract; we replace only the world
+(scene converter, a Habitat-equivalent cylinder robot and a wheeled TurtleBot 4, a bridge, an evaluator that plays habitat-lab's
+role, and a Habitat ROS server that runs the same agent process in Habitat).
 
-Paper draft: [`docs/paper/DRAFT_main_2026-09-29.pdf`](docs/paper/DRAFT_main_2026-09-29.pdf) (8 pages, RA-L format) and
-[`docs/paper/DRAFT_supplementary_2026-09-29.pdf`](docs/paper/DRAFT_supplementary_2026-09-29.pdf).
+Paper draft: [`docs/paper/DRAFT_main_2026-10-12.pdf`](docs/paper/DRAFT_main_2026-10-12.pdf) (8 pages, RA-L format) and
+[`docs/paper/DRAFT_supplementary_2026-10-12.pdf`](docs/paper/DRAFT_supplementary_2026-10-12.pdf). Presentation:
+[`docs/presentation/Does_It_Survive_Physics_2026-10-11.pptx`](docs/presentation/Does_It_Survive_Physics_2026-10-11.pptx).
 
 ## Headline results (frozen 200-episode subset, 36 HM3D v0.2 validation scenes)
 
 | Condition | Repeats | Success rate % | ΔSR vs Habitat [95 % CI] |
 |---|---|---|---|
 | Habitat C0 (ApexNav's own evaluation) | 1 (+1 repeat: 74.5) | 76.5 | reference |
+| Habitat, ApexNav's ROS perception node (H-ROS) | 1 | 69.0 | −7.5 [−12.5, −2.5] |
+| H-ROS, planner waits for both perception results | 1 | 74.5 | −2.0 [−7.5, +3.5] |
 | Gazebo, contact-abort executor (naive port) | 1 | 53.5 | −23.0 [−29.5, −16.5] |
 | Gazebo C2, final executor contract | 3 | 64.0 ± 1.0 | −12.5 [−17.7, −7.3] |
 | C2 + exposure-matched camera | 3 | 65.2 ± 1.3 | −11.3 [−17.2, −5.7] |
 | C2-hr, frames rendered by Habitat | 1 | 62.5 | −14.0 [−20.5, −7.5] |
-| C2-ps, one observation per action | 2 | 73.3 ± 2.5 | −3.3 [−8.5, +2.0] |
+| C2-ps, one observation per action | 3 | 72.7 ± 2.0 | −3.8 [−8.7, +1.3] |
 | C3, pose from slam_toolbox | 1 | 51.5 | −25.0 [−32.5, −17.5] |
 
-The 23-point gap of a naive port splits into **executor semantics (+10.5)**, **perception cadence (+9.3)** and a remainder of
-3.3 points that is not significant; rendering explains none of it, and estimated pose costs a further 12.5 points. Full tables:
+The 23-point gap of a naive port splits into **executor semantics (+10.5)**, **perception cadence (+8.7)** and a remainder of
+3.8 points that is not significant and consistent with the **ROS perception front end** (which alone costs 7.5 points inside
+Habitat); rendering has no measurable effect, and estimated pose costs a further 12.5 points.
+
+**Other agents and a wheeled body** (Gazebo C2-ps, three repeats; Habitat through the Habitat ROS server): VLFM 63.5 → 67.0 ± 0.9
+(+3.5 [−2.0, +9.2]), ASCENT 68.0 → 67.5 ± 2.2 (−0.5 [−6.8, +5.8]); ApexNav on a TurtleBot 4 (wheels, gravity, cliff guards)
+64.8 ± 0.6 vs 72.7 on the cylinder (−7.8 [−13.5, −2.2]; about half of it on the 27 episodes whose shortest path has a step it cannot
+climb). Full tables:
 `docs/paper/tables/` (generated), evidence trail: `SETUP_NOTES.md` (dated entries).
 
-Work in progress (see `docs/paper/PAPER_PLAN.md`): two more agents through the same pipeline — VLFM (running) and ASCENT
-(integrated; runs after the current queues) — and a physical TurtleBot 4 body with a camera mast (validated in smoke tests, three repeats running). PIRLNav was
-planned but its released checkpoints are no longer downloadable (`gazebo_track/agents/README.md`).
+PIRLNav was planned but its released checkpoints are no longer downloadable (`gazebo_track/agents/README.md`).
 
 ## Repository layout
 
 | Path | What |
 |---|---|
 | `gazebo_track/hm3d2gz/` | HM3D GLB → Gazebo model/world converter, navmesh recomputation with the agent parameters, episode metadata |
-| `gazebo_track/habitatbot_description/` | Robot models: `habitatbot` (Habitat-equivalent rigid body, used in all reported runs), collision-ablation variants, `habitatbot_chase` (video camera), `habitatbot_dd` (diff drive, experimental) |
+| `gazebo_track/habitatbot_description/` | Robot models: `habitatbot` (Habitat-equivalent rigid body, all cylinder runs), `turtlebot4_mast` (TurtleBot 4 + camera mast, C4-ps; `turtlebot4_mast_chase` for videos), collision-ablation variants, `habitatbot_chase` (video camera), `habitatbot_dd` (diff drive, experimental) |
 | `gazebo_track/habitatbot_gz/` | `sim.launch.py` (Gazebo + spawn + ros_gz bridge + interface bridge [+ slam_toolbox]) |
 | `gazebo_track/habitat_iface_bridge/` | Gazebo sensors → ApexNav's Habitat topic conventions; publish modes `continuous` (4 Hz) and `per_step` |
 | `gazebo_track/objectnav_evaluator/` | Evaluator (episode reset, goal label, handshake, success/SPL), executor (contact-abort / progress contract), geodesic HTTP service |
