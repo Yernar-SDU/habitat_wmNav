@@ -20,13 +20,14 @@ COND = [  # code, label in the table, label in the figure, runs, parent conditio
     ("C0rep", "Habitat C0 repeat", "Habitat C0, repeat", hab_rep, None),
     # the same agent process through the Habitat ROS server (habitat_iface_sim): ApexNav's ROS perception node, as in every Gazebo
     # condition (planner released on the first perception message), and with synchronous release (both results awaited)
-    ("hros", "Habitat, ApexNav ROS node", "Habitat, ROS front end", gz("logs/gz/hab_apexnav_srv_r1"), "C0"),
-    ("hsync", "Habitat, ROS node, synchronous", "Habitat, ROS front end, sync", gz("logs/gz/hab_apexnav_srv_syncall_r1"), "hros"),
+    ("hros", "Habitat, ApexNav ROS node", "Habitat, ROS front end", gz("logs/gz/hab_apexnav_srv_r*"), "C0"),
+    ("hsync", "Habitat, ROS node, synchronous", "Habitat, ROS front end, sync", gz("logs/gz/hab_apexnav_srv_syncall_r*"), "hros"),
     ("abort", "Gz contact-abort executor", "Gz contact-abort", gz("logs/gz/c2c_subset200_r*"), None),
     ("C2", "Gz C2 (final executor)", "Gz C2 (final executor)", gz("logs/gz/c2p_subset200_r*"), "abort"),
     ("exp", "C2, exposure-matched", "C2 + exposure match", gz("logs/gz/c2g_subset200_r*"), "C2"),
     ("hr", "C2-hr, Habitat renderer", "C2-hr (Habitat pixels)", gz("logs/gz/c2h_subset200_r*"), "C2"),
     ("ps", "C2-ps, 1 observation/action", "C2-ps (1 obs./action)", gz("logs/gz/c2s_subset200_r*"), "C2"),
+    ("ysync", "C2-ps, synchronous release", "C2-ps, sync release", gz("logs/gz/c2y_subset200_r*"), "ps"),   # planner waits for both perception results
     ("C3", "C3, slam_toolbox pose", "C3 (estimated pose)", gz("logs/gz/c3p_subset200_r1"), "C2"),
 ]
 keys = sorted(ref)
@@ -67,7 +68,7 @@ for code, lab, flab, runs, parent in COND:
                  "—" if code == "C0" else (fmt_p(max(pm)) if max(pm) < 0.001 or len(pm) == 1 else f"{fmt_p(min(pm))}–{fmt_p(max(pm))}")])
 # paired differences between Gazebo conditions (the decomposition steps)
 steps = {}
-for a, b in [("abort", "C2"), ("C2", "ps"), ("C2", "exp"), ("C2", "hr"), ("C2", "C3"), ("C0", "hros"), ("hros", "hsync"), ("hros", "ps")]:
+for a, b in [("abort", "C2"), ("C2", "ps"), ("C2", "exp"), ("C2", "hr"), ("C2", "C3"), ("C0", "hros"), ("hros", "hsync"), ("hros", "ps"), ("ps", "ysync"), ("hsync", "ysync")]:
     ga, gb = ep_success(dict((c, r) for c, _, _, r, _ in COND)[a]), ep_success(dict((c, r) for c, _, _, r, _ in COND)[b])
     d = [y - x for x, y in zip(ga, gb)]; steps[f"{b}-{a}"] = dict(d=100 * st.mean(d), ci=[100 * x for x in boot(d)])
 out["steps"] = steps
@@ -82,7 +83,7 @@ open("docs/paper/tables/T3c_headline.md", "w").write("\n".join(md) + "\n"); json
 print("\n".join(md))
 
 # ------------------------------------------------------------------ Fig. 3: decomposition (single column, drawn at print width)
-FIG = [c for c in COND if c[0] not in ("hsync", "C0rep")]; lab_of = {c[0]: c[2] for c in COND}; par_of = {c[0]: c[4] for c in COND}
+FIG = [c for c in COND if c[0] not in ("hsync", "C0rep", "ysync")]; lab_of = {c[0]: c[2] for c in COND}; par_of = {c[0]: c[4] for c in COND}
 COL = {"C0": "#1f4e79", "C0rep": "#5b7fa6", "hros": "#5b7fa6", "abort": "#c0392b", "C2": "#1b7f6b", "exp": "#6c9a8b", "hr": "#6c9a8b", "ps": "#1b7f6b", "C3": "#6f6f6f"}
 fig = plt.figure(figsize=(3.45, 2.25)); ax = fig.add_axes([0.335, 0.17, 0.335, 0.74]); ys = {c[0]: len(FIG) - 1 - i for i, c in enumerate(FIG)}
 hab = out["C0"]["SR_mean"]; ax.axvline(hab, color="#1f4e79", lw=0.8, ls="--", zorder=1)

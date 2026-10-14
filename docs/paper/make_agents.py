@@ -66,7 +66,7 @@ for name, hab, gz, nat in AGENTS:
                      f"— → {' / '.join(map(str, o['FP_gz']))}", " / ".join(map(str, o["wedged"])), f1(o["contacts"])])
         continue
     href = hab[0]; d, lo, hi = paired(hab, gz, KEYS); ag, pm = per_repeat(href, gz, KEYS)
-    o = dict(hab_SR=sr(href), hab_SPL=spl(href), gz_SR=[sr(r) for r in gz], gz_SPL=[spl(r) for r in gz], dSR=d, dSR_ci=[lo, hi],
+    o = dict(hab_SR=st.mean(sr(h) for h in hab), hab_SPL=st.mean(spl(h) for h in hab), gz_SR=[sr(r) for r in gz], gz_SPL=[spl(r) for r in gz], dSR=d, dSR_ci=[lo, hi],
              agree=ag, mcnemar=pm, FP_hab=count(href, lambda v: v["cls"] == "false_positive"),
              FP_gz=[count(r, lambda v: v["cls"] == "false_positive") for r in gz], wedged=[count(r, lambda v: v["wedge"]) for r in gz],
              contacts=st.mean(st.mean(r[k]["collisions"] for k in KEYS) for r in gz))
@@ -90,7 +90,7 @@ open("docs/paper/tables/T13_agents.md", "w").write("# T13 Transfer across agents
 # ---------------------------------------------------------------- T14: wheeled body
 steps = {(r["scene"], int(r["index"])): r for r in csv.DictReader(open("logs/gz/path_steps.csv"))} if os.path.exists("logs/gz/path_steps.csv") else {}
 drivable = [k for k in KEYS if k in steps and steps[k].get("blocked") == "False"]
-c2 = runs("logs/gz/c2s_subset200_r*", "ApexNav C2-ps"); c4 = runs("logs/gz/c4s_subset200_r*", "ApexNav C4-ps")
+c2 = runs("logs/gz/c2s_subset200_r*", "ApexNav C2-ps"); c4 = runs("logs/gz/c4f_subset200_r*", "ApexNav C4-ps")   # c4f: fresh repeats under the final guard rules (2026-10-13)
 rows14 = []
 if c2 and c4:
     for lab, keys in (("all episodes", KEYS), (f"drivable shortest path", drivable), ("blocked shortest path", [k for k in KEYS if k not in drivable])):
@@ -101,11 +101,13 @@ if c2 and c4:
                             tipped=[count(r, lambda v: v["tipped"]) for r in c4], fell=[count(r, lambda v: v.get("fell")) for r in c4],
                             wedged_c2=[count(r, lambda v: v["wedge"]) for r in c2],
                             wedged_c4=[count(r, lambda v: v["wedge"]) for r in c4],
+                            wall_wedged_c4=[count(r, lambda v: v["blocked"] - v.get("cliff_blocks", 0) >= 10) for r in c4],
+                            cliff_held_c4=[count(r, lambda v: v.get("cliff_blocks", 0) >= 10) for r in c4],
                             climb_blocks=[sum(r[k]["climb_blocks"] for k in KEYS) for r in c4], cliff_blocks=[sum(r[k]["cliff_blocks"] for k in KEYS) for r in c4])
 H14 = ["episodes", "n", "C2-ps SR % (cylinder)", "C4-ps SR % (TurtleBot)", "ΔSR pp [95 % CI]", "C2-ps SPL %", "C4-ps SPL %"]
 open("docs/paper/tables/T14_turtlebot.md", "w").write("# T14 Wheeled body: ApexNav, cylinder (C2-ps) vs TurtleBot 4 with camera mast (C4-ps)\n\n" +
     (md(H14, rows14) + (f"\n\nTip-overs per repeat: {out['turtlebot']['tipped']}; falls down a drop: {out['turtlebot']['fell']}; wedged episodes C2-ps {out['turtlebot']['wedged_c2']}, C4-ps "
-                        f"{out['turtlebot']['wedged_c4']}; climb blocks {out['turtlebot']['climb_blocks']}; cliff blocks {out['turtlebot']['cliff_blocks']}.")
+                        f"{out['turtlebot']['wedged_c4']} (against walls {out['turtlebot']['wall_wedged_c4']}, held at drops by the cliff guard {out['turtlebot']['cliff_held_c4']}); climb blocks {out['turtlebot']['climb_blocks']}; cliff blocks {out['turtlebot']['cliff_blocks']}.")
      if rows14 else "pending") + "\n")
 json.dump(out, open("docs/paper/tables/numbers_agents.json", "w"), indent=1, default=float)
 
@@ -125,7 +127,7 @@ if rows14:
         short = {"all episodes": "ApexNav: cylinder → TurtleBot", "drivable shortest path": "of which drivable path", "blocked shortest path": "of which a step on the path"}[lab]
         crow.append([f"{short} ({n_})", a.split(" ±")[0], b, d,
                      "" if lab != "all episodes" else rng([count(r, lambda v: v["cls"] == "false_positive") for r in c2]) + " → " + rng([count(r, lambda v: v["cls"] == "false_positive") for r in c4]),
-                     "" if lab != "all episodes" else rng(tb["wedged_c2"]) + " → " + rng(tb["wedged_c4"])])
+                     "" if lab != "all episodes" else rng(tb["wedged_c2"]) + " → " + rng(tb["wall_wedged_c4"]) + " (+" + rng(tb["cliff_held_c4"]) + ")"])
 HC = ["agent: comparison (episodes)", "reference SR %", "test SR %", "ΔSR pp [95 % CI]", "FP stops", "wedged"]
 open("docs/paper/tables/T13c_generalisation.md", "w").write("# T13c Other agents and a wheeled body (compact, main paper)\n\n" + md(HC, crow) + "\n\n"
     "Reference / test: Habitat (the agent's process through the Habitat ROS server) / Gazebo C2-ps (cylinder, one observation per action), "

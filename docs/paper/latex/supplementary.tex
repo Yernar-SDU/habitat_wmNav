@@ -10,7 +10,7 @@
 \section{Contents}
 Tables: S1~benchmark parity checklist; S2~infrastructure faults, detectors and validity rules; S3~reference scene 00861: executor conditions; S4~renderer comparison per scene; S5~pose source: C3 against each C2 repeat; S6~collision-model ablation; S7~pairwise agreement between the C2 repeats; S8~every repeat of every subset condition; S9~composition of the success-rate gap; S10~per-category success and SPL; S11~transfer across agents, full detail; S12~wheeled body, full detail. Figures: S1~scene and episode matching; S2~per-episode outcomes on scene 00861; S3~per-category success; S4~per-scene transfer gap; S5~run-to-run variance; S6~step timing; S7~paired outcome tables and per-episode SPL; S8~outcome classes per condition; S9~collision-model ablation. Sections II--IV below give the fault table, the parity checklist and additional results that the paper cites.
 \section{Infrastructure faults found while building the benchmark}
-Table~S2 lists every infrastructure fault met during development, its root cause, the detector or fix, and the episodes it touched. The validity rules derived from it were fixed before the subset runs; in those runs they quarantined and reran two records for perception stalls (the contact-abort run and one Habitat ROS server run) and six TurtleBot records for physics faults. Separately, two corrections of the TurtleBot's cliff guards (a turn guard after a fall down a stair edge; ignoring unscanned slits narrower than 8\,cm, which had boxed the robot in) were applied by rerunning every episode in which a guard had fired (26 and 121 records). Episodes without a guard event replay unchanged under the corrected rules, so all records follow one rule set; but guard-touched episodes got a fresh draw while the others kept their first, which overstates the TurtleBot's SR by an estimated 1.7 points (from how often each episode was guard-touched across the three repeats). A 1500\,s wall-clock cap ended three cylinder episodes (one ApexNav, two ASCENT) before their 500 steps.
+Table~S2 lists every infrastructure fault met during development, its root cause, the detector or fix, and the episodes it touched. The validity rules derived from it were fixed before the subset runs; in those runs they quarantined and reran four records for perception stalls (one contact-abort and three Habitat ROS server records) and five TurtleBot records for physics faults. Separately, the first three TurtleBot repeats had been repaired after two corrections of its cliff guards (a turn guard after a fall down a stair edge; ignoring unscanned slits narrower than 8\,cm, which had boxed the robot in) by rerunning only the episodes in which a guard had fired (26 and 121 records). That selective rerun gave those episodes a fresh draw while the others kept their first, and it overstated SR by 4.0 points [0.3, 7.7] against three fresh repeats under the final rules, which we report. A 1500\,s wall-clock cap ended three cylinder episodes (one ApexNav, two ASCENT) before their 500 steps.
 
 \section{Benchmark parity checklist}
 Table~S1 lists, item by item, what is held fixed between the two simulators and what differs by construction.
@@ -18,7 +18,7 @@ Table~S1 lists, item by item, what is held fixed between the two simulators and 
 \section{Additional results}
 
 \subsection{Full per-repeat table and gap composition}
-Table~S8 lists every repeat of every subset condition with 95\,\% bootstrap confidence intervals, Soft-SPL, distance to goal and wall time; Table~S9 gives the change of each outcome class relative to Habitat in percentage points, for C2 and C3. Soft-SPL falls less than SPL (42.4 $\rightarrow$ 37.6), and the final distance to goal rises from 1.14 to 3.7\,m because false-positive stops happen far from the target. Fig.~S7 shows the paired 2$\times$2 outcome tables for the three C2 repeats and the per-episode SPL scatter, and Fig.~S8 the outcome classes of every condition as stacked bars. Among the 30 episodes that Habitat solves and C2 fails in at least two of three repeats, 16 end in a false-positive stop in every failing repeat and 7 involve a wedge; 7 episodes go the other way. Against the mean of the two C0 runs (75.5\,\%) instead of the first, the remainder to C2-ps is 2.8 points and the front-end cost (H-ROS) 6.5.
+Table~S8 lists every repeat of every subset condition with 95\,\% bootstrap confidence intervals, Soft-SPL, distance to goal and wall time; Table~S9 gives the change of each outcome class relative to Habitat in percentage points, for C2 and C3. Soft-SPL falls less than SPL (42.4 $\rightarrow$ 37.6), and the final distance to goal rises from 1.14 to 3.7\,m because false-positive stops happen far from the target. Fig.~S7 shows the paired 2$\times$2 outcome tables for the three C2 repeats and the per-episode SPL scatter, and Fig.~S8 the outcome classes of every condition as stacked bars. Among the 30 episodes that Habitat solves and C2 fails in at least two of three repeats, 16 end in a false-positive stop in every failing repeat and 7 involve a wedge; 7 episodes go the other way. Against the mean of the two C0 runs (75.5\,\%) instead of the first, the remainder to C2-ps is 2.8 points and the front-end cost (H-ROS) 7.0. In a three-episode diagnostic of H-ROS, 30--47\,\% of steps were planned without one of the two perception results.
 
 \subsection{Per category, per scene and repeatability}
 Table~S10 gives per-category success for Habitat and C2, Fig.~S3 also for C2-ps; Fig.~S4 the per-scene difference for C2 and C3. The deficit exceeds 25 points on 5 scenes; scene 00861 contributes 6 subset episodes, on which C2 is 11 points above Habitat. The per-scene Spearman correlation between Habitat and single C2 repeats is 0.40--0.59, between Habitat and the C2-ps mean 0.62, and between C3 and Habitat 0.48. Table~S7 and Fig.~S5 give the pairwise agreement of the three C2 repeats: of the 153 episodes Habitat solves, 91 are solved in all three repeats; of the 47 it fails, 7 are solved in all three and none in exactly two.
@@ -152,7 +152,7 @@ Handshake deadlock (Habitat mode) & planner in WAIT\_ACTION\_FINISH, evaluation 
 Planner memory growth & $\approx$0.2\,GB per episode & maps/clouds not released on episode reset & planners restarted at every scene-pair start & none (prevented) \\
 Container-start disturbance & \textasciitilde{}2\,min perception lag on the other slot & GPU/EGL load + DDS discovery bursts & lockstep scene pairs (both slots start together); reruns absorb the rest & $\leq$1 per scene pair \\
 Startup warm-up & first 4--8 steps wait the full 15\,s sync timeout & two perception nodes initialising against shared servers & excluded from the stall rule (10-step grace); recorded & --- \\
-Body sinks through the scan (TurtleBot) & body leaves its storey for the fall net & contact forces in a cluttered pocket push the wheeled body through the one-sided scan mesh (DART) & evaluator flags a fall with no scanned floor below as a physics fault; quarantine and rerun & 6 of 600 C4-ps episodes \\
+Body sinks through the scan (TurtleBot) & body leaves its storey for the fall net & contact forces in a cluttered pocket push the wheeled body through the one-sided scan mesh (DART) & evaluator flags a fall with no scanned floor below as a physics fault; quarantine and rerun & 5 of 600 C4-ps episodes \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -365,7 +365,7 @@ tv\_monitor & 33 & 69.7 & 59.6 & 66.7 / 66.7 / 45.5 & 32.9 & 33.3 \\
 \toprule
 agent & Hab.\ SR \% & Hab.\ SPL & rep. & Gz SR \% & Gz SPL & $\Delta$SR [95\,\% CI] & agree \% & McNemar $p$ & FP stops & wedged & contacts \\
 \midrule
-ApexNav & 69.0 (76.5) & 32.7 & 3 & 72.7 $\pm$ 2.0 & 36.2 $\pm$ 0.8 & +3.7 [$-$1.7, +9.2] & 78.5 / 78.0 / 79.5 & 0.542 / 0.096 / 0.533 & 40 $\rightarrow$ 37 / 39 / 39 & 12 / 10 / 14 & 2.7 \\
+ApexNav & 68.5 (76.5) & 32.8 & 3 & 72.7 $\pm$ 2.0 & 36.2 $\pm$ 0.8 & +4.2 [$-$0.4, +8.9] & 78.5 / 78.0 / 79.5 & 0.542 / 0.096 / 0.533 & 40 $\rightarrow$ 37 / 39 / 39 & 12 / 10 / 14 & 2.7 \\
 VLFM & 63.5 & 30.5 & 3 & 67.0 $\pm$ 0.9 & 35.4 $\pm$ 0.3 & +3.5 [$-$2.0, +9.2] & 79.0 / 77.5 / 80.0 & 0.280 / 0.551 / 0.268 & 28 $\rightarrow$ 29 / 27 / 29 & 10 / 9 / 9 & 2.6 \\
 ASCENT & 68.0 & 31.9 & 3 & 67.5 $\pm$ 2.2 & 33.0 $\pm$ 1.6 & $-$0.5 [$-$6.8, +5.8] & 74.0 / 76.5 / 75.0 & 0.488 / 1.000 / 0.888 & 64 $\rightarrow$ 68 / 63 / 62 & 40 / 37 / 40 & 9.2 \\
 \bottomrule
@@ -385,9 +385,9 @@ ASCENT & 68.0 & 31.9 & 3 & 67.5 $\pm$ 2.2 & 33.0 $\pm$ 1.6 & $-$0.5 [$-$6.8, +5.
 \toprule
 episodes & n & C2-ps SR \% (cylinder) & C4-ps SR \% (TurtleBot) & $\Delta$SR pp [95\,\% CI] & C2-ps SPL \% & C4-ps SPL \% \\
 \midrule
-all episodes & 200 & 72.7 $\pm$ 2.0 & 64.8 $\pm$ 0.6 & $-$7.8 [$-$13.5, $-$2.2] & 36.2 $\pm$ 0.8 & 34.0 $\pm$ 0.4 \\
-drivable shortest path & 173 & 73.8 $\pm$ 2.7 & 69.6 $\pm$ 0.9 & $-$4.2 [$-$9.2, +1.0] & 36.4 $\pm$ 1.0 & 36.1 $\pm$ 0.6 \\
-blocked shortest path & 27 & 65.4 $\pm$ 4.3 & 34.6 $\pm$ 2.1 & $-$30.9 [$-$50.6, $-$9.9] & 35.2 $\pm$ 5.1 & 20.8 $\pm$ 1.1 \\
+all episodes & 200 & 72.7 $\pm$ 2.0 & 60.8 $\pm$ 1.9 & $-$11.8 [$-$17.7, $-$6.3] & 36.2 $\pm$ 0.8 & 31.7 $\pm$ 0.2 \\
+drivable shortest path & 173 & 73.8 $\pm$ 2.7 & 65.9 $\pm$ 2.5 & $-$7.9 [$-$13.3, $-$2.9] & 36.4 $\pm$ 1.0 & 33.9 $\pm$ 0.6 \\
+blocked shortest path & 27 & 65.4 $\pm$ 4.3 & 28.4 $\pm$ 4.3 & $-$37.0 [$-$58.0, $-$14.8] & 35.2 $\pm$ 5.1 & 17.0 $\pm$ 3.5 \\
 \bottomrule
 \end{tabular}}
 \typeout{TABLEWIDTH tab:t15 \the\wd\tabbox\space of \the\textwidth}

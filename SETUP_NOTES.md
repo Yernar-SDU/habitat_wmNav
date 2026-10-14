@@ -1555,3 +1555,21 @@ pre-review copy `docs/paper/backup_2026-10-12_pre_review/`; PDFs `DRAFT_*_2026-1
   `gz-queue-c4f` (slots 4/6, `queues/c4fresh.txt`: fresh C4-ps ×3 under the final guard code, `c4f_subset200_r*`),
   `gz-habsrv-r2` (slot 1, `hab_apexnav_srv_r2`) and `gz-habsrv-sync-r2` (slot 3, HAB_SYNC_ALL=1, `hab_apexnav_srv_syncall_r2`).
   The roslibpy "fragment" exception in the H-ROS logs also occurred in r1 and causes no stalls.
+
+## 2026-10-14 — Final runs in; paper, decks and docs final
+
+- **C2-ps-sync** (`c2y_subset200_r1–r3`, planner waits for both perception results): 72.5 / 72.0 / 72.5 (72.3 ± 0.3), −0.3 [−2.7, 1.8]
+  vs C2-ps, 0 quarantines. **H-ROS repeats**: async r2 68.0 (two perception-stall records quarantined and rerun → 200/200), sync r2 73.0.
+  Means: H-ROS 68.5 (−8.0 [−12.8, −3.5] vs C0), H-ROS-sync 73.8 (−2.8 n.s.), sync effect in Habitat +5.3 [1.0, 9.3]. Gazebo vs
+  H-ROS with the same release rule: +4.2 [−0.4, 8.9] (first message), −1.4 [−6.8, 3.6] (both). → The release rule matters in Habitat
+  only; perception waits are similar in both worlds (async 0.22–0.25 s, sync 0.33 s), mechanism not isolated. The paper no longer
+  says the 3.8-point remainder "is (consistent with) the front end"; it says it is not physics (Gazebo level with Habitat under the
+  same front end), and that the front end costs 8.0 points inside Habitat.
+- **Fresh TurtleBot repeats** (`c4f_subset200_r1–r3`, final guard rules): 59.5 / 60.0 / 63.0 (60.8 ± 1.9); 5 physics faults rerun.
+  vs cylinder −11.8 [−17.7, −6.3]; step episodes (27) 65.4 → 28.4 (−37.0), drivable (173) 73.8 → 65.9 (−7.9 [−13.3, −2.9],
+  now significant). Wall wedges 16–20/repeat (cylinder 10–14) + 16–17 held at drops; tip-overs 2–4; one fall. The old selectively
+  rerun repeats (`c4s_subset200_r*`, 64.8) overstated SR by 4.0 [0.3, 7.7] (my 1.7 estimate was too low); they are superseded and
+  reported only in App. A. `make_agents.py` now reads `c4f_*`; `make_headline.py` has the `ysync` row and 2-run H-ROS rows.
+- Paper rebuilt (8 pp, check PASS; trimmed §3.3/§6.7/§7.1, diagnostic sentence moved to App. C.1); PDFs `DRAFT_*_2026-10-14.pdf`,
+  Overleaf `overleaf_does_it_survive_physics_2026-10-14(.zip)` (compiles standalone); pptx `Does_It_Survive_Physics_2026-10-14.pptx`;
+  web deck (frontend, next, turtlebot, result incl. new chart, summary, timeline); READMEs. No runs active.

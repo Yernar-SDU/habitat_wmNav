@@ -1,10 +1,10 @@
 # Paper draft — where everything is (12 Oct 2026)
 
 **Read these first**
-- `DRAFT_main_2026-10-12.pdf` — the manuscript (IEEEtran journal format, 8 pages incl. references = RA-L limit).
-- `DRAFT_supplementary_2026-10-12.pdf` — supplementary tables S1–S12 and figures S1–S9 (9 pages).
-- Overleaf package: `overleaf/` and `overleaf_does_it_survive_physics_2026-10-12.zip` (regenerate after every rebuild).
-- Presentation: `../presentation/Does_It_Survive_Physics_2026-10-11.pptx` (built by `make_pptx.py`) and the web deck
+- `DRAFT_main_2026-10-14.pdf` — the manuscript (IEEEtran journal format, 8 pages incl. references = RA-L limit).
+- `DRAFT_supplementary_2026-10-14.pdf` — supplementary tables S1–S12 and figures S1–S9 (9 pages).
+- Overleaf package: `overleaf/` and `overleaf_does_it_survive_physics_2026-10-14.zip` (regenerate after every rebuild).
+- Presentation: `../presentation/Does_It_Survive_Physics_2026-10-14.pptx` (built by `make_pptx.py`) and the web deck
   https://claude.ai/artifact/Rra4kAQPUAMi4BmJoXzY24.
 - The browser reading version (https://claude.ai/artifact/GnUj9FrrAzH1WnHpNjQThx, `make_html.py`) is from 29 Sep and outdated.
 

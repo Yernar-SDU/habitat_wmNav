@@ -11,7 +11,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
 FIG = "docs/paper/latex/figures"; IMG = os.environ.get("IMGDIR", "docs/presentation/img")
-DATE = "2026-10-11"; OUT = f"docs/presentation/Does_It_Survive_Physics_{DATE}.pptx"
+DATE = "2026-10-14"; OUT = f"docs/presentation/Does_It_Survive_Physics_{DATE}.pptx"
 NAVY, TEXT, GREY, LIGHT = RGBColor(0x14, 0x21, 0x3D), RGBColor(0x2E, 0x37, 0x45), RGBColor(0x6A, 0x71, 0x79), RGBColor(0xEE, 0xF1, 0xEE)
 TEAL, RED, WHITE = RGBColor(0x1B, 0x7F, 0x6B), RGBColor(0xB4, 0x47, 0x2A), RGBColor(0xFF, 0xFF, 0xFF)
 FONT = "Calibri"
@@ -120,7 +120,7 @@ footer(s, 4); notes(s, "The cylinder is deliberately Habitat's agent shape, so t
 s = new(); title(s, "The 23-point gap has three parts", "None of them is physics or rendering")
 picture(s, f"{FIG}/fig13_decomposition_print.png", M, Inches(1.75), Inches(7.2), Inches(4.55))
 rows = [["points", "what changes"], ["−23.0", "naive port: 53.5 % vs Habitat's 76.5 %"], ["+10.5", "executor contract"], ["+8.7", "one image per action"],
-        ["3.8", "left over: consistent with the ROS front end"], ["≈ 0", "rendering: no measurable effect"], ["−12.5", "more if position comes from SLAM"]]
+        ["3.8", "left over: not significant, not physics"], ["≈ 0", "rendering: no measurable effect"], ["−12.5", "more if position comes from SLAM"]]
 table(s, Inches(8.2), Inches(1.85), Inches(4.45), rows, [0.27, 0.73], size=17, row_h=Inches(0.58),
       colors={(1, 0): RED, (2, 0): TEAL, (3, 0): TEAL, (6, 0): RED}, aligns=[PP_ALIGN.RIGHT, PP_ALIGN.LEFT])
 text(s, M, Inches(6.4), W - 2 * M, Inches(0.4), "Success rate on 200 episodes in 36 houses; key conditions repeated three times; paired 95 % confidence intervals on the right of the chart.", size=14, color=GREY)
@@ -154,32 +154,32 @@ text(s, M, Inches(5.75), W - 2 * M, Inches(0.9), "Fewer false stops (43–48 →
 footer(s, 8); notes(s, "This was the surprise: the difference is a protocol choice, not physics. Restoring one image per action recovers 8.7 points (95 % interval 4.2 to 13.0) and leaves a difference to Habitat that is no longer significant.")
 
 # 9 front end ------------------------------------------------------------------------------------------------------------------
-s = new(); title(s, "Finding 4: the robot's software", "The last points come from ApexNav's ROS software; our Habitat ROS server runs it inside Habitat too")
+s = new(); title(s, "Finding 4: the robot's software", "The remaining 3.8 points are not physics; our Habitat ROS server runs the robot software inside Habitat too")
 cw = (W - 2 * M - Inches(0.9)) // 4
-for k, (num, lab, col) in enumerate([("76.5 %", "Habitat, ApexNav's own evaluation script", NAVY), ("69.0 %", "Habitat, ApexNav's ROS robot software", RED),
-                                     ("74.5 %", "Habitat, ROS software waiting for both perception results", TEAL), ("72.7 %", "Gazebo, same ROS software, one image per action", TEAL)]):
+for k, (num, lab, col) in enumerate([("76.5 %", "Habitat, ApexNav's own evaluation script", NAVY), ("68.5 %", "Habitat, ApexNav's ROS robot software (2 runs)", RED),
+                                     ("73.8 %", "Habitat, ROS software waiting for both perception results", TEAL), ("72.7 %", "Gazebo, same ROS software (72.3 % waiting for both)", TEAL)]):
     big(s, M + k * (cw + Inches(0.3)), Inches(2.0), cw, num, lab, color=col, numsize=38, labsize=17, h=Inches(2.4))
-text(s, M, Inches(4.75), W - 2 * M, Inches(1.4), [[("In the ROS setup the planner moves on as soon as the first of two perception results arrives. With the same software in both worlds, ", {}), ("Gazebo is level with Habitat", {"bold": True}), (" (+3.7 points, not significant).", {})]], size=22)
-footer(s, 9); notes(s, "Every Gazebo run uses the ROS perception node ApexNav's authors released for real robots; Habitat's numbers come from their separate evaluation script. Run inside Habitat, this front end alone costs 7.5 points (p = 0.011): the node's two perception results arrive as separate messages and the planner is released on the first. Waiting for both results recovers 5.5; its fixed detection threshold matters little. Once executor, cadence and software match, physics and rendering cost this agent nothing measurable.")
+text(s, M, Inches(4.75), W - 2 * M, Inches(1.4), [[("Acting on the first of two perception results costs 8 points in Habitat but nothing in Gazebo. With the same software in both worlds, ", {}), ("Gazebo is level with Habitat", {"bold": True}), (" (+4.2 or −1.4 points, not significant).", {})]], size=22)
+footer(s, 9); notes(s, "Every Gazebo run uses the ROS perception node ApexNav's authors released for real robots; Habitat's numbers come from their separate evaluation script. Run inside Habitat (two runs), this front end alone costs 8.0 points (p at most 0.011): the node's two perception results arrive as separate messages and the planner is released on the first. Waiting for both results recovers 5.3 in Habitat but changes nothing in Gazebo (72.3 against 72.7 %); we did not isolate why. Once executor, cadence and software match, physics and rendering cost this agent nothing measurable.")
 
 # 10 agents --------------------------------------------------------------------------------------------------------------------
 s = new(); title(s, "Other agents transfer the same way", "Habitat: the agent's own ROS process via our Habitat server. Gazebo: cylinder robot, one image per action, 3 repeats")
-rows = [["agent", "Habitat", "Gazebo", "difference"], ["ApexNav (RA-L 2025)", "69.0 %", "72.7 %", "+3.7, not significant"], ["VLFM (ICRA 2024)", "63.5 %", "67.0 %", "+3.5, not significant"],
+rows = [["agent", "Habitat", "Gazebo", "difference"], ["ApexNav (RA-L 2025)", "68.5 %", "72.7 %", "+4.2, not significant"], ["VLFM (ICRA 2024)", "63.5 %", "67.0 %", "+3.5, not significant"],
         ["ASCENT (RA-L 2026)", "68.0 %", "67.5 %", "−0.5, not significant"], ["PIRLNav (CVPR 2023)", "—", "—", "dropped: weights no longer downloadable"]]
 table(s, M, Inches(2.0), W - 2 * M, rows, [0.28, 0.14, 0.14, 0.44], size=20, row_h=Inches(0.62), colors={(4, 3): RED}, aligns=[PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT, PP_ALIGN.LEFT])
 text(s, M, Inches(5.5), W - 2 * M, Inches(0.9), "With the same software in both worlds and one image per action, none of the three agents loses anything measurable to physics.", size=22, color=TEAL, bold=True)
 footer(s, 10); notes(s, "Each agent runs with its own published configuration; the wrappers only change how it receives images and sends actions. ASCENT is blocked far more often than the other agents in both worlds (21 blocked moves per episode in Habitat against 5 to 7), so its bumping is its own behaviour, not Gazebo's. ASCENT's 7-billion-parameter language model runs in 4-bit precision to fit our 24 GB GPU (a reported deviation). PIRLNav's checkpoints are hosted on a bucket that now returns 'not found'.")
 
 # 11 turtlebot -----------------------------------------------------------------------------------------------------------------
-s = new(); title(s, "TurtleBot 4: −8 points, half of it on steps", "ApexNav, one image per action, 3 repeats per body")
-rows = [["episodes", "cylinder", "TurtleBot 4", "difference"], ["all 200", "72.7 %", "64.8 %", "−7.8"], ["173 with a drivable shortest path", "73.8 %", "69.6 %", "−4.2, not significant"],
-        ["27 with a step it cannot climb", "65.4 %", "34.6 %", "−30.9"]]
-table(s, M, Inches(1.95), W - 2 * M, rows, [0.40, 0.17, 0.17, 0.26], size=20, row_h=Inches(0.6), colors={(1, 3): RED, (3, 3): RED}, aligns=[PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT])
+s = new(); title(s, "TurtleBot 4: −12 points", "ApexNav, one image per action, 3 repeats per body (TurtleBot: fresh repeats under the final rules)")
+rows = [["episodes", "cylinder", "TurtleBot 4", "difference"], ["all 200", "72.7 %", "60.8 %", "−11.8"], ["173 with a drivable shortest path", "73.8 %", "65.9 %", "−7.9"],
+        ["27 with a step it cannot climb", "65.4 %", "28.4 %", "−37.0"]]
+table(s, M, Inches(1.95), W - 2 * M, rows, [0.40, 0.17, 0.17, 0.26], size=20, row_h=Inches(0.6), colors={(1, 3): RED, (2, 3): RED, (3, 3): RED}, aligns=[PP_ALIGN.LEFT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT])
 cw = (W - 2 * M - Inches(0.8)) // 3
-for k, (num, lab) in enumerate([("11–14", "episodes per repeat held at drops by the cliff guard"), ("2–5", "tip-overs per repeat"), ("refused turn", "ApexNav repeats it instead of turning the other way")]):
+for k, (num, lab) in enumerate([("16–20", "wall wedges per repeat (cylinder 10–14)"), ("16–17", "episodes per repeat held at drops by the cliff guard"), ("2–4", "tip-overs per repeat")]):
     big(s, M + k * (cw + Inches(0.4)), Inches(4.55), cw, num, lab, numsize=28, labsize=16, h=Inches(1.7))
 text(s, M, Inches(6.4), W - 2 * M, Inches(0.4), "Step = a rise above 1.5 cm or a drop deeper than 5 cm on the shortest route: thresholds, raised bathroom floors, stairs.", size=14, color=GREY)
-footer(s, 11); notes(s, "Only the body changes: wheels, gravity, cliff sensors, a camera mast at the same 0.88 m. On the 27 episodes with a step it cannot climb, success halves; on the other 173 the difference is not significant. Wedges against walls do not increase (12 to 15 per repeat, cylinder 10 to 14); the extra stuck episodes are held at drops by the cliff guard. The camera, which rides about 8 cm lower than on the navmesh-following cylinder, is one more difference between the two bodies; The guard-correction reruns may overstate the TurtleBot's success by about 1.7 points. One behaviour only a real body exposes: when the cliff sensors refuse a turn, ApexNav keeps asking for the same turn.")
+footer(s, 11); notes(s, "Only the body changes: wheels, gravity, cliff sensors, a camera mast at the same 0.88 m. These are three fresh repeats under the final guard rules; the first repeats had rerun only guard-touched episodes and overstated success by about 4 points. On the 27 episodes with a step it cannot climb, success falls from 65 to 28 %; on the other 173 it still loses about 8 points, which also contains its camera riding about 8 cm lower than the navmesh-following cylinder. Wall wedges rise from 10-14 to 16-20 per repeat and 16-17 more episodes are held at drops by the cliff guard. One behaviour only a real body exposes: when the cliff sensors refuse a turn, ApexNav keeps asking for the same turn instead of trying the other direction.")
 
 # 12 recommendations -----------------------------------------------------------------------------------------------------------
 s = new(); title(s, "What to report", "Recommendations for anyone testing a navigator on a robot")
@@ -195,8 +195,8 @@ footer(s, 12); notes(s, "The recommendations of the paper. Number 6 comes from o
 # 13 status --------------------------------------------------------------------------------------------------------------------
 s = new(); title(s, "Where the project stands")
 rows = [["when", "what"], ["done", "VLFM and ASCENT: one Habitat run and three Gazebo repeats each"], ["done", "ApexNav on the TurtleBot: three repeats; third cylinder repeat; mast check"],
-        ["done, 11 Oct", "paper complete with all three agents and the TurtleBot, still 8 pages"],
-        ["next", "author list, acknowledgements, Fig. 1 with the TurtleBot, final read"], ["target", "RA-L / IROS 2027 (deadline about 1 March 2027)"]]
+        ["done, 14 Oct", "review fixes; fresh TurtleBot and synchronous-release runs; paper final, 8 pages"],
+        ["next", "author list, acknowledgements, final read"], ["target", "RA-L / IROS 2027 (deadline about 1 March 2027)"]]
 table(s, M, Inches(1.6), W - 2 * M, rows, [0.2, 0.8], size=20, row_h=Inches(0.62), colors={(4, 0): TEAL, (5, 0): TEAL})
 text(s, M, Inches(5.6), W - 2 * M, Inches(0.8), "Each Gazebo repeat takes 10–16 hours on one 24 GB GPU. Code, run records and the paper are in the project's GitHub repository.", size=18, color=GREY)
 footer(s, 13); notes(s, "Every run resumes where it stopped if interrupted, and every episode record is checked for frozen camera frames, perception stalls and physics faults; invalid episodes are rerun automatically.")
@@ -206,11 +206,11 @@ s = new(); box(s, 0, 0, W, H, NAVY)
 text(s, M, Inches(0.9), W - 2 * M, Inches(2.6), "The gap between simulators is about how actions are executed, how often the agent looks and how its software hands results on — not how the world is drawn.", size=32, color=WHITE, bold=True, spacing=1.15)
 cw = (W - 2 * M - Inches(1.2)) // 5
 for k, (num, lab, col) in enumerate([("+10.5", "executor contract", RGBColor(0x7F, 0xC8, 0xB5)), ("+8.7", "one image per action", RGBColor(0x7F, 0xC8, 0xB5)),
-                                     ("−7.5", "ROS software, even in Habitat", RGBColor(0xF2, 0xA8, 0x8F)), ("≈ 0", "rendering", RGBColor(0x7F, 0xC8, 0xB5)),
-                                     ("−7.8", "wheeled body, half on steps", RGBColor(0xF2, 0xA8, 0x8F))]):
+                                     ("−8.0", "ROS software, even in Habitat", RGBColor(0xF2, 0xA8, 0x8F)), ("≈ 0", "rendering", RGBColor(0x7F, 0xC8, 0xB5)),
+                                     ("−11.8", "wheeled body", RGBColor(0xF2, 0xA8, 0x8F))]):
     x = M + k * (cw + Inches(0.3))
     text(s, x, Inches(4.2), cw, Inches(0.9), num, size=42, color=col, bold=True)
     text(s, x, Inches(5.15), cw, Inches(0.9), lab, size=18, color=RGBColor(0xC9, 0xD3, 0xDF))
-notes(s, "Two fixes win back most of the naive port's loss; ApexNav's own ROS software costs 7.5 points even inside Habitat; rendering costs nothing; a real wheeled body costs about 8 points, about half of it where it cannot climb a step. VLFM and ASCENT transfer the same way.")
+notes(s, "Two fixes win back most of the naive port's loss; ApexNav's own ROS software costs 8 points even inside Habitat, but not in Gazebo; rendering costs nothing; a real wheeled body costs about 12 points, 37 on episodes with a step it cannot climb and 8 elsewhere. VLFM and ASCENT transfer the same way.")
 
 prs.save(OUT); print("wrote", OUT, len(prs.slides), "slides")
