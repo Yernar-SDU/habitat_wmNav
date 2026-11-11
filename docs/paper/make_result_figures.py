@@ -15,6 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, "gazebo_track/analysis"); from paper_tables import habitat_subset, gazebo_run, CLASSES, CLASS_LABEL, APEX, restrict, boot_ci
 OUT = os.environ.get("FIGDIR", "docs/paper/figures"); os.makedirs(OUT, exist_ok=True)
 CAT_COL = {"bed": "#264653", "chair": "#2a9d8f", "plant": "#8ab17d", "sofa": "#e9c46a", "toilet": "#f4a261", "tv_monitor": "#e76f51"}
+CAT_NAME = {"tv_monitor": "TV"}   # display name of an HM3D category where it is not a plain word
 CLS_COL = {"success": "#2a9d8f", "false_positive": "#e76f51", "no_frontier": "#8ab17d", "stuck": "#f4a261", "step_budget": "#264653", "other": "#999999"}
 
 sub = json.load(open("data/gazebo/subset200.json"))
@@ -39,7 +40,7 @@ for ax, r, n in zip(axes, runs, names):
 ax = axes[-1]
 for c in CAT_COL:
     ks = [k for k in keys if ref[k]["category"] == c]
-    ax.scatter([ref[k]["spl"] for k in ks], [gz_mean_spl[k] for k in ks], s=16, color=CAT_COL[c], label=c, alpha=0.85, edgecolor="none")
+    ax.scatter([ref[k]["spl"] for k in ks], [gz_mean_spl[k] for k in ks], s=16, color=CAT_COL[c], label=CAT_NAME.get(c, c), alpha=0.85, edgecolor="none")
 ax.plot([0, 1], [0, 1], "--", color="#888888", lw=0.8); ax.set_xlabel("Habitat SPL", fontsize=8); ax.set_ylabel(f"Gazebo SPL (mean of {len(runs)} repeats)", fontsize=8); ax.tick_params(labelsize=7); ax.legend(fontsize=6.5, ncol=2); ax.set_aspect("equal"); ax.set_xlim(-0.02, 1.02); ax.set_ylim(-0.02, 1.02)
 ax.set_title(f"per-episode SPL, {len(keys)} episodes", fontsize=8.5)
 suptitle(fig, "Fig. 6 — Paired Habitat C0 vs Gazebo C2 (final executor, GT pose) on the frozen 200-episode subset", fontsize=9.5)
@@ -121,13 +122,13 @@ if P:
 recs = []
 for f in glob.glob("logs/gz/c2p_subset200_r1/**/ep_*.json", recursive=True):
     if os.sep + "invalid" not in f: recs.append(json.load(open(f)))
-NAMES = {0: "STOP", 1: "forward", 2: "turn L", 3: "turn R", 4: "look up", 5: "look down"}
+NAMES = {0: "stop", 1: "forward", 2: "turn L", 3: "turn R", 4: "look down", 5: "look up"}   # evaluator action ids (executor.py NAMES)
 ex = {}; perc = []; plan = []
 for r in recs:
     for a in r["actions"]:
         ex.setdefault(NAMES.get(a[0], str(a[0])), []).append(a[3]); perc.append(a[4]); plan.append(a[5])
 fig, axes = plt.subplots(1, 3, figsize=(11, 3.3))
-ax = axes[0]; labs = [k for k in ["forward", "turn L", "turn R", "look up", "look down"] if k in ex]; ax.boxplot([ex[k] for k in labs], showfliers=False); ax.set_xticklabels(labs, fontsize=8); ax.set_ylabel("execution time per action (s)", fontsize=8); ax.tick_params(labelsize=7); ax.set_title("executor (Gazebo, GT pose)", fontsize=8.5)
+ax = axes[0]; labs = [k for k in ["forward", "turn L", "turn R", "look down", "look up"] if k in ex]; ax.boxplot([ex[k] for k in labs], showfliers=False); ax.set_xticklabels(labs, fontsize=8); ax.set_ylabel("execution time per action (s)", fontsize=8); ax.tick_params(labelsize=7); ax.set_title("executor (Gazebo, GT pose)", fontsize=8.5)
 ax = axes[1]; ax.hist([min(p, 15) for p in perc], bins=40, color="#2a9d8f"); ax.set_yscale("log"); ax.set_xlabel("perception sync wait after the action (s)", fontsize=8); ax.set_ylabel("steps", fontsize=8); ax.tick_params(labelsize=7); ax.set_title(f"median {st.median(perc):.2f} s, p99 {sorted(perc)[int(0.99*len(perc))]:.1f} s, at cap (15 s): {sum(1 for p in perc if p >= 14.9)}", fontsize=8.5)
 ax = axes[2]; ax.hist([min(p, 10) for p in plan], bins=40, color="#264653"); ax.set_yscale("log"); ax.set_xlabel("wait for the planner's next action (s)", fontsize=8); ax.tick_params(labelsize=7); ax.set_title(f"median {st.median(plan):.2f} s, p99 {sorted(plan)[int(0.99*len(plan))]:.1f} s", fontsize=8.5)
 hab_wall = st.mean(v["wall"] for v in ref.values()); gz_wall = st.mean(v["wall"] for v in runs[0].values()) if runs else float("nan")
@@ -142,8 +143,8 @@ for s in scenes:
 rows.sort(key=lambda r: r[3] - r[2])
 fig, ax = plt.subplots(figsize=(7.1, 3.1) if PRINT else (12, 3.8)); x = range(len(rows))
 ax.bar(x, [r[3] - r[2] for r in rows], 0.7, color=["#e76f51" if r[3] < r[2] else "#2a9d8f" for r in rows], label="Gazebo C2 (mean of repeats) − Habitat C0")
-if c3: ax.plot(x, [r[4] - r[2] for r in rows], "kx", ms=5, label="Gazebo C3 (slam) − Habitat C0")
-ax.axhline(0, color="#333333", lw=0.8); ax.set_xticks(list(x)); ax.set_xticklabels([f"{r[0][:5]} ({r[1]})" for r in rows], fontsize=5.8 if PRINT else 6.3, rotation=90); ax.set_ylabel("Δ success rate (points)", fontsize=8); ax.tick_params(axis="y", labelsize=7); ax.legend(fontsize=6.8, loc="lower right", frameon=True); ax.grid(axis="y", alpha=0.3); ax.set_xlim(-0.7, len(rows) - 0.3)
+if c3: ax.plot(x, [r[4] - r[2] for r in rows], "kx", ms=5, label="Gazebo C3 (SLAM pose) − Habitat C0")
+ax.axhline(0, color="#333333", lw=0.8); ax.set_xticks(list(x)); ax.set_xticklabels([f"{r[0][:5]} ({r[1]})" for r in rows], fontsize=6.5 if PRINT else 6.3, rotation=90); ax.set_ylabel("Δ success rate (points)", fontsize=8); ax.tick_params(axis="y", labelsize=7); ax.legend(fontsize=6.8, loc="lower right", frameon=True); ax.grid(axis="y", alpha=0.3); ax.set_xlim(-0.7, len(rows) - 0.3)
 ax.set_xlabel("scene (episodes in the subset)", fontsize=7.5)
 neg = sum(1 for r in rows if r[3] < r[2]); ax.set_title("" if NOTITLE else f"Per-scene transfer gap, 36 scenes: Gazebo below Habitat on {neg}, above on {sum(1 for r in rows if r[3] > r[2])}, equal on {sum(1 for r in rows if r[3] == r[2])}", fontsize=9)
 fig.tight_layout(); fig.savefig(f"{OUT}/fig12_per_scene{SFX}.png", dpi=165); fig.savefig(f"{OUT}/fig12_per_scene{SFX}.pdf"); print("fig12")

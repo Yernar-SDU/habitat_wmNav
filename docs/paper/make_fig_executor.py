@@ -20,7 +20,7 @@ lines = open(f"{EP}/evaluator.log").read().splitlines()
 end = [i for i, l in enumerate(lines) if f"ep {KEY}" in l and "success=" in l][-1]
 start = max(i for i, l in enumerate(lines[:end]) if ("success=" in l and " ep " in l) or "episodes (filter" in l or "skipping" in l)
 trace = [(int(m.group(1)), float(m.group(2)), float(m.group(3))) for l in lines[start + 1:end] for m in [re.search(r"step\s+(\d+) .*pos=\(([-\d.]+),([-\d.]+)\)", l)] if m]
-NAMES = {0: "STOP", 1: "FWD", 2: "TURN L", 3: "TURN R", 4: "LOOK UP", 5: "LOOK DN"}
+NAMES = {0: "stop", 1: "forward", 2: "turn L", 3: "turn R", 4: "look down", 5: "look up"}   # evaluator action ids (executor.py NAMES)
 COL = {1: "#2a9d8f", 2: "#8ecae6", 3: "#219ebc", 4: "#cdb4db", 5: "#cdb4db", 0: "#000000"}
 
 fig = plt.figure(figsize=(12.5, 9.6)); G = fig.add_gridspec(2, 2, height_ratios=[1.15, 1], hspace=0.42, wspace=0.18)
@@ -75,7 +75,7 @@ eps = ["00800 ep 9", "00800 ep 10", "00800 ep 14", "00800 ep 15", "00802 ep 3"];
 for ti, (name, d) in enumerate(tiers):
     for ei, e in enumerate(eps):
         if e in d: ax.bar(ei + (ti - 1) * w, d[e], w, color=cols[ti], label=name if ei == [k for k in range(len(eps)) if eps[k] in d][0] else None)
-ax.set_xticks(range(len(eps))); ax.set_xticklabels([e.replace(" ep ", "\nep ") for e in eps], fontsize=7.5); ax.set_ylabel("blocked MOVE_FORWARD per episode", fontsize=8); ax.tick_params(labelsize=7)
+ax.set_xticks(range(len(eps))); ax.set_xticklabels([e.replace(" ep ", "\nep ") for e in eps], fontsize=7.5); ax.set_ylabel("blocked forwards per episode", fontsize=8); ax.tick_params(labelsize=7)
 ax.set_ylim(0, 60); ax.legend(fontsize=6.6, title="executor height reference", title_fontsize=7, ncol=1, loc="upper left", frameon=False); ax.grid(axis="y", alpha=0.3)
 ax = fig.add_subplot(gc[0, 1]); ax.imshow(mpimg.imread("logs/gz/floortest/00800-TEEsavR23oF/frames_010_id3_tv_monitor/step_161.png")); ax.axis("off")
 ax.text(0.5, -0.04, "final executor, 00800 ep 10:\nthe body followed the navmesh up\na staircase (Δz 0.69 m, 0 contacts)", transform=ax.transAxes, fontsize=7.6, ha="center", va="top")
@@ -86,14 +86,14 @@ ax.set_title("(d) the executor contract used for C2/C3", fontsize=9.5, loc="left
 def node(x, y, w, h, text, fc="#ffffff", fs=7.6):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=0.5", fc=fc, ec="#333333", lw=0.9)); ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs)
 def arr(p, q, text="", dx=0.15): ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=10, lw=1, color="#333333", shrinkA=1, shrinkB=1)); ax.text((p[0] + q[0]) / 2 + dx, (p[1] + q[1]) / 2, text, fontsize=7, va="center")
-node(0.4, 8.2, 9.2, 1.4, "before every action: z_ref = max(navmesh height under the body, 0.25 m and 0.45 m ahead),\nlift capped at 0.3 m per action; hold roll = pitch = 0 and z = z_ref; settle", fc="#e8f1fa")
+node(0.4, 8.2, 9.2, 1.4, "before every action: reference height = highest navmesh floor under the body and 0.25 m and 0.45 m ahead,\nlift capped at 0.3 m per action; hold roll and pitch at zero and the body at the reference height; settle", fc="#e8f1fa")
 arr((5, 8.2), (5, 7.5))
-node(0.4, 6.1, 9.2, 1.4, "MOVE_FORWARD: drive 0.25 m at 0.5 m/s under the hold (TURN 30°, LOOK ±30° analogous)", fc="#ffffff")
+node(0.4, 6.1, 9.2, 1.4, "forward: drive 0.25 m at 0.5 m/s under the hold (turns of 30° and looks of ±30° alike)", fc="#ffffff")
 arr((5, 6.1), (5, 5.4))
 node(1.9, 4.0, 6.2, 1.4, "contact reported  ∧  progress < 5 mm in 0.15 s ?", fc="#fff2cc")
 arr((1.9, 4.7), (0.9, 3.4), ""); arr((8.1, 4.7), (9.1, 3.4), "")
-node(0.2, 1.7, 4.4, 1.7, "BLOCKED: holonomic drive back to the\npre-action (x, y, yaw) within 0.8 s;\ncount blocked forward, report 0 m\n(Habitat: a blocked move changes nothing)", fc="#fbe3e3", fs=7)
-node(5.4, 1.7, 4.4, 1.7, "EXECUTED: report the achieved distance\n(a partial move at a wall counts as executed);\ngrazing contacts allowed, counted", fc="#e3f5e9", fs=7)
+node(0.2, 1.7, 4.4, 1.7, "Blocked: holonomic drive back to the\npre-action (x, y, yaw) within 0.8 s;\ncount blocked forward, report 0 m\n(Habitat: a blocked move changes nothing)", fc="#fbe3e3", fs=7)
+node(5.4, 1.7, 4.4, 1.7, "Executed: report the achieved distance\n(a partial move at a wall counts as executed);\ngrazing contacts allowed, counted", fc="#e3f5e9", fs=7)
 ax.text(1.05, 4.15, "yes", fontsize=7.5, fontweight="bold"); ax.text(8.55, 4.15, "no", fontsize=7.5, fontweight="bold")
 node(0.4, 0.1, 9.2, 1.1, "wait for the post-action perception result (≤ 15 s, counted) → planner → next action", fc="#f3f3f3", fs=7.4)
 arr((2.4, 1.7), (3.5, 1.2), ""); arr((7.6, 1.7), (6.5, 1.2), "")

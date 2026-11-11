@@ -28,7 +28,7 @@ COND = [  # code, label in the table, label in the figure, runs, parent conditio
     ("hr", "C2-hr, Habitat renderer", "C2-hr (Habitat pixels)", gz("logs/gz/c2h_subset200_r*"), "C2"),
     ("ps", "C2-ps, 1 observation/action", "C2-ps (1 obs./action)", gz("logs/gz/c2s_subset200_r*"), "C2"),
     ("ysync", "C2-ps, synchronous release", "C2-ps, sync release", gz("logs/gz/c2y_subset200_r*"), "ps"),   # planner waits for both perception results
-    ("C3", "C3, slam_toolbox pose", "C3 (estimated pose)", gz("logs/gz/c3p_subset200_r1"), "C2"),
+    ("C3", "C3, SLAM Toolbox pose", "C3 (estimated pose)", gz("logs/gz/c3p_subset200_r1"), "C2"),
 ]
 keys = sorted(ref)
 for code, _, _, runs, _ in COND: assert runs and all(all(k in r for k in keys) for r in runs), code

@@ -1573,3 +1573,82 @@ pre-review copy `docs/paper/backup_2026-10-12_pre_review/`; PDFs `DRAFT_*_2026-1
 - Paper rebuilt (8 pp, check PASS; trimmed §3.3/§6.7/§7.1, diagnostic sentence moved to App. C.1); PDFs `DRAFT_*_2026-10-14.pdf`,
   Overleaf `overleaf_does_it_survive_physics_2026-10-14(.zip)` (compiles standalone); pptx `Does_It_Survive_Physics_2026-10-14.pptx`;
   web deck (frontend, next, turtlebot, result incl. new chart, summary, timeline); READMEs. No runs active.
+
+## 2026-11-11 — Paper restructured after the review of 9 Nov (15 remarks); 8 pages, check PASS
+
+Plan: `~/.claude/plans/pasted-content-id-5c32-1-mutable-pixel.md` (approved). Pre-restructure copy (master, builder, checker,
+style rules, plan, refs.bib, tables, figure scripts, both .tex/.pdf): `docs/paper/backup_2026-11-09_pre_restructure/` (gitignored).
+- **Remarks → changes.** Abstract rewritten: it opens with the state of research (VLM-based zero-shot ObjectNav agents lead HM3D
+  in Habitat, a kinematic simulator), has no "We ask" / "We argue", and ends with a one-line release statement (251 → 198 words,
+  12 → 2 numbers). Related work merged into the Introduction in the requested order: ObjectNav → Habitat, HM3D and the protocol
+  → classic methods (frontiers, SLAM, YOLO / Mask R-CNN, SemExp, PONI, DD-PPO, Habitat-Web) → semantic and VLM methods → the
+  missing physics evaluation → our methodology → contributions (last paragraph; no citation after it). New Sec. II Simulation
+  Environments (Habitat-Sim / habitat-lab / HM3D vs ROS 2 / Gazebo Harmonic; Table I) and Sec. III State-of-the-Art Navigation
+  Models (shared modular pipeline, Fig. 2; ApexNav, VLFM, ASCENT; shared perception models). Benchmark construction is now inside
+  Sec. V Experiments (conditions; scenes, robots, episodes; protocol and metric parity; validity and statistics; agents). Code
+  text written in words everywhere, tables and figure labels included (MOVE_FORWARD → "the forward action", slam_toolbox →
+  "SLAM Toolbox", topic paths, x=y settings, STOP/INIT, tv_monitor → "TV"). Results: each subsection opens with the finding in
+  words, carries one or two numbers, points to a figure or table and closes with an interpretation; CIs, p-values and per-repeat
+  ranges live in the tables and App. C. Science unchanged (one correction, below).
+- **Floats.** Main text 6 figures + 2 tables (was 4 + 3): Fig. 1 overview and Fig. 3 executor redrawn one column (3.49 × 3.24 in
+  and 3.49 × 3.01 in; Fig. 1's column headers became the strips "Habitat side / held fixed / Gazebo side"); new Fig. 2
+  architecture (fig14), Fig. 5 outcome classes (fig15, replaces Table 5) and Fig. 6 agent transfer (fig17, replaces Table 13);
+  new Table I simulators (T16, six aspects); Fig. 4 decomposition and Table II subset as before. To the supplement: renderer
+  figure (S4), Table 5 (S5), Table 13 (S11), and, in the page cut below, the episode figure and the full simulator table (S1).
+  New supplement figures: S5 scene 00829 episode 22 under Habitat, C2 and C2-ps; S9 distance to the goal at false-positive
+  stops; S10 camera views at six such stops; S14 TurtleBot on drivable vs step episodes. Supplement: 13 pages, Figs. S1–S14,
+  Tables S1–S15. Label fix: `make_fig_executor.py` and `make_result_figures.py` (timing figure, S13) had action 4 as "look up"
+  and 5 as "look down"; the evaluator uses 4 = look down, 5 = look up. Labels fixed and figures regenerated; no data changed.
+- **Checkers (remark 3).** New `latex/check_prose.py`: rules E1–E8 of PAPER_STYLE_RULES section E (section order, contributions
+  last, abstract, register, no code text, number density, sentence length, em dashes; `--stats`, `--hook`), run by
+  `check_paper.py` as rule 14 together with E5 on the built PDFs, captions and placed figures. New `latex/make_paper.sh` (build →
+  tectonic main + supplement → check; `--if-stale`, `--stop-hook`). Project `.claude/settings.json`: PostToolUse hook on
+  Edit/Write/MultiEdit (`check_prose.py --hook`, exit 2 with the violations) and Stop hook (`make_paper.sh --stop-hook`, blocks
+  the end of a turn once). Hook test: MOVE_FORWARD typed into a paragraph → exit 2 with the E5 message, removed → exit 0. The
+  same token in a heading passed, because `parse()` keeps headings as block metadata; E4/E5 now scan headings too (retest exit 2).
+  `check_paper.py` rule 2 now also counts undefined references and citations in the supplement's logs (a `\cite` and a
+  main-figure `\ref` injected into an appendix in a scratch copy → FAIL "2 in the supplement"); style rule 8c documents why.
+  Old master against the new rules: 148 violations (E1 2, E2 1, E3 2, E4 6, E5 40, E6 58, E7 37, E8 2); now 0.
+- **Plugins (remark 15)**, project scope in `.claude/settings.json`: `humanizer@humanizer` (blader/humanizer) and
+  `ml-paper-writing@ai-research-skills` (Orchestra-Research/AI-Research-SKILLs, sparse checkout of `.claude-plugin` and
+  `20-ml-paper-writing`: skills ml-paper-writing, academic-plotting, systems-paper-writing, presenting-conference-talks).
+  Hooks and plugins load only in a Claude Code session started at the repository root (this one started in `~`, so the checks
+  were run by hand). academic-plotting's diagram mode needs Gemini; the diagrams are matplotlib.
+- **Readability, before → after** (`check_prose.py` counts, Sections I–VIII): 4,635 → 4,472 words; numbers per 100 words 7.1
+  → 2.2 (Results 14.5 → 3.8); sentences over 30 words 65 → 6; sentences with ≥ 3 numbers 48 → 4 (Results 30 → 2, back to back
+  14 → 0).
+- **Correction (the one science-facing change).** The parity table (App. B) said Gazebo runs "as fast as compute allows". All
+  148 converted worlds (`data/gazebo/worlds`, written by `convert_scene.py`, `--rtf` default 1.0) set `<real_time_factor>1.0`,
+  and `sim.launch.py` passes no override, so the row now reads "simulation paced to wall-clock time (real-time factor 1)". The
+  "unlocked RTF" in the `sim.launch.py` docstring (line 5) is stale; not changed in this paper-only commit. Also restored in
+  Sec. VI-A: wall sliding (C1) lowers 00861 success to 75.0 % "but the difference is not significant" (p = 0.45, App. C), and
+  "the opposite of its effect on other agents"; the number cut had dropped both.
+- **Number audit** (every number in the new master that is not in the old master, `tables/*.md` or `numbers*.json`): two new
+  quantities, both traced. Episode 00829/22: H-ROS repeats 205 and 96 steps; C2 stops 6.32 / 6.33 / 6.31 m from the goal in all
+  three repeats; C2-ps succeeds after 100 / 100 / 96 actions. Fig. S14: TurtleBot climb blocks 2.3 per drivable vs 13.6 per
+  step episode; SR 73.8 vs 65.4 (cylinder) and 65.9 vs 28.4 (TurtleBot) on 173 drivable and 27 step episodes. No old number
+  lost; headline values match `numbers.json`.
+- **Page budget.** First full rewrite: 10 pages (2.29 columns over 8). Mixed cut (the user's choice): episode figure and full
+  simulator table to the supplement (main text keeps the six-aspect Table I), ≈ 450 words of Experiments procedure to App. C,
+  Introduction −150 words, passing citations dropped, IEEE "et al." for more than six authors → 9 pages (+0.87). Trims, a
+  table-width fix and IEEE venue abbreviations → +0.51; content-preserving tightening → +0.20; Figs. 1 and 3 one column →
+  8 pages with 0.32 column spare (0.19 with a four-author block and five `\thanks`). Gauge: pdftotext word boxes on pages ≥ 8,
+  with the text block fixed at y = 53.0–748.1 pt.
+- **Bibliography** 49 → 70 entries, none removed: 20 references (MP3D, Gibson, AI2-THOR, ProcTHOR, Habitat 2.0, Habitat-Web,
+  DD-PPO, SemExp, ANS, PONI, CoW, ZSON, CLIP, Yamauchi frontiers, YOLO, Mask R-CNN, RAM++, D-FINE, Qwen2.5, DART), each
+  confirmed against two sources (arXiv plus CrossRef, OpenReview or Semantic Scholar), plus IEEEtran's style-control entry. 60
+  cited (was 44). No longer cited: habitat-lab issue 2146, HomeRobot, NavDP, TriHelper; added and dropped again in the cut:
+  AI2-THOR, ANS, ProcTHOR, OpenFMNav, VLMaps (uncited entries do not print). ASCENT's tagger is RAM++
+  (`ram_plus_swin_large_14m.pth` in its code).
+- **Builder / checker fixes.** Prose tables get p{} widths ∝ (longest cell)^0.7 minus the column padding (Table I overflowed by
+  2·ncol·`\tabcolsep`); `caps_hits()` ignores STOP inside small-caps runs (IEEEtran sets table captions in small caps, and
+  pdftotext returns them in capitals); appendices carry no citations and no main-float numbers (rule 8c).
+- **Verification.** `make_paper.sh` PASS: main 8 pages, supplement 13; 0 undefined references in either; every placed figure at
+  scale 1.00, Table II 0.95, supplement tables ≥ 0.88 (S5 0.96, S9 0.94, S12 0.88); prose rules E1–E8 pass. Every page rendered
+  at 110 dpi and inspected. Supplement page 4 has an empty left column (text, `\clearpage`, then the floats); removing the
+  `\clearpage` did not help, so the layout stays.
+- **Open (not changed):** fig2's panel title is not gated on NOTITLE and its map may be mirrored (`make_fig_matching.py:19`);
+  untypeset table notes still name code (`T3_subset.md:36`, `T8_renderer.md:29`); the Create 3 climb limit has no documented
+  source; the near-miss reading of Fig. S9 is not in the text (geodesic distance alone cannot separate a misidentified object
+  from a true one seen through a wall or across floors); the stale `sim.launch.py` docstring.
+- Deliverables: PDFs `DRAFT_*_2026-11-11.pdf`; Overleaf `overleaf/` and `overleaf_does_it_survive_physics_2026-11-11(.zip)`.

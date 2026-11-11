@@ -33,6 +33,9 @@ Identical episodes flip in ≈19 % of Gazebo repeats vs 6 % in Habitat; conditio
 
 ## 2. Paper structure (RA-L, 8 pages + refs)
 
+*Superseded on 11 Nov 2026 by "Restructure (9–11 Nov 2026)" at the end of this file (current sections and float inventory). §3–§4
+below stay as the inventory of data sources; their T/F numbers are source names, not the printed numbers.*
+
 1. Introduction — the kinematic-benchmark gap; why VLM agents specifically (they emit discrete actions + stop decisions from
    detector/ITM thresholds; their failure modes are perception-side and interact with physics through the executor).
 2. Related work — ObjectNav benchmarks (Habitat, HM3D/MP3D), VLM zero-shot ObjectNav (VLFM, ApexNav, WMNav, InstructNav…),
@@ -225,3 +228,39 @@ Fig. 1 still shows only the cylinder; html reading page not updated.
 McNemar p ≥ 0.48; blocked 21/ep in Habitat vs 5–7 for the other agents (its own behaviour). Written into T13c, §6.7, intro, abstract,
 conclusion; 8 pages, check PASS; Overleaf `overleaf_does_it_survive_physics_2026-10-11(.zip)`, PDFs `DRAFT_*_2026-10-11.pdf`.
 Remaining: author list, acknowledgements, html reading page. Fig. 1 redrawn 11 Oct (both bodies with chase-camera thumbnails, H-ROS box, three agents; caption shortened to stay at 8 pages).
+
+## Restructure (9–11 Nov 2026)
+
+A review of 9 Nov (15 remarks) asked for a background-first abstract, related work merged into the Introduction with the
+contributions last, two background sections, benchmark construction inside Experiments, no code text, fewer numbers and more
+figures and interpretation. The thesis and claims of §1 are unchanged; the only correction is the real-time factor in the parity
+table (App. B; `SETUP_NOTES.md`, 2026-11-11). Order and register are enforced by section E of `PAPER_STYLE_RULES.md`
+(`latex/check_prose.py`, run by `check_paper.py` and by the project hooks).
+
+| Sec. | Master heading | Content |
+|---|---|---|
+| — | Abstract | State of research first; the transfer question; benchmark; findings in words (≤ 4 numbers); release line |
+| I | Introduction | ObjectNav → Habitat, HM3D and the protocol → classic methods → semantic and VLM methods → no physics evaluation on matched episodes → our methodology (Fig. 1) → contributions (i)–(iii) and roadmap |
+| II | Simulation Environments | A Habitat-Sim, habitat-lab, HM3D; B ROS 2 and Gazebo Harmonic; C differences (Table I) |
+| III | State-of-the-Art Navigation Models | A common modular architecture (Fig. 2); B ApexNav; C VLFM; D ASCENT; E shared perception models |
+| IV | Executing Discrete Actions on a Physical Body | A three executors (Fig. 3); B what remains physical |
+| V | Experiments | A conditions; B scenes, robots, episodes; C protocol and metric parity; D validity, repeats, statistics; E agents and implementation |
+| VI | Results and Analysis | A reference scene; B decomposition (Table II, Fig. 4); C anatomy of the residual (Fig. 5); D rendering; E cadence; F front end; G pose, collision, variance; H other agents and the wheeled body (Fig. 6) |
+| VII | Discussion | A what transfers; B recommendations; C limitations |
+| VIII | Conclusion | Findings in words |
+| App. A–C | Supplement | A infrastructure faults; B the two simulators in full and the parity checklist; C additional results (C.1–C.10, including the procedure moved out of Sec. V) |
+
+**Floats.** Main text (6 figures, 2 tables; source names in brackets): Fig. 1 overview [fig1, one column], Fig. 2 architecture
+[fig14], Fig. 3 executor [fig3, one column], Fig. 4 decomposition [fig13], Fig. 5 outcome classes [fig15], Fig. 6 agent transfer
+[fig17]; Table I simulators, six aspects [T16]; Table II frozen subset [T3]. Supplement (numbered by position, `SUPP_FIGS` /
+`SUPP_TABS` in `build_tex.py`): Figs. S1 matching [fig2], S2 scene-00861 outcomes [fig4], S3 per scene [fig12], S4 renderer
+[fig8], S5 episode 00829/22 [fig16], S6 repeatability [fig7], S7 agreement [fig6], S8 outcome taxonomy [fig9], S9 distance at
+false-positive stops [fig18], S10 stop gallery [fig19], S11 per category [fig5], S12 collision [fig10], S13 timing [fig11], S14
+TurtleBot step episodes [fig20]; Tables S1 simulators in full [T17], S2 parity checklist [T1], S3 infrastructure faults [T10],
+S4 scene 00861 [T2], S5 outcome classes [T5], S6 per category [T4], S7 renderer per scene [T8], S8 pose source [T7], S9
+collision [T6], S10 repeatability [T9], S11 other agents and wheeled body [T13], S12 agents in full [T14], S13 wheeled body in
+full [T15], S14 every repeat [T11], S15 gap composition [T12].
+
+**Status 11 Nov 2026:** 8 pages with 0.32 column spare (0.19 with a four-author block), supplement 13 pages, `make_paper.sh`
+PASS; PDFs `DRAFT_*_2026-11-11.pdf`, Overleaf `overleaf_does_it_survive_physics_2026-11-11(.zip)`. Remaining: author list,
+acknowledgements, a final read.

@@ -28,6 +28,7 @@ EXPL_STATE = {0: "explore", 1: "search_object", 2: "stucking", 3: "no_frontier",
 CLASSES = ["success", "false_positive", "no_frontier", "stuck", "step_budget", "other"]
 CLASS_LABEL = {"success": "success", "false_positive": "false-positive stop", "no_frontier": "no frontier left", "stuck": "stuck (planner)",
                "step_budget": "step budget exhausted", "other": "other / infeasible"}
+CAT_NAME = {"tv_monitor": "TV"}   # display name of an HM3D category where it is not a plain word
 
 # ---------------------------------------------------------------- statistics
 def boot_ci(vals, n=2000, seed=0):
@@ -215,7 +216,7 @@ def category_table(ref, runs):
         if not keys: continue
         gs = [st.mean(r[k]["success"] for r in runs if k in r) for k in keys]; gp = [st.mean(r[k]["spl"] for r in runs if k in r) for k in keys]
         per = " / ".join(pct(st.mean(r[k]["success"] for k in keys if k in r)) if any(k in r for k in keys) else "—" for r in runs)
-        body.append([c, str(len(keys)), pct(st.mean(ref[k]["success"] for k in keys)), pct(st.mean(gs)), per, pct(st.mean(ref[k]["spl"] for k in keys)), pct(st.mean(gp))])
+        body.append([CAT_NAME.get(c, c), str(len(keys)), pct(st.mean(ref[k]["success"] for k in keys)), pct(st.mean(gs)), per, pct(st.mean(ref[k]["spl"] for k in keys)), pct(st.mean(gp))])
     return md_table(head, body)
 
 def repeat_table(runs, names, ref=None):
@@ -369,10 +370,10 @@ def main():
             for r, n in zip(runs, names):
                 common = sorted(set(r) & set(c3)); sa = [r[k]["success"] for k in common]; sb = [c3[k]["success"] for k in common]
                 ao = sum(x and not y for x, y in zip(sa, sb)); bo = sum(y and not x for x, y in zip(sa, sb))
-                body.append([f"C2 {n[-2:]} (GT pose) vs C3 r1 (slam pose)", str(len(common)), pct(st.mean(sa)), pct(st.mean(sb)), pct(st.mean(x == y for x, y in zip(sa, sb))), f"{ao} / {bo}", fmt_p(mcnemar_p(ao, bo)), fmt_p(wilcoxon_p([r[k]["spl"] for k in common], [c3[k]["spl"] for k in common]))])
+                body.append([f"C2 {n[-2:]} (GT pose) vs C3 r1 (SLAM pose)", str(len(common)), pct(st.mean(sa)), pct(st.mean(sb)), pct(st.mean(x == y for x, y in zip(sa, sb))), f"{ao} / {bo}", fmt_p(mcnemar_p(ao, bo)), fmt_p(wilcoxon_p([r[k]["spl"] for k in common], [c3[k]["spl"] for k in common]))])
             cats = sorted({v["category"] for v in ref.values()})
-            body2 = [[c, str(sum(1 for v in c3.values() if v["category"] == c)), pct(st.mean(v["success"] for v in ref.values() if v["category"] == c)), pct(st.mean(st.mean(r[k]["success"] for r in runs if k in r) for k in ref if ref[k]["category"] == c and any(k in r for r in runs))), pct(st.mean(v["success"] for v in c3.values() if v["category"] == c))] for c in cats]
-            t3 += "\n# T7 — Pose source: ground truth (C2) vs slam_toolbox (C3)\n\nSummary rows are in T3; here the paired comparison of C3 with each C2 repeat and the per-category success.\n\n" + md_table(head, body) + "\n" + md_table(["category", "n", "SR Habitat", "SR C2 (mean of repeats)", "SR C3 slam"], body2)
+            body2 = [[CAT_NAME.get(c, c), str(sum(1 for v in c3.values() if v["category"] == c)), pct(st.mean(v["success"] for v in ref.values() if v["category"] == c)), pct(st.mean(st.mean(r[k]["success"] for r in runs if k in r) for k in ref if ref[k]["category"] == c and any(k in r for r in runs))), pct(st.mean(v["success"] for v in c3.values() if v["category"] == c))] for c in cats]
+            t3 += "\n# T7 — Pose source: ground truth (C2) vs SLAM Toolbox (C3)\n\nSummary rows are in T3; here the paired comparison of C3 with each C2 repeat and the per-category success.\n\n" + md_table(head, body) + "\n" + md_table(["category", "n", "SR Habitat", "SR C2 (mean of repeats)", "SR C3 SLAM"], body2)
     W("T3_subset.md", t3)
 
     # ---- T6: collision-model ablation on the 3-scene subset

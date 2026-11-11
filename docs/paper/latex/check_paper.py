@@ -2,15 +2,20 @@
 """Validate the built manuscript against docs/paper/PAPER_STYLE_RULES.md. Run after build_tex.py + `tectonic --keep-logs main.tex`
 (the TABLEWIDTH/FIGPLACE lines live in main.log):  python3 docs/paper/latex/check_paper.py   (exit 1 on any violation)"""
 import os, re, subprocess, sys, json
-D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D); bad = []
+D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D); sys.path.insert(0, D); bad = []
+PAGE_LIMIT = 8   # RA-L: 8 pages including references
 def fail(m): bad.append(m); print("FAIL", m)
 def ok(m): print("ok  ", m)
 log = open("main.log", errors="ignore").read() if os.path.exists("main.log") else ""; log += open("build.log", errors="ignore").read(); tex = open("main.tex").read()
 # 1. page budget
 pages = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", "main.pdf"], capture_output=True, text=True).stdout).group(1))
-(ok if pages <= 8 else fail)(f"main paper {pages} pages (RA-L limit 8, references included)")
-# 2. undefined references / citations
-n_undef = len(re.findall(r"(Reference|Citation) `[^']+' .* undefined", log)); (ok if n_undef == 0 else fail)(f"{n_undef} undefined references/citations")
+(ok if pages <= PAGE_LIMIT else fail)(f"main paper {pages} pages (RA-L limit {PAGE_LIMIT}, references included)")
+# 2. undefined references / citations, in the supplement too: it has no bibliography and no main floats, so a citation or a
+#    main-float reference left in an appendix (rule 8c) is undefined only in supplementary.log
+UNDEF = r"(Reference|Citation) `[^']+' .* undefined"
+slogs = "".join(open(f, errors="ignore").read() for f in ("supplementary.log", "build_supp.log") if os.path.exists(f))
+n_undef, s_undef = len(re.findall(UNDEF, log)), len(re.findall(UNDEF, slogs))
+(ok if n_undef + s_undef == 0 else fail)(f"{n_undef} undefined references/citations in the main paper, {s_undef} in the supplement")
 # 3. figure effective scale: native width from the PDF, placed width from FIGPLACE
 TEXTW, COLW = 7.16, 3.5   # IEEEtran journal, inches
 for key, path, width in re.findall(r"FIGPLACE (\S+) (\S+) (\S+)", log):
@@ -81,5 +86,11 @@ for key, path, width in re.findall(r"FIGPLACE (\S+) (\S+) (\S+)", slog):
     (ok if sc >= 0.85 else fail)(f"supplement {key} ({os.path.basename(path)}): scale {sc:.2f}")
 for lab, w, _of, tot in re.findall(r"TABLEWIDTH (\S+) ([\d.]+)pt (of) ([\d.]+)pt", slog):
     sc = min(1.0, float(tot) / float(w)); (ok if sc >= 0.85 else fail)(f"supplement table {lab}: scale {sc:.2f}")
+
+# 14. prose rules E1-E8 on the master and code text in the built output (check_prose.py, PAPER_STYLE_RULES.md section E)
+import check_prose
+pv = check_prose.master_violations() + check_prose.output_violations(log + slog)
+for m in pv: fail(m)
+if not pv: ok("prose rules E1-E8: section order, contributions last, abstract, banned phrases, no code text, number density, sentence length")
 
 print("\nRESULT:", "PASS" if not bad else f"{len(bad)} violation(s)"); sys.exit(1 if bad else 0)

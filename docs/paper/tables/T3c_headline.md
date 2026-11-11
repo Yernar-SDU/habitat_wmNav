@@ -15,7 +15,7 @@ agreement and McNemar p: each repeat against Habitat C0 on identical episodes; �
 | C2-hr, Habitat renderer | 1 | 62.5 | 62.5 | 33.0 | 4.2 | 3.6 | 18 | 45 | 77.0 | -14.0 [-20.5, -7.5] | <0.001 |
 | C2-ps, 1 observation/action | 3 | 71.5 / 75.0 / 71.5 | 72.7 ± 2.0 | 36.2 ± 0.8 | 2.7 | 2.2 | 10–14 | 37–39 | 79.5–82.0 | -3.8 [-8.7, +1.3] | 0.132–0.755 |
 | C2-ps, synchronous release | 3 | 72.5 / 72.0 / 72.5 | 72.3 ± 0.3 | 35.4 ± 0.2 | 2.9 | 2.4 | 11–14 | 39–42 | 79.0–83.0 | -4.2 [-9.5, +0.8] | 0.200–0.280 |
-| C3, slam_toolbox pose | 1 | 51.5 | 51.5 | 28.2 | 8.6 | 7.7 | 35 | 60 | 65.0 | -25.0 [-32.5, -17.5] | <0.001 |
+| C3, SLAM Toolbox pose | 1 | 51.5 | 51.5 | 28.2 | 8.6 | 7.7 | 35 | 60 | 65.0 | -25.0 [-32.5, -17.5] | <0.001 |
 
 ## Paired steps between Gazebo conditions (percentage points, per-episode success averaged over repeats, 95 % bootstrap CI)
 

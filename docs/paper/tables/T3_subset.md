@@ -29,7 +29,7 @@ Each Gazebo repeat is summarised on its own valid records; paired columns use th
 | plant | 33 | 51.5 | 44.4 | 45.5 / 42.4 / 45.5 | 18.5 | 16.1 |
 | sofa | 33 | 81.8 | 68.7 | 63.6 / 72.7 / 69.7 | 44.8 | 37.3 |
 | toilet | 33 | 84.8 | 65.7 | 63.6 / 60.6 / 72.7 | 47.7 | 33.2 |
-| tv_monitor | 33 | 69.7 | 59.6 | 66.7 / 66.7 / 45.5 | 32.9 | 33.3 |
+| TV | 33 | 69.7 | 59.6 | 66.7 / 66.7 / 45.5 | 32.9 | 33.3 |
 
 # T5 — Failure taxonomy on the subset
 
@@ -72,21 +72,21 @@ Habitat C0 vs Habitat C0 repeat 1 (n = 200): outcome agreement 94.0 %, SR 76.5 v
 | step budget exhausted | 11 | 11 / 12 / 16 | +1.0 | 12 | +0.5 |
 | other / infeasible | 1 | 0 / 0 / 1 | -0.3 | 1 | +0.0 |
 
-# T7 — Pose source: ground truth (C2) vs slam_toolbox (C3)
+# T7 — Pose source: ground truth (C2) vs SLAM Toolbox (C3)
 
 Summary rows are in T3; here the paired comparison of C3 with each C2 repeat and the per-category success.
 
 | comparison | n | SR A | SR B | agree % | A-only / B-only | McNemar p | Wilcoxon p (SPL) |
 |---|---|---|---|---|---|---|---|
-| C2 r1 (GT pose) vs C3 r1 (slam pose) | 200 | 64.0 | 51.5 | 69.5 | 43 / 18 | 0.002 | 0.073 |
-| C2 r2 (GT pose) vs C3 r1 (slam pose) | 200 | 65.0 | 51.5 | 66.5 | 47 / 20 | 0.001 | 0.020 |
-| C2 r3 (GT pose) vs C3 r1 (slam pose) | 200 | 63.0 | 51.5 | 67.5 | 44 / 21 | 0.006 | 0.085 |
+| C2 r1 (GT pose) vs C3 r1 (SLAM pose) | 200 | 64.0 | 51.5 | 69.5 | 43 / 18 | 0.002 | 0.073 |
+| C2 r2 (GT pose) vs C3 r1 (SLAM pose) | 200 | 65.0 | 51.5 | 66.5 | 47 / 20 | 0.001 | 0.020 |
+| C2 r3 (GT pose) vs C3 r1 (SLAM pose) | 200 | 63.0 | 51.5 | 67.5 | 44 / 21 | 0.006 | 0.085 |
 
-| category | n | SR Habitat | SR C2 (mean of repeats) | SR C3 slam |
+| category | n | SR Habitat | SR C2 (mean of repeats) | SR C3 SLAM |
 |---|---|---|---|---|
 | bed | 34 | 88.2 | 77.5 | 61.8 |
 | chair | 34 | 82.4 | 67.6 | 58.8 |
 | plant | 33 | 51.5 | 44.4 | 39.4 |
 | sofa | 33 | 81.8 | 68.7 | 63.6 |
 | toilet | 33 | 84.8 | 65.7 | 33.3 |
-| tv_monitor | 33 | 69.7 | 59.6 | 51.5 |
+| TV | 33 | 69.7 | 59.6 | 51.5 |

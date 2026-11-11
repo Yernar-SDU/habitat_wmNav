@@ -1,0 +1,49 @@
+{
+  "enabledPlugins": {
+    "humanizer@humanizer": true,
+    "ml-paper-writing@ai-research-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "humanizer": {
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer"
+      }
+    },
+    "ai-research-skills": {
+      "source": {
+        "source": "github",
+        "repo": "Orchestra-Research/AI-Research-SKILLs",
+        "sparsePaths": [
+          ".claude-plugin",
+          "20-ml-paper-writing"
+        ]
+      }
+    }
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/docs/paper/latex/check_prose.py --hook",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/docs/paper/latex/make_paper.sh --stop-hook",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

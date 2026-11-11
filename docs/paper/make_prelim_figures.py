@@ -10,6 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, "gazebo_track/analysis"); from aggregate import load; from parse_apexnav_record import parse; from paper_tables import APEX
 OUT = os.environ.get("FIGDIR", "docs/paper/figures"); os.makedirs(OUT, exist_ok=True)
 PRINT = bool(os.environ.get("PRINT")); SFX = "_print" if PRINT else ""; NOTITLE = bool(os.environ.get("NOTITLE"))
+CAT_NAME = {"tv_monitor": "TV"}   # display name of an HM3D category where it is not a plain word
 
 def boot_ci(vals, n=2000, seed=0):
     r = random.Random(seed); m = [st.mean(r.choices(vals, k=len(vals))) for _ in range(n)]; m.sort()
@@ -67,6 +68,6 @@ if pairs:
     w = 0.27; pss = [100 * st.mean(st.mean(r["success"] for r in ps[(h["scene_id"], h["index"])]) for h, g in pairs if h["category"] == c and (h["scene_id"], h["index"]) in ps) for c in cats]
     ax.bar([i - w for i in x], hs, w, label="Habitat C0", color="#264653"); ax.bar(list(x), gs, w, label=("Gazebo C2 (mean of %d repeats)" % len(gz_runs)) if len(gz_runs) > 1 else "Gazebo C2", color="#e76f51")
     ax.bar([i + w for i in x], pss, w, label="Gazebo C2-ps, one observation per action (mean of 3)", color="#2a9d8f")
-    ax.set_xticks(list(x)); ax.set_xticklabels([f"{c}\n(n={n})" for c, n in zip(cats, ns)], fontsize=7); ax.set_ylabel("SR (%)", fontsize=7.5); ax.set_ylim(0, 118); ax.legend(fontsize=6.5, ncol=3, loc="upper center", frameon=False); ax.tick_params(axis="y", labelsize=6.5)
+    ax.set_xticks(list(x)); ax.set_xticklabels([f"{CAT_NAME.get(c, c)}\n(n = {n})" for c, n in zip(cats, ns)], fontsize=7); ax.set_ylabel("SR (%)", fontsize=7.5); ax.set_ylim(0, 118); ax.legend(fontsize=6.5, ncol=3, loc="upper center", frameon=False); ax.tick_params(axis="y", labelsize=6.5)
     ax.set_title("" if NOTITLE else f"PRELIMINARY — frozen HM3D subset, {len(pairs)} paired episodes", fontsize=9)
     fig.tight_layout(); fig.savefig(f"{OUT}/figB_subset_per_category{SFX}.png", dpi=160); fig.savefig(f"{OUT}/figB_subset_per_category{SFX}.pdf"); print(f"figB written ({len(pairs)} pairs)")
