@@ -1,0 +1,120 @@
+\documentclass[12pt,a4]{ociamthesis}
+% can set margins
+\input{./packages.tex} % input packages for clean LATEX coding
+\input{./macros.tex} % input macros for clean LATEX coding
+
+\usepackage[left=3.8cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{cite}
+
+\author{Gennady Golovkin}  %your name
+
+\title{Knockoutization of Arrogant Opponents by Neareast Neighbour Punching Algorithm}   %note \\[1ex] is a line break in the title
+
+\degreecode{8D06102 - Computer Science} % the Code of the degree
+
+\college{School of Information Technologies and Applied Mathematics}  %your college
+
+\supervisor{Abel Sanchez} % The name of Supervisor
+
+\degreedate{Kaskelen, 2026} %the degree date and place
+
+%%%%%%%%%%%%%%%%
+
+%no paragraph indentation
+\setlength\parindent{0pt}
+
+%    Blank box placeholder for figures (to avoid requiring any
+%    particular graphics capabilities for printing this document).
+\newcommand{\blankbox}[2]{%
+  \parbox{\columnwidth}{\centering
+%    Set fboxsep to 0 so that the actual size of the box will match the
+%    given measurements more closely.
+    \setlength{\fboxsep}{0pt}%
+    \fbox{\raisebox{0pt}[#2]{\hspace{#1}}}%
+  }%
+}
+
+%=============================================
+\usepackage[square,sort,comma,numbers]{natbib}
+\bibliographystyle{plainnat}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,
+    citecolor=blue,
+    %filecolor=green,
+    linkcolor=blue,
+    urlcolor=blue,
+    linktoc=all
+}
+
+%=============================================
+\begin{document}
+\maketitle   
+
+%set the hierarchical drilldown to 3
+\setcounter{secnumdepth}{3} \setcounter{tocdepth}{3}
+
+%set pagination to Roman numerals and begin at page i
+\pagenumbering{roman} \setcounter{page}{1}
+
+% %include the Declaration.tex file
+% \input{Declaration}
+
+% %include the acknowledgments.tex file
+% \input{Acknowledgments}
+
+% %include the Dedication.tex file
+% \input{Dedication}
+
+%include the abstract.tex file
+\input{Abstract}
+
+% %include the List of Abbreviations
+% \input{Abbreviations}
+
+
+%%-----------Table of Contents------------------
+\renewcommand{\contentsname}{Table of Contents}
+\tableofcontents
+%\addcontentsline{toc}{chapter}{Table of Contents}
+
+
+%change single space to double space
+\singlespacing
+%\onehalfspacing
+%\doublespacing
+%maintain Roman numerals on the previous page
+\clearpage
+%set pagination to Arabic
+\pagenumbering{arabic} 
+
+ %style for fancyheader
+\setlength{\headheight}{15.2pt}
+%\pagestyle{headings}
+
+%\lhead[Page \thepage]{Chapter \chaptername } % Note the different brackets!
+%\rhead[Section \chaptername]{Page \thepage}
+% \lfoot[<lf-even>]{<lf-odd>} 	\cfoot[<cf-even>]{<cf-odd>} 	\rfoot[<rf-even>]{<rf-odd>}
+
+\setlength{\parindent}{15pt} % Default is 15pt
+
+%include the other .tex files 
+\input{Chapter1}
+\medskip
+\input{Chapter2}
+\medskip
+\input{Chapter3}
+\medskip
+\input{Chapter4}
+\medskip
+\input{Chapter5}
+\medskip
+\input{Chapter6}
+\medskip
+
+%\chapter*{Bibliography}
+\addcontentsline{toc}{chapter}{Bibliography} %adding bibliography to Table of Contents
+\bibliography{mybibliography}{}
+
+\end{document}

@@ -1,0 +1,78 @@
+\documentclass[12pt,a4]{ociamthesis}
+\input{./packages.tex} % packages of the SDU template
+\input{./macros.tex}
+
+\usepackage[left=3.8cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+
+% extra packages used by this report
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{pgfgantt}
+\usepackage{pdflscape}
+\captionsetup{font=small,labelfont=bf}
+
+\author{Akhmetbek Yernar (ID 242107002)}
+
+\title{Physics-Grounded Evaluation of Vision--Language Object Navigation: a Habitat-to-Gazebo Transfer Study}
+
+\degree{Doctor of Philosophy (PhD), 5th semester (Fall 2026)}
+\degreecode{8D06102 -- Computer Science}
+\department{Scientific Research Work of the Doctoral Student, Including Internship and Doctoral Dissertation}
+\college{School of Information Technologies and Applied Mathematics, SDU University}
+\supervisor{Darkhan Zholtayev, PhD in Robotics Engineering}
+\degreedate{Kaskelen, November 2026}
+
+%%%%%%%%%%%%%%%%
+\setlength\parindent{0pt}
+
+%=============================================
+% APA-style author--year citations (natbib + apalike)
+\usepackage[round,sort,comma]{natbib}
+\bibliographystyle{apalike}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,
+    citecolor=blue,
+    linkcolor=blue,
+    urlcolor=blue,
+    linktoc=all
+}
+
+%=============================================
+\begin{document}
+\maketitle
+
+\setcounter{secnumdepth}{3} \setcounter{tocdepth}{2}
+\pagenumbering{roman} \setcounter{page}{1}
+
+\input{Abstract}
+\input{Abbreviations}
+
+\renewcommand{\contentsname}{Table of Contents}
+\tableofcontents
+\listoffigures
+\listoftables
+
+\onehalfspacing
+\clearpage
+\pagenumbering{arabic}
+\setlength{\headheight}{15.2pt}
+\pagestyle{plain}
+\setlength{\parindent}{15pt}
+
+\input{Chapter1}
+\input{Chapter2}
+\input{Chapter3}
+\input{Chapter4}
+\input{Chapter5}
+\input{Chapter6}
+
+\addcontentsline{toc}{chapter}{References}
+\renewcommand{\bibname}{References}
+\bibliography{mybibliography}
+
+\end{document}

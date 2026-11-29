@@ -1,0 +1,140 @@
+% Chapter 4
+\chapter{Experimental Results and Discussion}
+\label{Chapter4}
+
+All Gazebo numbers are means over repeats unless a repeat is named. All paired tests are on identical episodes.
+
+\section{The reference scene}
+
+On scene 00861 (28 episodes), Habitat C0 solves 85.7\,\%. The contact-abort executor solves only 53.6\,\% ($p=0.022$), mostly because the body wedges against walls. The final executor reaches 92.9\,\% in each of two repeats, level with Habitat. Wall sliding in Habitat (C1) lowers success to 75.0\,\%, the opposite of its effect on other agents, but the difference is not significant. ApexNav's planner assumes that a blocked move leaves the agent where it was, and sliding breaks that assumption. The scene turned out not to be representative: it is one of only five of the 36 scenes on which Gazebo beats Habitat. \emph{A single-scene transfer result can have the wrong sign.}
+
+\section{Decomposition of the gap on the 200-episode subset}
+
+Table~\ref{tab:headline} and Fig.~\ref{fig:decomp} give the main result. Habitat C0 reaches 76.5\,\% [70.5, 82.5]. A naive port with the contact-abort executor reaches 53.5\,\%, 23.0 points lower, and a quarter of its episodes wedge. The final executor recovers almost half of the gap: C2 reaches 64.0 $\pm$ 1.0\,\% over three repeats, a deficit of 12.5 points that is significant in every repeat ($p<0.001$). Releasing one observation per action (C2-ps) raises success to 72.7 $\pm$ 2.0\,\%, and each C2-ps repeat beats each C2 repeat on identical episodes. The remaining 3.8 points to Habitat are not significant. Neither change touches the planner or the perception models.
+
+\begin{table}[ht]
+\centering
+\caption{Frozen subset (200 episodes, 36 scenes), ApexNav. SR, SPL: mean $\pm$ sd over repeats. Contacts and blocked forwards per episode. FP: false-positive stops per repeat. $\Delta$SR: paired difference to C0 with 95\,\% bootstrap CI.}
+\label{tab:headline}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccr@{}}
+\toprule
+Condition & Rep. & SR \% & SPL \% & Contacts & FP stops & $\Delta$SR vs C0 [95\,\% CI] \\
+\midrule
+Habitat C0 & 1 & 76.5 & 39.4 & --- & 24 & --- \\
+Habitat C0 repeat & 1 & 74.5 & 38.5 & --- & 24 & $-2.0$ [$-5.5$, $+1.5$] \\
+Habitat, ROS node (H-ROS) & 2 & 68.5 $\pm$ 0.7 & 32.8 & --- & 38--40 & $-8.0$ [$-12.8$, $-3.5$] \\
+H-ROS, synchronous & 2 & 73.8 $\pm$ 1.1 & 34.8 & --- & 29--32 & $-2.8$ [$-8.0$, $+2.3$] \\
+Gz contact-abort & 1 & 53.5 & 30.1 & 17.2 & 35 & $-23.0$ [$-29.5$, $-16.5$] \\
+Gz C2 (final executor) & 3 & 64.0 $\pm$ 1.0 & 32.8 $\pm$ 1.6 & 4.2 & 43--48 & $-12.5$ [$-17.7$, $-7.3$] \\
+C2, exposure-matched & 3 & 65.2 $\pm$ 1.3 & 32.7 $\pm$ 0.6 & 3.9 & 43--45 & $-11.3$ [$-17.2$, $-5.7$] \\
+C2-hr, Habitat renderer & 1 & 62.5 & 33.0 & 4.2 & 45 & $-14.0$ [$-20.5$, $-7.5$] \\
+C2-ps, 1 obs./action & 3 & 72.7 $\pm$ 2.0 & 36.2 $\pm$ 0.8 & 2.7 & 37--39 & $-3.8$ [$-8.7$, $+1.3$] \\
+C2-ps, synchronous & 3 & 72.3 $\pm$ 0.3 & 35.4 $\pm$ 0.2 & 2.9 & 39--42 & $-4.2$ [$-9.5$, $+0.8$] \\
+C3, SLAM pose & 1 & 51.5 & 28.2 & 8.6 & 60 & $-25.0$ [$-32.5$, $-17.5$] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig13_decomposition_print.pdf}
+\caption{Decomposition of the Habitat$\to$Gazebo gap on the 200-episode subset. Dots: success rate (mean over repeats; ticks: individual repeats). Arrows: one change from the parent condition, with its paired effect in points. Right: paired difference to Habitat C0 with 95\,\% bootstrap CI.}
+\label{fig:decomp}
+\end{figure}
+
+\section{Anatomy of the residual}
+
+Relative to Habitat's 47 failures, each C2 repeat adds about 25 (Fig.~\ref{fig:outcomes}). Most of them are false-positive stops, which rise from 24 to 43--48 episodes. The planner's own ``stuck'' verdict becomes more frequent, the step budget runs out about as often, and the ``no frontier left'' outcome disappears. The excess is mostly contact-free: more than half of the episodes that Habitat solves and a C2 repeat fails have no contact at all. In these episodes the agent stops in front of an object it takes for the target, and in Gazebo these stops lie farther from the goal (median 5.4\,m against 2.3\,m in Habitat). The loss is broad: every category loses, and Gazebo is below Habitat on 28 of the 36 scenes (Fig.~\ref{fig:perscene}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/fig15_outcomes_print.pdf}
+\caption{Outcome of every episode of the subset for ApexNav in Habitat (C0) and in each repeat of Gazebo C2 (frames at 4\,Hz) and C2-ps (one frame per action). Right-hand column: wedged episodes.}
+\label{fig:outcomes}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig12_per_scene_print.pdf}
+\caption{Per-scene transfer gap: Gazebo minus Habitat success rate on each of the 36 scenes.}
+\label{fig:perscene}
+\end{figure}
+
+\section{Rendering is not the cause}
+
+At 240 identical poses (condition R), Gazebo's frames are darker than Habitat's by a global factor of 1.65. Matching brightness raises SSIM from 0.65 to 0.86, and BLIP-2 ITM scores correlate at $r=0.87$ (0.91 after matching). YOLOv7 label sets are identical on only 52\,\% of poses, and the detector reports more target-class objects in Gazebo's render (Fig.~\ref{fig:renderer}). These differences are real, but two causal tests show that they do not change outcomes. Matching the exposure in the bridge gives $+1.2$ points, and replacing Gazebo's frames with Habitat-Sim renders at the robot's pose (C2-hr) gives $-1.5$ points; both are within noise. With Habitat's own pixels, the Gazebo agent still stops in front of things that Habitat's agent passes.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig8_renderer_print.pdf}
+\caption{Renderer comparison at identical poses (20 scenes $\times$ 12 poses): BLIP-2 ITM scores raw and brightness-matched, YOLOv7 label-set agreement, and example pose pairs.}
+\label{fig:renderer}
+\end{figure}
+
+\section{Perception cadence and the perception front end}
+
+What the rendering tests leave is the loop, and one property of the loop is not physical at all: how often the agent perceives. With the camera streaming at 4\,Hz, ApexNav's perception node fuses about five detections per action in C2, several of them from mid-motion viewpoints, whereas Habitat delivers exactly one. Releasing one observation per executed action (C2-ps) lowers false-positive stops from 43--48 to 37--39. It also reduces stuck verdicts, wedges and blocked forwards, which suggests that cadence acts through the planner's map as well as through the stop decision. Figure~\ref{fig:episode} shows a typical case: in one episode of scene 00829, all three C2 repeats stop at a sofa about 6\,m from the target toilet without a single contact, while Habitat and C2-ps reach it.
+
+The remainder to Habitat is not physics either. C0 uses ApexNav's Habitat evaluation script, which delivers a frame's detections and image--text score together. Every Gazebo condition instead uses the ROS perception node of ApexNav's real-robot release, which publishes them as separate messages. Run inside Habitat through the Habitat ROS server (H-ROS), this front end alone costs 8.0 points against C0. Waiting for both results (H-ROS-sync) recovers most of the loss. \emph{With the same front end in both worlds, Gazebo is level with Habitat}: C2-ps is $+4.2$ points against H-ROS (not significant).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig16_episode_print.pdf}
+\caption{One episode (scene 00829, target toilet) in Habitat, Gazebo C2 and Gazebo C2-ps. With the 4\,Hz stream, all three C2 repeats stop at a sofa about 6\,m from the target.}
+\label{fig:episode}
+\end{figure}
+
+\section{Pose source, collision model and variance}
+
+Replacing ground-truth pose with SLAM Toolbox (C3) lowers success to 51.5\,\%, 12.5 points below C2, and doubles contacts and blocked forwards. This is a cost that no Habitat number contains. In the collision-model ablation, mesh resolution and ground clearance have no effect, whereas the mesh-equivalent body radius of 0.23\,m costs 12 points. Identical episodes change outcome between Gazebo repeats: two repeats agree on 80--81\,\% of episodes, against 94.0\,\% for Habitat with the same real-time planner. Condition means are nevertheless stable to one or two points over three repeats. A single episode's outcome is weak evidence about a condition, whereas repeated means are reliable.
+
+\section{Other agents and a wheeled body}
+
+Figure~\ref{fig:agents} repeats the central comparison. Between Habitat (through the ROS server) and Gazebo C2-ps, VLFM gains 3.5 points (63.5 to 67.0\,\%) and ASCENT loses 0.5 (68.0 to 67.5\,\%). Neither difference is significant. ASCENT is blocked far more often than the other agents in both simulators (9.2 contacts per episode), so its contacts are a property of the agent. The TurtleBot~4 loses 11.8 points against the cylinder (72.7 to 60.8\,\%). On the 27 episodes whose shortest path contains a rise above 1.5\,cm or a drop deeper than 5\,cm, success falls by 37.0 points to 28.4\,\%. These obstacles are thresholds, raised bathroom floors and stairs, which the Create~3 base cannot climb. On the other 173 episodes the loss is 7.9 points, which includes the effect of the lower camera. The body also exposes an agent property that a cylinder hides: when a turn is refused, ApexNav repeats it instead of turning the other way.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/fig17_agents_print.pdf}
+\caption{Paired change in success rate with 95\,\% bootstrap CIs. Top: each agent in Gazebo C2-ps minus the same agent in Habitat through the ROS server. Bottom: ApexNav on the TurtleBot~4 (C4-ps) minus the cylinder (C2-ps), on all episodes and split by whether the shortest path is drivable.}
+\label{fig:agents}
+\end{figure}
+
+\section{Verdicts on the hypotheses}
+
+\begin{table}[ht]
+\centering
+\caption{Hypotheses and outcomes.}
+\label{tab:hyp}
+\small
+\begin{tabular}{@{}p{5.2cm}p{2.1cm}p{6.2cm}@{}}
+\toprule
+Hypothesis & Verdict & Evidence \\
+\midrule
+H1 Physical interaction is the main source of the gap & \textbf{rejected} & once executor and cadence match, the gap is 3.8 points, n.s.; most excess failures are contact-free \\
+H2 Rendering causes false-positive stops & \textbf{rejected} & exposure match $+1.2$, Habitat pixels $-1.5$, both within noise \\
+H3 The executor is a hidden variable & \textbf{supported} & contact-abort vs final executor: 53.5 vs 64.0\,\% (subset), 53.6 vs 92.9\,\% (reference scene) \\
+H4 A wheeled body loses where geometry exceeds its climbing ability & \textbf{supported} & $-37.0$ points on step episodes vs $-7.9$ on drivable ones \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+The physics simulator exposed three properties of grounding and deployment rather than a physics gap: how a body executes a discrete action, how often the agent perceives, and how the perception node hands its results to the planner. All three are invisible in Habitat's own evaluation, and all three are present on a real robot. For ApexNav, the deployment front end alone is worth 8.0 points in Habitat, so the Habitat protocol overstates deployed success \emph{before} physics, body and pose error are added. The work therefore leads to eight reporting recommendations for physics-grounded VLM navigation:
+\begin{enumerate}
+    \item state the executor contract and report blocked moves and contacts;
+    \item state the perception cadence and match it to the reference benchmark;
+    \item run at least three repeats with agreement statistics;
+    \item pair episodes across simulators and use exact paired tests;
+    \item fix validity rules in advance;
+    \item test rendering causally before invoking it;
+    \item evaluate on many scenes;
+    \item evaluate the deployed perception front end in the source simulator too.
+\end{enumerate}
+
+For the dissertation, the cadence finding is the most important. A fixed change of \emph{when} the agent perceives, with no change to the planner or the models, moved success by 8.7 points. This makes query timing a control variable that can be learned, which is the reinforcement-learning problem planned for the next semester (Chapter~\ref{Chapter6}).
+
+\section{Limitations}
+
+The study covers three zero-shot modular agents and no learned end-to-end policy, because PIRLNav's checkpoints are no longer available. ASCENT runs its language model at 4-bit precision. The headline uses ground-truth pose, and C3 quantifies only one estimator. The cylinder hovers under velocity control. The TurtleBot cannot climb, so 13.5\,\% of the episodes have no drivable shortest path for it. HM3D scans contain holes and thin geometry that no collision model resolves faithfully. With 200 episodes a condition's success rate has a confidence interval of about $\pm6$ points, so category- and scene-level effects are only indicative. No real robot was run this semester.

@@ -1,0 +1,14 @@
+%%-------------Abstract-----------------
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This report covers the fifth semester (Fall 2026) of the doctoral project \emph{Sample-efficient deep reinforcement learning for autonomous mobile robot navigation}. It continues the research report of 14~May~2026. That report presented a two-stage navigator, in which a vision--language model (VLM) proposes the goal and a mapless TD3 controller drives a Pioneer~3-DX in ROS--Gazebo. Its main limitation was that all experiments ran in a few hand-built simulated rooms.
+
+This semester addressed that limitation by moving to the standard benchmark of the field. Zero-shot object-goal navigation (ObjectNav) agents, which combine VLMs with frontier-based exploration, report their results in Habitat, a kinematic simulator. In Habitat the agent slides along a navigation mesh and never touches anything, so it is unclear how much of that performance survives on a physical body. I first reproduced WMNav in Habitat (48.7\,\% success with a local 3-billion-parameter VLM against the published 72.2\,\%). I then built a Habitat-to-Gazebo transfer benchmark. It converts the 36 HM3D~v0.2 validation houses into Gazebo Harmonic worlds, reproduces Habitat's robot, episodes and metrics, and runs unmodified agents in both simulators through one ROS~2 interface.
+
+On a frozen subset of 200 episodes, a direct port of ApexNav loses 23.0 success points (76.5\,\% to 53.5\,\%). Paired, repeated experiments trace most of the loss to two properties of the evaluation protocol rather than to physics. The first is how a body executes a blocked discrete action (the \emph{executor}, worth 10.5 points). The second is how often the agent perceives between actions (the \emph{perception cadence}, worth 8.7 points). Once both match Habitat, the remaining 3.8-point difference is not significant. It disappears when the same perception front end runs in both simulators. Rendering differences have no measurable effect, and estimated (SLAM) pose costs a further 12.5 points. VLFM and ASCENT transfer without measurable loss. A wheeled TurtleBot~4 loses 11.8 points, and 37.0 points on the episodes whose shortest path contains a step it cannot climb.
+
+The results are written up as an 8-page manuscript, \emph{Does It Survive Physics?}, for IEEE Robotics and Automation Letters (RA-L) with presentation at IROS 2027. The submission is planned before the 1 March 2027 deadline. The study also motivates the next, reinforcement-learning part of the dissertation: learning \emph{when} to query the vision--language models.
+
+\vspace{1em}
+\textbf{Keywords:} object-goal navigation, vision--language models, sim-to-sim transfer, Habitat, Gazebo, ROS~2, evaluation methodology, deep reinforcement learning.

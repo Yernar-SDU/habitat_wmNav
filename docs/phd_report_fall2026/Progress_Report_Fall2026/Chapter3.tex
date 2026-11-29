@@ -1,0 +1,121 @@
+% Chapter 3
+\chapter{Methodology}
+\label{Chapter3}
+
+\section{Research design}
+
+The study is a controlled \emph{sim-to-sim transfer} experiment. Two simulators should disagree only where a physical world would disagree with a kinematic abstraction. Everything that is a choice of the agent is therefore held fixed: scenes, episodes, action vocabulary and step sizes, camera model, success rule, planner process and perception models. Only the world changes. Each candidate cause of a difference is then switched on or off one at a time, and every comparison is paired on identical episodes. Figure~\ref{fig:overview} shows the resulting system.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig1_overview_print.pdf}
+\caption{One agent process, two worlds. The same agent (ApexNav, VLFM or ASCENT) and perception servers (centre, held fixed) serve Habitat (top) and Gazebo (bottom) through one ROS~2 topic contract. Only the world, the body (a hovering cylinder or a wheeled TurtleBot~4) and the node that plays Habitat's role differ.}
+\label{fig:overview}
+\end{figure}
+
+\section{Preliminary step: WMNav reproduction in Habitat}
+
+The semester started from the original plan, which was to reproduce WMNav \citep{wmnav} and use it as the perception front end for the DRL controller. I set up habitat-sim~0.3.1 with HM3D~v0.2 and ran WMNav end to end with Qwen2.5-VL-3B \citep{qwen25} served locally through vLLM, using JSON-schema-guided decoding to stop action-parse failures. After 649 of the 1000 episodes of the paper's main table (Table~II, row f), the local model reached SR 48.7\,\% and SPL 19.3, against the published 72.2\,\% and 33.3 with a commercial model. Of the failures, 186 were false-positive stops and 147 hit the step budget. The sweep showed three things: a 3-billion-parameter VLM is too weak for WMNav's prompting scheme, each step took about 20\,s, and habitat-sim leaked memory when a simulator was created for every episode. The reference reproduction with Gemini was blocked by API cost limits. Together with the question raised in Section~\ref{sec:background}, this led to the decision (19~September~2026) to focus the semester on the physics-transfer study with ApexNav, whose ROS~2 release makes a fair two-simulator comparison possible. WMNav is kept as follow-up work.
+
+\section{Simulation environments}
+
+\textbf{Habitat.} Habitat-Sim \citep{habitat} moves the agent on a navigation mesh precomputed for its radius and height. A forward step moves 0.25\,m, a turn rotates $30^\circ$ and a tilt pitches the camera $30^\circ$, each in a single simulator step. With sliding disabled, as in ApexNav's evaluation, a forward step that would leave the mesh leaves the agent where it was. Pose is noiseless and the agent receives exactly one observation per action. Simulated time does not pass between actions.
+
+\textbf{Gazebo Harmonic with ROS~2.} Gazebo \citep{gazebo} simulates bodies, joints, sensors and contacts. A robot is driven by controllers that track velocity commands, so an action takes time and its outcome depends on contact. Simulation time runs continuously, paced to wall-clock time, while the robot software runs on its own timers and exchanges messages asynchronously over ROS~2 \citep{ros2}.
+
+\textbf{Scene conversion.} Each of the 36 HM3D~v0.2 validation scans is rotated from Y-up to Z-up and converted into a static Gazebo model. The model has a textured visual mesh, rendered unlit because the lighting is baked into the textures, and a decimated collision mesh (about 200\,k faces; 268--464\,k at full resolution), because a convex decomposition of whole houses times out. The cylinder robot runs in Bullet-Featherstone because DART's mesh loader crashed on the scans.
+
+\textbf{Robots.} \emph{HabitatBot} is Habitat's agent given a collision volume: a rigid upright cylinder of radius 0.18\,m spanning 0.10--0.88\,m, with Habitat's camera at 0.88\,m ($79^\circ$ horizontal field of view, $640\times480$, $\pm30^\circ$ tilt), a contact sensor and a 2-D lidar. The world has no gravity, and the controller holds the body at the navigation-mesh floor height. The \emph{TurtleBot~4} is the official Create~3 base with the same camera on a mast. It runs under gravity, climbs at most 1.5\,cm, and has guards that emulate its cliff sensors.
+
+\section{Agents}
+
+The three agents share one modular architecture (Fig.~\ref{fig:arch}): an obstacle map with frontiers, a semantic value map from image--text scores, a goal selector and a local planner that emits the benchmark's discrete actions.
+\begin{itemize}
+    \item \textbf{ApexNav} \citep{apexnav}, from the authors' public ROS~2 release with its planner unmodified. It keeps an obstacle map, a BLIP-2 value map and per-label confidences for every object point cloud, and explores adaptively.
+    \item \textbf{VLFM} \citep{vlfm}: BLIP-2 value map on frontiers, with a learned PointNav policy for driving.
+    \item \textbf{ASCENT} \citep{ascent}: one map per floor, stair detection and climbing, and Qwen2.5-7B (4-bit) choosing among the best frontiers.
+\end{itemize}
+Perception models are served as shared processes: GroundingDINO, YOLOv7, MobileSAM and BLIP-2 ITM (ASCENT additionally uses D-FINE and RAM++). Language-model priors for ApexNav are generated once per category, so no language model is queried at run time. VLFM and ASCENT run behind thin ROS wrappers that read the same topics.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig14_architecture_print.pdf}
+\caption{The modular pipeline shared by ApexNav, VLFM and ASCENT. Interface (1) is how often frames reach the agent (one per action in Habitat, a 4\,Hz stream in Gazebo C2). Interface (2) is how a discrete action is executed (a kinematic mesh step or a physical body).}
+\label{fig:arch}
+\end{figure}
+
+\section{Executing discrete actions on a physical body}
+
+A physical body has no navigation mesh, so its controller must decide when a move is blocked. I call this rule the \emph{executor} (Fig.~\ref{fig:executor}). The natural first implementation, \emph{contact-abort}, drives at 0.5\,m/s and aborts when the contact sensor fires. After one grazing contact the body rests 1--2\,cm from a wall, the sensor keeps firing, and every later forward in every heading is vetoed: the episode \emph{wedges} (defined as at least 10 blocked forwards).
+
+The final executor contract has four parts:
+\begin{enumerate}
+    \item[(i)] blocking is progress-based: a contact together with less than 5\,mm progress in 0.15\,s;
+    \item[(ii)] a blocked move returns the body to its pre-action position and yaw, so a forward either completes or changes nothing, as in Habitat;
+    \item[(iii)] velocity control holds roll, pitch and height;
+    \item[(iv)] the height reference follows the mesh floor under the body and 0.25\,m and 0.45\,m ahead, so raised floors and stairs are traversed as in Habitat.
+\end{enumerate}
+The contract is proposed as the default for discrete-action VLM navigators on physical or physically simulated platforms.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig3_executor_print.pdf}
+\caption{The executor is a variable. (a) Contact-abort wedge on scene 00861. (b) Blocked forwards on three bathroom episodes with 10\,cm raised floors, with a fixed spawn height and with mesh-floor following. (c) The executor contract used in all C2 and C3 conditions.}
+\label{fig:executor}
+\end{figure}
+
+\section{Experimental conditions}
+
+Table~\ref{tab:conditions} lists the conditions. Each changes one thing relative to its parent, so that the gap can be decomposed step by step.
+
+\begin{table}[ht]
+\centering
+\caption{Experimental conditions.}
+\label{tab:conditions}
+\small
+\begin{tabular}{@{}lp{10.5cm}@{}}
+\toprule
+Code & Definition \\
+\midrule
+C0 & Habitat, ApexNav's own evaluation script, wall sliding disabled (as published) \\
+C1 & C0 with sliding enabled (reference scene only) \\
+H-ROS & Habitat served through our Habitat ROS server, with the agent's ROS perception node (the Gazebo front end) \\
+H-ROS-sync & H-ROS, planner released only when both perception results of a frame have arrived \\
+contact-abort & Gazebo, naive executor \\
+C2 & Gazebo, final executor, ground-truth pose, camera stream at 4\,Hz \\
+C2 + exposure & C2 with every RGB frame scaled by the measured renderer gain (1.65) \\
+C2-hr & C2 with Habitat-Sim renders at the robot's pose replacing Gazebo's frames \\
+C2-ps & C2 with one observation released per executed action \\
+C2-ps-sync & C2-ps with synchronous release of both perception results \\
+C3 & C2 with SLAM Toolbox \citep{slamtoolbox} pose from the lidar \\
+C4-ps & C2-ps on the wheeled TurtleBot~4 under gravity \\
+R & renderer comparison at 240 identical poses (20 scenes $\times$ 12) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Data collection}
+
+\textbf{Episodes.} The ObjectNav v2 episodes \citep{hm3d-objectnav} were stratified into a frozen subset of 200 episodes: 3--8 per scene over all 36 scenes and 33--34 per category. Start poses, goal view points and geodesic reference lengths are identical in both simulators. The geodesic metric is recomputed by a host service with habitat-sim's PathFinder on a mesh built for the agent parameters (radius 0.18\,m, height 0.88\,m, maximum climb 0.2\,m). It was verified to match habitat-lab exactly on all 200 episodes. Scene 00861 (28 episodes) served as the development and reference scene.
+
+\textbf{Per-episode records.} An evaluator node replaces habitat-lab's step loop. For every episode it writes the action sequence; per-step execution, perception and planning times; contacts; blocked moves; floor-height changes; the success outcome, SPL, Soft-SPL and distance to goal; the planner's final state (used to classify failures); and infrastructure counters (distinct RGB frames per step, perception waits, planner inactivity).
+
+\textbf{Volume.} In total the study ran 32 full repeats of the 200-episode subset, that is 6{,}400 evaluated episodes: 21 ApexNav runs across the conditions of Table~\ref{tab:conditions}, 4 each for VLFM and ASCENT, and 3 for the TurtleBot~4. On top of these come the reference-scene runs and a collision-model ablation (22 episodes $\times$ 3 variants $\times$ 3 repeats). Two simulator instances run in lockstep on one workstation (RTX~4090 24\,GB, 24 cores). A 200-episode repeat takes about 10\,h in Gazebo and 2.5\,h in Habitat. Long runs ran as transient systemd units with automatic resume.
+
+\textbf{Validity rules.} Physics-and-network simulation has failure modes that a kinematic loop lacks: frozen sensor streams, perception stalls and planner deadlocks. These are detected per episode from the recorded counters. Affected records are quarantined and rerun, under rules fixed on scene 00861 \emph{before} the subset runs. A lesson learned during the semester: selectively rerunning episodes after a rule change biases the mean (by about 1.7 points in one case), so whole repeats were rerun instead.
+
+\section{Data analysis}
+
+\begin{itemize}
+    \item \textbf{Metrics:} SR, SPL \citep{spl}, Soft-SPL, distance to goal, contacts and blocked forwards per episode, wedged episodes, and outcome classes (success, false-positive stop, planner stuck, step budget exhausted, no frontier left).
+    \item \textbf{Repeats:} because the planner runs on real-time timers, identical episodes diverge between runs. Every main condition was run two or three times and is reported as mean $\pm$ sd; single runs are read against the spread of the repeated ones.
+    \item \textbf{Paired tests:} exact McNemar tests \citep{mcnemar} on success and Wilcoxon signed-rank tests on SPL, on identical episodes.
+    \item \textbf{Uncertainty:} 95\,\% bootstrap confidence intervals (2{,}000 resamples) for means and for paired differences of repeat-averaged per-episode success.
+    \item \textbf{Agreement:} pairwise outcome-agreement matrices between repeats and between simulators.
+    \item \textbf{Renderer analysis (R):} SSIM, mean absolute pixel difference, BLIP-2 ITM scores for the six prompts (raw and brightness-matched) and YOLOv7 label-set Jaccard similarity at identical poses.
+\end{itemize}
+All tables and figures are generated by scripts from the raw records, and a number audit cross-checks every claim in the text against them.
+
+\section{Tools}
+
+Python, ROS~2 Jazzy, Gazebo Harmonic, habitat-sim~0.3.1 and habitat-lab, Docker images for the agents, PyTorch, vLLM, SLAM Toolbox, NumPy/SciPy/pandas/matplotlib for the analysis, and \LaTeX{} (tectonic, Overleaf) for writing.

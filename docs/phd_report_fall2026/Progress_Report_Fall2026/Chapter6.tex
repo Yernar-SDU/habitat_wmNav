@@ -1,0 +1,99 @@
+% Chapter 6
+\chapter{Conclusions and Further Work}
+\label{Chapter6}
+
+\section{Conclusions}
+
+This semester moved the project from custom Gazebo rooms to the standard ObjectNav benchmark, and asked how much of a zero-shot VLM navigator's published success survives under physics. The answers to the research questions are:
+\begin{description}
+    \item[RQ1] A direct port of ApexNav from Habitat to Gazebo loses 23.0 success points (76.5 to 53.5\,\%) on 200 paired episodes over 36 HM3D houses.
+    \item[RQ2] Most of the loss comes from two properties of the evaluation protocol, not from physics: the executor's blocked-move semantics (+10.5 points when fixed) and the perception cadence (+8.7 points). The remaining 3.8 points are not significant and are explained by the perception front end. Rendering contributes nothing measurable. SLAM pose costs a further 12.5 points.
+    \item[RQ3] VLFM and ASCENT transfer without measurable loss under the same protocol. A wheeled TurtleBot~4 loses 11.8 points, concentrated on episodes with steps it cannot climb ($-37.0$).
+    \item[RQ4] A physics-grounded evaluation must state its executor contract and perception cadence, run repeats with paired statistics, fix validity rules in advance, test rendering causally, use many scenes, and evaluate the deployed perception front end in the source simulator too.
+\end{description}
+For the dissertation, the most important finding is that \emph{when} the robot perceives is a first-class control variable. That is a natural problem for reinforcement learning.
+
+\section{Further work}
+
+\subsection*{Spring 2027 (6th semester)}
+\begin{enumerate}
+    \item \textbf{Submit Paper~1} to IEEE RA-L / IROS 2027 (deadline about 1~March~2027): finalise the author list and acknowledgements, release the code and benchmark, and answer reviews.
+    \item \textbf{Paper~2, ``Learning when to think'':} a small learned gate, trained with deep reinforcement learning, decides at every step whether to continue, to query the vision--language models, to approach a candidate or to stop. It is trained in Habitat on cached perception outputs with the latency model measured in Paper~1, and evaluated unmodified in Gazebo. The paper adds an ObjectNav benchmark in Gazebo/ROS~2 with simulated pedestrians (HuNavSim) and a success-weighted completion-time metric. The baselines are fixed cadences (every frame, once per action, every $k$ steps) and confidence triggers. Target: ICRA 2028.
+    \item \textbf{Real-robot validation:} run a subset of the protocol on a physical robot (TurtleBot~4 or Pioneer~3-DX) to test whether Gazebo with the executor contract predicts real performance better than Habitat.
+    \item \textbf{Follow-up:} complete the WMNav reproduction (the remaining 351 episodes) when GPU time and API budget allow, and port WMNav to the benchmark.
+    \item \textbf{Dissertation writing:} adapt the published and submitted papers into Chapters~3--5, write Chapters~1, 2, 6 and 7, then pre-defence and defence.
+\end{enumerate}
+
+\subsection*{Gantt chart for all semesters}
+
+Figure~\ref{fig:gantt} shows the work over the six semesters of the programme (Fall 2024 to Spring 2027). The first two rows are from the earlier reports.
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\begin{ganttchart}[
+    hgrid, vgrid={*{5}{draw=none}, dotted},
+    x unit=0.52cm, y unit chart=0.62cm,
+    time slot format=isodate-yearmonth, time slot unit=month,
+    bar/.append style={fill=blue!45},
+    bar height=0.55,
+    milestone/.append style={fill=orange},
+    group/.append style={fill=black!70},
+    title label font=\small\bfseries,
+    bar label font=\small,
+    group label font=\small\bfseries,
+    milestone label font=\small\itshape,
+    today=2026-11, today rule/.style={draw=red, thick},
+    today label=now, today label font=\small\color{red}
+  ]{2024-09}{2027-06}
+\gantttitle{S1, F24}{4} \gantttitle{S2, Spring 25}{5} \gantttitle{}{3}
+\gantttitle{S3, F25}{4} \gantttitle{S4, Spring 26}{5} \gantttitle{}{3}
+\gantttitle{S5, F26}{4} \gantttitle{S6, Spring 27}{6} \\
+\gantttitlecalendar{year} \\
+\ganttgroup{Foundations}{2024-09}{2025-12} \\
+\ganttbar{Literature review, problem}{2024-09}{2025-05} \\
+\ganttbar{TD3 mapless navigation (Gazebo)}{2025-02}{2025-12} \\
+\ganttgroup{VLM + DRL navigation}{2025-09}{2026-05} \\
+\ganttbar{Multi-room TD3 paper (ICECCO)}{2025-09}{2026-04} \\
+\ganttbar{VLM goal + memory TD3 (MDPI)}{2025-11}{2026-05} \\
+\ganttmilestone{ICECCO published}{2026-04} \\
+\ganttgroup{Physics-grounded evaluation}{2026-08}{2027-03} \\
+\ganttbar{WMNav reproduction (Habitat)}{2026-08}{2026-09} \\
+\ganttbar{Habitat$\to$Gazebo benchmark}{2026-09}{2026-09} \\
+\ganttbar{ApexNav decomposition}{2026-09}{2026-10} \\
+\ganttbar{VLFM, ASCENT, TurtleBot 4}{2026-10}{2026-10} \\
+\ganttbar{Paper 1 writing and review}{2026-09}{2027-02} \\
+\ganttmilestone{Paper 1 submitted}{2027-02} \\
+\ganttgroup{RL query timing (Paper 2)}{2027-01}{2027-06} \\
+\ganttbar{RL gate training (Habitat)}{2027-02}{2027-04} \\
+\ganttbar{Gazebo + pedestrians eval.}{2027-03}{2027-05} \\
+\ganttbar{Real-robot validation}{2027-03}{2027-05} \\
+\ganttgroup{Dissertation}{2026-11}{2027-06} \\
+\ganttbar{Writing chapters}{2026-11}{2027-05} \\
+\ganttmilestone{Pre-defence / defence}{2027-06}
+\end{ganttchart}
+\caption{Gantt chart of the doctoral project, Fall 2024 to Spring 2027 (red line: November 2026).}
+\label{fig:gantt}
+\end{figure}
+\end{landscape}
+
+\section{Risks and mitigation}
+
+\begin{table}[ht]
+\centering
+\caption{Risks for the remaining semester.}
+\label{tab:risks}
+\small
+\begin{tabular}{@{}p{4.3cm}p{8.9cm}@{}}
+\toprule
+Risk & Mitigation \\
+\midrule
+Compute: one GPU shared by simulators, perception servers and VLMs & two-slot lockstep scheduling, cached perception for RL training, queueing with automatic resume \\
+Commercial VLM API cost (WMNav with Gemini blocked by a spending cap) & local open models (Qwen2.5) served with vLLM; WMNav kept as follow-up \\
+Paper~1 rejection or major revision & complete supplement, audited numbers, released code; fallback venue ICRA 2028 \\
+RL gate does not beat fixed cadences & the pedestrian benchmark of Paper~2 stands on its own as a contribution \\
+Access to a physical robot for validation & coordinate laboratory time early; the simulation results are self-contained without it \\
+Dataset licences (Matterport3D EULA) & all experiments use HM3D, whose licence is in place \\
+\bottomrule
+\end{tabular}
+\end{table}

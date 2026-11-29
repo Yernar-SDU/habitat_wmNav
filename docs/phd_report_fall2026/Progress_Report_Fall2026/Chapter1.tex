@@ -1,0 +1,60 @@
+% Chapter 1
+\chapter{Introduction}
+\label{Chapter1}
+
+\section{Background and continuation of the previous report}
+\label{sec:background}
+
+The dissertation studies how a mobile robot can find and reach objects that a person names, in buildings it has never seen. This task is called object-goal navigation (ObjectNav). The robot receives egocentric RGB-D images and its pose, and must stop near an instance of a named category such as \emph{chair} or \emph{toilet} \citep{objectnav-revisited}. ObjectNav joins open-vocabulary perception, mapping and control, which are usually studied separately.
+
+The research report of 14~May~2026 presented the work of the previous semesters, which had two parts:
+\begin{itemize}
+    \item a mapless TD3 controller \citep{fujimoto2018td3,cimurs2021goal} for a Pioneer~3-DX in ROS--Gazebo, which fuses a depth image (CNN) with the relative goal (MLP) and was extended to six-room environments \citep{ayaulym2026td3};
+    \item a two-stage framework in which a vision--language model detects the target, a coordinate estimator turns the pixel into a world goal, a JSON semantic memory stores object locations, and the TD3 controller drives to the goal. With the locally deployed Moondream model the framework reached 85\,\% success, against 42\,\% for an artificial-potential-field baseline.
+\end{itemize}
+
+The report closed with three limitations. All experiments were in simulation. The policy was trained in one $5\times5$\,m room and fell to 33\,\% success in a six-room layout. The hand-built rooms covered few indoor conditions. A fourth limitation was implicit: the results could not be compared with the literature, because the vision--language navigation community evaluates on photorealistic scans of real houses (HM3D, Matterport3D) in the Habitat simulator \citep{habitat,hm3d}, not in custom Gazebo rooms.
+
+This semester addressed these limitations directly. Rather than building more custom rooms, I moved to the standard benchmark of the field: the 36 HM3D~v0.2 validation houses and their official ObjectNav episodes \citep{hm3d-objectnav}. The question then changed. Strong zero-shot agents that pair a VLM with frontier exploration, such as VLFM, ApexNav and WMNav \citep{vlfm,apexnav,wmnav}, already exist, but every one of their numbers was produced in Habitat. Habitat is a \emph{kinematic} simulator. The agent is a cylinder that teleports 0.25\,m along a navigation mesh, turns by exactly $30^\circ$, reads noiseless pose and never touches anything. My own previous work ran in Gazebo, a \emph{physics} simulator in which a body is driven by a velocity controller and collides with the world. Before building the next DRL component on top of these agents, I needed to know how much of their published performance survives in a physics simulator. A real robot faces the same conditions.
+
+\section{Aim}
+
+The aim of this semester was to measure, and to explain, how the success of zero-shot vision--language ObjectNav agents changes when the same agent, on the same scenes and episodes, must move a physical body through a physics simulator (Gazebo Harmonic with ROS~2) instead of Habitat's kinematic abstraction. A second aim was to turn the findings into an evaluation protocol that later parts of the dissertation, including the reinforcement-learning component, can rely on.
+
+\section{Research questions}
+
+\begin{description}
+    \item[RQ1] How much of the success rate (SR) and SPL of a state-of-the-art zero-shot VLM ObjectNav agent, measured in Habitat, survives when the agent runs unmodified in Gazebo on identical HM3D episodes?
+    \item[RQ2] Which factors account for the difference? The candidates are action execution on a body (the executor), perception cadence, the perception front end, rendering, the collision model, the pose source and run-to-run variance.
+    \item[RQ3] Do the findings generalise to other agents (VLFM, ASCENT) and to a wheeled robot (TurtleBot~4) instead of Habitat's idealised cylinder?
+    \item[RQ4] What must a physics-grounded evaluation of VLM navigators report so that its numbers can be compared with kinematic benchmark results?
+\end{description}
+
+\section{Hypotheses}
+
+The hypotheses were fixed before the 200-episode runs. Chapter~\ref{Chapter4} gives the verdicts.
+\begin{description}
+    \item[H1] \emph{Physical interaction is the main source of the transfer gap.} Contacts, wedging against walls and the collision volume explain most of the loss.
+    \item[H2] \emph{Rendering differences cause false-positive stops.} Gazebo's renderer changes the detector and image--text scores enough to make the agent stop at the wrong object.
+    \item[H3] \emph{The executor is a hidden variable.} The rule that decides what a discrete forward action means when a body meets a wall changes success by more than the confidence interval of a 200-episode evaluation.
+    \item[H4] \emph{A wheeled body loses mainly where the scene's geometry exceeds its climbing ability}, that is, on thresholds, raised floors and stairs.
+\end{description}
+
+\section{Objectives}
+
+\begin{enumerate}
+    \item Reproduce a published zero-shot ObjectNav agent (WMNav) in Habitat on HM3D~v0.2 with a locally served VLM, and measure the gap to the published numbers.
+    \item Build a Habitat-to-Gazebo transfer benchmark: an HM3D-to-Gazebo scene converter, a Habitat-equivalent robot, an evaluator with Habitat's geodesic success and SPL, a Habitat ROS server, validity rules and a two-slot runner.
+    \item Run ApexNav unmodified in both simulators, and decompose the transfer gap with paired experiments repeated three times on a frozen 200-episode subset that spans all 36 scenes.
+    \item Repeat the central comparison with two more agents (VLFM, ASCENT) and with a wheeled TurtleBot~4.
+    \item Write the results as a journal manuscript (target: IEEE RA-L with IROS 2027) and release the benchmark and protocol.
+    \item Derive the next dissertation step, a reinforcement-learning component that uses this infrastructure.
+\end{enumerate}
+
+\section{Relevance to computer science}
+
+The work is computer science research in embodied artificial intelligence. It combines deep vision--language models (detection, segmentation, image--text matching, large language models), probabilistic mapping and planning, and the design of distributed real-time software: ROS~2 nodes that communicate asynchronously over publish--subscribe topics. The main contributions are methodological and concern experimental computer science. They cover how to build a benchmark whose two implementations differ only in the variable under study, how to treat non-determinism in a real-time software system as a measured quantity, and which statistics make paired comparisons of stochastic programs valid.
+
+\section{Structure of the report}
+
+Chapter~\ref{Chapter2} reviews the literature. Chapter~\ref{Chapter3} describes the methodology, the data collection and the analysis. Chapter~\ref{Chapter4} presents and discusses the results. Chapter~\ref{Chapter5} reports publications, dissertation progress and the internship. Chapter~\ref{Chapter6} concludes and gives the plan for the remaining semesters as a Gantt chart.

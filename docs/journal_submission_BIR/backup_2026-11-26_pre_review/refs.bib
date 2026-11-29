@@ -1,0 +1,109 @@
+% refs.bib — keys match the [key] placeholders in draft_sections.md.
+% arXiv identifiers come from the verified literature sweeps in docs/gazebo_track_2026-09/research_sweeps/ (Sep 2026).
+% 29 Sep 2026: venues added (ApexNav RA-L vol/pages, WMNav IROS 2025 from the authors' repositories; Kadian RA-L 5(4); HM3D-Sem CVPR 2023; L3MVN IROS 2023; HomeRobot CoRL 2023; GOAT RSS 2024; GAMap NeurIPS 2024; TriHelper IROS 2024; Silwal et al. ICRA 2024; SEEK RSS 2024 — checked on the proceedings sites); internal notes removed from note fields; arXiv-only entries carry journal={arXiv preprint ...} because IEEEtran ignores eprint.
+% 9 Oct 2026: ascent (RA-L 2026 per the authors' repository; arXiv 2505.23019) and pirlnav (CVPR 2023 open access; arXiv 2301.07302) added, checked on arxiv.org / thecvf.com.
+% 19 Sep 2026: all previously flagged entries verified (arxiv.org, MDPI/PubMed, Springer/dblp). Key sliding2025 was renamed monaci2025imagenav (its content did not support the original citation).
+% 11 Nov 2026: venues in IEEE's abbreviated form (IROS, RSS, IEEE Robot. Autom. Lett., J. Open Source Softw.; arXiv entries as
+% journal={arXiv:NNNN.NNNNN}), as the rest of the file already used conference acronyms. IEEE reference style control entry (cited by \bstctlcite in main.tex): lists of more than six authors are
+% shortened to the first author and "et al.", as the IEEE Reference Guide prescribes.
+
+
+@article{objectnav-revisited, author={Batra, Dhruv and Gokaslan, Aaron and Kembhavi, Aniruddha and Maksymets, Oleksandr and Mottaghi, Roozbeh and Savva, Manolis and Toshev, Alexander and Wijmans, Erik}, title={ObjectNav Revisited: On Evaluation of Embodied Agents Navigating to Objects}, year={2020}, eprint={2006.13171}, archivePrefix={arXiv}, journal={arXiv:2006.13171}}
+@article{spl, author={Anderson, Peter and others}, title={On Evaluation of Embodied Navigation Agents}, year={2018}, eprint={1807.06757}, archivePrefix={arXiv}, journal={arXiv:1807.06757}}
+@inproceedings{softspl, author={Datta, Samyak and others}, title={Integrating Egocentric Localization for More Realistic Point-Goal Navigation Agents}, booktitle={CoRL}, year={2020}, eprint={2009.03231}, archivePrefix={arXiv}}
+@inproceedings{habitat, author={Savva, Manolis and others}, title={Habitat: A Platform for Embodied {AI} Research}, booktitle={ICCV}, year={2019}, eprint={1904.01201}, archivePrefix={arXiv}}
+@inproceedings{hm3d, author={Ramakrishnan, Santhosh K. and others}, title={Habitat-Matterport 3D Dataset ({HM3D}): 1000 Large-scale 3D Environments for Embodied {AI}}, booktitle={NeurIPS Datasets and Benchmarks}, year={2021}, eprint={2109.08238}, archivePrefix={arXiv}}
+@inproceedings{hm3dsem, author={Yadav, Karmesh and others}, title={Habitat-Matterport 3D Semantics Dataset}, booktitle={CVPR}, year={2023}, eprint={2210.05633}, archivePrefix={arXiv}}
+@misc{hm3d-objectnav, title={Habitat Navigation Challenge 2023: ObjectNav on {HM3D-Semantics} v0.2 (episode dataset v2)}, howpublished={\url{https://aihabitat.org/challenge/2023/}}, year={2023}}
+@misc{habitat-lab-2146, title={habitat-lab issue \#2146: same model scores worse on {HM3D} v0.2; stop-distance discrepancy}, howpublished={\url{https://github.com/facebookresearch/habitat-lab/issues/2146}}, year={2025}}
+@article{kadian2020, author={Kadian, Abhishek and Truong, Joanne and Gokaslan, Aaron and Clegg, Alexander and Wijmans, Erik and Lee, Stefan and Savva, Manolis and Chernova, Sonia and Batra, Dhruv}, title={Sim2Real Predictivity: Does Evaluation in Simulation Predict Real-World Performance?}, journal={IEEE Robot. Autom. Lett.}, volume={5}, number={4}, pages={6670--6677}, year={2020}, eprint={1912.06321}, archivePrefix={arXiv}}
+@article{monaci2025imagenav, author={Monaci, Gianluca and Weinzaepfel, Philippe and Wolf, Christian}, title={What does really matter in image goal navigation?}, year={2025}, eprint={2507.01667}, archivePrefix={arXiv}, journal={arXiv:2507.01667}}
+@article{gervet2023, author={Gervet, Theophile and Chintala, Soumith and Batra, Dhruv and Malik, Jitendra and Chaplot, Devendra Singh}, title={Navigating to Objects in the Real World}, journal={Science Robotics}, volume={8}, number={79}, year={2023}, eprint={2212.00922}, archivePrefix={arXiv}}
+@inproceedings{silwal2023, author={Silwal, Sneha and Yadav, Karmesh and Wu, Tingfan and Vakil, Jay and Majumdar, Arjun and Arnaud, Sergio and Chen, Claire and Berges, Vincent-Pierre and Batra, Dhruv and Rajeswaran, Aravind and Kalakrishnan, Mrinal and Meier, Franziska and Maksymets, Oleksandr}, title={What do we learn from a large-scale study of pre-trained visual representations in sim and real environments?}, year={2024}, eprint={2310.02219}, archivePrefix={arXiv}, booktitle={ICRA}}
+@inproceedings{vlfm, author={Yokoyama, Naoki and Ha, Sehoon and Batra, Dhruv and Wang, Jiuguang and Bucher, Bernadette}, title={{VLFM}: Vision-Language Frontier Maps for Zero-Shot Semantic Navigation}, booktitle={ICRA}, year={2024}, eprint={2312.03275}, archivePrefix={arXiv}}
+@inproceedings{pirlnav, author={Ramrakhya, Ram and Batra, Dhruv and Wijmans, Erik and Das, Abhishek}, title={{PIRLNav}: Pretraining with Imitation and {RL} Finetuning for {ObjectNav}}, booktitle={CVPR}, year={2023}, eprint={2301.07302}, archivePrefix={arXiv}}
+@article{ascent, author={Gong, Zeying and Li, Rong and Hu, Tianshuai and Qiu, Ronghe and Kong, Lingdong and Zhang, Lingfeng and Zhao, Guoyang and Ding, Yiyi and Liang, Junwei}, title={Stairway to Success: An Online Floor-Aware Zero-Shot Object-Goal Navigation Framework via {LLM}-Driven Coarse-to-Fine Exploration}, journal={IEEE Robot. Autom. Lett.}, year={2026}, eprint={2505.23019}, archivePrefix={arXiv}}
+@article{apexnav, author={Zhang, Mingjie and Du, Yuheng and Wu, Chengkai and Zhou, Jinni and Qi, Zhenchao and Ma, Jun and Zhou, Boyu}, title={{ApexNav}: An Adaptive Exploration Strategy for Zero-Shot Object Navigation with Target-Centric Semantic Fusion}, journal={IEEE Robot. Autom. Lett.}, volume={10}, number={11}, pages={11530--11537}, year={2025}, doi={10.1109/LRA.2025.3606388}, eprint={2504.14478}, archivePrefix={arXiv}}
+@inproceedings{wmnav, author={Nie, Dujun and Guo, Xianda and Duan, Yiqun and Zhang, Ruijun and Chen, Long}, title={{WMNav}: Integrating Vision-Language Models into World Models for Object Goal Navigation}, booktitle={IROS}, year={2025}, eprint={2503.02247}, archivePrefix={arXiv}}
+@article{vlmnav, author={Goetting, Dylan and Singh, Himanshu Gaurav and Loquercio, Antonio}, title={End-to-End Navigation with Vision-Language Models: Transforming Spatial Reasoning into Question-Answering}, year={2024}, eprint={2411.05755}, archivePrefix={arXiv}, journal={arXiv:2411.05755}}
+@inproceedings{esc, author={Zhou, Kaiwen and others}, title={{ESC}: Exploration with Soft Commonsense Constraints for Zero-shot Object Navigation}, booktitle={ICML}, year={2023}, eprint={2301.13166}, archivePrefix={arXiv}}
+@inproceedings{l3mvn, author={Yu, Bangguo and Kasaei, Hamidreza and Cao, Ming}, title={{L3MVN}: Leveraging Large Language Models for Visual Target Navigation}, booktitle={IROS}, year={2023}, eprint={2304.05501}, archivePrefix={arXiv}}
+@inproceedings{sgnav, author={Yin, Hang and others}, title={{SG-Nav}: Online 3D Scene Graph Prompting for LLM-based Zero-shot Object Navigation}, booktitle={NeurIPS}, year={2024}, eprint={2410.08189}, archivePrefix={arXiv}}
+@inproceedings{instructnav, author={Long, Yuxing and others}, title={{InstructNav}: Zero-shot System for Generic Instruction Navigation in Unexplored Environment}, booktitle={CoRL}, year={2024}, eprint={2406.04882}, archivePrefix={arXiv}}
+@inproceedings{unigoal, author={Yin, Hang and others}, title={{UniGoal}: Towards Universal Zero-shot Goal-oriented Navigation}, booktitle={CVPR}, year={2025}, eprint={2503.10630}, archivePrefix={arXiv}}
+@inproceedings{gamap, author={Yuan, Shuaihang and Huang, Hao and Hao, Yu and Wen, Congcong and Tzes, Anthony and Fang, Yi}, title={{GAMap}: Zero-Shot Object Goal Navigation with Multi-Scale Geometric-Affordance Guidance}, year={2024}, eprint={2410.23978}, archivePrefix={arXiv}, booktitle={NeurIPS}}
+@inproceedings{trihelper, author={Zhang, Lingfeng and Zhang, Qiang and Wang, Hao and Xiao, Erjia and Jiang, Zixuan and Chen, Honglei and Xu, Renjing}, title={{TriHelper}: Zero-Shot Object Navigation with Dynamic Assistance}, year={2024}, eprint={2403.15223}, archivePrefix={arXiv}, booktitle={IROS}}
+@inproceedings{openfmnav, author={Kuang, Yuxuan and Lin, Hai and Jiang, Meng}, title={{OpenFMNav}: Towards Open-Set Zero-Shot Object Navigation via Vision-Language Foundation Models}, booktitle={Findings of NAACL}, year={2024}, eprint={2402.10670}, archivePrefix={arXiv}}
+@article{aecnav, author={Liu, Guanlin and Ling, Shaobin and Liu, Renyuan and Gong, Zeying and Hu, Junjie}, title={{AECNav}: Active Evidence Consolidation for Efficient Zero-Shot Open-Vocabulary Object Navigation}, year={2026}, eprint={2608.10817}, archivePrefix={arXiv}, journal={arXiv:2608.10817}}
+@article{sysnav, author={Zhu, Haokun and Li, Zongtai and Liu, Zihan and Guo, Kevin and Lin, Zhengzhi and Cai, Yuxin and Chen, Guofei and Lv, Chen and Wang, Wenshan and Oh, Jean and Zhang, Ji}, title={{SysNav}: Multi-Level Systematic Cooperation Enables Real-World, Cross-Embodiment Object Navigation}, year={2026}, eprint={2603.06914}, archivePrefix={arXiv}, journal={arXiv:2603.06914}}
+@article{rtnav, author={Lee, Easop and Zhang, Lingyu and Chen, Boyuan}, title={{RTNav}: Towards Real-Time Zero-Shot Object Navigation}, year={2026}, eprint={2608.26496}, archivePrefix={arXiv}, journal={arXiv:2608.26496}}
+@article{fastslow, author={Lan, Zhaochen and Yang, Zhi and Fu, Yuxiang and Lin, Mengxiang}, title={Hierarchical Fast-Slow {ReAct} Agent for Zero-Shot Object-Goal Navigation}, year={2026}, eprint={2608.09816}, archivePrefix={arXiv}, journal={arXiv:2608.09816}}
+@inproceedings{rosxhabitat, author={Chen, Guanxiong and Savva, Manolis}, title={{ROS-X-Habitat}: Bridging the {ROS} Ecosystem with Embodied {AI}}, booktitle={CRV}, year={2022}, eprint={2109.07703}, archivePrefix={arXiv}}
+@inproceedings{seek, author={Ginting, Muhammad Fadhil and Kim, Sung-Kyun and Fan, David D. and Palieri, Matteo and Kochenderfer, Mykel J. and Agha-Mohammadi, Ali-akbar}, title={{SEEK}: Semantic Reasoning for Object Goal Navigation in Real World Inspection Tasks}, year={2024}, eprint={2405.09822}, archivePrefix={arXiv}, booktitle={RSS}}
+@article{sensors2026, author={Das, Murat and Hussain, Zawar and Nawaz, Muhammad}, title={Latency-Aware Benchmarking of Large Language Models for Natural-Language Robot Navigation in {ROS 2}}, journal={Sensors}, volume={26}, number={2}, pages={608}, year={2026}, doi={10.3390/s26020608}}
+@article{hunavsim, author={P{\'e}rez-Higueras, No{\'e} and Otero, Roberto and Caballero, Fernando and Merino, Luis}, title={{HuNavSim}: A {ROS 2} Human Navigation Simulator for Benchmarking Human-Aware Robot Navigation}, journal={IEEE Robot. Autom. Lett.}, volume={8}, number={11}, pages={7130--7137}, year={2023}, doi={10.1109/LRA.2023.3316072}, eprint={2305.01303}, archivePrefix={arXiv}}
+@inproceedings{arena4, author={Shcherbyna, Volodymyr and others}, title={Arena 4.0: A Comprehensive {ROS2} Development and Benchmarking Platform for Human-centric Navigation Using Generative-Model-based Environment Generation}, booktitle={ICRA}, year={2025}, eprint={2409.12471}, archivePrefix={arXiv}}
+@inproceedings{robocup-gz-isaac, author={Duarte, C. and Luo, S. and Ojalvo, J. and Pasternak, K. and Visser, U.}, title={A Quantitative Comparison of Vision Performance for the {HSR}: {Gazebo} vs. {Isaac} Simulator}, booktitle={RoboCup 2024: Robot World Cup XXVII}, publisher={Springer}, year={2025}, doi={10.1007/978-3-031-85859-8_29}}
+@article{navdp, author={Cai, Wenzhe and Peng, Jiaqi and Yang, Yuqiang and Zhang, Yujian and Wei, Meng and Wang, Hanqing and Chen, Yilun and Wang, Tai and Pang, Jiangmiao}, title={{NavDP}: Learning Sim-to-Real Navigation Diffusion Policy with Privileged Information Guidance}, year={2025}, eprint={2505.08712}, archivePrefix={arXiv}, journal={arXiv:2505.08712}}
+@inproceedings{homerobot, author={Yenamandra, Sriram and others}, title={{HomeRobot}: Open-Vocabulary Mobile Manipulation}, booktitle={CoRL}, year={2023}, eprint={2306.11565}, archivePrefix={arXiv}}
+@inproceedings{goat, author={Chang, Matthew and others}, title={{GOAT}: GO to Any Thing}, booktitle={RSS}, year={2024}, eprint={2311.06430}, archivePrefix={arXiv}}
+@inproceedings{habitat3, author={Puig, Xavier and others}, title={Habitat 3.0: A Co-Habitat for Humans, Avatars, and Robots}, booktitle={ICLR}, year={2024}, eprint={2310.13724}, archivePrefix={arXiv}}
+@inproceedings{vlmaps, author={Huang, Chenguang and Mees, Oier and Zeng, Andy and Burgard, Wolfram}, title={Visual Language Maps for Robot Navigation}, booktitle={ICRA}, year={2023}, eprint={2210.05714}, archivePrefix={arXiv}}
+@article{mcnemar, author={McNemar, Quinn}, title={Note on the sampling error of the difference between correlated proportions or percentages}, journal={Psychometrika}, volume={12}, number={2}, pages={153--157}, year={1947}}
+@inproceedings{gazebo, author={Koenig, Nathan and Howard, Andrew}, title={Design and use paradigms for {Gazebo}, an open-source multi-robot simulator}, booktitle={IROS}, year={2004}}
+@article{ros2, author={Macenski, Steven and Foote, Tully and Gerkey, Brian and Lalancette, Chris and Woodall, William}, title={Robot Operating System 2: Design, architecture, and uses in the wild}, journal={Science Robotics}, volume={7}, number={66}, year={2022}, doi={10.1126/scirobotics.abm6074}}
+@article{slamtoolbox, author={Macenski, Steve and Jambrecic, Ivona}, title={{SLAM Toolbox}: {SLAM} for the dynamic world}, journal={J. Open Source Softw.}, volume={6}, number={61}, pages={2783}, year={2021}, doi={10.21105/joss.02783}}
+@inproceedings{blip2, author={Li, Junnan and Li, Dongxu and Savarese, Silvio and Hoi, Steven}, title={{BLIP-2}: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models}, booktitle={ICML}, year={2023}, eprint={2301.12597}, archivePrefix={arXiv}}
+@article{groundingdino, author={Liu, Shilong and others}, title={Grounding {DINO}: Marrying {DINO} with Grounded Pre-Training for Open-Set Object Detection}, year={2023}, eprint={2303.05499}, archivePrefix={arXiv}, journal={arXiv:2303.05499}}
+@inproceedings{yolov7, author={Wang, Chien-Yao and Bochkovskiy, Alexey and Liao, Hong-Yuan Mark}, title={{YOLOv7}: Trainable bag-of-freebies sets new state-of-the-art for real-time object detectors}, booktitle={CVPR}, year={2023}, eprint={2207.02696}, archivePrefix={arXiv}}
+@article{mobilesam, author={Zhang, Chaoning and others}, title={Faster Segment Anything: Towards Lightweight {SAM} for Mobile Applications}, year={2023}, eprint={2306.14289}, archivePrefix={arXiv}, journal={arXiv:2306.14289}}
+@inproceedings{mp3d, author={Chang, Angel and others}, title={{Matterport3D}: Learning from {RGB-D} Data in Indoor Environments}, booktitle={3DV}, year={2017}, eprint={1709.06158}, archivePrefix={arXiv}}
+@inproceedings{gibson, author={Xia, Fei and others}, title={{Gibson Env}: Real-World Perception for Embodied Agents}, booktitle={CVPR}, year={2018}, eprint={1808.10654}, archivePrefix={arXiv}}
+@inproceedings{procthor, author={Deitke, Matt and others}, title={{ProcTHOR}: Large-Scale Embodied {AI} Using Procedural Generation}, booktitle={NeurIPS}, year={2022}, eprint={2206.06994}, archivePrefix={arXiv}}
+@article{ai2thor, author={Kolve, Eric and others}, title={{AI2-THOR}: An Interactive {3D} Environment for Visual {AI}}, journal={arXiv:1712.05474}, year={2017}, eprint={1712.05474}, archivePrefix={arXiv}}
+@inproceedings{habitat2, author={Szot, Andrew and others}, title={Habitat 2.0: Training Home Assistants to Rearrange their Habitat}, booktitle={NeurIPS}, year={2021}, eprint={2106.14405}, archivePrefix={arXiv}}
+@inproceedings{yamauchi1997, author={Yamauchi, Brian}, title={A frontier-based approach for autonomous exploration}, booktitle={CIRA}, year={1997}, doi={10.1109/CIRA.1997.613851}}
+@inproceedings{yolo, author={Redmon, Joseph and Divvala, Santosh and Girshick, Ross and Farhadi, Ali}, title={You Only Look Once: Unified, Real-Time Object Detection}, booktitle={CVPR}, year={2016}, eprint={1506.02640}, archivePrefix={arXiv}}
+@inproceedings{maskrcnn, author={He, Kaiming and Gkioxari, Georgia and Doll{\'a}r, Piotr and Girshick, Ross}, title={Mask {R-CNN}}, booktitle={ICCV}, year={2017}, eprint={1703.06870}, archivePrefix={arXiv}}
+@inproceedings{semexp, author={Chaplot, Devendra Singh and Gandhi, Dhiraj and Gupta, Abhinav and Salakhutdinov, Ruslan}, title={Object Goal Navigation using Goal-Oriented Semantic Exploration}, booktitle={NeurIPS}, year={2020}, eprint={2007.00643}, archivePrefix={arXiv}}
+@inproceedings{ans, author={Chaplot, Devendra Singh and Gandhi, Dhiraj and Gupta, Saurabh and Gupta, Abhinav and Salakhutdinov, Ruslan}, title={Learning to Explore using Active Neural {SLAM}}, booktitle={ICLR}, year={2020}, eprint={2004.05155}, archivePrefix={arXiv}}
+@inproceedings{poni, author={Ramakrishnan, Santhosh Kumar and Chaplot, Devendra Singh and Al-Halah, Ziad and Malik, Jitendra and Grauman, Kristen}, title={{PONI}: Potential Functions for {ObjectGoal} Navigation with Interaction-free Learning}, booktitle={CVPR}, year={2022}, eprint={2201.10029}, archivePrefix={arXiv}}
+@inproceedings{ddppo, author={Wijmans, Erik and others}, title={{DD-PPO}: Learning Near-Perfect {PointGoal} Navigators from 2.5 Billion Frames}, booktitle={ICLR}, year={2020}, eprint={1911.00357}, archivePrefix={arXiv}}
+@inproceedings{habitatweb, author={Ramrakhya, Ram and Undersander, Eric and Batra, Dhruv and Das, Abhishek}, title={{Habitat-Web}: Learning Embodied Object-Search Strategies from Human Demonstrations at Scale}, booktitle={CVPR}, year={2022}, eprint={2204.03514}, archivePrefix={arXiv}}
+@inproceedings{cow, author={Gadre, Samir Yitzhak and Wortsman, Mitchell and Ilharco, Gabriel and Schmidt, Ludwig and Song, Shuran}, title={{CoWs} on Pasture: Baselines and Benchmarks for Language-Driven Zero-Shot Object Navigation}, booktitle={CVPR}, year={2023}, eprint={2203.10421}, archivePrefix={arXiv}}
+@inproceedings{zson, author={Majumdar, Arjun and Aggarwal, Gunjan and Devnani, Bhavika and Hoffman, Judy and Batra, Dhruv}, title={{ZSON}: Zero-Shot Object-Goal Navigation using Multimodal Goal Embeddings}, booktitle={NeurIPS}, year={2022}, eprint={2206.12403}, archivePrefix={arXiv}}
+@inproceedings{clip, author={Radford, Alec and others}, title={Learning Transferable Visual Models From Natural Language Supervision}, booktitle={ICML}, year={2021}, eprint={2103.00020}, archivePrefix={arXiv}}
+@inproceedings{ramplus, author={Huang, Xinyu and others}, title={Open-Set Image Tagging with Multi-Grained Text Supervision}, booktitle={ACM MM}, year={2025}, eprint={2310.15200}, archivePrefix={arXiv}}
+@inproceedings{dfine, author={Peng, Yansong and others}, title={{D-FINE}: Redefine Regression Task of {DETRs} as Fine-grained Distribution Refinement}, booktitle={ICLR}, year={2025}, eprint={2410.13842}, archivePrefix={arXiv}}
+@article{qwen25, author={Yang, An and others}, title={{Qwen2.5} Technical Report}, journal={arXiv:2412.15115}, year={2024}, eprint={2412.15115}, archivePrefix={arXiv}}
+@article{dart, author={Lee, Jeongseok and others}, title={{DART}: Dynamic Animation and Robotics Toolkit}, journal={J. Open Source Softw.}, volume={3}, number={22}, pages={500}, year={2018}, doi={10.21105/joss.00500}}
+
+
+% ---- added 26 Nov 2026 after the prior-art check (metadata from arXiv / project pages)
+@inproceedings{cmuexplore,
+  author={Cao, Chao and Zhu, Hongbiao and Yang, Fan and Xia, Yukun and Choset, Howie and Oh, Jean and Zhang, Ji},
+  title={Autonomous Exploration Development Environment and the Planning Algorithms},
+  booktitle={IEEE International Conference on Robotics and Automation (ICRA)}, year={2022},
+  note={arXiv:2110.14573}}
+@article{sonar,
+  author={Wang, Yao and Sun, Zhirui and Chi, Wenzheng and Jia, Baozhi and Xu, Wenjun and Wang, Jiankun},
+  title={{SONAR}: Semantic-Object Navigation with Aggregated Reasoning through a Cross-Modal Inference Paradigm},
+  journal={arXiv:2509.24321}, year={2025}}
+@article{ssrzson,
+  author={Meng, Xiangyi and Li, Delun and Mao, Zihao and Yang, Yi and Song, Wenjie},
+  title={{SSR-ZSON}: Zero-Shot Object Navigation via Spatial-Semantic Relations within a Hierarchical Exploration Framework},
+  journal={arXiv:2509.24763}, year={2025}}
+@article{navila,
+  author={Cheng, An-Chieh and Ji, Yandong and Yang, Zhaojing and Gongye, Zaitian and Zou, Xueyan and Kautz, Jan and B{\i}y{\i}k, Erdem and Yin, Hongxu and Liu, Sifei and Wang, Xiaolong},
+  title={{NaVILA}: Legged Robot Vision-Language-Action Model for Navigation},
+  journal={arXiv:2412.04453}, year={2024}}
+@inproceedings{humanoidvln,
+  author={Pham, Quan-Dung and Dao, Anh and Nguyen, The-Anh and Nguyen-Dinh, Minh and Dang, Phuong Nam and Pham, Tri and Tran, Hung and Dao, Bach and Le, Tuyen P. and Nguyen, Truong and Nguyen, Quan},
+  title={{HumanoidVLN}: A Physics-Grounded Simulator and Benchmark for Vision-Language Navigation Across Diverse Humanoid Embodiments},
+  booktitle={IEEE-RAS 25th International Conference on Humanoid Robots (Humanoids)}, year={2026},
+  note={arXiv:2608.12860}}
+@inproceedings{rpv,
+  author={Chua, Matthew and Scicluna, Adam and Paul, Gavin},
+  title={Sim-to-Real Room-Mediated Object-Goal Navigation with {ROS} 2 and {Nav2}},
+  booktitle={Australasian Conference on Robotics and Automation (ACRA)}, year={2026},
+  note={arXiv:2611.19720}}

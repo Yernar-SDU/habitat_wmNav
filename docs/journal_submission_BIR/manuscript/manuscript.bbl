@@ -1,0 +1,368 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{objectnav-revisited}
+D.~Batra, A.~Gokaslan, A.~Kembhavi, O.~Maksymets, R.~Mottaghi, M.~Savva,
+  A.~Toshev, E.~Wijmans, Objectnav revisited: On evaluation of embodied agents
+  navigating to objects, arXiv:2006.13171 (2020).
+\newblock \href {http://arxiv.org/abs/2006.13171} {\path{arXiv:2006.13171}}.
+
+\bibitem{habitat}
+M.~Savva, et~al., Habitat: A platform for embodied {AI} research, in: ICCV,
+  2019.
+\newblock \href {http://arxiv.org/abs/1904.01201} {\path{arXiv:1904.01201}}.
+
+\bibitem{habitat2}
+A.~Szot, et~al., Habitat 2.0: Training home assistants to rearrange their
+  habitat, in: NeurIPS, 2021.
+\newblock \href {http://arxiv.org/abs/2106.14405} {\path{arXiv:2106.14405}}.
+
+\bibitem{mp3d}
+A.~Chang, et~al., {Matterport3D}: Learning from {RGB-D} data in indoor
+  environments, in: 3DV, 2017.
+\newblock \href {http://arxiv.org/abs/1709.06158} {\path{arXiv:1709.06158}}.
+
+\bibitem{gibson}
+F.~Xia, et~al., {Gibson Env}: Real-world perception for embodied agents, in:
+  CVPR, 2018.
+\newblock \href {http://arxiv.org/abs/1808.10654} {\path{arXiv:1808.10654}}.
+
+\bibitem{hm3d}
+S.~K. Ramakrishnan, et~al., Habitat-matterport 3d dataset ({HM3D}): 1000
+  large-scale 3d environments for embodied {AI}, in: NeurIPS Datasets and
+  Benchmarks, 2021.
+\newblock \href {http://arxiv.org/abs/2109.08238} {\path{arXiv:2109.08238}}.
+
+\bibitem{hm3dsem}
+K.~Yadav, et~al., Habitat-matterport 3d semantics dataset, in: CVPR, 2023.
+\newblock \href {http://arxiv.org/abs/2210.05633} {\path{arXiv:2210.05633}}.
+
+\bibitem{hm3d-objectnav}
+Habitat navigation challenge 2023: Objectnav on {HM3D-Semantics} v0.2 (episode
+  dataset v2), \url{https://aihabitat.org/challenge/2023/} (2023).
+
+\bibitem{spl}
+P.~Anderson, et~al., On evaluation of embodied navigation agents,
+  arXiv:1807.06757 (2018).
+\newblock \href {http://arxiv.org/abs/1807.06757} {\path{arXiv:1807.06757}}.
+
+\bibitem{softspl}
+S.~Datta, et~al., Integrating egocentric localization for more realistic
+  point-goal navigation agents, in: CoRL, 2020.
+\newblock \href {http://arxiv.org/abs/2009.03231} {\path{arXiv:2009.03231}}.
+
+\bibitem{wmnav}
+D.~Nie, X.~Guo, Y.~Duan, R.~Zhang, L.~Chen, {WMNav}: Integrating
+  vision-language models into world models for object goal navigation, in:
+  IROS, 2025.
+\newblock \href {http://arxiv.org/abs/2503.02247} {\path{arXiv:2503.02247}}.
+
+\bibitem{vlmnav}
+D.~Goetting, H.~G. Singh, A.~Loquercio, End-to-end navigation with
+  vision-language models: Transforming spatial reasoning into
+  question-answering, arXiv:2411.05755 (2024).
+\newblock \href {http://arxiv.org/abs/2411.05755} {\path{arXiv:2411.05755}}.
+
+\bibitem{yamauchi1997}
+B.~Yamauchi, A frontier-based approach for autonomous exploration, in: CIRA,
+  1997.
+\newblock \href {https://doi.org/10.1109/CIRA.1997.613851}
+  {\path{doi:10.1109/CIRA.1997.613851}}.
+
+\bibitem{yolo}
+J.~Redmon, S.~Divvala, R.~Girshick, A.~Farhadi, You only look once: Unified,
+  real-time object detection, in: CVPR, 2016.
+\newblock \href {http://arxiv.org/abs/1506.02640} {\path{arXiv:1506.02640}}.
+
+\bibitem{maskrcnn}
+K.~He, G.~Gkioxari, P.~Doll{\'a}r, R.~Girshick, Mask {R-CNN}, in: ICCV, 2017.
+\newblock \href {http://arxiv.org/abs/1703.06870} {\path{arXiv:1703.06870}}.
+
+\bibitem{semexp}
+D.~S. Chaplot, D.~Gandhi, A.~Gupta, R.~Salakhutdinov, Object goal navigation
+  using goal-oriented semantic exploration, in: NeurIPS, 2020.
+\newblock \href {http://arxiv.org/abs/2007.00643} {\path{arXiv:2007.00643}}.
+
+\bibitem{poni}
+S.~K. Ramakrishnan, D.~S. Chaplot, Z.~Al-Halah, J.~Malik, K.~Grauman, {PONI}:
+  Potential functions for {ObjectGoal} navigation with interaction-free
+  learning, in: CVPR, 2022.
+\newblock \href {http://arxiv.org/abs/2201.10029} {\path{arXiv:2201.10029}}.
+
+\bibitem{ddppo}
+E.~Wijmans, et~al., {DD-PPO}: Learning near-perfect {PointGoal} navigators from
+  2.5 billion frames, in: ICLR, 2020.
+\newblock \href {http://arxiv.org/abs/1911.00357} {\path{arXiv:1911.00357}}.
+
+\bibitem{habitatweb}
+R.~Ramrakhya, E.~Undersander, D.~Batra, A.~Das, {Habitat-Web}: Learning
+  embodied object-search strategies from human demonstrations at scale, in:
+  CVPR, 2022.
+\newblock \href {http://arxiv.org/abs/2204.03514} {\path{arXiv:2204.03514}}.
+
+\bibitem{pirlnav}
+R.~Ramrakhya, D.~Batra, E.~Wijmans, A.~Das, {PIRLNav}: Pretraining with
+  imitation and {RL} finetuning for {ObjectNav}, in: CVPR, 2023.
+\newblock \href {http://arxiv.org/abs/2301.07302} {\path{arXiv:2301.07302}}.
+
+\bibitem{cow}
+S.~Y. Gadre, M.~Wortsman, G.~Ilharco, L.~Schmidt, S.~Song, {CoWs} on pasture:
+  Baselines and benchmarks for language-driven zero-shot object navigation, in:
+  CVPR, 2023.
+\newblock \href {http://arxiv.org/abs/2203.10421} {\path{arXiv:2203.10421}}.
+
+\bibitem{zson}
+A.~Majumdar, G.~Aggarwal, B.~Devnani, J.~Hoffman, D.~Batra, {ZSON}: Zero-shot
+  object-goal navigation using multimodal goal embeddings, in: NeurIPS, 2022.
+\newblock \href {http://arxiv.org/abs/2206.12403} {\path{arXiv:2206.12403}}.
+
+\bibitem{clip}
+A.~Radford, et~al., Learning transferable visual models from natural language
+  supervision, in: ICML, 2021.
+\newblock \href {http://arxiv.org/abs/2103.00020} {\path{arXiv:2103.00020}}.
+
+\bibitem{esc}
+K.~Zhou, et~al., {ESC}: Exploration with soft commonsense constraints for
+  zero-shot object navigation, in: ICML, 2023.
+\newblock \href {http://arxiv.org/abs/2301.13166} {\path{arXiv:2301.13166}}.
+
+\bibitem{l3mvn}
+B.~Yu, H.~Kasaei, M.~Cao, {L3MVN}: Leveraging large language models for visual
+  target navigation, in: IROS, 2023.
+\newblock \href {http://arxiv.org/abs/2304.05501} {\path{arXiv:2304.05501}}.
+
+\bibitem{vlfm}
+N.~Yokoyama, S.~Ha, D.~Batra, J.~Wang, B.~Bucher, {VLFM}: Vision-language
+  frontier maps for zero-shot semantic navigation, in: ICRA, 2024.
+\newblock \href {http://arxiv.org/abs/2312.03275} {\path{arXiv:2312.03275}}.
+
+\bibitem{sgnav}
+H.~Yin, et~al., {SG-Nav}: Online 3d scene graph prompting for llm-based
+  zero-shot object navigation, in: NeurIPS, 2024.
+\newblock \href {http://arxiv.org/abs/2410.08189} {\path{arXiv:2410.08189}}.
+
+\bibitem{gamap}
+S.~Yuan, H.~Huang, Y.~Hao, C.~Wen, A.~Tzes, Y.~Fang, {GAMap}: Zero-shot object
+  goal navigation with multi-scale geometric-affordance guidance, in: NeurIPS,
+  2024.
+\newblock \href {http://arxiv.org/abs/2410.23978} {\path{arXiv:2410.23978}}.
+
+\bibitem{instructnav}
+Y.~Long, et~al., {InstructNav}: Zero-shot system for generic instruction
+  navigation in unexplored environment, in: CoRL, 2024.
+\newblock \href {http://arxiv.org/abs/2406.04882} {\path{arXiv:2406.04882}}.
+
+\bibitem{unigoal}
+H.~Yin, et~al., {UniGoal}: Towards universal zero-shot goal-oriented
+  navigation, in: CVPR, 2025.
+\newblock \href {http://arxiv.org/abs/2503.10630} {\path{arXiv:2503.10630}}.
+
+\bibitem{apexnav}
+M.~Zhang, Y.~Du, C.~Wu, J.~Zhou, Z.~Qi, J.~Ma, B.~Zhou, {ApexNav}: An adaptive
+  exploration strategy for zero-shot object navigation with target-centric
+  semantic fusion, IEEE Robot. Autom. Lett. 10~(11) (2025) 11530--11537.
+\newblock \href {http://arxiv.org/abs/2504.14478} {\path{arXiv:2504.14478}},
+  \href {https://doi.org/10.1109/LRA.2025.3606388}
+  {\path{doi:10.1109/LRA.2025.3606388}}.
+
+\bibitem{aecnav}
+G.~Liu, S.~Ling, R.~Liu, Z.~Gong, J.~Hu, {AECNav}: Active evidence
+  consolidation for efficient zero-shot open-vocabulary object navigation,
+  arXiv:2608.10817 (2026).
+\newblock \href {http://arxiv.org/abs/2608.10817} {\path{arXiv:2608.10817}}.
+
+\bibitem{sysnav}
+H.~Zhu, Z.~Li, Z.~Liu, K.~Guo, Z.~Lin, Y.~Cai, G.~Chen, C.~Lv, W.~Wang, J.~Oh,
+  J.~Zhang, {SysNav}: Multi-level systematic cooperation enables real-world,
+  cross-embodiment object navigation, arXiv:2603.06914 (2026).
+\newblock \href {http://arxiv.org/abs/2603.06914} {\path{arXiv:2603.06914}}.
+
+\bibitem{ascent}
+Z.~Gong, R.~Li, T.~Hu, R.~Qiu, L.~Kong, L.~Zhang, G.~Zhao, Y.~Ding, J.~Liang,
+  Stairway to success: An online floor-aware zero-shot object-goal navigation
+  framework via {LLM}-driven coarse-to-fine exploration, IEEE Robot. Autom.
+  Lett. (2026).
+\newblock \href {http://arxiv.org/abs/2505.23019} {\path{arXiv:2505.23019}}.
+
+\bibitem{kadian2020}
+A.~Kadian, J.~Truong, A.~Gokaslan, A.~Clegg, E.~Wijmans, S.~Lee, M.~Savva,
+  S.~Chernova, D.~Batra, Sim2real predictivity: Does evaluation in simulation
+  predict real-world performance?, IEEE Robot. Autom. Lett. 5~(4) (2020)
+  6670--6677.
+\newblock \href {http://arxiv.org/abs/1912.06321} {\path{arXiv:1912.06321}}.
+
+\bibitem{gervet2023}
+T.~Gervet, S.~Chintala, D.~Batra, J.~Malik, D.~S. Chaplot, Navigating to
+  objects in the real world, Science Robotics 8~(79) (2023).
+\newblock \href {http://arxiv.org/abs/2212.00922} {\path{arXiv:2212.00922}}.
+
+\bibitem{monaci2025imagenav}
+G.~Monaci, P.~Weinzaepfel, C.~Wolf, What does really matter in image goal
+  navigation?, arXiv:2507.01667 (2025).
+\newblock \href {http://arxiv.org/abs/2507.01667} {\path{arXiv:2507.01667}}.
+
+\bibitem{silwal2023}
+S.~Silwal, K.~Yadav, T.~Wu, J.~Vakil, A.~Majumdar, S.~Arnaud, C.~Chen, V.-P.
+  Berges, D.~Batra, A.~Rajeswaran, M.~Kalakrishnan, F.~Meier, O.~Maksymets,
+  What do we learn from a large-scale study of pre-trained visual
+  representations in sim and real environments?, in: ICRA, 2024.
+\newblock \href {http://arxiv.org/abs/2310.02219} {\path{arXiv:2310.02219}}.
+
+\bibitem{rosxhabitat}
+G.~Chen, M.~Savva, {ROS-X-Habitat}: Bridging the {ROS} ecosystem with embodied
+  {AI}, in: CRV, 2022.
+\newblock \href {http://arxiv.org/abs/2109.07703} {\path{arXiv:2109.07703}}.
+
+\bibitem{habitat3}
+X.~Puig, et~al., Habitat 3.0: A co-habitat for humans, avatars, and robots, in:
+  ICLR, 2024.
+\newblock \href {http://arxiv.org/abs/2310.13724} {\path{arXiv:2310.13724}}.
+
+\bibitem{cmuexplore}
+C.~Cao, H.~Zhu, F.~Yang, Y.~Xia, H.~Choset, J.~Oh, J.~Zhang, Autonomous
+  exploration development environment and the planning algorithms, in: IEEE
+  International Conference on Robotics and Automation (ICRA), 2022,
+  arXiv:2110.14573.
+
+\bibitem{sonar}
+Y.~Wang, Z.~Sun, W.~Chi, B.~Jia, W.~Xu, J.~Wang, {SONAR}: Semantic-object
+  navigation with aggregated reasoning through a cross-modal inference
+  paradigm, arXiv:2509.24321 (2025).
+
+\bibitem{ssrzson}
+X.~Meng, D.~Li, Z.~Mao, Y.~Yang, W.~Song, {SSR-ZSON}: Zero-shot object
+  navigation via spatial-semantic relations within a hierarchical exploration
+  framework, arXiv:2509.24763 (2025).
+
+\bibitem{seek}
+M.~F. Ginting, S.-K. Kim, D.~D. Fan, M.~Palieri, M.~J. Kochenderfer, A.-a.
+  Agha-Mohammadi, {SEEK}: Semantic reasoning for object goal navigation in real
+  world inspection tasks, in: RSS, 2024.
+\newblock \href {http://arxiv.org/abs/2405.09822} {\path{arXiv:2405.09822}}.
+
+\bibitem{navila}
+A.-C. Cheng, Y.~Ji, Z.~Yang, Z.~Gongye, X.~Zou, J.~Kautz, E.~B{\i}y{\i}k,
+  H.~Yin, S.~Liu, X.~Wang, {NaVILA}: Legged robot vision-language-action model
+  for navigation, arXiv:2412.04453 (2024).
+
+\bibitem{humanoidvln}
+Q.-D. Pham, A.~Dao, T.-A. Nguyen, M.~Nguyen-Dinh, P.~N. Dang, T.~Pham, H.~Tran,
+  B.~Dao, T.~P. Le, T.~Nguyen, Q.~Nguyen, {HumanoidVLN}: A physics-grounded
+  simulator and benchmark for vision-language navigation across diverse
+  humanoid embodiments, in: IEEE-RAS 25th International Conference on Humanoid
+  Robots (Humanoids), 2026, arXiv:2608.12860.
+
+\bibitem{sensors2026}
+M.~Das, Z.~Hussain, M.~Nawaz, Latency-aware benchmarking of large language
+  models for natural-language robot navigation in {ROS 2}, Sensors 26~(2)
+  (2026) 608.
+\newblock \href {https://doi.org/10.3390/s26020608}
+  {\path{doi:10.3390/s26020608}}.
+
+\bibitem{robocup-gz-isaac}
+C.~Duarte, S.~Luo, J.~Ojalvo, K.~Pasternak, U.~Visser, A quantitative
+  comparison of vision performance for the {HSR}: {Gazebo} vs. {Isaac}
+  simulator, in: RoboCup 2024: Robot World Cup XXVII, Springer, 2025.
+\newblock \href {https://doi.org/10.1007/978-3-031-85859-8_29}
+  {\path{doi:10.1007/978-3-031-85859-8_29}}.
+
+\bibitem{hunavsim}
+N.~P{\'e}rez-Higueras, R.~Otero, F.~Caballero, L.~Merino, {HuNavSim}: A {ROS 2}
+  human navigation simulator for benchmarking human-aware robot navigation,
+  IEEE Robot. Autom. Lett. 8~(11) (2023) 7130--7137.
+\newblock \href {http://arxiv.org/abs/2305.01303} {\path{arXiv:2305.01303}},
+  \href {https://doi.org/10.1109/LRA.2023.3316072}
+  {\path{doi:10.1109/LRA.2023.3316072}}.
+
+\bibitem{arena4}
+V.~Shcherbyna, et~al., Arena 4.0: A comprehensive {ROS2} development and
+  benchmarking platform for human-centric navigation using
+  generative-model-based environment generation, in: ICRA, 2025.
+\newblock \href {http://arxiv.org/abs/2409.12471} {\path{arXiv:2409.12471}}.
+
+\bibitem{fastslow}
+Z.~Lan, Z.~Yang, Y.~Fu, M.~Lin, Hierarchical fast-slow {ReAct} agent for
+  zero-shot object-goal navigation, arXiv:2608.09816 (2026).
+\newblock \href {http://arxiv.org/abs/2608.09816} {\path{arXiv:2608.09816}}.
+
+\bibitem{goat}
+M.~Chang, et~al., {GOAT}: Go to any thing, in: RSS, 2024.
+\newblock \href {http://arxiv.org/abs/2311.06430} {\path{arXiv:2311.06430}}.
+
+\bibitem{rtnav}
+E.~Lee, L.~Zhang, B.~Chen, {RTNav}: Towards real-time zero-shot object
+  navigation, arXiv:2608.26496 (2026).
+\newblock \href {http://arxiv.org/abs/2608.26496} {\path{arXiv:2608.26496}}.
+
+\bibitem{rpv}
+M.~Chua, A.~Scicluna, G.~Paul, Sim-to-real room-mediated object-goal navigation
+  with {ROS} 2 and {Nav2}, in: Australasian Conference on Robotics and
+  Automation (ACRA), 2026, arXiv:2611.19720.
+
+\bibitem{gazebo}
+N.~Koenig, A.~Howard, Design and use paradigms for {Gazebo}, an open-source
+  multi-robot simulator, in: IROS, 2004.
+
+\bibitem{ros2}
+S.~Macenski, T.~Foote, B.~Gerkey, C.~Lalancette, W.~Woodall, Robot operating
+  system 2: Design, architecture, and uses in the wild, Science Robotics 7~(66)
+  (2022).
+\newblock \href {https://doi.org/10.1126/scirobotics.abm6074}
+  {\path{doi:10.1126/scirobotics.abm6074}}.
+
+\bibitem{dart}
+J.~Lee, et~al., {DART}: Dynamic animation and robotics toolkit, J. Open Source
+  Softw. 3~(22) (2018) 500.
+\newblock \href {https://doi.org/10.21105/joss.00500}
+  {\path{doi:10.21105/joss.00500}}.
+
+\bibitem{yolov7}
+C.-Y. Wang, A.~Bochkovskiy, H.-Y.~M. Liao, {YOLOv7}: Trainable bag-of-freebies
+  sets new state-of-the-art for real-time object detectors, in: CVPR, 2023.
+\newblock \href {http://arxiv.org/abs/2207.02696} {\path{arXiv:2207.02696}}.
+
+\bibitem{groundingdino}
+S.~Liu, et~al., Grounding {DINO}: Marrying {DINO} with grounded pre-training
+  for open-set object detection, arXiv:2303.05499 (2023).
+\newblock \href {http://arxiv.org/abs/2303.05499} {\path{arXiv:2303.05499}}.
+
+\bibitem{mobilesam}
+C.~Zhang, et~al., Faster segment anything: Towards lightweight {SAM} for mobile
+  applications, arXiv:2306.14289 (2023).
+\newblock \href {http://arxiv.org/abs/2306.14289} {\path{arXiv:2306.14289}}.
+
+\bibitem{blip2}
+J.~Li, D.~Li, S.~Savarese, S.~Hoi, {BLIP-2}: Bootstrapping language-image
+  pre-training with frozen image encoders and large language models, in: ICML,
+  2023.
+\newblock \href {http://arxiv.org/abs/2301.12597} {\path{arXiv:2301.12597}}.
+
+\bibitem{dfine}
+Y.~Peng, et~al., {D-FINE}: Redefine regression task of {DETRs} as fine-grained
+  distribution refinement, in: ICLR, 2025.
+\newblock \href {http://arxiv.org/abs/2410.13842} {\path{arXiv:2410.13842}}.
+
+\bibitem{ramplus}
+X.~Huang, et~al., Open-set image tagging with multi-grained text supervision,
+  in: ACM MM, 2025.
+\newblock \href {http://arxiv.org/abs/2310.15200} {\path{arXiv:2310.15200}}.
+
+\bibitem{qwen25}
+A.~Yang, et~al., {Qwen2.5} technical report, arXiv:2412.15115 (2024).
+\newblock \href {http://arxiv.org/abs/2412.15115} {\path{arXiv:2412.15115}}.
+
+\bibitem{slamtoolbox}
+S.~Macenski, I.~Jambrecic, {SLAM Toolbox}: {SLAM} for the dynamic world, J.
+  Open Source Softw. 6~(61) (2021) 2783.
+\newblock \href {https://doi.org/10.21105/joss.02783}
+  {\path{doi:10.21105/joss.02783}}.
+
+\bibitem{mcnemar}
+Q.~McNemar, Note on the sampling error of the difference between correlated
+  proportions or percentages, Psychometrika 12~(2) (1947) 153--157.
+
+\end{thebibliography}

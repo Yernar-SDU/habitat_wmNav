@@ -1,0 +1,64 @@
+% Chapter 5
+\chapter{Publications, Dissertation Progress and Internship}
+\label{Chapter5}
+
+\section{Publications and publication attempts}
+
+\begin{table}[ht]
+\centering
+\caption{Publications and manuscripts of the doctoral project.}
+\label{tab:pubs}
+\small
+\begin{tabular}{@{}p{6.3cm}p{3.4cm}p{3.6cm}@{}}
+\toprule
+Title & Venue & Status \\
+\midrule
+Autonomous mobile robot navigation in multi-room environments using Twin Delayed Deep Deterministic Policy Gradient (TD3) \citep{ayaulym2026td3} & 18th Int.\ Conf.\ on Electronics, Computer and Computation (ICECCO 2026), IEEE & published, IEEE Xplore 24~Apr~2026, DOI \nolinkurl{10.1109/ICECCO67619.2026.11488749} \\
+\addlinespace
+Semantically guided navigation via VLM-based goal generation and memory-augmented mapless TD3-based control (Akhmetbek, Ayaulym, Meiramkhanov, Yesmukhametov, Meirmanova, Zholtayev) & MDPI journal & submitted (reported 14~May~2026) \\
+\addlinespace
+\textbf{Does It Survive Physics? A Habitat-to-Gazebo transfer study of vision--language object navigation} (this semester) & IEEE Robotics and Automation Letters, with IROS 2027 presentation option & manuscript complete (8 pages + supplement), internal review done; submission before 1~Mar~2027 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What I did in this semester's publication}
+
+I am the first author of the manuscript. My contributions:
+\begin{itemize}
+    \item \textbf{Conceptualisation:} formulated the sim-to-sim transfer question and the decomposition design (one change per condition, paired on identical episodes).
+    \item \textbf{Software:} wrote the HM3D-to-Gazebo scene converter, the HabitatBot and TurtleBot~4 models with cliff and turn guards, the ROS~2 bridge, the evaluator with Habitat-identical geodesic metrics, the executor contract, the Habitat ROS server, ROS wrappers for VLFM and ASCENT, the validity filter, the lockstep runner and the queueing and resume tooling.
+    \item \textbf{Experiments:} ran 32 full 200-episode repeats (6{,}400 episodes) plus reference-scene and ablation runs, about 260 hours of simulator time.
+    \item \textbf{Analysis and writing:} statistics, figure and table generators, a full number audit against the raw records, the manuscript and the supplement. After an internal review with 15 remarks (9~November~2026), the paper was restructured into Sections I--VIII and kept at the 8-page limit of RA-L.
+\end{itemize}
+The benchmark, the executor contract and the protocol will be released with the paper.
+
+\section{Dissertation progress}
+
+The working title of the dissertation is \emph{Sample-efficient deep reinforcement learning for autonomous mobile robot navigation}. Table~\ref{tab:diss} maps the planned chapters to the work done so far.
+
+\begin{table}[ht]
+\centering
+\caption{Dissertation structure and status (November 2026).}
+\label{tab:diss}
+\small
+\begin{tabular}{@{}p{0.6cm}p{6.6cm}p{2.6cm}p{3.2cm}@{}}
+\toprule
+Ch. & Content & Source & Status \\
+\midrule
+1 & Introduction: problem, aim, questions, contributions & all reports & outline \\
+2 & Literature review: DRL navigation, ObjectNav, VLM agents, sim-to-real & reports 2025--26, this report & drafted (about 75 references) \\
+3 & Mapless TD3 navigation in multi-room environments & ICECCO 2026 & published; to be adapted \\
+4 & VLM goal generation with memory-augmented TD3 control & MDPI manuscript & submitted; to be adapted \\
+5 & Physics-grounded evaluation of VLM object navigation (Habitat$\to$Gazebo) & RA-L manuscript & complete as a paper \\
+6 & Learning when to think: an RL policy for vision--language query timing & Paper 2 plan & designed; implementation in Spring 2027 \\
+7 & Conclusions and future work & --- & not started \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three of the five research chapters exist as papers (one published, one submitted, one complete). Chapter~6 returns to deep reinforcement learning, the core of the dissertation title. It uses the benchmark of Chapter~5 as its training and test environment and the measured cadence effect as its motivation.
+
+\section{Internship results}
+
+\fbox{\parbox{0.95\textwidth}{\textcolor{red}{\textbf{To be completed by the doctoral student:}} host organisation, dates, supervisor at the host, tasks performed and results. If the semester's research internship took place at the SDU robotics laboratory, it can be summarised as the development and evaluation work of Chapters~\ref{Chapter3}--\ref{Chapter4}.}}

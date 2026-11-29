@@ -1,0 +1,71 @@
+% Chapter 2
+\chapter{Literature Review}
+\label{Chapter2}
+
+This chapter reviews six bodies of work: the ObjectNav benchmark and its simulators, learned and modular agents, zero-shot vision--language agents, deep reinforcement learning for mapless navigation (the line of the previous semesters), the sim-to-real question, and evaluation practice. It ends with the research gap that this semester's work addresses.
+
+\section{The ObjectNav task, datasets and simulators}
+
+\citet{objectnav-revisited} standardised ObjectNav. The agent receives RGB-D images and pose and must issue a \texttt{STOP} action within a fixed distance of a view point of a goal instance. Agents are ranked by success rate, by SPL \citep{spl} and by Soft-SPL \citep{softspl}. Scenes come from 3D scans of real buildings: Matterport3D \citep{mp3d}, Gibson \citep{gibson} and, at the largest scale, the 1000 buildings of HM3D \citep{hm3d}. The HM3D semantic release annotates objects in a subset of them \citep{hm3dsem}. The current episodes, those of the 2023 Habitat challenge \citep{hm3d-objectnav}, use 36 HM3D~v0.2 houses for validation and six categories (bed, chair, plant, sofa, toilet, TV monitor). Version 0.2 corrected annotations, and the same agent scores differently on v0.1 and v0.2 \citep{habitat-lab-2146}. Protocols have also drifted between papers, for example 500 primitive steps against 40 polar macro-actions, and success radii between 0.1 and 1.2\,m \citep{wmnav,vlmnav}. Published numbers are therefore often not directly comparable.
+
+Almost all of this research runs in Habitat \citep{habitat}. Habitat renders the scans at thousands of frames per second and moves the agent kinematically along a precomputed navigation mesh. Habitat~2.0 \citep{habitat2} and Habitat~3.0 \citep{habitat3} added rigid-body physics and simulated humans for rearrangement and collaboration, but the ObjectNav benchmark still moves a kinematic agent. Procedural and interactive alternatives exist, such as AI2-THOR \citep{ai2thor} and ProcTHOR \citep{procthor}. In robotics practice the standard is Gazebo \citep{gazebo} with ROS~2 \citep{ros2}, which simulates links, joints, sensors and contacts with engines such as DART \citep{dart}. To my knowledge, no HM3D or Gibson scene had been run in Gazebo before this work.
+
+\section{Classical, learned modular and end-to-end agents}
+
+Early ObjectNav systems were modular. They built a geometric map, explored it by driving to frontiers between known and unknown space \citep{yamauchi1997}, and recognised the target with a closed-set detector such as YOLO \citep{yolo} or Mask R-CNN \citep{maskrcnn}. Learned modular agents replaced the hand-designed exploration policy. Active Neural SLAM learns exploration \citep{ans}, SemExp predicts long-term goals on a top-down semantic map \citep{semexp}, and PONI learns potential functions towards the target from static maps without interaction \citep{poni}. End-to-end agents map pixels directly to actions, trained with reinforcement learning at scale \citep[DD-PPO,][]{ddppo} or by imitation of human demonstrations followed by RL fine-tuning \citep{habitatweb,pirlnav}. All of them recognise only the categories they were trained for.
+
+\section{Zero-shot vision--language navigation}
+
+Vision--language models removed the closed-set restriction. CoW \citep{cow} and ZSON \citep{zson} used CLIP \citep{clip} to ground an open-vocabulary goal without ObjectNav training. VLMaps \citep{vlmaps}, which motivated the previous report, fuses language features into a map. ESC \citep{esc}, L3MVN \citep{l3mvn} and VLFM \citep{vlfm} established the recipe that the strongest zero-shot agents now follow: a frontier map plus a language-grounded score of where the target is likely to be. VLFM projects BLIP-2 image--text scores \citep{blip2} into a value map and drives with a learned PointNav policy.
+
+Later agents differ mainly in the map and its fusion rule. SG-Nav uses scene graphs \citep{sgnav}, GAMap geometric-affordance maps \citep{gamap}, InstructNav dynamic chain-of-navigation prompts \citep{instructnav}, UniGoal unified goal graphs \citep{unigoal}, and WMNav a world model with a curiosity value map \citep{wmnav}. ApexNav adds adaptive exploration and target-centric semantic fusion \citep{apexnav}. Further variants include OpenFMNav \citep{openfmnav}, TriHelper \citep{trihelper}, AECNav \citep{aecnav}, SysNav \citep{sysnav}, a fast--slow ReAct agent \citep{fastslow}, RTNav \citep{rtnav}, and ASCENT, which handles multi-floor houses with a language model choosing among frontiers \citep{ascent}. LLM-driven planners such as NavGPT \citep{zhou2024navgpt} and VLMnav \citep{vlmnav} let the language model choose actions directly. The perception components these agents share are open-set detectors and segmenters: GroundingDINO \citep{groundingdino}, YOLOv7 \citep{yolov7}, D-FINE \citep{dfine}, MobileSAM \citep{mobilesam} and RAM++ tagging \citep{ramplus}, together with language models such as Qwen2.5 \citep{qwen25}.
+
+The literature agrees on the dominant failure mode, the \emph{false-positive stop}: the agent stops in front of an object it mistakes for the target. VLMnav reports 13.9\,\% premature stops, and ApexNav, AECNav and TriHelper add re-verification heuristics against it \citep{vlmnav,apexnav,aecnav,trihelper}. A change of renderer or execution history could plausibly change exactly this stop decision. Real-robot evidence for these agents is small, from 6 to 190 trials on Spot or wheeled platforms \citep{vlfm,apexnav,aecnav,sysnav}. GOAT is one of the few systems evaluated at scale in real homes \citep{goat}.
+
+\section{Deep reinforcement learning for mapless navigation}
+
+The previous semesters followed a different line: learning continuous velocity control directly from range or depth input. \citet{fujimoto2018td3} introduced TD3, which reduces the over-estimation bias of DDPG with clipped double-Q learning and delayed policy updates. \citet{cimurs2021goal} used TD3 for goal-driven exploration of unknown environments, combining a learned local policy with a global goal selector. \citet{sirmacek2019rl} combined reinforcement learning with SLAM for navigation in unknown environments. Our own work extended TD3 to six-room environments \citep{ayaulym2026td3} and paired it with a VLM goal generator and a semantic memory (14~May report). These controllers move smoothly and react fast. They are, however, trained and tested in small custom worlds, which makes it hard to compare them with ObjectNav agents evaluated on HM3D.
+
+\section{Sim-to-real transfer and the kinematic abstraction}
+
+Several studies show that Habitat's abstraction leaks. \citet{kadian2020} introduced the sim-to-real correlation coefficient for PointNav. Disabling Habitat's wall sliding raised it from 0.18 to 0.84, because sliding is a shortcut that no real robot has. \citet{monaci2025imagenav} show that simulator settings which create shortcuts change what end-to-end ImageNav agents learn, although a large study of pre-trained visual representations found simulation reasonably predictive for ImageNav \citep{silwal2023}. For ObjectNav, \citet{gervet2023} found that end-to-end policies fell from 77\,\% to 23\,\% success on a real robot while modular ones held. HomeRobot's real trials are small \citep{homerobot}, and sim-trained point-goal policies need privileged guidance to transfer \citep{navdp}. The VLMnav authors report a ``drastic decrease'' in success when sliding is disabled \citep{vlmnav}.
+
+Physics has entered the evaluation only partly. ROS-X-Habitat \citep{rosxhabitat} enabled physics inside Habitat, which lowered SPL from 0.495 to 0.455 and added stuck episodes; its authors judged importing Matterport scenes into Gazebo ``not practical''. Gazebo-based VLM navigation systems are demonstrations or are evaluated in Habitat \citep{seek}. A 900-trial TurtleBot~4 study in Gazebo uses named locations and reports no SPL \citep{sensors2026}. Gazebo has also been found to over-estimate perception accuracy relative to a ray-traced simulator \citep{robocup-gz-isaac}. Human-aware ROS~2 platforms such as HuNavSim \citep{hunavsim} and Arena~4.0 \citep{arena4} benchmark navigation among simulated people, not object search.
+
+\section{Evaluation methodology}
+
+Confidence intervals and repeated runs are rarely reported for VLM navigators; exceptions are \citet{fastslow} and \citet{goat}. Latency is almost never reported, and RTNav argues for a wall-clock-aware metric but stays in Habitat \citep{rtnav}. Paired comparisons of binary outcomes on identical episodes call for exact tests such as McNemar's \citep{mcnemar}, which is standard in other fields but uncommon in this one. Pose estimation for physical robots in ROS~2 is typically done with SLAM Toolbox \citep{slamtoolbox}, whose error is absent from every Habitat number.
+
+\section{Summary and research gap}
+
+Table~\ref{tab:litsummary} summarises the agents most relevant to this work. Three gaps follow from the review.
+\begin{enumerate}
+    \item No VLM ObjectNav agent has been evaluated under physics on the episodes of its own Habitat benchmark with the same metrics.
+    \item No study has separated the possible causes of a Habitat-to-physics gap (action execution, perception timing, rendering, collision, pose, body) with controlled, paired experiments.
+    \item Evaluation practice lacks repeats, paired statistics and a stated contract for how discrete actions are executed on a body.
+\end{enumerate}
+This semester's work addresses all three.
+
+\begin{table}[ht]
+\centering
+\caption{Agents and systems most relevant to this work. ``Eval.'' is where their main numbers were measured.}
+\label{tab:litsummary}
+\small
+\begin{tabular}{@{}p{3.1cm}p{1.1cm}p{4.2cm}p{2.0cm}p{2.0cm}@{}}
+\toprule
+Work & Year & Key idea & Vocabulary & Eval. \\
+\midrule
+SemExp \citep{semexp} & 2020 & learned long-term goals on semantic map & closed & Habitat + real \\
+PIRLNav \citep{pirlnav} & 2023 & imitation + RL fine-tuning, end-to-end & closed & Habitat \\
+\citet{cimurs2021goal} & 2021 & TD3 mapless local policy + goal selector & geometry only & Gazebo + real \\
+CoW / ZSON & 2022--23 & CLIP-grounded goals, zero-shot & open & Habitat \\
+VLFM \citep{vlfm} & 2024 & BLIP-2 value map on frontiers & open & Habitat + Spot \\
+OpenFMNav \citep{openfmnav} & 2024 & foundation models + metric map & open & Habitat \\
+WMNav \citep{wmnav} & 2025 & VLM world model, curiosity map & open & Habitat \\
+ApexNav \citep{apexnav} & 2025 & adaptive exploration, target-centric fusion & open & Habitat + real \\
+ASCENT \citep{ascent} & 2026 & floor-aware maps, LLM frontier choice & open & Habitat \\
+ROS-X-Habitat \citep{rosxhabitat} & 2022 & physics inside Habitat via ROS & --- & Habitat \\
+\textbf{This work} & 2026 & same agents in Habitat \emph{and} Gazebo, paired & open & both \\
+\bottomrule
+\end{tabular}
+\end{table}
