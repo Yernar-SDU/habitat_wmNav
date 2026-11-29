@@ -28,6 +28,32 @@ Save a dated screenshot of https://www.scopus.com/sourceid/21101147569 for your 
 - [ ] Read the whole PDF once (`manuscript/manuscript.pdf`).
 - [ ] Do **not** submit the same paper to any other journal while it is under review at BIR.
 
+## Revision of 29 Nov 2026 (independent review + humanizer pass)
+
+An independent reviewer agent (no prior knowledge of the paper) recommended *major revision* (10 major, 23 minor items).
+Its factual claims were checked against the sources; it was right on ROS-X-Habitat's authors, ApexNav's published 76.2 %
+and MINCO, RPV (Spot only), the H-ROS FP count in S11/S12, the ride-up and quarantine inconsistencies and five missing
+references, and wrong on SEEK (it does use Gazebo) and the C2-ps contact rounding. Applied by
+`tools/revise_2026-11-29.py` (manuscript) and direct edits (supplement); backup of the previous version in
+`backup_2026-11-26_pre_review/`. Main changes:
+- New title: *Transferring Zero-Shot Object-Goal Navigation Agents from Habitat to Gazebo: Effects of Action Execution,
+  Perception Cadence and Robot Body*. Abstract rewritten (249 words).
+- No "vanishes / no effect / is not the cause": every non-significant result is stated with its interval
+  (matched protocol: −1.4 points, losses > 6.0 excluded).
+- New statistics (`habitat_wmNav/docs/paper/make_clustered_stats.py`): scene-cluster bootstrap CIs, scene-level
+  sign-flip tests, Holm adjustment over 15 contrasts (new Table 3). All significant effects stay significant.
+- Corrected claim: most of Gazebo's run-to-run variation comes from the asynchronous perception release (Habitat with
+  the same front end agrees with itself on only 86.0 %), not from physics.
+- Condition table (Table 2); executor contract split into robot-implementable parts and simulation scaffolding;
+  TurtleBot executor, reset mechanism, success rule, path length and 4 Hz rationale stated; limitations extended.
+- Humanizer (blader/humanizer 3.1.0, now enabled in all sessions): staged contrasts, closers, run-ups and long
+  sentences removed; every new sentence checked with the paper's prose checker.
+- AI-use statement rewritten in Elsevier's form (modelled on published Elsevier statements) plus one Methods sentence
+  on AI-assisted software. **Authors must confirm it matches their use.**
+- Not done (authors' decision, 29 Nov): the three experiments the reviewer ranked necessary (native VLFM/ASCENT
+  evaluation, contact-abort with one observation per action, radius 0.23 m under C2-ps). They are stated as
+  limitations next to the affected claims.
+
 ## What changed against the RA-L draft
 
 1. Elsevier `elsarticle` layout: title page with SDU affiliation, structured abstract (240 words, limit 250),

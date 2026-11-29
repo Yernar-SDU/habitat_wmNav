@@ -1,0 +1,4 @@
+# slot pair 0/2 (journal review, 29 Nov 2026): the missing 2x2 cell of the executor x cadence design —
+# contact-abort executor with one observation per action (C2-ps protocol otherwise), ApexNav on the cylinder.
+c2cs_subset200_r1 AGENT=apexnav ROBOT_MODEL=habitatbot BLOCK_MODE=contact
+c2cs_subset200_r2 AGENT=apexnav ROBOT_MODEL=habitatbot BLOCK_MODE=contact

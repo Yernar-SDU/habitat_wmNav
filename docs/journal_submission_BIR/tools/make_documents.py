@@ -9,8 +9,8 @@ HIGHLIGHTS = [
     "Unmodified VLM navigators run in Habitat and Gazebo on identical HM3D episodes",
     "A naive Habitat-to-Gazebo port of ApexNav loses 23.0 success points",
     "Blocked-move execution and perception cadence explain most of the loss",
-    "Rendering differences change detector outputs but not navigation success",
-    "A wheeled TurtleBot 4 loses most on paths with steps it cannot climb",
+    "Rendering changes did not detectably change success in paired tests",
+    "A wheeled TurtleBot 4 loses 11.8 points, mostly on steps it cannot climb",
 ]
 for h in HIGHLIGHTS:
     assert len(h) <= 85, (len(h), h)
@@ -28,8 +28,8 @@ for h in HIGHLIGHTS:
     d.add_paragraph(h, style="List Bullet")
 d.save(D / "Highlights.docx")
 
-TITLE = ("Does It Survive Physics? A Habitat-to-Gazebo Transfer Study of "
-         "Vision–Language Object Navigation")
+TITLE = ("Transferring Zero-Shot Object-Goal Navigation Agents from Habitat to Gazebo: "
+         "Effects of Action Execution, Perception Cadence and Robot Body")
 d = doc()
 for line in ["Department of Computer Science, SDU University",
              "Abylai Khan St. 1/1, Kaskelen 040900, Almaty Region, Kazakhstan", "", "[date of submission]", "",
@@ -48,17 +48,18 @@ d.add_paragraph(
     "metrics, and decomposes the difference with paired, repeated experiments.")
 d.add_paragraph(
     "A direct port of ApexNav loses 23.0 success points. Most of this loss comes from two properties of the "
-    "evaluation protocol rather than from physics: how the body executes a blocked discrete action, and how often "
-    "the agent perceives between actions. Once both match Habitat, the remaining difference is not significant; "
-    "rendering has no measurable effect; VLFM and ASCENT transfer without measurable loss; and a wheeled "
-    "TurtleBot 4 loses most on routes with steps it cannot climb. From these results we derive an explicit "
+    "evaluation protocol: how the body executes a blocked discrete action, and how many frames the agent perceives "
+    "per action. With both matched and the same perception front end in both simulators, the difference is 1.4 points, "
+    "and losses larger than 6.0 points are excluded at 95 % confidence. Rendering changes did not detectably change "
+    "success, VLFM and ASCENT show no significant difference under the matched protocol, and a wheeled TurtleBot 4 "
+    "loses 11.8 points, mostly on routes with steps it cannot climb. From these results we derive an explicit "
     "action-execution contract and reporting recommendations for physics-grounded evaluation of "
     "vision–language navigators.")
 d.add_paragraph(
     "The work fits the journal's scope in autonomous systems, motion planning and control, and artificial "
     "intelligence for robotics. Scanned houses have been used in Gazebo before to evaluate single systems; to our "
-    "knowledge this is the first paired transfer study that runs the same unmodified agents in both simulators "
-    "and attributes the difference to its causes. The benchmark, robot models, evaluator and per-episode records "
+    "knowledge this is the first paired transfer study that runs the same unmodified agents in both simulators on "
+    "identical episodes and attributes the difference step by step, with scene-clustered statistics. The benchmark, robot models, evaluator and per-episode records "
     "are released to support reproducibility.")
 d.add_paragraph(
     "This manuscript is original, has not been published, and is not under consideration by any other journal. "
@@ -90,10 +91,11 @@ sections = [
      "https://github.com/Yernar-SDU/habitat_wmNav. The HM3D scans are distributed by their owners under the HM3D "
      "licence and are not redistributed; the converter regenerates the Gazebo worlds from them."),
     ("Declaration of generative AI and AI-assisted technologies in the manuscript preparation process",
-     "During the preparation of this work the authors used Claude (Anthropic) to help write and edit the text, the "
-     "analysis and figure scripts, and to check the consistency between the text, the tables and the "
-     "experimental records. After using this tool, the authors reviewed and edited the content as needed and "
-     "take full responsibility for the content of the published article."),
+     "During the preparation of this work the authors used Claude (Anthropic), through the Claude Code tool, in "
+     "order to draft and edit the manuscript text, to write and debug the simulation-interface, analysis and "
+     "figure-generation code, to check the numbers in the text against the experimental records, to search the "
+     "literature, and to obtain an internal pre-submission review. After using this tool, the authors reviewed and "
+     "edited the content as needed and take full responsibility for the content of the published article."),
 ]
 for h, t in sections:
     d.add_heading(h, level=2); d.add_paragraph(t)

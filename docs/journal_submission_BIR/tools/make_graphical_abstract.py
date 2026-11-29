@@ -17,12 +17,12 @@ for k, (img, lab) in enumerate([(cyl, "Habitat-equivalent cylinder"), (tb, "whee
     ax.set_title(lab, fontsize=12, color=INK, pad=4)
 fig.text(0.232, 0.89, "Same agents, same 200 HM3D episodes:\nHabitat (kinematic) vs Gazebo (physics)",
          ha="center", va="center", fontsize=14, color=NAVY, weight="bold")
-fig.text(0.232, 0.09, "ApexNav, VLFM, ASCENT: unmodified, one ROS 2 interface",
+fig.text(0.232, 0.09, "ApexNav, VLFM, ASCENT run unmodified in both simulators",
          ha="center", va="center", fontsize=11, color=INK)
 
 # right: where the ApexNav gap comes from
 ax = fig.add_axes([0.53, 0.20, 0.45, 0.62])
-labels = ["Habitat\n(published)", "naive port\n(stop on contact)", "+ executor\ncontract", "+ 1 image\nper action"]
+labels = ["Habitat C0\n(this subset)", "naive port\n(stop on contact)", "+ executor\ncontract", "+ 1 image\nper action"]
 vals = [76.5, 53.5, 64.0, 72.7]
 cols = [NAVY, ORANGE, TEAL, TEAL]
 bars = ax.bar(range(4), vals, color=cols, width=0.62)
@@ -36,9 +36,9 @@ ax.set_ylim(0, 92); ax.set_ylabel("success rate, ApexNav (%)", fontsize=12)
 for s in ("top", "right"):
     ax.spines[s].set_visible(False)
 ax.tick_params(axis="y", labelsize=11)
-fig.text(0.755, 0.89, "The gap is mostly protocol, not physics", ha="center", va="center",
+fig.text(0.755, 0.89, "Most of the naive-port loss: action execution\nand perception cadence", ha="center", va="center",
          fontsize=14, color=NAVY, weight="bold")
-fig.text(0.755, 0.06, "remaining −3.8 points: not significant · rendering: no measurable effect",
+fig.text(0.755, 0.045, "remaining gap −3.8 points (n.s.)\nwheeled TurtleBot 4: −11.8 points (−37.0 on paths with steps)",
          ha="center", va="center", fontsize=11, color=INK)
 fig.savefig(out + ".png", dpi=200)
 fig.savefig(out + ".pdf")

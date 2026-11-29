@@ -1,8 +1,9 @@
 #!/bin/bash
 # Run a queue of Gazebo subset runs on one slot pair, one after the other. Queue file: one run per line,
 #   <run_name> VAR=value ...        e.g.   c4s_subset200_r1 AGENT=apexnav ROBOT_MODEL=turtlebot4_mast
-# (blank lines and # comments ignored). Every run uses the one-observation-per-action protocol (PUBLISH_MODE=per_step,
-# SYNC, progress blocking, 500 steps); finished episodes are skipped, so restarting the queue resumes it.
+# (blank lines and # comments ignored). Defaults: one observation per action (PUBLISH_MODE=per_step), SYNC, progress
+# blocking, 500 steps; VAR=value on the queue line overrides them (e.g. BLOCK_MODE=contact). Finished episodes are skipped,
+# so restarting the queue resumes it.
 # Usage (systemd user unit; never nohup from a terminal — oomd killed such runs on 2026-09-11):
 #   systemd-run --user --unit gz-queue-a --collect --working-directory=$PWD env SLOT_A=0 SLOT_B=2 \
 #     bash gazebo_track/scripts/gz_queue.sh gazebo_track/scripts/queues/main.txt
@@ -22,7 +23,7 @@ run() {   # run <run_name> <VAR=value ...>
   AGENT=$AG bash gazebo_track/scripts/run_planner_container.sh planner$SB $SB $((9090+SB)) >/dev/null
   sleep 20
   SLOT_A=$SA SLOT_B=$SB AGENT=$AG setsid bash gazebo_track/scripts/planner_janitor.sh "$RUN" > "$ROOT/logs/gz/$RUN.janitor.log" 2>&1 & local JP=$!
-  env AGENT=$AG SLOT_A=$SA SLOT_B=$SB "$@" MAX_STEPS=500 SYNC=true BLOCK_MODE=progress PUBLISH_MODE=per_step \
+  env AGENT=$AG SLOT_A=$SA SLOT_B=$SB MAX_STEPS=500 SYNC=true BLOCK_MODE=progress PUBLISH_MODE=per_step "$@" \
     bash gazebo_track/scripts/run_gz_subset_lockstep.sh "$RUN" gt > "$ROOT/logs/gz/$RUN.driver.log" 2>&1
   log "done $RUN (exit $?)"
   kill -- -"$JP" 2>/dev/null || kill "$JP" 2>/dev/null || true

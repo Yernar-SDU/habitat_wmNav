@@ -1,0 +1,4 @@
+# slot pair 4/6 (journal review, 29 Nov 2026): C2-ps with the navmesh-equivalent body radius 0.23 m and nothing else changed
+# (decimated collision mesh, clearance 0.10 m as in the default body; model habitatbot_r23c10), ApexNav.
+c2s_r23c10_subset200_r1 AGENT=apexnav ROBOT_MODEL=habitatbot_r23c10
+c2s_r23c10_subset200_r2 AGENT=apexnav ROBOT_MODEL=habitatbot_r23c10
