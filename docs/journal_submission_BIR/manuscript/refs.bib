@@ -14,7 +14,7 @@
 @inproceedings{habitat, author={Savva, Manolis and others}, title={Habitat: A Platform for Embodied {AI} Research}, booktitle={ICCV}, year={2019}, eprint={1904.01201}, archivePrefix={arXiv}}
 @inproceedings{hm3d, author={Ramakrishnan, Santhosh K. and others}, title={Habitat-Matterport 3D Dataset ({HM3D}): 1000 Large-scale 3D Environments for Embodied {AI}}, booktitle={NeurIPS Datasets and Benchmarks}, year={2021}, eprint={2109.08238}, archivePrefix={arXiv}}
 @inproceedings{hm3dsem, author={Yadav, Karmesh and others}, title={Habitat-Matterport 3D Semantics Dataset}, booktitle={CVPR}, year={2023}, eprint={2210.05633}, archivePrefix={arXiv}}
-@misc{hm3d-objectnav, title={Habitat Navigation Challenge 2023: ObjectNav on {HM3D-Semantics} v0.2 (episode dataset v2)}, howpublished={\url{https://aihabitat.org/challenge/2023/}}, year={2023}}
+@misc{hm3d-objectnav, title={Habitat Navigation Challenge 2023: ObjectNav on {HM3D-Semantics} v0.2 (episode dataset v2)}, howpublished={\url{https://aihabitat.org/challenge/2023/}}, year={2023}, note={accessed 29 Nov 2026}}
 @misc{habitat-lab-2146, title={habitat-lab issue \#2146: same model scores worse on {HM3D} v0.2; stop-distance discrepancy}, howpublished={\url{https://github.com/facebookresearch/habitat-lab/issues/2146}}, year={2025}}
 @article{kadian2020, author={Kadian, Abhishek and Truong, Joanne and Gokaslan, Aaron and Clegg, Alexander and Wijmans, Erik and Lee, Stefan and Savva, Manolis and Chernova, Sonia and Batra, Dhruv}, title={Sim2Real Predictivity: Does Evaluation in Simulation Predict Real-World Performance?}, journal={IEEE Robot. Autom. Lett.}, volume={5}, number={4}, pages={6670--6677}, year={2020}, eprint={1912.06321}, archivePrefix={arXiv}}
 @article{monaci2025imagenav, author={Monaci, Gianluca and Weinzaepfel, Philippe and Wolf, Christian}, title={What does really matter in image goal navigation?}, year={2025}, journal={arXiv:2507.01667}}
@@ -22,7 +22,7 @@
 @inproceedings{silwal2023, author={Silwal, Sneha and Yadav, Karmesh and Wu, Tingfan and Vakil, Jay and Majumdar, Arjun and Arnaud, Sergio and Chen, Claire and Berges, Vincent-Pierre and Batra, Dhruv and Rajeswaran, Aravind and Kalakrishnan, Mrinal and Meier, Franziska and Maksymets, Oleksandr}, title={What do we learn from a large-scale study of pre-trained visual representations in sim and real environments?}, year={2024}, eprint={2310.02219}, archivePrefix={arXiv}, booktitle={ICRA}}
 @inproceedings{vlfm, author={Yokoyama, Naoki and Ha, Sehoon and Batra, Dhruv and Wang, Jiuguang and Bucher, Bernadette}, title={{VLFM}: Vision-Language Frontier Maps for Zero-Shot Semantic Navigation}, booktitle={ICRA}, year={2024}, eprint={2312.03275}, archivePrefix={arXiv}}
 @inproceedings{pirlnav, author={Ramrakhya, Ram and Batra, Dhruv and Wijmans, Erik and Das, Abhishek}, title={{PIRLNav}: Pretraining with Imitation and {RL} Finetuning for {ObjectNav}}, booktitle={CVPR}, year={2023}, eprint={2301.07302}, archivePrefix={arXiv}}
-@article{ascent, author={Gong, Zeying and Li, Rong and Hu, Tianshuai and Qiu, Ronghe and Kong, Lingdong and Zhang, Lingfeng and Zhao, Guoyang and Ding, Yiyi and Liang, Junwei}, title={Stairway to Success: An Online Floor-Aware Zero-Shot Object-Goal Navigation Framework via {LLM}-Driven Coarse-to-Fine Exploration}, journal={IEEE Robot. Autom. Lett.}, year={2026}, eprint={2505.23019}, archivePrefix={arXiv}}
+@article{ascent, author={Gong, Zeying and Li, Rong and Hu, Tianshuai and Qiu, Ronghe and Kong, Lingdong and Zhang, Lingfeng and Zhao, Guoyang and Ding, Yiyi and Liang, Junwei}, title={Stairway to Success: An Online Floor-Aware Zero-Shot Object-Goal Navigation Framework via {LLM}-Driven Coarse-to-Fine Exploration}, journal={IEEE Robot. Autom. Lett.}, year={2026}, note={early access}, eprint={2505.23019}, archivePrefix={arXiv}}
 @article{apexnav, author={Zhang, Mingjie and Du, Yuheng and Wu, Chengkai and Zhou, Jinni and Qi, Zhenchao and Ma, Jun and Zhou, Boyu}, title={{ApexNav}: An Adaptive Exploration Strategy for Zero-Shot Object Navigation with Target-Centric Semantic Fusion}, journal={IEEE Robot. Autom. Lett.}, volume={10}, number={11}, pages={11530--11537}, year={2025}, doi={10.1109/LRA.2025.3606388}, eprint={2504.14478}, archivePrefix={arXiv}}
 @inproceedings{wmnav, author={Nie, Dujun and Guo, Xianda and Duan, Yiqun and Zhang, Ruijun and Chen, Long}, title={{WMNav}: Integrating Vision-Language Models into World Models for Object Goal Navigation}, booktitle={IROS}, year={2025}, eprint={2503.02247}, archivePrefix={arXiv}}
 @article{vlmnav, author={Goetting, Dylan and Singh, Himanshu Gaurav and Loquercio, Antonio}, title={End-to-End Navigation with Vision-Language Models: Transforming Spatial Reasoning into Question-Answering}, year={2024}, journal={arXiv:2411.05755}}
@@ -110,18 +110,18 @@
 
 
 % ---- added 29 Nov 2026 after the independent review
-@article{krantz2022,
+@inproceedings{krantz2022,
   author={Krantz, Jacob and Lee, Stefan},
   title={Sim-2-Sim Transfer for Vision-and-Language Navigation in Continuous Environments},
-  journal={arXiv:2204.09667}, year={2022}}
-@article{truong2022,
+  booktitle={European Conference on Computer Vision (ECCV)}, year={2022}, note={arXiv:2204.09667}}
+@inproceedings{truong2022,
   author={Truong, Joanne and Rudolph, Max and Yokoyama, Naoki and Chernova, Sonia and Batra, Dhruv and Rai, Akshara},
   title={Rethinking Sim2Real: Lower Fidelity Simulation Leads to Higher Sim2Real Transfer in Navigation},
-  journal={arXiv:2207.10821}, year={2022}}
+  booktitle={Conference on Robot Learning (CoRL)}, year={2022}, note={arXiv:2207.10821}}
 @article{igibson,
   author={Xia, Fei and Shen, William B. and Li, Chengshu and Kasimbeg, Priya and Tchapmi, Micael and Toshev, Alexander and Fei-Fei, Li and Mart{\'\i}n-Mart{\'\i}n, Roberto and Savarese, Silvio},
   title={Interactive {Gibson} Benchmark: A Benchmark for Interactive Navigation in Cluttered Environments},
-  journal={IEEE Robotics and Automation Letters}, volume={5}, number={2}, year={2020}}
+  journal={IEEE Robotics and Automation Letters}, volume={5}, number={2}, pages={713--720}, year={2020}}
 @article{skip,
   author={Liu, Yaotian and Nakkilla, Sri Sai Rakesh and Zhou, Xiangyu and Cao, Yu and Zhang, Jeff},
   title={Cross-Stage Sensorimotor Perception Scheduling and Sparse Map Encoding for Efficient Edge Embodied Navigation},

@@ -6,13 +6,13 @@
 \renewcommand{\thesubsectiondis}{\thesection.\arabic{subsection}}\renewcommand{\thesectiondis}{S\arabic{section}}
 \begin{document}
 \title{Supplementary Material: Transferring Zero-Shot Object-Goal Navigation Agents from Habitat to Gazebo: Effects of Action Execution, Perception Cadence and Robot Body}
-\author{Yernar Akhmetbek, Darkhan Zholtayev and Ayaulym Parmash\\ Department of Computer Science, SDU University, Kaskelen, Kazakhstan}
+\author{Yernar Akhmetbek, Ayaulym Parmash, Aierke Myrzabayeva and Darkhan Zholtayev\\ Department of Computer Science, SDU University, Kaskelen, Kazakhstan}
 \markboth{Supplementary material}{}
 \maketitle
 \section{Contents}
 All confidence intervals in this supplement are episode-level bootstrap intervals (2000 resamples); the scene-clustered intervals and the Holm-adjusted tests of the main contrasts are in Table~3 of the main text.
 
-Tables: S1~Habitat and Gazebo as configured, every aspect; S2~benchmark parity checklist; S3~infrastructure faults, detectors and validity rules; S4~reference scene 00861: executor conditions; S5~outcome classes per condition; S6~per-category success and SPL; S7~renderer comparison per scene; S8~pose source: C3 against each C2 repeat; S9~collision-model ablation; S10~pairwise agreement between the C2 repeats; S11~other agents and the wheeled body, summary; S12~transfer across agents, full detail; S13~wheeled body, full detail; S14~every repeat of every subset condition; S15~composition of the success-rate gap. Figures: S1~scene and episode matching; S2~per-episode outcomes on scene 00861; S3~per-scene transfer gap; S4~rendering at identical poses; S5~one episode under three conditions; S6~run-to-run variance; S7~paired outcome tables and per-episode SPL; S8~outcome classes per condition; S9~distance to the goal at false-positive stops; S10~camera views at false-positive stops; S11~per-category success; S12~collision-model ablation; S13~step timing; S14~TurtleBot~4 on drivable and step episodes. Sections S2--S4 below give the fault table, the simulator comparison and parity checklist, and the additional results that the paper cites.
+Tables: S1~Habitat and Gazebo as configured, every aspect; S2~benchmark parity checklist; S3~infrastructure faults, detectors and validity rules; S4~reference scene 00861: executor conditions; S5~outcome classes per condition; S6~per-category success and SPL; S7~renderer comparison per scene; S8~pose source: C3 against each C2 repeat; S9~collision-model ablation; S10~pairwise agreement between the C2 repeats; S11~other agents and the wheeled body, summary; S12~transfer across agents, full detail; S13~wheeled body, full detail; S14~every repeat of the main Gazebo subset conditions (the other repeats are in Table~S16); S15~composition of the success-rate gap. Figures: S1~scene and episode matching; S2~per-episode outcomes on scene 00861; S3~per-scene transfer gap; S4~rendering at identical poses; S5~one episode under three conditions; S6~run-to-run variance; S7~paired outcome tables and per-episode SPL; S8~outcome classes per condition; S9~distance to the goal at false-positive stops; S10~camera views at false-positive stops; S11~per-category success; S12~collision-model ablation; S13~step timing; S14~TurtleBot~4 on drivable and step episodes. Sections S2--S4 below give the fault table, the simulator comparison and parity checklist, and the additional results that the paper cites.
 \section{Infrastructure faults found while building the benchmark}
 Table~S3 lists every infrastructure fault met during development, its root cause, the detector or fix, and the episodes it touched. The validity rules derived from it use three counters recorded per episode: the number of distinct RGB frames per step, the steps that waited the full perception timeout after a warm-up grace, and whether the planner acts at all. The rules were fixed on scene 00861, where 18 records were quarantined and rerun, before the subset runs. In those runs they quarantined and reran four records for perception stalls (one contact-abort and three Habitat ROS server records) and five TurtleBot records for physics faults.
 
@@ -32,7 +32,7 @@ Table~S2 lists, item by item, what is held fixed between the two simulators and 
 Table~S4 and Fig.~S2 give the reference-scene results with paired tests against Habitat C0. Wall sliding (C1) makes no significant difference (McNemar p = 0.45), the contact-abort executor does (p = 0.022), and the final executor is level with C0 (p = 0.69). Seven of the contact-abort executor's 13 failures are wedges, and 9 of its 28 episodes wedge in all. Under the final contract the 28 episodes have 0.4 contacts and 0.1 blocked forwards per episode, and Habitat C0 reaches an SPL of 44.4. Without floor following, raised bathroom floors caused 27--41 blocked forwards on three episodes of two scenes, against 0--1 with it. On this scene the final executor recovers 39.3 points against contact-abort.
 
 \subsection{Decomposition detail}
-Table~S14 lists every repeat of every subset condition with 95\,\% bootstrap confidence intervals, Soft-SPL, distance to goal and wall time. Habitat C0 reaches 76.5\,\% [70.5, 82.5] with an SPL of 39.4, and its own repeat differs by $-$2.0 points with 94.0\,\% agreement. Gazebo C2 reaches an SPL of 32.8 $\pm$ 1.6, and its success deficit of 12.5 points has a paired 95\,\% CI of [$-$17.7, $-$7.3]. The deficit is significant in every repeat (McNemar p < 0.001), as is the SPL deficit (Wilcoxon p $\leq$ 0.044). With the contact-abort executor 54 of the 200 episodes wedge, and the final executor cuts the share of wedged episodes from 27\,\% to 9\,\%. The executor contract recovers 10.5 points [5.0, 15.8] against contact-abort, and C2-ps adds 8.7 points [4.2, 13.0] to C2. Each C2-ps repeat beats each C2 repeat on identical episodes, with 27--38 wins against 10--16 losses. McNemar p is at most 0.073 in all nine pairings and at most 0.036 in seven of them. The remaining 3.8 points to Habitat are not significant (p = 0.13--0.76; agreement 79.5--82.0\,\%; CI [$-$8.7, 1.3]). Exposure matching changes C2 by +1.2 points [$-$2.7, 4.8], and the Habitat renderer (C2-hr) by $-$1.5 [$-$7.5, 4.2]. Estimated pose (C3) costs 12.5 points [$-$19.7, $-$5.7] on top of C2.
+Table~S14 lists every repeat of the main Gazebo subset conditions (the other repeats are in Table~S16) with 95\,\% bootstrap confidence intervals, Soft-SPL, distance to goal and wall time. Habitat C0 reaches 76.5\,\% [70.5, 82.5] with an SPL of 39.4, and its own repeat differs by $-$2.0 points with 94.0\,\% agreement. Gazebo C2 reaches an SPL of 32.8 $\pm$ 1.6, and its success deficit of 12.5 points has a paired 95\,\% CI of [$-$17.7, $-$7.3]. The deficit is significant in every repeat (McNemar p < 0.001), as is the SPL deficit (Wilcoxon p $\leq$ 0.044). With the contact-abort executor 54 of the 200 episodes wedge, and the final executor cuts the share of wedged episodes from 27\,\% to 9\,\%. The executor contract recovers 10.5 points [5.0, 15.8] against contact-abort, and C2-ps adds 8.7 points [4.2, 13.0] to C2. Each C2-ps repeat beats each C2 repeat on identical episodes, with 27--38 wins against 10--16 losses. McNemar p is at most 0.073 in all nine pairings and at most 0.036 in seven of them. The remaining 3.8 points to Habitat are not significant (p = 0.13--0.76; agreement 79.5--82.0\,\%; CI [$-$8.7, 1.3]). Exposure matching changes C2 by +1.2 points [$-$2.7, 4.8], and the Habitat renderer (C2-hr) by $-$1.5 [$-$7.5, 4.2]. Estimated pose (C3) costs 12.5 points [$-$19.7, $-$5.7] on top of C2.
 
 Soft-SPL falls less than SPL (42.4 $\rightarrow$ 37.6), and the final distance to goal rises from 1.14 to 3.7\,m because false-positive stops happen far from the target. Table~S15 gives the change of each outcome class relative to Habitat in percentage points, for C2 and C3. Fig.~S7 shows the paired outcome tables of the three C2 repeats and the per-episode SPL. Of the 30 episodes that Habitat solves and C2 fails in at least two of three repeats, 16 end in a false-positive stop in every failing repeat and 7 involve a wedge. Seven episodes go the other way. Against the mean of the two C0 runs (75.5\,\%) instead of the first, the remainder to C2-ps is 2.8 points and the front-end cost (H-ROS) 7.0.
 
@@ -545,6 +545,28 @@ other / infeasible & 1 & 0 / 0 / 1 & $-$0.3 & 1 & +0.0 \\
 \end{adjustbox}
 \end{table}
 
+
+\section{Repeats of the remaining conditions}
+Table~S16 lists the repeats that Table~S14 does not contain: the Habitat ROS server with both release rules, Gazebo C2-ps with synchronous release, the contact-abort executor with one observation per action, the cylinder with the navmesh-equivalent radius of 0.23\,m under C2-ps, and VLFM in its native habitat-lab evaluation. The contact-abort-ps and C2-ps-r23 runs shared the perception servers with the native Habitat evaluations, which raised their mean perception wait from 0.25 to 0.4\,s without timeouts.
+
+\begin{table}[!h]
+\centering
+\caption{Repeats of the conditions that Table~S14 does not list (200 episodes each). SR under the 0.2\,m success rule; FP: false-positive stops; wedged: episodes with at least 10 blocked forwards (Gazebo only). Native VLFM: VLFM's own habitat-lab evaluation, SR in parentheses under its own 0.1\,m rule.}
+\label{tab:s16}
+\scriptsize
+\begin{tabular}{lccc}
+\toprule
+condition & SR \% per repeat & FP stops per repeat & wedged per repeat \\
+\midrule
+H-ROS (first-message release) & 69.0 / 68.0 & 40 / 38 & --- \\
+H-ROS-sync (synchronous release) & 74.5 / 73.0 & 29 / 32 & --- \\
+C2-ps-sync & 72.5 / 72.0 / 72.5 & 39--42 & 11--14 \\
+Contact-abort-ps & 61.0 / 62.5 & 30 / 26 & 50 / 45 \\
+C2-ps-r23 (radius 0.23\,m) & 66.5 / 70.5 & 43 / 41 & 23 / 18 \\
+VLFM native & 64.5 / 64.5 (43.0 / 43.0) & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Supplementary videos}
 \textbf{Video S1} (Video\_S1\_contact\_abort\_wedge.mp4). Contact-abort executor (ablation), HM3D scene 00813, target bed: after the first grazing contact every forward action is vetoed and the robot wedges.

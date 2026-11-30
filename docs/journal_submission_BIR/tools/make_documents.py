@@ -67,9 +67,9 @@ d.add_paragraph(
     "interests. Supplementary material (13 pages) and four short videos accompany the submission.")
 d.add_paragraph("Thank you for considering our work.")
 d.add_paragraph("Sincerely,")
-d.add_paragraph("[Corresponding author name], on behalf of Yernar Akhmetbek, Darkhan Zholtayev and Ayaulym Parmash")
+d.add_paragraph("Darkhan Zholtayev (corresponding author), on behalf of Yernar Akhmetbek, Ayaulym Parmash and Aierke Myrzabayeva")
 d.add_paragraph("Department of Computer Science, SDU University, Kaskelen, Kazakhstan")
-d.add_paragraph("E-mail: [corresponding author e-mail]")
+d.add_paragraph("E-mail: darkhan.zholtayev@sdu.edu.kz")
 d.save(D / "Cover_letter.docx")
 
 d = doc(); d.add_heading("Declarations (text also included at the end of the manuscript)", level=1)
@@ -79,12 +79,12 @@ sections = [
      "could have appeared to influence the work reported in this paper."),
     ("Funding",
      "This research did not receive any specific grant from funding agencies in the public, commercial, or "
-     "not-for-profit sectors. [Replace if the work was funded, e.g. by a grant of the Ministry of Science and "
-     "Higher Education of the Republic of Kazakhstan, with the grant number.]"),
-    ("CRediT authorship contribution statement [confirm the roles]",
+     "not-for-profit sectors."),
+    ("CRediT authorship contribution statement",
      "Yernar Akhmetbek: Conceptualization, Methodology, Software, Investigation, Formal analysis, Data curation, "
-     "Visualization, Writing – original draft. Darkhan Zholtayev: Conceptualization, Supervision, Project "
-     "administration, Writing – review & editing. Ayaulym Parmash: Validation, Writing – review & editing."),
+     "Visualization, Writing – original draft. Ayaulym Parmash: Validation, Writing – review & editing. Aierke "
+     "Myrzabayeva: Validation, Writing – review & editing. Darkhan Zholtayev: Conceptualization, Supervision, Project "
+     "administration, Writing – review & editing."),
     ("Data availability",
      "The scene converter, robot models, ROS 2 bridge and evaluator, the executor contract, the frozen "
      "200-episode subset, the per-episode records of every condition and the analysis scripts are available at "

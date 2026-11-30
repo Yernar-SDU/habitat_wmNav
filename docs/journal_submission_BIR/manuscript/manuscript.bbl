@@ -42,7 +42,8 @@ K.~Yadav, et~al., Habitat-matterport 3d semantics dataset, in: CVPR, 2023.
 
 \bibitem{hm3d-objectnav}
 Habitat navigation challenge 2023: Objectnav on {HM3D-Semantics} v0.2 (episode
-  dataset v2), \url{https://aihabitat.org/challenge/2023/} (2023).
+  dataset v2), \url{https://aihabitat.org/challenge/2023/}, accessed 29 Nov
+  2026 (2023).
 
 \bibitem{spl}
 P.~Anderson, et~al., On evaluation of embodied navigation agents,
@@ -180,7 +181,7 @@ H.~Zhu, Z.~Li, Z.~Liu, K.~Guo, Z.~Lin, Y.~Cai, G.~Chen, C.~Lv, W.~Wang, J.~Oh,
 Z.~Gong, R.~Li, T.~Hu, R.~Qiu, L.~Kong, L.~Zhang, G.~Zhao, Y.~Ding, J.~Liang,
   Stairway to success: An online floor-aware zero-shot object-goal navigation
   framework via {LLM}-driven coarse-to-fine exploration, IEEE Robot. Autom.
-  Lett. (2026).
+  Lett.Early access (2026).
 \newblock \href {http://arxiv.org/abs/2505.23019} {\path{arXiv:2505.23019}}.
 
 \bibitem{kadian2020}
@@ -209,7 +210,7 @@ S.~Silwal, K.~Yadav, T.~Wu, J.~Vakil, A.~Majumdar, S.~Arnaud, C.~Chen, V.-P.
 \bibitem{truong2022}
 J.~Truong, M.~Rudolph, N.~Yokoyama, S.~Chernova, D.~Batra, A.~Rai, Rethinking
   sim2real: Lower fidelity simulation leads to higher sim2real transfer in
-  navigation, arXiv:2207.10821 (2022).
+  navigation, in: Conference on Robot Learning (CoRL), 2022, arXiv:2207.10821.
 
 \bibitem{rosxhabitat}
 G.~Chen, H.~Yang, I.~M. Mitchell, {ROS-X-Habitat}: Bridging the {ROS} ecosystem
@@ -265,11 +266,12 @@ L.~Qian, S.~Li, S.~Lin, X.~Zhang, B.~Liu, Y.~Li, H.~Yin, {IntentionNav}: A
 F.~Xia, W.~B. Shen, C.~Li, P.~Kasimbeg, M.~Tchapmi, A.~Toshev, L.~Fei-Fei,
   R.~Mart{\'\i}n-Mart{\'\i}n, S.~Savarese, Interactive {Gibson} benchmark: A
   benchmark for interactive navigation in cluttered environments, IEEE Robotics
-  and Automation Letters 5~(2) (2020).
+  and Automation Letters 5~(2) (2020) 713--720.
 
 \bibitem{krantz2022}
 J.~Krantz, S.~Lee, Sim-2-sim transfer for vision-and-language navigation in
-  continuous environments, arXiv:2204.09667 (2022).
+  continuous environments, in: European Conference on Computer Vision (ECCV),
+  2022, arXiv:2204.09667.
 
 \bibitem{sensors2026}
 M.~Das, Z.~Hussain, M.~Nawaz, Latency-aware benchmarking of large language
