@@ -26,6 +26,8 @@ RUNS = {
     "abort": gz("logs/gz/c2c_subset200_r*"), "C2": gz("logs/gz/c2p_subset200_r*"), "exp": gz("logs/gz/c2g_subset200_r*"),
     "hr": gz("logs/gz/c2h_subset200_r*"), "ps": gz("logs/gz/c2s_subset200_r*"), "ysync": gz("logs/gz/c2y_subset200_r*"),
     "C3": gz("logs/gz/c3p_subset200_r1"),
+    # journal review (29-30 Nov 2026): the missing 2x2 cell and the body-radius sensitivity
+    "abort_ps": gz("logs/gz/c2cs_subset200_r*"), "ps_r23": gz("logs/gz/c2s_r23c10_subset200_r*"),
 }
 keys = sorted(ref)   # (scene_id, episode_index)
 for c, runs in RUNS.items(): assert runs and all(all(k in r for k in keys) for r in runs), c
@@ -69,16 +71,26 @@ CONTRASTS = [  # (name, test, reference, family); family 'main' is Holm-adjusted
     ("Habitat renderer: C2-hr vs C2", "hr", "C2", "main"),
     ("estimated pose: C3 vs C2", "C3", "C2", "main"),
     ("C2 vs C0", "C2", "C0", "main"),
+    ("cadence under contact-abort: contact-abort-ps vs contact-abort", "abort_ps", "abort", "main"),
+    ("executor under one observation per action: C2-ps vs contact-abort-ps", "ps", "abort_ps", "main"),
+    ("contact-abort-ps vs C0", "abort_ps", "C0", "main"),
+    ("radius 0.23 m: C2-ps-r23 vs C2-ps", "ps_r23", "ps", "main"),
+    ("C2-ps-r23 vs C0", "ps_r23", "C0", "main"),
+    ("interaction executor x cadence", ("ps", "abort_ps", "C2", "abort"), None, "main"),
     ("sensitivity: C2-ps vs mean of both C0 runs", "ps", "C0both", "sens"),
     ("sensitivity: contact-abort vs mean of both C0 runs", "abort", "C0both", "sens"),
     ("sensitivity: C2-ps-sync vs mean of both C0 runs", "ysync", "C0both", "sens"),
 ]
 res = []
 for name, a, b, fam in CONTRASTS:
-    ga, gb = ep(RUNS[a]), ep(RUNS[b]); d = [x - y for x, y in zip(ga, gb)]
+    if isinstance(a, tuple):   # difference of differences (a0 - a1) - (a2 - a3) per episode: 2x2 interaction
+        e = [ep(RUNS[c]) for c in a]; d = [(w - x) - (y - z) for w, x, y, z in zip(*e)]
+        k_t, k_r, a, b = min(len(RUNS[a[0]]), len(RUNS[a[1]])), min(len(RUNS[a[2]]), len(RUNS[a[3]])), "+".join(a), "2x2"
+    else:
+        ga, gb = ep(RUNS[a]), ep(RUNS[b]); d = [x - y for x, y in zip(ga, gb)]; k_t, k_r = len(RUNS[a]), len(RUNS[b])
     lo, hi = clustered_ci(d); elo, ehi = episode_ci(d)
     res.append(dict(name=name, test=a, ref=b, family=fam, dSR=100 * st.mean(d), ci_scene=[100 * lo, 100 * hi],
-                    ci_episode=[100 * elo, 100 * ehi], p=signflip_p(d), k_test=len(RUNS[a]), k_ref=len(RUNS[b])))
+                    ci_episode=[100 * elo, 100 * ehi], p=signflip_p(d), k_test=k_t, k_ref=k_r))
 main = sorted([r for r in res if r["family"] == "main"], key=lambda r: r["p"]); m = len(main); run = 0.0
 for i, r in enumerate(main):
     run = max(run, min(1.0, (m - i) * r["p"])); r["p_holm"] = run
@@ -97,7 +109,7 @@ json.dump(dict(contrasts=res, extra=extra), open("docs/paper/tables/numbers_clus
 f = lambda x: f"{r1(x):+.1f}"
 md = ["# Scene-clustered contrasts (200 episodes, 36 scenes)", "",
       "ΔSR in points on repeat-averaged per-episode success; 95 % CI from a scene-level cluster bootstrap (4000 resamples); "
-      "p from a scene-level sign-flip permutation test (20000 draws); Holm adjustment over the 15 main contrasts.", "",
+      "p from a scene-level sign-flip permutation test (20000 draws); Holm adjustment over the main contrasts.", "",
       "| contrast | repeats test/ref | ΔSR | 95 % CI (scenes) | 95 % CI (episodes) | p | p Holm |", "|---|---|---|---|---|---|---|"]
 for r in res:
     ph = "" if r["p_holm"] is None else f"{r['p_holm']:.4f}"

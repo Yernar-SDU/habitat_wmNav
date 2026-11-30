@@ -17,7 +17,7 @@
    "p": 4.999750012499375e-05,
    "k_test": 1,
    "k_ref": 1,
-   "p_holm": 0.0007499625018749063,
+   "p_holm": 0.0010499475026248687,
    "largest_loss_allowed": 29.7029702970297,
    "largest_gain_allowed": 0.0
   },
@@ -38,7 +38,7 @@
    "p": 0.0002999850007499625,
    "k_test": 3,
    "k_ref": 1,
-   "p_holm": 0.00359982000899955,
+   "p_holm": 0.0047997600119994,
    "largest_loss_allowed": 0.0,
    "largest_gain_allowed": 15.087719298245613
   },
@@ -59,7 +59,7 @@
    "p": 4.999750012499375e-05,
    "k_test": 3,
    "k_ref": 3,
-   "p_holm": 0.0007499625018749063,
+   "p_holm": 0.0010499475026248687,
    "largest_loss_allowed": 0.0,
    "largest_gain_allowed": 12.459546925566341
   },
@@ -80,7 +80,7 @@
    "p": 0.14419279036048196,
    "k_test": 3,
    "k_ref": 1,
-   "p_holm": 0.8812559372031399,
+   "p_holm": 1.0,
    "largest_loss_allowed": 8.673469387755098,
    "largest_gain_allowed": 0.8130081300812997
   },
@@ -101,7 +101,7 @@
    "p": 0.004599770011499425,
    "k_test": 2,
    "k_ref": 1,
-   "p_holm": 0.04599770011499425,
+   "p_holm": 0.05979701014949253,
    "largest_loss_allowed": 12.980769230769232,
    "largest_gain_allowed": 0.0
   },
@@ -122,7 +122,7 @@
    "p": 0.0050497475126243686,
    "k_test": 2,
    "k_ref": 2,
-   "p_holm": 0.04599770011499425,
+   "p_holm": 0.06059697015149242,
    "largest_loss_allowed": 0.0,
    "largest_gain_allowed": 8.5
   },
@@ -164,7 +164,7 @@
    "p": 0.07984600769961502,
    "k_test": 3,
    "k_ref": 2,
-   "p_holm": 0.6387680615969201,
+   "p_holm": 0.7186140692965352,
    "largest_loss_allowed": 0.24390243902439177,
    "largest_gain_allowed": 8.55614973262032
   },
@@ -227,7 +227,7 @@
    "p": 0.12589370531473426,
    "k_test": 3,
    "k_ref": 1,
-   "p_holm": 0.8812559372031399,
+   "p_holm": 1.0,
    "largest_loss_allowed": 9.286898839137644,
    "largest_gain_allowed": 0.6768189509306246
   },
@@ -290,7 +290,7 @@
    "p": 0.0022498875056247186,
    "k_test": 1,
    "k_ref": 3,
-   "p_holm": 0.024748762561871904,
+   "p_holm": 0.033748312584370777,
    "largest_loss_allowed": 19.65811965811965,
    "largest_gain_allowed": 0.0
   },
@@ -311,9 +311,135 @@
    "p": 4.999750012499375e-05,
    "k_test": 3,
    "k_ref": 1,
-   "p_holm": 0.0007499625018749063,
+   "p_holm": 0.0010499475026248687,
    "largest_loss_allowed": 17.723577235772357,
    "largest_gain_allowed": 0.0
+  },
+  {
+   "name": "cadence under contact-abort: contact-abort-ps vs contact-abort",
+   "test": "abort_ps",
+   "ref": "abort",
+   "family": "main",
+   "dSR": 8.25,
+   "ci_scene": [
+    2.368421052631579,
+    14.039408866995073
+   ],
+   "ci_episode": [
+    1.7500000000000002,
+    14.499999999999998
+   ],
+   "p": 0.013399330033498325,
+   "k_test": 2,
+   "k_ref": 1,
+   "p_holm": 0.14739263036848158,
+   "largest_loss_allowed": 0.0,
+   "largest_gain_allowed": 14.039408866995073
+  },
+  {
+   "name": "executor under one observation per action: C2-ps vs contact-abort-ps",
+   "test": "ps",
+   "ref": "abort_ps",
+   "family": "main",
+   "dSR": 10.916666666666666,
+   "ci_scene": [
+    6.486042692939242,
+    15.77235772357724
+   ],
+   "ci_episode": [
+    6.333333333333332,
+    15.583333333333336
+   ],
+   "p": 9.99950002499875e-05,
+   "k_test": 3,
+   "k_ref": 2,
+   "p_holm": 0.0016999150042497873,
+   "largest_loss_allowed": 0.0,
+   "largest_gain_allowed": 15.77235772357724
+  },
+  {
+   "name": "contact-abort-ps vs C0",
+   "test": "abort_ps",
+   "ref": "C0",
+   "family": "main",
+   "dSR": -14.75,
+   "ci_scene": [
+    -21.0,
+    -8.793969849246231
+   ],
+   "ci_episode": [
+    -21.0,
+    -8.25
+   ],
+   "p": 4.999750012499375e-05,
+   "k_test": 2,
+   "k_ref": 1,
+   "p_holm": 0.0010499475026248687,
+   "largest_loss_allowed": 21.0,
+   "largest_gain_allowed": 0.0
+  },
+  {
+   "name": "radius 0.23 m: C2-ps-r23 vs C2-ps",
+   "test": "ps_r23",
+   "ref": "ps",
+   "family": "main",
+   "dSR": -4.166666666666666,
+   "ci_scene": [
+    -8.11965811965812,
+    0.07974481658692383
+   ],
+   "ci_episode": [
+    -7.9999999999999964,
+    -0.4166666666666649
+   ],
+   "p": 0.06574671266436678,
+   "k_test": 2,
+   "k_ref": 3,
+   "p_holm": 0.6574671266436678,
+   "largest_loss_allowed": 8.11965811965812,
+   "largest_gain_allowed": 0.07974481658692383
+  },
+  {
+   "name": "C2-ps-r23 vs C0",
+   "test": "ps_r23",
+   "ref": "C0",
+   "family": "main",
+   "dSR": -8.0,
+   "ci_scene": [
+    -12.864077669902912,
+    -3.1553398058252426
+   ],
+   "ci_episode": [
+    -13.5,
+    -2.5
+   ],
+   "p": 0.0032998350082495873,
+   "k_test": 2,
+   "k_ref": 1,
+   "p_holm": 0.046197690115494225,
+   "largest_loss_allowed": 12.864077669902912,
+   "largest_gain_allowed": 0.0
+  },
+  {
+   "name": "interaction executor x cadence",
+   "test": "ps+abort_ps+C2+abort",
+   "ref": "2x2",
+   "family": "main",
+   "dSR": 0.41666666666666685,
+   "ci_scene": [
+    -5.440414507772022,
+    6.301824212271975
+   ],
+   "ci_episode": [
+    -5.583333333333331,
+    6.416666666666672
+   ],
+   "p": 0.9155042247887606,
+   "k_test": 2,
+   "k_ref": 1,
+   "p_holm": 1.0,
+   "largest_loss_allowed": 5.440414507772022,
+   "largest_gain_allowed": 6.301824212271975
   },
   {
    "name": "sensitivity: C2-ps vs mean of both C0 runs",
