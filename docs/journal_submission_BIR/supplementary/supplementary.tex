@@ -547,7 +547,7 @@ other / infeasible & 1 & 0 / 0 / 1 & $-$0.3 & 1 & +0.0 \\
 
 
 \section{Repeats of the remaining conditions}
-Table~S16 lists the repeats that Table~S14 does not contain: the Habitat ROS server with both release rules, Gazebo C2-ps with synchronous release, the contact-abort executor with one observation per action, the cylinder with the navmesh-equivalent radius of 0.23\,m under C2-ps, and VLFM in its native habitat-lab evaluation. The contact-abort-ps and C2-ps-r23 runs shared the perception servers with the native Habitat evaluations, which raised their mean perception wait from 0.25 to 0.4\,s without timeouts.
+Table~S16 lists the repeats that Table~S14 does not contain: the Habitat ROS server with both release rules, Gazebo C2-ps with synchronous release, the contact-abort executor with one observation per action, the cylinder with the navmesh-equivalent radius of 0.23\,m under C2-ps, and VLFM and ASCENT in their native habitat-lab evaluation. The contact-abort-ps and C2-ps-r23 runs shared the perception servers with the native Habitat evaluations, which raised their mean perception wait from 0.25 to 0.4\,s without timeouts.
 
 \begin{table}[!h]
 \centering
@@ -564,6 +564,7 @@ C2-ps-sync & 72.5 / 72.0 / 72.5 & 39--42 & 11--14 \\
 Contact-abort-ps & 61.0 / 62.5 & 30 / 26 & 50 / 45 \\
 C2-ps-r23 (radius 0.23\,m) & 66.5 / 70.5 & 43 / 41 & 23 / 18 \\
 VLFM native & 64.5 / 64.5 (43.0 / 43.0) & --- & --- \\
+ASCENT native & 73.5 / 73.5 (48.5 / 48.5) & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
