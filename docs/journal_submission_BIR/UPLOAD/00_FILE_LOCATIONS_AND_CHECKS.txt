@@ -8,6 +8,9 @@ Submit at https://www.editorialmanager.com/birob/  before 31 Dec 2026 (APC waive
 A. FILES TO UPLOAD (Editorial Manager item type: file)                                     RESULT
   Manuscript                         02_Manuscript.pdf  [345 KB]
                                        OK: 32 pages, all fonts embedded; title, 4 authors in order, corresponding e-mail, structured abstract (249 words), 7 keywords, Figs 1-6, Tables 1-4, refs [1]-[72], all declarations; no broken references or placeholders
+  Title Page                         11_Title_page.docx  [37 KB]
+                                       OK: title, 4 authors in order, affiliation, corresponding author with address and e-mail; same wording as
+                                       page 1 of the manuscript (BIR uses single-anonymized review, so the manuscript keeps the author names)
   LaTeX source files                 01_Manuscript_LaTeX_source.zip  [195 KB]
                                        OK: 9 files, no subfolders (Elsevier EM requires this): manuscript.tex, refs.bib, manuscript.bbl, 6 figure PDFs; compiles on its own to the same text as 02; identical to the master sources
   Highlights                         03_Highlights.docx  [37 KB]

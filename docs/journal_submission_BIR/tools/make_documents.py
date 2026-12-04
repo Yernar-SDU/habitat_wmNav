@@ -103,4 +103,19 @@ sections = [
 for h, t in sections:
     d.add_heading(h, level=2); d.add_paragraph(t)
 d.save(D / "Declarations.docx")
-print("saved Highlights.docx, Cover_letter.docx, Declarations.docx")
+# Title page (BIR Guide for Authors: article title, author names, affiliations, corresponding author with e-mail).
+# Same wording as the manuscript's front matter; EM offers "Title Page" as a separate item.
+AFF = ("Department of Computer Science, SDU University, Abylai Khan St. 1/1, Karasai District, Kaskelen 040900, "
+       "Almaty Region, Kazakhstan")
+AUTHORS = ["Yernar Akhmetbek", "Ayaulym Parmash", "Aierke Myrzabayeva", "Darkhan Zholtayev"]
+d = doc()
+r = d.add_paragraph().add_run(TITLE); r.bold = True; r.font.size = Pt(16)
+p = d.add_paragraph()
+for i, name in enumerate(AUTHORS):
+    if i: p.add_run(", ")
+    p.add_run(name); s_ = p.add_run("a,*" if name == "Darkhan Zholtayev" else "a"); s_.font.superscript = True
+p = d.add_paragraph(); s_ = p.add_run("a"); s_.font.superscript = True; p.add_run(" " + AFF)
+p = d.add_paragraph(); s_ = p.add_run("*"); s_.font.superscript = True
+p.add_run(" Corresponding author: Darkhan Zholtayev, " + AFF + ". E-mail: darkhan.zholtayev@sdu.edu.kz")
+d.save(D / "Title_page.docx")
+print("saved Highlights.docx, Cover_letter.docx, Declarations.docx, Title_page.docx")

@@ -40,6 +40,7 @@ Object-goal navigation; Vision–language models; Sim-to-sim transfer; Physics s
 
 8. ATTACH FILES (EM item type -> file in this folder; the drop-down names can differ slightly)
    Manuscript                         02_Manuscript.pdf
+   Title Page                         11_Title_page.docx   (title, authors, affiliation, corresponding author; same as page 1)
    LaTeX source files                 01_Manuscript_LaTeX_source.zip   (one archive, no subfolders, as Elsevier requires)
    Highlights                         03_Highlights.docx
    Graphical Abstract                 04_Graphical_abstract.tif

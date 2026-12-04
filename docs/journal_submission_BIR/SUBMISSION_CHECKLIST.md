@@ -120,6 +120,7 @@ the previous version in `backup_2026-11-26_pre_review/`. Main changes:
 | Where every file is, and the check results | `UPLOAD/00_FILE_LOCATIONS_AND_CHECKS.txt` |
 | LaTeX source files (one archive) | `UPLOAD/01_Manuscript_LaTeX_source.zip` (flat: tex, bib, bbl, 6 figures; EM cannot process subfolders; compiles on its own) |
 | Manuscript PDF (for checking) | `UPLOAD/02_Manuscript.pdf` (32 pages) |
+| Title page | `UPLOAD/11_Title_page.docx` (title, authors, affiliation, corresponding author; BIR review is single-anonymized) |
 | Highlights | `UPLOAD/03_Highlights.docx` (5 bullets, 67–78 characters each) |
 | Graphical abstract | `UPLOAD/04_Graphical_abstract.tif` (2656 × 1062 px; PDF in `graphical_abstract/`) |
 | Figures 1–6 | `UPLOAD/05_Figure_1..6.pdf` (vector; 600-dpi TIFF versions in `figures_separate/`) |
