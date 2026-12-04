@@ -31,7 +31,8 @@ Object-goal navigation; Vision–language models; Sim-to-sim transfer; Physics s
    4. Darkhan Zholtayev     e-mail: darkhan.zholtayev@sdu.edu.kz   (corresponding author)
    ORCID iDs are optional.
 
-7. DECLARATION OF INTEREST (Elsevier tool; it e-mails you a one-time passcode, so only you can do this step)
+7. DECLARATION OF INTEREST: DONE (4 Dec 2026). 10_Declaration_of_interest.docx is the Elsevier tool's file, "nothing to declare"
+   ticked (checked: same wording as the manuscript). How it was made, in case it must be redone:
    a. Open https://declarations.elsevier.com/ , enter your e-mail, click "Get passcode", type the code from your inbox.
    b. Create a new declaration. If it asks: title as in step 3, journal "Biomimetic Intelligence and Robotics", authors as in step 6.
    c. Choose "I have nothing to declare".
@@ -46,7 +47,7 @@ Object-goal navigation; Vision–language models; Sim-to-sim transfer; Physics s
    Supplementary Material             06_Supplementary_material.pdf
    Video                              07_Video_S1...S4 .mp4, each with its _still.jpg (Elsevier asks for a still image per video)
    Cover Letter                       08_Cover_letter.docx   (dated 4 December 2026; ask for a new date if you submit later)
-   Declaration of Interest Statement  the Word file from step 7
+   Declaration of Interest Statement  10_Declaration_of_interest.docx
    Do NOT upload: 06b_Supplementary_LaTeX_source.zip (Elsevier: no LaTeX files as supplementary items) or
    09_Declarations_text.docx (reference text only; the same statements are at the end of the manuscript).
 

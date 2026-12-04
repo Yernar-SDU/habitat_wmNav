@@ -16,7 +16,7 @@ Save a dated screenshot of https://www.scopus.com/sourceid/21101147569 for your 
 
 - [x] Cover-letter date: 4 December 2026 (`DATE` in `tools/make_documents.py`; change and rerun if you submit later).
 - [ ] Follow `UPLOAD/00_SUBMISSION_STEPS.txt`: item type for every file and the text for every form field.
-- [ ] **Competing-interest form.** Elsevier's declarations tool (https://declarations.elsevier.com/) needs a one-time
+- [x] **Competing-interest form** (done 4 Dec: `UPLOAD/10_Declaration_of_interest.docx`). Elsevier's declarations tool (https://declarations.elsevier.com/) needs a one-time
       passcode sent to your e-mail: choose "I have nothing to declare", download the Word file and upload it as
       "Declaration of Interest Statement".
 - [ ] ORCID iDs of all authors (encouraged).
