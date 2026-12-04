@@ -1,0 +1,63 @@
+BIOMIMETIC INTELLIGENCE AND ROBOTICS: SUBMISSION STEPS (prepared 4 Dec 2026)
+Submit at https://www.editorialmanager.com/birob/  (the journal's Guide for Authors links here: "Follow this link to submit your paper.")
+Submit before 31 Dec 2026: the APC (USD 1,800) is fully waived for submissions before that date. No page or word limit applies.
+
+1. WHO SUBMITS
+Best: Darkhan Zholtayev submits from his own Editorial Manager account, because he is the corresponding author and EM sends
+every e-mail to the submitting account. If you submit, enter him as corresponding author in the Authors step if EM offers it.
+
+2. ARTICLE TYPE: Full Length Article (original research paper)
+
+3. TITLE
+Transferring Zero-Shot Object-Goal Navigation Agents from Habitat to Gazebo: Effects of Action Execution, Perception Cadence and Robot Body
+
+SHORT / RUNNING TITLE (only if asked)
+Habitat-to-Gazebo transfer of zero-shot ObjectNav agents
+
+4. ABSTRACT (249 words with the headings; limit 250)
+Background: Object-goal navigation agents that pair vision–language models with frontier-based exploration achieve the strongest zero-shot results on the HM3D benchmark. These results come from Habitat, a kinematic simulator in which the agent moves along a navigation mesh without physical contact, and it is unclear how much of this performance survives on a physical body.
+Methods: A Habitat-to-Gazebo transfer benchmark converts HM3D scenes into Gazebo worlds, reproduces Habitat's robot, episodes and metrics, and runs unmodified agents in both simulators. Paired, repeated experiments on a frozen episode subset isolate action execution, perception cadence, the front end, rendering, pose and the robot body.
+Results: A direct port of ApexNav loses 23.0 success points. Most of this loss comes from two properties of the evaluation protocol: how a physical body executes a blocked discrete action, and how often the agent perceives between actions. Once both match Habitat, the remaining difference (3.8 points) is not significant; it shrinks to 1.4 with the same perception front end in both simulators and grows to 8.0 with a body as wide as Habitat's eroded navigation mesh. Rendering does not measurably change success. VLFM shows no significant loss; ASCENT loses 6.0 points against its native evaluation, 5.5 already in Habitat. A wheeled TurtleBot 4 loses 11.8 points, mostly on episodes whose shortest path has steps it cannot climb.
+Conclusions: Physics-grounded evaluations of vision–language navigators should state how blocked actions are executed and how often the agent perceives, and report repeated, paired measurements. The benchmark and protocol are released.
+
+5. KEYWORDS (7; limit 3-7)
+Object-goal navigation; Vision–language models; Sim-to-sim transfer; Physics simulation; Gazebo; Habitat; Benchmarking
+
+6. AUTHORS (in this order; same affiliation for all)
+   Department of Computer Science, SDU University, Abylai Khan St. 1/1, Karasai District, Kaskelen 040900, Almaty Region, Kazakhstan
+   1. Yernar Akhmetbek      e-mail: ______________________
+   2. Ayaulym Parmash       e-mail: ______________________
+   3. Aierke Myrzabayeva    e-mail: ______________________
+   4. Darkhan Zholtayev     e-mail: darkhan.zholtayev@sdu.edu.kz   (corresponding author)
+   ORCID iDs are optional.
+
+7. DECLARATION OF INTEREST (Elsevier tool; it e-mails you a one-time passcode, so only you can do this step)
+   a. Open https://declarations.elsevier.com/ , enter your e-mail, click "Get passcode", type the code from your inbox.
+   b. Create a new declaration. If it asks: title as in step 3, journal "Biomimetic Intelligence and Robotics", authors as in step 6.
+   c. Choose "I have nothing to declare".
+   d. Download the Word document. Upload it in step 8 as "Declaration of Interest Statement".
+
+8. ATTACH FILES (EM item type -> file in this folder; the drop-down names can differ slightly)
+   Manuscript                         02_Manuscript.pdf
+   LaTeX source files                 01_Manuscript_LaTeX_source.zip   (one archive, no subfolders, as Elsevier requires)
+   Highlights                         03_Highlights.docx
+   Graphical Abstract                 04_Graphical_abstract.tif
+   Figure (if EM asks for figures)    05_Figure_1.pdf ... 05_Figure_6.pdf   (same figures as in the zip)
+   Supplementary Material             06_Supplementary_material.pdf
+   Video                              07_Video_S1...S4 .mp4, each with its _still.jpg (Elsevier asks for a still image per video)
+   Cover Letter                       08_Cover_letter.docx   (dated 4 December 2026; ask for a new date if you submit later)
+   Declaration of Interest Statement  the Word file from step 7
+   Do NOT upload: 06b_Supplementary_LaTeX_source.zip (Elsevier: no LaTeX files as supplementary items) or
+   09_Declarations_text.docx (reference text only; the same statements are at the end of the manuscript).
+
+9. FORM QUESTIONS (paste if asked)
+   Funding: This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+   Competing interests: The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+   Data availability (code and data shared in a repository): The scene converter, robot models, ROS 2 bridge and evaluator, the executor contract, the frozen 200-episode subset, the per-episode records of every condition and the analysis scripts are available at https://github.com/Yernar-SDU/habitat_wmNav. The HM3D scans are distributed by their owners under the HM3D licence and are not redistributed; the converter regenerates the Gazebo worlds from them.
+   Generative AI: During the preparation of this work the authors used Claude (Anthropic), through the Claude Code tool, in order to draft and edit the manuscript text, to write and debug the simulation-interface, analysis and figure-generation code, to check the numbers in the text against the experimental records, to search the literature, and to obtain an internal pre-submission review. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+   CRediT: Yernar Akhmetbek: Conceptualization, Methodology, Software, Investigation, Formal analysis, Data curation, Visualization, Writing – original draft. Ayaulym Parmash: Validation, Writing – review & editing. Aierke Myrzabayeva: Validation, Writing – review & editing. Darkhan Zholtayev: Conceptualization, Supervision, Project administration, Writing – review & editing.
+
+10. FINISH
+   EM builds a PDF from the uploads. Open it ("View Submission") and check that the 32 manuscript pages, the six figures,
+   Tables 1-4 and references [1]-[72] are there. Then click "Approve Submission": nothing is sent before you approve.
+   EM then e-mails a confirmation with the manuscript number. Do not submit the paper to another journal while it is under review.

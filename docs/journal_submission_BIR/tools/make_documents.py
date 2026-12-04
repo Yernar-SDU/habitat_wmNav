@@ -5,6 +5,7 @@ from docx import Document
 from docx.shared import Pt
 
 D = Path(sys.argv[1])
+DATE = "4 December 2026"   # cover-letter date: change and rerun if the submission day differs
 HIGHLIGHTS = [
     "Unmodified VLM navigators run in Habitat and Gazebo on identical HM3D episodes",
     "A naive Habitat-to-Gazebo port of ApexNav loses 23.0 success points",
@@ -32,7 +33,7 @@ TITLE = ("Transferring Zero-Shot Object-Goal Navigation Agents from Habitat to G
          "Effects of Action Execution, Perception Cadence and Robot Body")
 d = doc()
 for line in ["Department of Computer Science, SDU University",
-             "Abylai Khan St. 1/1, Kaskelen 040900, Almaty Region, Kazakhstan", "", "[date of submission]", "",
+             "Abylai Khan St. 1/1, Kaskelen 040900, Almaty Region, Kazakhstan", "", DATE, "",
              "The Editor-in-Chief", "Biomimetic Intelligence and Robotics", ""]:
     d.add_paragraph(line)
 d.add_paragraph("Dear Editor-in-Chief,")

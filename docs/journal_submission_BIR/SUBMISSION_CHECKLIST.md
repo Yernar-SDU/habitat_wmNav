@@ -14,9 +14,11 @@ Save a dated screenshot of https://www.scopus.com/sourceid/21101147569 for your 
 
 ## Still to do before submitting (only the authors can do these)
 
-- [ ] **Date** in `UPLOAD/08_Cover_letter.docx` (placeholder `[date of submission]`).
-- [ ] **Competing-interest form.** Generate it with Elsevier's declarations tool (paste the text from
-      `UPLOAD/09_Declarations_text.docx`: no competing interests), save as .docx and upload it.
+- [x] Cover-letter date: 4 December 2026 (`DATE` in `tools/make_documents.py`; change and rerun if you submit later).
+- [ ] Follow `UPLOAD/00_SUBMISSION_STEPS.txt`: item type for every file and the text for every form field.
+- [ ] **Competing-interest form.** Elsevier's declarations tool (https://declarations.elsevier.com/) needs a one-time
+      passcode sent to your e-mail: choose "I have nothing to declare", download the Word file and upload it as
+      "Declaration of Interest Statement".
 - [ ] ORCID iDs of all authors (encouraged).
 - [ ] Read the final PDF once (`UPLOAD/02_Manuscript.pdf`).
 - [ ] Submit before 31 Dec 2026 (APC waiver). Do **not** submit the same paper to any other journal while it is under
@@ -109,7 +111,8 @@ the previous version in `backup_2026-11-26_pre_review/`. Main changes:
 
 | Upload as | File |
 |---|---|
-| Manuscript (LaTeX source) | `UPLOAD/01_Manuscript_LaTeX_source.zip` (tex, bib, bbl, 6 figures; compiles on its own) |
+| Steps and form text | `UPLOAD/00_SUBMISSION_STEPS.txt` |
+| LaTeX source files (one archive) | `UPLOAD/01_Manuscript_LaTeX_source.zip` (flat: tex, bib, bbl, 6 figures; EM cannot process subfolders; compiles on its own) |
 | Manuscript PDF (for checking) | `UPLOAD/02_Manuscript.pdf` (32 pages) |
 | Highlights | `UPLOAD/03_Highlights.docx` (5 bullets, 67–78 characters each) |
 | Graphical abstract | `UPLOAD/04_Graphical_abstract.tif` (2656 × 1062 px; PDF in `graphical_abstract/`) |
@@ -137,4 +140,6 @@ cd ~/Desktop/habitat_wmNAV/journal_submission_BIR
 # a manuscript figure, e.g. Fig. 6 (fig17), from the repository root:
 #   FIGDIR=/tmp/figs ~/miniconda3/envs/apexnav/bin/python docs/paper/make_print_figures_bir.py fig17
 ```
-Then refresh the files in `UPLOAD/` (see the table above) and check the abstract word count (≤ 250).
+Then refresh the files in `UPLOAD/` (see the table above) and check the abstract word count (≤ 250). Keep the LaTeX
+zip flat (no folders): Elsevier's Editorial Manager cannot process subfolders, and the .tex finds the figures through
+`\graphicspath{{./}{figures/}}` both flat and in `manuscript/figures/`.
