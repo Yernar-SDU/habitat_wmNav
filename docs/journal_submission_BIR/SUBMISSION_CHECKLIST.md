@@ -49,6 +49,13 @@ previous sources are in `backup_2026-12-04_pre_round5/`.
   System 2, Segment Anything); Tables S6, S8, S11 and S15 full width (no longer shrunk to 4–5 pt); Table S16 narrowed
   to fit its column and placed directly after its section.
 - Fig. 6 redrawn with `habitat_wmNav/docs/paper/make_print_figures_bir.py fig17` (label "minus Habitat ROS server").
+- Humanizer pass on the final text (all 26 patterns of blader/humanizer 3.1.0; `tools/revise_round6_humanizer_2026-12-04.py`).
+  The word-level scan of manuscript, supplement and cover letter was clean. Fixed in the manuscript: a sentence repeating
+  its heading (Perception cadence), a sentence announcing Fig. 5, a closer restating the −1.4 result, a repeated claim and
+  re-definition of "false-positive stop", a staged opener in the Introduction, "contributions … are as follows" with bold
+  numerals, and Title Case top-level headings (now sentence case). No fact or number changed. The supplement needed no edit.
+  The skill is now also installed as a personal skill (`~/.claude/skills/humanizer/`), because the plugin's root-level
+  skill was not loaded.
 
 ## Revisions of 29 Nov – 1 Dec 2026 (reviewer-requested experiments)
 

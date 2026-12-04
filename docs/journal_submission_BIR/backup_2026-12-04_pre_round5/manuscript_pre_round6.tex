@@ -1,0 +1,341 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{graphicx,booktabs,amsmath,amssymb,url,xcolor,textcomp,adjustbox}\newsavebox{\tabbox}
+\usepackage{lineno,rotating,array}\setlength{\abovetopsep}{3pt}
+\usepackage[hidelinks]{hyperref}
+\hyphenation{Gaze-bo Habi-tat}
+\journal{Biomimetic Intelligence and Robotics}
+
+\begin{document}
+\begin{frontmatter}
+
+\title{Transferring Zero-Shot Object-Goal Navigation Agents from Habitat to Gazebo: Effects of Action Execution, Perception Cadence and Robot Body}
+
+\author[sdu]{Yernar Akhmetbek}
+\author[sdu]{Ayaulym Parmash}
+\author[sdu]{Aierke Myrzabayeva}
+\author[sdu]{Darkhan Zholtayev\corref{cor1}}
+\ead{darkhan.zholtayev@sdu.edu.kz}
+\cortext[cor1]{Corresponding author.}
+\address[sdu]{Department of Computer Science, SDU University, Abylai Khan St.\ 1/1, Karasai District, Kaskelen 040900, Almaty Region, Kazakhstan}
+
+\begin{abstract}
+\textbf{Background:} Object-goal navigation agents that pair vision--language models with frontier-based exploration achieve the strongest zero-shot results on the HM3D benchmark. These results come from Habitat, a kinematic simulator in which the agent moves along a navigation mesh without physical contact, and it is unclear how much of this performance survives on a physical body.
+\textbf{Methods:} A Habitat-to-Gazebo transfer benchmark converts HM3D scenes into Gazebo worlds, reproduces Habitat's robot, episodes and metrics, and runs unmodified agents in both simulators. Paired, repeated experiments on a frozen episode subset isolate action execution, perception cadence, the front end, rendering, pose and the robot body.
+\textbf{Results:} A direct port of ApexNav loses 23.0 success points. Most of this loss comes from two properties of the evaluation protocol: how a physical body executes a blocked discrete action, and how often the agent perceives between actions. Once both match Habitat, the remaining difference (3.8 points) is not significant; it shrinks to 1.4 with the same perception front end in both simulators and grows to 8.0 with a body as wide as Habitat's eroded navigation mesh. Rendering does not measurably change success. VLFM shows no significant loss; ASCENT loses 6.0 points against its native evaluation, 5.5 already in Habitat. A wheeled TurtleBot 4 loses 11.8 points, mostly on episodes whose shortest path has steps it cannot climb.
+\textbf{Conclusions:} Physics-grounded evaluations of vision--language navigators should state how blocked actions are executed and how often the agent perceives, and report repeated, paired measurements. The benchmark and protocol are released.
+\end{abstract}
+
+\begin{keyword}
+Object-goal navigation \sep Vision--language models \sep Sim-to-sim transfer \sep Physics simulation \sep Gazebo \sep Habitat \sep Benchmarking
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+\section{Introduction}
+\label{sec:1}
+Object-goal navigation (ObjectNav) places an agent in an unseen house and asks it to reach an instance of a named category from egocentric RGB-D and pose \cite{objectnav-revisited}. Most of this research runs in Habitat \cite{habitat,habitat2}, a simulator that renders photorealistic indoor scans at several thousand frames per second and moves the agent kinematically along a navigation mesh (Fig.~\ref{fig1}, top). The scans come from Matterport3D \cite{mp3d}, Gibson \cite{gibson} and, at the largest scale, the 1000 buildings of HM3D \cite{hm3d}, whose semantic annotations \cite{hm3dsem} define the current ObjectNav episodes \cite{hm3d-objectnav}. The protocol fixes six target categories, a stop action that ends the episode, and success when the agent stops near a view point of a goal instance \cite{objectnav-revisited,hm3d-objectnav}. A view point is a navigable position from which a goal instance is visible. Agents are ranked by success rate (SR), by success weighted by path length (SPL) \cite{spl}, which multiplies success by the ratio of the shortest-path length to the larger of the path driven and the shortest path, and by its soft variant \cite{softspl}, which replaces success by the progress made towards the goal. Published agents differ in protocol details such as action spaces and success radii \cite{wmnav,vlmnav}.
+
+\suppressfloats[t]
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig1_overview_print.pdf}
+\caption{One agent process, two worlds. The same agent (ApexNav, VLFM or ASCENT) and perception servers (centre, held fixed) serve Habitat (top) and Gazebo (bottom) through one ROS~2 topic contract (conditions in Section~\ref{sec:conditions}); the world, the body (a zero-gravity cylinder or a wheeled TurtleBot~4) and the node in Habitat's role differ.}
+\label{fig1}
+\end{figure}
+
+Early ObjectNav systems were modular. They built a geometric map with SLAM, explored it by driving to frontiers between known and unknown space \cite{yamauchi1997}, and recognised the target with a closed-set detector such as YOLO \cite{yolo} or Mask R-CNN \cite{maskrcnn}. Learned modular agents replaced the hand-designed exploration policy. SemExp \cite{semexp} predicts long-term goals on a top-down semantic map, and PONI \cite{poni} learns potential functions that point towards the target from static maps, without interaction. End-to-end agents map pixels directly to actions, trained with reinforcement learning at scale (DD-PPO \cite{ddppo}) or by imitation of human demonstrations (Habitat-Web \cite{habitatweb}, PIRLNav \cite{pirlnav}). All of them recognise only the categories they were trained for.
+
+Vision--language models removed this restriction. CoW \cite{cow} and ZSON \cite{zson} used CLIP \cite{clip} to ground an open-vocabulary goal in images without ObjectNav training. ESC \cite{esc}, L3MVN \cite{l3mvn} and VLFM \cite{vlfm} then established the recipe that the strongest zero-shot agents follow: a frontier map plus a language-grounded score of where the target is likely to be. Later agents differ mainly in the map and its fusion rule: scene graphs \cite{sgnav}, geometric-affordance maps \cite{gamap}, dynamic chain-of-navigation prompts \cite{instructnav}, unified goal graphs \cite{unigoal}, world models \cite{wmnav}, adaptive exploration with target-centric fusion \cite{apexnav}, and further variants \cite{aecnav,sysnav,ascent}. Their dominant failure is the \emph{false-positive stop}, in which the agent stops in front of an object it mistakes for the target; ApexNav and AECNav counter it with re-verification \cite{apexnav,aecnav}. VLMnav \cite{vlmnav} goes further and lets a VLM choose actions directly. Real-robot evidence for these agents is small, from 6 to 190 trials \cite{vlfm,apexnav,aecnav,sysnav}.
+
+Habitat evaluates agents with a kinematic motion model. The agent is a cylinder that teleports 0.25\,m along the navigation mesh, turns by exactly 30$^{\circ}$, reads noiseless pose and never touches anything. Earlier sim-to-real studies show that this model changes measured performance. For PointNav, disabling wall sliding raised the correlation between simulated and real success from 0.18 to 0.84 \cite{kadian2020}. For ObjectNav, end-to-end policies fell from 77\,\% to 23\,\% success on a real robot while modular ones held \cite{gervet2023}. Simulator shortcuts also change what end-to-end ImageNav policies learn \cite{monaci2025imagenav}, although a large study of pre-trained visual representations found simulated performance highly predictive of real performance (correlation 0.93) \cite{silwal2023}. Truong et al.\ compared Habitat with the physics simulator iGibson for legged robots and found that added physics fidelity did not improve real-world transfer \cite{truong2022}. The VLMnav authors report a ``drastic decrease'' in success when sliding is disabled \cite{vlmnav}.
+
+Few ObjectNav evaluations include physical simulation. ROS-X-Habitat \cite{rosxhabitat} enabled physics inside Habitat, which lowered SPL from 0.495 to 0.455 and added stuck episodes. It also ran a Habitat point-goal agent in a Gazebo demonstration world, but its authors judged importing Matterport scenes into Gazebo ``not practical''. Habitat 2.0 \cite{habitat2} and Habitat 3.0 \cite{habitat3} add rigid-body physics for rearrangement and simulated humans for collaboration, while ObjectNav benchmarks still move a kinematic agent on the navigation mesh \cite{hm3d-objectnav}. Matterport3D scenes have since been imported into Gazebo. The CMU exploration development environment \cite{cmuexplore} imports Matterport3D scenes into Gazebo and can render the camera images with Habitat. Zero-shot ObjectNav agents have been evaluated on Matterport3D episodes in Gazebo \cite{sonar} and on Matterport3D and HM3D scenes in a combined Habitat--Gazebo simulation \cite{ssrzson}. Each of these studies evaluates one system in one simulator set-up, and none compares the same agent across simulators on paired episodes. SEEK, an object-search planner built on semantic priors distilled from language models, is evaluated quantitatively in Habitat, compared with a baseline in a Gazebo office and deployed on a legged robot \cite{seek}. In Isaac Sim, physics-grounded benchmarks evaluate vision-and-language navigation with legged and humanoid bodies \cite{navila,humanoidvln}, and IntentionNav evaluates intent-driven object search over 176 Isaac Sim scenes \cite{intentionnav}. iGibson benchmarks navigation with physical interaction \cite{igibson}. None of these has a kinematic counterpart on the same episodes. In vision-and-language navigation, Krantz and Lee studied the gap between an abstract and a continuous version of the same task by transferring agents from one to the other \cite{krantz2022}. A 900-trial TurtleBot 4 study in Gazebo uses named locations and reports no SPL \cite{sensors2026}, and Gazebo has been found to over-estimate perception accuracy relative to a ray-traced simulator \cite{robocup-gz-isaac}. Human-aware navigation platforms built on ROS 2, such as HuNavSim \cite{hunavsim} and Arena 4.0 \cite{arena4}, benchmark navigation among simulated people, not object search.
+
+Evaluation practice adds a second gap: confidence intervals and repeats are rarely reported for VLM navigators (exceptions: \cite{fastslow,goat}), and latency almost never. RTNav \cite{rtnav} shows that zero-shot ObjectNav agents lose success when Habitat is stepped in real time and inference latency counts, but it stays inside Habitat. A recent deployment of a Habitat-evaluated ObjectNav policy on a Spot robot reports an 8.4-point gap to its simulated success rate over 66 trials \cite{rpv}. Perception scheduling has been studied for compute budgets: SKIP skips sensorimotor updates of a modular ObjectNav agent when their effect on the map is small \cite{skip}. No study has run the same VLM ObjectNav agents unmodified in Habitat and in a physics simulator on identical episodes and traced the difference to its causes.
+
+This work addresses that gap with a sim-to-sim transfer study (Fig.~\ref{fig1}). ApexNav \cite{apexnav}, an open state-of-the-art zero-shot agent, moves from Habitat into Gazebo Harmonic \cite{gazebo,gzharmonic} and ROS 2 \cite{ros2} with its planner unchanged, and the same HM3D episodes are replayed in Gazebo copies of their scenes. Paired, repeated measurements on 200 episodes from all 36 validation scenes attribute the difference step by step, and VLFM \cite{vlfm}, ASCENT \cite{ascent} and a wheeled TurtleBot 4 check whether the matched-protocol result holds for other agents and for a wheeled body. A naive port loses 23.0 success points, mostly through two properties of the evaluation protocol (Fig.~\ref{fig13}). The first is the \emph{executor}, the rule that decides what a discrete forward action means when a body meets a wall. The second is the \emph{perception cadence}, the number of frames the agent perceives per action. With both matched to Habitat and the same perception front end in both simulators, the remaining difference is small and not significant. Rendering changes did not detectably change success, VLFM and ASCENT show no significant difference from the Habitat ROS server under the matched protocol, and the wheeled body loses 11.8 points, most of them on episodes with steps it cannot climb.
+
+The three contributions of this paper are as follows. \textbf{(i)} An open Habitat-to-Gazebo transfer benchmark for ObjectNav in which three zero-shot agents run unmodified in both simulators on identical HM3D episodes, scored with identical metrics. It comprises a scene converter, a Habitat-equivalent robot and a TurtleBot 4, a metric-matched evaluator, a Habitat ROS server and validity rules. \textbf{(ii)} A sequential ablation of the transfer gap over executor semantics, perception cadence, perception front end, rendering, collision model, pose source and body, with paired, scene-clustered statistics over repeats and a measurement of run-to-run variance. \textbf{(iii)} A protocol for physics-grounded evaluation of VLM navigators: an explicit executor contract that separates what a robot can implement from simulation scaffolding, a stated perception cadence, repeats with agreement statistics, and episode-level validity rules.
+
+\section{Simulation Environments}
+\label{sec:2}
+
+\subsection{Habitat-Sim, habitat-lab and HM3D}
+Habitat-Sim \cite{habitat} renders a reconstructed scan and moves the agent on a navigation mesh, the walkable floor precomputed for a given agent radius and height. The habitat-lab library defines tasks, episodes and metrics on top of it. An ObjectNav action is executed in a single simulator step. The forward action moves the agent 0.25\,m along the mesh, a turn rotates it by 30$^{\circ}$, and a tilt action pitches the camera by 30$^{\circ}$. A forward step that would leave the mesh either slides along its boundary or, with sliding disabled, leaves the agent where it was. Pose comes from a noiseless GPS and compass sensor, and the agent receives exactly one observation per action. Simulated time does not pass between actions, so a slow perception step costs wall-clock time but changes nothing in the world. HM3D \cite{hm3d} provides 1000 building-scale scans; its semantic release \cite{hm3dsem} annotates objects in a subset, and the ObjectNav v2 episodes \cite{hm3d-objectnav} use 36 of these houses for validation.
+
+\subsection{ROS 2 and Gazebo Harmonic}
+Gazebo \cite{gazebo} is the standard simulator of the ROS ecosystem. Its Harmonic release simulates links, joints, sensors and contacts with a choice of physics engines, among them DART \cite{dart}, Bullet and Bullet-Featherstone, and renders cameras with OGRE 2. ROS 2 \cite{ros2} connects the simulator to the robot software through topics, and the ROS--Gazebo bridge passes sensor data and commands between the two. A robot is a model of links and joints, driven by controllers that track velocity commands, so an action takes time and its outcome depends on contact. Simulation time advances continuously, paced to wall-clock time in this study, while the robot software runs on its own timers and exchanges messages asynchronously. The same software can drive a real robot, and the TurtleBot 4, built on the iRobot Create 3 base, ships with an official Gazebo simulation.
+
+\subsection{Differences between the simulators}
+Table~\ref{tab:t16} contrasts the two simulators where they differ most, and Table~S1 in the supplement lists every aspect. Habitat abstracts the body away: an action is an instant displacement on the mesh, and the agent sees the world once per action. Gazebo executes the same action as motion of a body that can touch the scan, and its camera streams at a fixed rate whether or not the agent is ready. A robot that executes discrete actions faces these differences, and Section~\ref{sec:5} varies them one at a time. A Gazebo episode takes about 4.5 times as long as a Habitat episode (272\,s against 61\,s).
+
+\begin{table}[!t]
+\centering
+\scriptsize
+\caption{The six aspects in which Habitat and Gazebo, as configured in this study, differ most.}
+\label{tab:t16}
+\footnotesize
+\begin{tabular}{p{0.157\dimexpr\columnwidth-6\tabcolsep\relax}p{0.423\dimexpr\columnwidth-6\tabcolsep\relax}p{0.414\dimexpr\columnwidth-6\tabcolsep\relax}}
+\toprule
+Aspect & Habitat & Gazebo \\
+\midrule
+Body & point on a mesh eroded by the agent radius & rigid cylinder (HabitatBot) or wheeled TurtleBot 4 \\
+Action execution & instant: forward 0.25\,m, turn or tilt 30$^{\circ}$ & velocity control over time \\
+Blocked move & slides along the mesh boundary, or no motion with sliding disabled & defined by the executor (Section~\ref{sec:4}) \\
+Height and steps & follows the mesh; climbs up to 0.2\,m & held at the mesh floor (HabitatBot); climbs 1.5\,cm (TurtleBot 4) \\
+Rendering & Habitat-Sim renderer & OGRE 2, unlit scan textures; frames darker by a global factor \\
+Time and sensing & stepped; one observation per action & continuous, paced to wall-clock time; camera stream at 4\,Hz \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{State-of-the-Art Navigation Models}
+\label{sec:3}
+
+\subsection{A common modular architecture}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig14_architecture_print.pdf}
+\caption{The modular pipeline shared by ApexNav, VLFM and ASCENT; coloured tags mark the parts specific to one agent (PointNav: a learned point-goal navigation policy). The numbers mark interfaces, not steps: (1) how many frames reach the agent per action (one in Habitat and in C2-ps, a 4\,Hz stream in C2); (2) how a discrete action is executed (a kinematic navmesh step or a physical body, Section~\ref{sec:4}). The perception front end (Section~\ref{sec:frontend}) sits between the perception models and the target decision.}
+\label{fig14}
+\end{figure}
+
+The three agents studied here share one modular architecture (Fig.~\ref{fig14}). Depth and pose build a top-down obstacle map whose frontiers mark the boundary of explored space. An open-vocabulary detector and an image--text matching model score what the camera sees, and the scores are fused into a semantic value map. A goal selector picks a frontier to explore or a detected object to approach. A local planner turns the goal into the benchmark's discrete actions. The agents differ in the value map, the goal selector and the verification before stopping.
+
+\subsection{ApexNav}
+ApexNav \cite{apexnav} keeps an obstacle map, frontiers, a BLIP-2 value map and a map of object point clouds. Its exploration is adaptive. When frontier values are spread out and the best stands far above the mean, it plans a short tour over the high-value frontiers; otherwise it drives to the closest one. Its target-centric fusion keeps a confidence per label for every object cloud, so a detection that later views do not confirm fades. A language model, queried once per category beforehand, lists the classes that are easily confused with the target and sets a detection threshold. On a real robot, ApexNav replaces the discrete actions by continuous trajectories planned with MINCO \cite{apexnav}; the benchmark protocol keeps the discrete actions.
+
+\subsection{VLFM}
+VLFM \cite{vlfm} scores each camera frame with BLIP-2's image--text similarity to a prompt that names the target. It projects the score into the field of view on a top-down value map and explores the frontier with the highest value. When the detectors find the target (YOLOv7 and GroundingDINO, with MobileSAM masks), a PointNav policy trained by reinforcement learning drives the robot to it. The same policy drives the robot to the chosen frontier.
+
+\subsection{ASCENT}
+ASCENT \cite{ascent} targets multi-floor houses. It keeps one map per floor, detects stairs by combining an object detector with a semantic segmentation network, and climbs them by following a waypoint just ahead of the robot. Frontiers are ranked by a value map. After a first exploration, a frontier within 3\,m is taken directly. Otherwise a language model chooses among the three best, given the room type and the objects seen towards each. On a multi-floor house, a second prompt decides whether to change floors.
+
+\subsection{Shared perception models}\label{sec:perception}
+The three agents draw on a common set of perception models, served as shared processes. ApexNav and VLFM detect COCO classes with YOLOv7 \cite{yolov7} and other classes with GroundingDINO \cite{groundingdino}, segment detections with MobileSAM \cite{mobilesam} and score images with BLIP-2's image--text matching (ITM) \cite{blip2}. ASCENT replaces YOLOv7 by the D-FINE detector \cite{dfine} and adds RAM++ image tagging \cite{ramplus}, a scene classifier, a stair segmentation network and the Qwen2.5-7B language model \cite{qwen25}.
+
+\section{Executing Discrete Actions on a Physical Body}
+\label{sec:4}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig3_executor_print.pdf}
+\caption{Effect of the executor rule on blocked moves. (a) Contact-abort wedge on scene 00861: after one grazing contact at step 57, every forward in every heading is vetoed. (b) Floor test on three bathroom episodes with 10\,cm raised floors: blocked forwards with a fixed spawn height and with navmesh floor following. (c) The executor contract used in all C2 and C3 conditions.}
+\label{fig3}
+\end{figure}
+
+
+\subsection{Three executors}
+In Habitat, with wall sliding disabled as in ApexNav's evaluation, a forward step that would leave the navigation mesh does not move the agent at all. A physical body has no mesh, so its controller must decide when a move is blocked. We call this rule the \emph{executor}, and an action that it stops before completion a \emph{blocked move}.
+
+\emph{Contact-abort}, the simplest implementation, drives at 0.5\,m/s and aborts the move when the contact sensor fires. After one grazing contact the body rests 1--2\,cm from a wall, the sensor keeps firing, and every later forward in every heading is vetoed (Fig.~\ref{fig3}a). The episode then \emph{wedges}, which we define as at least 10 blocked forwards. The wedge is an artefact of the executor. A robot teleported to the same pose has no contact and drives freely.
+
+\emph{Progress} blocking aborts a move only when a contact coincides with no forward progress, less than 5\,mm in 0.15\,s. This removes the veto. In an early wall test, a previous version of the zero-gravity body pitched and rode up the wall (76$^{\circ}$ after 18 pushes). The final contract holds attitude and height as a safeguard; with the final body, a repeat of the test showed no ride-up even without the hold (supplementary Section~S4.9).
+
+The \emph{final contract} has four parts. (i) Blocking is progress-based. (ii) A blocked move is undone: a holonomic velocity command drives the body back to its pre-action position and yaw, within at most 1.5\,s, so a forward either completes its 0.25\,m or changes nothing, as in Habitat. (iii) Proportional velocity control holds roll, pitch and height (gains of 4 and 3\,s$^{-1}$; forward moves at 0.5\,m/s, turns at 1.2\,rad/s, commands at 25\,Hz). (iv) The height reference follows the mesh floor under the body and 0.25\,m and 0.45\,m ahead of it, so raised floors and stairs are traversed as in Habitat (Fig.~\ref{fig3}c). Without (iv), 10\,cm raised bathroom floors block the robot (Fig.~\ref{fig3}b).
+
+\subsection{What remains physical}
+The final executor still differs from Habitat in measurable ways. A blocked forward is an out-and-back excursion that the camera stream observes. Grazing contacts along walls are allowed and recorded, mostly in bathrooms and narrow passages. The collision volume is a 0.18\,m cylinder against the scan mesh, whereas Habitat confines a point to a mesh eroded by the radius plus one 0.05\,m cell. Some episodes therefore still wedge (Section~\ref{sec:subset}). Because of the erosion, the Gazebo body can also come up to 5\,cm closer to walls than Habitat's agent, which favours Gazebo in narrow passages. With the navmesh-equivalent radius of 0.23\,m, success fell by 10.6 points on 22 episodes of three scenes and by 4.2 points on the full subset (Section~\ref{sec:pose}). Parts (i) and (ii), together with reporting blocked moves and contacts, apply to any robot that executes discrete actions. Parts (iii) and (iv) emulate Habitat's upright agent that follows the floor; they are simulation scaffolding with no counterpart on a wheeled robot, whose contract is given in Section~\ref{sec:scenes}. The implementation is released.
+
+\section{Experiments}
+\label{sec:5}
+
+\subsection{Conditions}\label{sec:conditions}
+The scenes, episodes, actions, camera, success rule, planner and perception models are held fixed (Table~S2 in the supplement). The simulator, the body, the execution loop and, in some conditions, the perception front end change. Table~\ref{tab:conditions} lists every condition.
+
+\textbf{C0} is Habitat with ApexNav's own evaluation and wall sliding disabled, as published; \textbf{C1} enables sliding (reference scene only). \textbf{C2}, the main physics condition, is Gazebo with the final executor of Section~\ref{sec:4}, ground-truth pose and a 4\,Hz camera stream. Each variant of C2 changes one factor. The contact-abort variant uses the naive executor, and the \emph{exposure-matched} variant scales every RGB frame by the measured renderer gain. \textbf{C2-hr} (Habitat render) replaces the RGB frames by Habitat-Sim renders at the robot's pose and keeps Gazebo depth. \textbf{C2-ps} (per step) releases one observation per executed action, and \textbf{C3} takes the pose from SLAM Toolbox \cite{slamtoolbox} on a 2-D lidar. \textbf{C4-ps} is C2-ps with a wheeled TurtleBot 4 under gravity. Two further conditions complete the design: \textbf{contact-abort-ps} combines the contact-abort executor with one observation per action, and \textbf{C2-ps-r23} is C2-ps with the body radius raised to the navmesh-equivalent 0.23\,m and nothing else changed. VLFM and ASCENT were also run in their own habitat-lab evaluation (\emph{native}), with their published settings. \textbf{H-ROS} serves an agent's own ROS process from Habitat-Sim through a \emph{Habitat ROS server} that offers the bridge's interface and release rule, with one observation per action; it isolates the perception front end from the world. The suffix \textbf{-sync} marks conditions in which the planner is released only when both perception results of a frame have arrived. \textbf{R} compares the renderers at 240 identical poses without navigating, and a collision ablation varies mesh resolution, body radius and clearance.
+
+\begin{table}[!t]
+\centering
+\caption{Conditions for ApexNav on the 200-episode subset. Frames: frames reaching the perception stack per action. Release: when the planner is released after an action (first of the two perception results, or both). Pose: ground truth (GT) or SLAM Toolbox. VLFM and ASCENT run once in H-ROS, three times in C2-ps and twice in their native habitat-lab evaluation.}
+\label{tab:conditions}
+\scriptsize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{3.35cm}ccc>{\raggedright\arraybackslash}p{1.45cm}@{}}
+\toprule
+Code & World & Body; executor & Frames & Release & Pose & Repeats \\
+\midrule
+C0 & Habitat, ApexNav's script & navmesh agent; blocked move does nothing & 1 & both & GT & 1 (+1) \\
+C1 & Habitat, sliding on & navmesh agent; blocked move slides & 1 & both & GT & 1 (scene 00861) \\
+H-ROS & Habitat ROS server & navmesh agent; blocked move does nothing & 1 & first & GT & 2 \\
+H-ROS-sync & Habitat ROS server & navmesh agent; blocked move does nothing & 1 & both & GT & 2 \\
+contact-abort & Gazebo & cylinder; abort on contact & $\approx$5 & first & GT & 1 \\
+C2 & Gazebo & cylinder; final contract & $\approx$5 & first & GT & 3 \\
+C2 + exposure & Gazebo, RGB $\times$1.65 & cylinder; final contract & $\approx$5 & first & GT & 3 \\
+C2-hr & Gazebo, Habitat-rendered RGB & cylinder; final contract & $\approx$5 & first & GT & 1 \\
+C2-ps & Gazebo & cylinder; final contract & 1 & first & GT & 3 \\
+C2-ps-sync & Gazebo & cylinder; final contract & 1 & both & GT & 3 \\
+contact-abort-ps & Gazebo & cylinder; abort on contact & 1 & first & GT & 2 \\
+C2-ps-r23 & Gazebo & cylinder, r 0.23\,m; final contract & 1 & first & GT & 2 \\
+C3 & Gazebo & cylinder; final contract & $\approx$5 & first & SLAM & 1 \\
+C4-ps & Gazebo, gravity & TurtleBot 4; wheeled contract & 1 & first & GT & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scenes, robots and episodes}\label{sec:scenes}
+The 36 HM3D v0.2 validation scenes \cite{hm3d,hm3dsem} are converted into static Gazebo models with a textured visual mesh and a decimated collision surface. The robot, HabitatBot, is Habitat's agent with a collision volume: a rigid upright cylinder of radius 0.18\,m with Habitat's camera at 0.88\,m. The world has no gravity, and the controller holds the body at the mesh floor height (Section~\ref{sec:4}). The TurtleBot 4 of C4-ps is the official Create 3 base with the same camera on a mast; relative to the scan, its camera sits lower than Habitat's. It runs under gravity. A forward that advances less than 5\,cm is blocked, and the base then drives straight back and turns to its start yaw, because a differential drive cannot move sideways. Footprint and turn guards emulate the Create 3's cliff sensors and refuse a move over a drop deeper than 5\,cm or an open void. Supplementary Videos S1--S4 show both executors on one episode, a complete ApexNav episode on the cylinder and an episode on the TurtleBot 4.
+
+Episodes are the ObjectNav v2 episodes \cite{hm3d-objectnav}. A stratified subset of 200 episodes, 3--8 per scene and 33--34 per category, drawn with a fixed seed, is frozen with identical start poses, goal view points and geodesic reference lengths in both simulators (Fig.~S1). Section~S4.9 of the supplementary material gives the physics engines, the sensors and the episode matching.
+
+\subsection{Protocol and metric parity}
+ApexNav's ROS 2 planner consumes RGB-D frames, pose and perception results in Habitat's conventions and publishes discrete actions. In C0 these come from ApexNav's Habitat evaluation script, which queries the perception servers once per step. In Gazebo a bridge republishes the simulated sensors in the same conventions, and ApexNav's ROS perception node, from its real-robot release, queries the same servers for every frame it receives. An evaluator node replaces habitat-lab's step loop. It executes each action with the executor of Section~\ref{sec:4} and releases the planner on the first perception result of the post-action frame. Success follows ApexNav's rule, a stop within 0.2\,m geodesic distance of a goal view point (habitat-lab's default is 0.1\,m), and the evaluator applies it to every agent. Path length for SPL counts completed forward displacement only, so blocked excursions add nothing. In Gazebo, a stop pose off the navigation mesh is snapped to the mesh within the agent radius before its geodesic distance is computed; Habitat's agent never leaves the mesh. The bridge streams camera frames at 4\,Hz, close to the 3.3\,Hz that the shared perception node sustains with two simulators running. In C2 the perception stack therefore processes about five frames per action, whereas real cameras stream at 15--30\,Hz. C2-ps removes this cadence difference.
+
+\subsection{Validity, repeats and statistics}
+Failure modes that a kinematic loop lacks, such as frozen sensor streams, perception stalls and planner deadlocks, are detected per episode, and affected records are quarantined and rerun under rules fixed before the subset runs (supplementary Section~S2). Because the planner runs on real-time timers, identical episodes diverge between \emph{repeats}. Most conditions therefore run two or three times (Table~\ref{tab:conditions}), and single-run conditions are read against the spread of the repeated ones. All comparisons are paired on identical episodes. A wedged episode has at least 10 blocked forwards, including episodes that later recover. Each contrast is tested once, on per-episode success averaged over the repeats of each condition, with a two-sided sign-flip permutation test at the scene level. Its 95\,\% confidence interval comes from a scene-level cluster bootstrap, because the 200 episodes are nested in 36 scenes, and the p-values are Holm-adjusted over the 21 ApexNav contrasts (Table~\ref{tab:contrasts}). The comparisons for the other agents and the TurtleBot (Fig.~\ref{fig17}) use episode-level bootstrap intervals and are outside this family. Exact McNemar tests \cite{mcnemar} per repeat and episode-level bootstrap intervals are given for comparison (Table~\ref{tab:t3} and supplementary Table~S14). The first C0 run was fixed as the reference before the subset runs; the second, made later as a repeatability check, is used for a sensitivity analysis. Where a reference has two runs (H-ROS), its per-episode success is averaged over both. Supplementary Tables~S1--S16 and Figs.~S1--S14 give the repeats of every condition (Tables~S14 and S16), the outcome classes, per-category and per-scene results, the renderer comparison and the timing.
+
+\subsection{Agents and implementation}
+ApexNav \cite{apexnav} runs from the authors' public ROS 2 release with its planner unmodified and its 500-step budget kept. The infrastructure fixes listed in Table~S3 act on message delivery and restarts, not on the planner's code. VLFM \cite{vlfm} and ASCENT \cite{ascent} run from their public code with their own HM3D configurations, behind thin ROS wrappers that read the same topics and share the perception servers (Section~\ref{sec:perception}). VLFM and ASCENT each run once through the Habitat ROS server and three times in C2-ps; their Habitat reference is therefore the Habitat ROS server. Both were also run twice in their native habitat-lab evaluation. The benchmark software and analysis scripts were written with the help of an AI coding assistant (Claude, Anthropic). The authors tested the software, and the released scripts compute every reported number from the per-episode records. In every Gazebo condition two simulator instances run in lockstep on one machine and share its GPU and the perception servers; an episode is ended after 1500\,s of wall-clock time, which happened in three cylinder episodes. Supplementary Section~S4.10 gives the hardware and run times.
+
+\section{Results and Analysis}
+\label{sec:6}
+
+\subsection{The reference scene}
+On scene 00861, where the benchmark was developed, replacing contact-abort by the final executor removes the gap. Habitat C0 solves 85.7\,\% of the 28 episodes and the contact-abort executor only 53.6\,\%, mostly because the body wedges against walls (Table~S4 and Fig.~S2). The final executor reaches 92.9\,\% in each of two repeats, 7.2 points above Habitat (not significant). Wall sliding in Habitat (C1) lowers success to 75.0\,\%, the opposite of its effect on other agents, but the difference is not significant. A plausible explanation, not tested here, is that ApexNav's planner assumes a blocked move leaves the agent where it was, which sliding breaks. The scene is not representative, however: it is one of five scenes on which Gazebo beats Habitat (Section~\ref{sec:subset}).
+
+\subsection{The frozen subset: a sequential ablation of the gap}\label{sec:subset}
+\begin{table}[!t]
+\centering
+\caption{The 21 ApexNav contrasts on the 200-episode subset. $\Delta$SR: difference in success rate (points) of per-episode success averaged over repeats; 95\,\% CI from a scene-level cluster bootstrap (36 scenes); p from a two-sided scene-level sign-flip permutation test, then Holm-adjusted over the 21 contrasts. Repeats: test/reference (for the interaction, the smaller repeat count on each side). Against the mean of both C0 runs instead of the first, C2-ps $-$ C0 is $-$2.8 [$-$7.2, +1.3].}
+\label{tab:contrasts}
+\scriptsize
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lccccc@{}}
+\toprule
+Contrast & Repeats & $\Delta$SR & 95\,\% CI & p & p (Holm) \\
+\midrule
+Contact-abort $-$ C0 (naive port) & 1/1 & $-$23.0 & [$-$29.7, $-$16.3] & $<$0.001 & 0.001 \\
+C2 $-$ contact-abort (executor, 4\,Hz) & 3/1 & +10.5 & [+5.7, +15.1] & $<$0.001 & 0.005 \\
+C2-ps $-$ C2 (cadence, final executor) & 3/3 & +8.7 & [+5.0, +12.5] & $<$0.001 & 0.001 \\
+C2-ps $-$ contact-abort-ps (executor, 1/action) & 3/2 & +10.9 & [+6.5, +15.8] & $<$0.001 & 0.002 \\
+Contact-abort-ps $-$ contact-abort (cadence) & 2/1 & +8.3 & [+2.4, +14.0] & 0.013 & 0.147 \\
+Executor $\times$ cadence interaction & 2/1 & +0.4 & [$-$5.4, +6.3] & 0.916 & 1.000 \\
+Contact-abort-ps $-$ C0 & 2/1 & $-$14.8 & [$-$21.0, $-$8.8] & $<$0.001 & 0.001 \\
+C2-ps $-$ C0 & 3/1 & $-$3.8 & [$-$8.7, +0.8] & 0.144 & 1.000 \\
+C2-ps-sync $-$ C0 & 3/1 & $-$4.2 & [$-$9.3, +0.7] & 0.126 & 1.000 \\
+C2-ps-r23 $-$ C2-ps (radius 0.23\,m) & 2/3 & $-$4.2 & [$-$8.1, +0.1] & 0.066 & 0.657 \\
+C2-ps-r23 $-$ C0 & 2/1 & $-$8.0 & [$-$12.9, $-$3.2] & 0.003 & 0.046 \\
+H-ROS $-$ C0 (front end, first message) & 2/1 & $-$8.0 & [$-$13.0, $-$3.2] & 0.005 & 0.060 \\
+H-ROS-sync $-$ H-ROS (release rule, Habitat) & 2/2 & +5.3 & [+2.0, +8.5] & 0.005 & 0.061 \\
+H-ROS-sync $-$ C0 & 2/1 & $-$2.8 & [$-$7.7, +1.8] & 0.312 & 1.000 \\
+C2-ps-sync $-$ H-ROS-sync (same front end) & 3/2 & $-$1.4 & [$-$6.0, +3.0] & 0.573 & 1.000 \\
+C2-ps $-$ H-ROS (same front end) & 3/2 & +4.2 & [$-$0.2, +8.6] & 0.080 & 0.719 \\
+C2-ps-sync $-$ C2-ps (release rule, Gazebo) & 3/3 & $-$0.3 & [$-$2.6, +2.1] & 0.895 & 1.000 \\
+C2 + exposure $-$ C2 & 3/3 & +1.2 & [$-$2.6, +4.7] & 0.606 & 1.000 \\
+C2-hr $-$ C2 (renderer) & 1/3 & $-$1.5 & [$-$6.6, +3.5] & 0.624 & 1.000 \\
+C3 $-$ C2 (pose) & 1/3 & $-$12.5 & [$-$19.7, $-$5.3] & 0.002 & 0.034 \\
+C2 $-$ C0 & 3/1 & $-$12.5 & [$-$17.7, $-$7.7] & $<$0.001 & 0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{sidewaystable}
+\centering
+\scriptsize
+\caption{Frozen subset (200 episodes, 36 scenes), one row per condition (codes in Table~\ref{tab:conditions}). SR, SPL: mean $\pm$ sd over repeats; contacts and blocked forwards: per episode (---: not recorded in these conditions); wedged ($\geq$10 blocked forwards) and false-positive (FP) stops: episodes per repeat; $\Delta$SR: paired difference to C0 of repeat-averaged per-episode success with an episode-level 95\,\% bootstrap CI. Scene-clustered intervals and tests are in Table~\ref{tab:contrasts}; per-repeat agreement and McNemar tests in Table~S14.}
+\label{tab:t3}
+\setlength{\tabcolsep}{5pt}\sbox\tabbox{\begin{tabular}{lcccccccc}
+\toprule
+condition & repeats & SR \% & SPL \% & contacts & blocked & wedged & FP stops & $\Delta$SR vs C0 [95\,\% CI] \\
+\midrule
+C0 (Habitat) & 1 & 76.5 & 39.4 & --- & --- & --- & 24 & --- \\
+C0 repeat & 1 & 74.5 & 38.5 & --- & --- & --- & 24 & $-$2.0 [$-$5.5, +1.5] \\
+H-ROS & 2 & 68.5 $\pm$ 0.7 & 32.8 $\pm$ 0.0 & --- & --- & --- & 38--40 & $-$8.0 [$-$12.8, $-$3.5] \\
+H-ROS-sync & 2 & 73.8 $\pm$ 1.1 & 34.8 $\pm$ 0.0 & --- & --- & --- & 29--32 & $-$2.8 [$-$8.0, +2.3] \\
+Contact-abort (Gazebo) & 1 & 53.5 & 30.1 & 17.2 & 16.9 & 54 & 35 & $-$23.0 [$-$29.5, $-$16.5] \\
+C2 (final executor) & 3 & 64.0 $\pm$ 1.0 & 32.8 $\pm$ 1.6 & 4.2 & 3.6 & 18--20 & 43--48 & $-$12.5 [$-$17.7, $-$7.3] \\
+C2 + exposure & 3 & 65.2 $\pm$ 1.3 & 32.7 $\pm$ 0.6 & 3.9 & 3.4 & 16--18 & 43--45 & $-$11.3 [$-$17.2, $-$5.7] \\
+C2-hr & 1 & 62.5 & 33.0 & 4.2 & 3.6 & 18 & 45 & $-$14.0 [$-$20.5, $-$7.5] \\
+C2-ps & 3 & 72.7 $\pm$ 2.0 & 36.2 $\pm$ 0.8 & 2.7 & 2.2 & 10--14 & 37--39 & $-$3.8 [$-$8.7, +1.3] \\
+C2-ps-sync & 3 & 72.3 $\pm$ 0.3 & 35.4 $\pm$ 0.2 & 2.9 & 2.4 & 11--14 & 39--42 & $-$4.2 [$-$9.5, +0.8] \\
+Contact-abort-ps & 2 & 61.8 $\pm$ 1.1 & 31.3 $\pm$ 0.3 & 9.2 & 8.9 & 45--50 & 26--30 & $-$14.8 [$-$21.0, $-$8.5] \\
+C2-ps-r23 & 2 & 68.5 $\pm$ 2.8 & 34.7 $\pm$ 1.1 & 5.6 & 3.7 & 18--23 & 41--43 & $-$8.0 [$-$13.3, $-$2.5] \\
+C3 (SLAM pose) & 1 & 51.5 & 28.2 & 8.6 & 7.7 & 35 & 60 & $-$25.0 [$-$32.5, $-$17.5] \\
+\bottomrule
+\end{tabular}}
+\typeout{TABLEWIDTH tab:t3 \the\wd\tabbox\space of \the\linewidth}
+\begin{adjustbox}{max width=\linewidth}
+\usebox\tabbox
+\end{adjustbox}
+\end{sidewaystable}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig13_decomposition_print.pdf}
+\caption{Sequential ablation of the Habitat$\rightarrow$Gazebo gap on the 200-episode subset. Dots: success rate (mean over repeats; ticks: individual repeats; the C0 repeat, 74.5\,\%, is listed in Table~\ref{tab:t3}). The chain contact-abort $\rightarrow$ C2 $\rightarrow$ C2-ps changes one factor per step; exposure, renderer and pose are side branches from C2, and the Habitat ROS front end (``Habitat, ROS front end'') is a branch from C0. Arrows give each paired effect in points. Right: paired difference to C0 with 95\,\% episode-level bootstrap CI. The synchronous-release conditions, on which the residual comparison rests, and the scene-clustered intervals are in Table~\ref{tab:contrasts}.}
+\label{fig13}
+\end{figure}
+
+On the subset, Habitat C0 reaches 76.5\,\% success (Table~\ref{tab:t3} and Fig.~\ref{fig13}). A naive port with the contact-abort executor reaches 53.5\,\%, 23.0 points lower, and a quarter of its episodes wedge. The final executor recovers almost half of this gap: C2 reaches a mean of 64.0\,\% over three repeats, a deficit of 12.5 points that is significant in every repeat and after Holm adjustment (Table~\ref{tab:contrasts}). Perception cadence explains most of the rest. Releasing one observation per action (C2-ps) raises success to 72.7\,\%, and each C2-ps repeat beats each C2 repeat on identical episodes. The remaining 3.8 points to Habitat are not significant (2.8 points against the mean of both C0 runs). The steps are measured in sequence, each with the preceding changes in place, so they add up by construction and their split depends on the order. The missing cell of the 2$\times$2 design, contact-abort with one observation per action, reaches 61.8\,\% over two repeats (Table~\ref{tab:t3}). With one observation per action the executor is worth 10.9 points, against 10.5 at 4\,Hz, and with contact-abort the cadence is worth 8.3 points [+2.4, +14.0], against 8.7 with the final executor. The interaction is not detectable (+0.4 points [$-$5.4, +6.3]), so the split measured in sequence is close to the split in the other order. These two runs had a mean perception wait of 0.4\,s instead of 0.25\,s, because native Habitat evaluations shared the perception servers. Neither change modifies the planner or the perception models. Both concern the interface between agent and world, which Habitat fixes implicitly, and together they recover 19.2 of the 23.0 points.
+
+\subsection{Anatomy of the residual}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig15_outcomes_print.pdf}
+\caption{Outcome of every episode of the 200-episode subset for ApexNav in Habitat (C0) and in each repeat of Gazebo C2 (frames at 4\,Hz) and C2-ps (one frame per action). Numbers inside the bars count successes and false-positive stops; the right-hand column counts wedged episodes (10 or more blocked forward moves).}
+\label{fig15}
+\end{figure}
+
+Fig.~\ref{fig15} shows how the outcomes change. Relative to Habitat's 47 failures, each C2 repeat adds about 25. Most of them are false-positive stops, which rise from 24 to 43--48 episodes. The planner's own stuck verdict, in which it declares that it cannot proceed, becomes more frequent; the step budget runs out about as often; and the no-frontier outcome, in which exploration ends with no frontier left, disappears (Table~S5). The excess is mostly contact-free: more than half of the episodes that Habitat solves and a C2 repeat fails have no contact at all. Most of these are false-positive stops, in which the agent stops in front of an object that it takes for the target. Gazebo's false-positive stops lie farther from the goal than Habitat's (median 5.4\,m against 2.3\,m; supplementary Section~S4.3), so they are not near misses. The loss is broad: every category loses (Table~S6), and Gazebo is below Habitat on 28 of the 36 scenes (Fig.~S3). Because the loss is spread over categories and scenes, the next subsections test factors that act on every episode: rendering, perception cadence and the perception front end.
+
+\subsection{Effect of rendering}
+Differences in rendering are a plausible cause of false-positive stops, so they were tested directly. At 240 identical poses (condition R), Gazebo's frames are darker than Habitat's by a global factor of 1.65 (1.32--1.78 per scene; Fig.~S4, Table~S7). The detector's label sets agree on only about half of the poses. Neither matching the exposure with that global gain nor replacing Gazebo's RGB frames by Habitat-Sim renders at the robot's pose (C2-hr) changed success detectably: the changes are +1.2 and $-$1.5 points (Table~\ref{tab:contrasts}). With Habitat's own pixels, the Gazebo agent still stops in front of things that Habitat's agent passes. Both tests ran at the 4\,Hz cadence of C2, and their intervals do not exclude effects of up to about 7 points.
+
+\subsection{Perception cadence}
+The next factor is the perception cadence. With the camera streaming at 4\,Hz, ApexNav's perception node fuses about five detections per action in C2, several of them from mid-motion viewpoints, whereas Habitat delivers exactly one. Releasing one observation per executed action (C2-ps) lowers false-positive stops from 43--48 to 37--39 episodes, and it also reduces the planner's stuck verdicts (Table~S5) and the wedges and blocked forwards (Table~\ref{tab:t3}). The change from the 4\,Hz stream to one observation per action alters three things together: the number of frames fused per action, whether frames are taken in mid-motion, and the load on the shared perception servers. These experiments do not separate them. In one episode of scene 00829 (Fig.~S5 in the supplement), all three C2 repeats stop at a sofa about 6\,m from the target toilet without a single contact, while Habitat and C2-ps reach it. C2-ps gains most on toilets, chairs and plants, and it is better than the C2 mean on 24 scenes and worse on 5. The fewer contacts and stuck verdicts suggest that the cadence acts through the planner's map as well as through the stop decision.
+
+\subsection{The perception front end}\label{sec:frontend}
+C0 uses ApexNav's Habitat evaluation script, which delivers the detections and the image--text score of a frame together. Every Gazebo condition instead uses the ROS perception node of ApexNav's real-robot release, which publishes the two results as separate messages, and in C2 and its variants our evaluator releases the planner on the first of them; the -sync conditions wait for both. The cleanest comparison therefore uses synchronous release on both sides. Habitat with the ROS node and synchronous release (H-ROS-sync) is 2.8 points below C0, and Gazebo C2-ps-sync is 1.4 points below H-ROS-sync (Table~\ref{tab:contrasts}). Neither difference is significant, and the second interval excludes losses larger than 6.0 points. With release on the first message, the same front end costs 8.0 points inside Habitat (H-ROS), and synchronous release recovers 5.3 of them (raw p = 0.005 and 0.005; 0.060 and 0.061 after Holm adjustment over the 21 contrasts). In Gazebo the release rule changes success by only $-$0.3 points [$-$2.6, +2.1]. The cause of this asymmetry was not isolated. In a three-episode diagnostic, 30--47\,\% of the steps in H-ROS were planned without one of the two results (supplementary Section~S4.5); this fraction was not measured for the other conditions. With executor, cadence and front end matched, the remaining difference between the simulators is $-$1.4 points [$-$6.0, +3.0].
+
+\subsection{Pose source, collision model and variance}\label{sec:pose}
+Replacing ground-truth pose by SLAM Toolbox (C3) lowers success to 51.5\,\%, 12.5 points below C2, and doubles contacts and blocked forwards (Table~\ref{tab:t3}). The difference to C2 is significant after Holm adjustment, and Table~S8 compares C3 with each C2 repeat. C3 inherits C2's cadence, so this cost is measured on top of it. In the collision-model ablation (Table~S9), the full-resolution mesh with 0.20\,m clearance scores as the decimated baseline does (77.3 against 78.8\,\%); mesh resolution and clearance were changed together and cannot be separated. The navmesh-equivalent radius of 0.23\,m costs a further 10.6 points (77.3 to 66.7\,\%). These three scenes show no transfer gap, so the radius was also tested on the full subset under C2-ps with the default mesh and clearance (C2-ps-r23, two repeats). It lowers success from 72.7 to 68.5\,\% ($-$4.2 points [$-$8.1, +0.1], not significant) and doubles contacts (5.6 against 2.7 per episode). Against C0 the difference grows from $-$3.8 to $-$8.0 points [$-$12.9, $-$3.2], which is significant: with a body as wide as Habitat's eroded navigation mesh, the matched protocol no longer reaches Habitat's success. Both C2-ps-r23 runs shared the perception servers with native Habitat evaluations, which raised the mean perception wait from 0.25 to 0.4\,s.
+
+Identical episodes change outcome between Gazebo repeats. Two repeats agree on 80--81\,\% of episodes, and 71\,\% have the same outcome in all three (Fig.~S6, Table~S10). C0, driven by the same real-time planner through ApexNav's script, agrees with itself on 94.0\,\%. With the asynchronous ROS front end inside Habitat (H-ROS), two runs agree on only 86.0\,\%, and with synchronous release on 96.5\,\%. In Gazebo, C2-ps repeats agree on 79.5--84.0\,\% and C2-ps-sync repeats on 84.0--86.5\,\%. Synchronous release removes most of Habitat's run-to-run variation but little of Gazebo's, so most of Gazebo's variation comes from the simulation loop itself (motion, contacts and timing), not from the release rule. Single-episode outcomes say little about a condition, whereas condition means vary by 0.3--2.2 points (sd) over three repeats (all conditions with three repeats, including VLFM, ASCENT and the TurtleBot).
+
+\subsection{Other agents and a wheeled body}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig17_agents_print.pdf}
+\caption{Paired change in success rate, test minus reference, with 95\,\% bootstrap confidence intervals; right: both success rates and the change. Top: each agent in Gazebo C2-ps minus the same agent in Habitat through the ROS server (ApexNav: mean of two Habitat repeats; VLFM and ASCENT: one). Bottom: ApexNav on the TurtleBot~4 (C4-ps) minus the cylinder (C2-ps), on all episodes and split by whether the shortest path is drivable or crosses a step. Against their native habitat-lab evaluations, the C2-ps changes are +2.5 points for VLFM and $-$6.0 for ASCENT.}
+\label{fig17}
+\end{figure}
+
+Fig.~\ref{fig17} repeats the central comparison for two more agents and a wheeled body (details in Tables~S11--S13). VLFM gains 3.5 points and ASCENT loses 0.5 between the Habitat ROS server and C2-ps, and neither difference is significant. Their Habitat reference is the Habitat ROS server (one run each), and only the matched protocol was run, so the executor and cadence effects were tested on ApexNav alone. In VLFM's native habitat-lab evaluation (two repeats with identical outcomes), VLFM reaches 64.5\,\% under the 0.2\,m rule, against 63.5\,\% through the Habitat ROS server (+1.0 points [$-$3.5, +5.5], episode-level), so the server agrees with the native evaluation within this interval; VLFM's C2-ps success is 2.5 points above the native evaluation ([$-$2.8, +8.5]). Under VLFM's own 0.1\,m success radius its native success is 43.0\,\%; 43 of its stops lie between 0.1 and 0.2\,m from a view point. VLFM's published 52.5\,\% \cite{vlfm} refers to the HM3D v1 episodes, not to this subset of the v2 episodes. ASCENT's native evaluation (two identical repeats) reaches 73.5\,\% under the 0.2\,m rule and 48.5\,\% under its own 0.1\,m rule. That is 5.5 points above the Habitat ROS server ([+0.5, +10.5], episode-level; McNemar p = 0.052), so for ASCENT the server probably underestimates the native result. Its Gazebo C2-ps success of 67.5\,\% lies 6.0 points below the native evaluation ([$-$11.3, $-$0.7], episode-level), and 5.5 of these points are already lost inside Habitat, between the native evaluation and the Habitat ROS server. ASCENT is blocked far more often than the other agents in Habitat as well as in Gazebo, so its contacts are a property of the agent. The TurtleBot 4 loses 11.8 points against the cylinder. This contrast changes the body, gravity, the physics engine (DART instead of Bullet-Featherstone), the collision mesh, the camera height and the guards together. On the 27 episodes whose shortest path contains a rise above 1.5\,cm or a drop deeper than 5\,cm, success falls to 28.4\,\%. These are thresholds, raised bathroom floors and stairs, which the Create 3 base cannot climb. On the other 173 episodes the loss is 7.9 points, which includes the effect of the TurtleBot's lower camera (Section~\ref{sec:scenes}). Wedges against walls become more frequent, the cliff guard holds the robot at drops, and a few episodes end with the robot tipped over. On the TurtleBot, ApexNav repeats a refused turn instead of turning the other way; the cylinder's turns are never refused.
+
+\section{Discussion}
+\label{sec:7}
+
+\subsection{What transfers, and what the gap is made of}
+Two properties of the interface between agent and world clearly affected success, how a blocked action is executed and how many frames the agent perceives per action, and a third, how perception results reach the planner, probably did. Habitat's own evaluation fixes all of them implicitly. A robot that executes discrete actions must set them explicitly, and robots that execute continuous trajectories, as ApexNav does with MINCO on hardware, make the corresponding choices in their local planner, which was not tested here. With release on the first message, the ROS front end costs ApexNav 8.0 points inside Habitat (raw p = 0.005, 0.060 after Holm adjustment); with synchronous release the cost is 2.8 points and not significant. A plausible mechanism for the cadence effect is that the extra frames, some taken in mid-motion, give the detector more chances to produce a confident false detection, which the fusion then accepts as the target. This mechanism was not tested directly. RTNav \cite{rtnav} reports that zero-shot agents also lose success when Habitat itself is stepped in real time, which suggests that perception timing matters in Habitat as well as in Gazebo. Rendering changed detector outputs without a detectable effect on success. The simulated TurtleBot 4 added failure modes that the cylinder lacks: steps it cannot climb, tip-overs and refused moves.
+
+\subsection{Recommendations for physics-grounded VLM-navigation results}
+(1) State the executor contract (blocked-move semantics, height following, attitude hold) and report blocked moves and contacts per episode. (2) State the perception cadence in observations per action, and report results both at the reference benchmark's cadence and at the deployed one. (3) Run at least three repeats, report mean $\pm$ sd and per-episode agreement, and never attribute a single episode's outcome to a condition; several single-run conditions here fall short of this. (4) Pair episodes across simulators, account for the clustering of episodes in scenes, and report confidence intervals on the paired differences. (5) Fix infrastructure validity rules in advance and report exclusions and reruns. (6) Test rendering causally, by exposure matching and a render swap, before invoking it. (7) Evaluate on many scenes: on the development scene Gazebo was 7.2 points above Habitat, whereas on the 200-episode subset it was 12.5 points below. (8) Evaluate the deployed perception front end in the source simulator as well.
+
+\subsection{Limitations}
+We study three zero-shot modular agents and no learned end-to-end policy, because PIRLNav's checkpoints are no longer available. ASCENT runs its language model at 4-bit precision. The headline uses ground-truth pose, and C3 quantifies one estimator. The main body is a zero-gravity cylinder whose height and attitude are held by the controller, so wheel--floor interaction is tested only on the TurtleBot 4. Rendering and pose were tested only at the 4\,Hz cadence, and the navmesh-equivalent radius only with one observation per action. The four contact-abort-ps and C2-ps-r23 runs shared the perception servers with the native Habitat evaluations, which raised their mean perception wait from 0.25 to 0.4\,s without timeouts. The executor and the validity rules were developed on scenes 00861, 00800 and 00802, which are part of the subset. The global darkening of Gazebo's frames may come from a colour-space or tone-mapping setting of the unlit textures, which was not checked at the source. The TurtleBot cannot climb, so 13.5\,\% of the episodes have no drivable shortest path for it. Its cliff guards act on the scan, whose holes and thin geometry no collision model resolves faithfully. In the cylinder model the camera's near-clip plane cuts the top of the mast when ApexNav looks down (1.9\,\% of the image). A mast behind the lens does not change C2-ps measurably (supplementary Section~S4.8). Planner timing depends on host load, which lockstep scheduling bounds. With 200 episodes a condition's success rate has a confidence interval of about $\pm$6 points, so category- and scene-level effects are indicative. No real robot was run.
+
+\section{Conclusion}
+\label{sec:8}
+Zero-shot VLM object navigators were run unmodified in Habitat and in a physics simulator on identical HM3D episodes, and the transfer gap was attributed step by step with paired, repeated measurements. For ApexNav a naive port loses 23.0 success points. Most of the loss comes from the executor's blocked-move semantics and from the perception cadence, with no detectable interaction between them (+0.4 points [$-$5.4, +6.3]). With both matched, the difference to Habitat's own evaluation is 3.8 points and not significant; with the same perception front end in both simulators it is 1.4 points, within an interval that excludes losses larger than 6.0 points. A body as wide as Habitat's eroded navigation mesh raises the difference to Habitat's own evaluation from 3.8 to 8.0 points. Rendering changes did not detectably change success, estimated pose costs a further 12.5 points, VLFM shows no significant difference under the matched protocol, and ASCENT lies 6.0 points below its native evaluation. Of these 6.0 points, 5.5 are already lost inside Habitat, between the native evaluation and the Habitat ROS server. A wheeled TurtleBot 4 loses 11.8 points, most severely on episodes with steps it cannot climb. The pipeline, the executor contract and the protocol are released so that physical evaluations of VLM navigators can be compared with the kinematic numbers they extend.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Yernar Akhmetbek:} Conceptualization, Methodology, Software, Investigation, Formal analysis, Data curation, Visualization, Writing -- original draft.
+\textbf{Ayaulym Parmash:} Validation, Writing -- review \& editing.
+\textbf{Aierke Myrzabayeva:} Validation, Writing -- review \& editing.
+\textbf{Darkhan Zholtayev:} Conceptualization, Supervision, Project administration, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data availability}
+The scene converter, robot models, ROS 2 bridge and evaluator, the executor contract, the frozen 200-episode subset, the per-episode records of every condition and the analysis scripts are available at \url{https://github.com/Yernar-SDU/habitat_wmNav}. The HM3D scans are distributed by their owners under the HM3D licence and are not redistributed; the converter regenerates the Gazebo worlds from them.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used Claude (Anthropic), through the Claude Code tool, in order to draft and edit the manuscript text, to write and debug the simulation-interface, analysis and figure-generation code, to check the numbers in the text against the experimental records, to search the literature, and to obtain an internal pre-submission review. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+\end{document}
