@@ -1,0 +1,24 @@
+{
+ "success_distance": 0.1,
+ "max_episode_steps": 500,
+ "allow_sliding": false,
+ "forward_step_size": 0.25,
+ "turn_angle": 30.0,
+ "agent_radius": 0.18,
+ "agent_height": 0.88,
+ "data_path": "data/datasets/objectnav/hm3d/v2_subset200_uid/{split}/{split}.json.gz",
+ "video_option": [
+  "disk"
+ ],
+ "versions": {
+  "habitat_lab": "0.3.1",
+  "habitat_baselines": "0.3.1",
+  "habitat_sim": "0.3.1",
+  "torch": "2.6.0+cu124",
+  "ascent_commit": "8f7bbf9",
+  "python": "3.9.21",
+  "qwen": "Qwen2.5-7B-Instruct 4-bit NF4 (agents/ascent/qwen_server.py)"
+ },
+ "agent": "ascent",
+ "run": "ascent_r2"
+}

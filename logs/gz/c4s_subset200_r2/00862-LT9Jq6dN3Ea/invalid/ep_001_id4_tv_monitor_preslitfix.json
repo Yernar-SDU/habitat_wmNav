@@ -1,0 +1,288 @@
+{
+ "episode_key": "001_id4_tv_monitor",
+ "index": 1,
+ "episode_id": "4",
+ "scene": "hm3d_v0.2/val/00862-LT9Jq6dN3Ea/LT9Jq6dN3Ea.basis.glb",
+ "category": "tv_monitor",
+ "success": false,
+ "spl": 0.0,
+ "soft_spl": 0.10933595074320278,
+ "distance_to_goal": 1.400791883468628,
+ "euclid_to_object": 2.599177800409113,
+ "stopped": true,
+ "steps": 29,
+ "path_length": 1e-06,
+ "geodesic_start": 1.57275,
+ "collisions": 0,
+ "blocked_forward": 1,
+ "wall_time": 8.715542554855347,
+ "expl_state": 4,
+ "expl_result": 6,
+ "final_pose_ros": [
+  -6.966612636144633,
+  3.819237908182374,
+  3.252517102678751,
+  -1.0703569034671074
+ ],
+ "actions": [
+  [
+   4,
+   0.524,
+   false,
+   0.76,
+   0.36,
+   0.0
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.02,
+   0.01
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.34,
+   0.01
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.14,
+   0.02
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.29,
+   0.02
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.26,
+   0.01
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.28,
+   0.01
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.26,
+   0.01
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.0,
+   0.01
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.28,
+   0.03
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.3,
+   0.02
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.26,
+   0.01
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.03,
+   0.02
+  ],
+  [
+   5,
+   0.0,
+   false,
+   0.78,
+   0.26,
+   0.02
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.0,
+   0.03
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.2,
+   0.02
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.11,
+   0.04
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.29,
+   0.02
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.07,
+   0.03
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.24,
+   0.03
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.25,
+   0.03
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.21,
+   0.01
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.04,
+   0.03
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.19,
+   0.01
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.04,
+   0.04
+  ],
+  [
+   2,
+   0.0,
+   false,
+   0.0,
+   0.2,
+   0.02
+  ],
+  [
+   3,
+   0.0,
+   false,
+   0.0,
+   0.09,
+   0.03
+  ],
+  [
+   1,
+   0.0,
+   false,
+   0.0,
+   0.28,
+   0.01
+  ],
+  [
+   0,
+   0.0,
+   false,
+   0.1,
+   0.0,
+   0.04
+  ]
+ ],
+ "geodesic_info": {
+  "distance": 1.400791883468628,
+  "snapped_from": [
+   -3.8192379474639893,
+   3.306030035018921,
+   6.966612815856934
+  ],
+  "navigable": true,
+  "n_targets": 652,
+  "snap_radius": 0.2
+ },
+ "success_distance": 0.2,
+ "rgb_frames": 26,
+ "rgb_distinct": 26,
+ "block_mode": "progress",
+ "perception_timeout": 15.0,
+ "floor_dz_max": 0.0,
+ "kinematics": "diffdrive",
+ "cliff_blocks": 1,
+ "climb_blocks": 0,
+ "agent": "apexnav",
+ "fell": false,
+ "turn_cliff_blocks": 25,
+ "physics_fault": false,
+ "tipped": false,
+ "hazards": 0,
+ "perc_timeouts": 0
+}

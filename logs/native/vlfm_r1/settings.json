@@ -1,0 +1,21 @@
+{
+ "success_distance": 0.1,
+ "max_episode_steps": 500,
+ "allow_sliding": false,
+ "forward_step_size": 0.25,
+ "turn_angle": 30.0,
+ "agent_radius": 0.18,
+ "agent_height": 0.88,
+ "data_path": "data/datasets/objectnav/hm3d/v2_subset200_uid/{split}/{split}.json.gz",
+ "video_option": [],
+ "versions": {
+  "habitat_lab": "0.2.4",
+  "habitat_baselines": "0.2.4",
+  "habitat_sim": "0.2.4",
+  "torch": "1.12.1+cu113",
+  "vlfm_commit": "584ed56",
+  "python": "3.9.19"
+ },
+ "agent": "vlfm",
+ "run": "vlfm_r1"
+}

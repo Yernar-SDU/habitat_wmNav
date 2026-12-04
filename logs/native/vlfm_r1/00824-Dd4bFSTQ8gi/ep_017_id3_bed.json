@@ -1,0 +1,207 @@
+{
+"agent": "vlfm",
+"run": "vlfm_r1",
+"simulator": "habitat-lab (native)",
+"versions": {
+"habitat_lab": "0.2.4",
+"habitat_baselines": "0.2.4",
+"habitat_sim": "0.2.4",
+"torch": "1.12.1+cu113",
+"vlfm_commit": "584ed56",
+"python": "3.9.19"
+},
+"scene": "00824-Dd4bFSTQ8gi",
+"scene_id": "data/scene_datasets/hm3d_v0.2/val/00824-Dd4bFSTQ8gi/Dd4bFSTQ8gi.basis.glb",
+"index": 17,
+"habitat_episode_id": "5",
+"episode_id": "3",
+"category": "bed",
+"label": "bed",
+"success": false,
+"spl": 0.0,
+"soft_spl": 0.19961763688643963,
+"distance_to_goal": 3.087547540664673,
+"stop_called": true,
+"steps": 22,
+"path_length": 1.0185537453423865,
+"geodesic_start": 3.857590675354004,
+"geodesic_start_subset": 3.86655,
+"collisions": 0,
+"final_position": [
+7.014660358428955,
+0.06882309913635254,
+6.421884536743164
+],
+"final_rotation_wxyz": [
+0.9963913559913635,
+0.0,
+0.08487801253795624,
+0.0
+],
+"final_yaw": 0.16996051790681815,
+"wall_time": 4.646268844604492,
+"t_end": "2026-11-29T14:47:22",
+"failure_cause": "false_positive",
+"native_success_distance": 0.1,
+"native_max_episode_steps": 500,
+"native_allow_sliding": false,
+"native_forward_step_size": 0.25,
+"native_turn_angle": 30.0,
+"native_agent_radius": 0.18,
+"native_agent_height": 0.88,
+"native_data_path": "data/datasets/objectnav/hm3d/v2_subset200_uid/{split}/{split}.json.gz",
+"infos": {
+"distance_to_goal": 3.087547540664673,
+"success": 0.0,
+"spl": 0.0,
+"soft_spl": 0.19961763688643963,
+"distance_to_goal_reward": -0.0,
+"traveled_stairs": 0,
+"target_object": "bed",
+"gps": "[-0.55801326 -0.7165066 ]",
+"yaw": 150.00002466469778,
+"target_detected": true,
+"stop_called": true
+},
+"actions": "2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,2,1,2,1,1,0",
+"trajectory": [
+[
+6.82,
+0.05,
+7.309,
+-2.448
+],
+[
+6.82,
+0.069,
+7.309,
+-1.924
+],
+[
+6.82,
+0.069,
+7.309,
+-1.401
+],
+[
+6.82,
+0.069,
+7.309,
+-0.877
+],
+[
+6.82,
+0.069,
+7.309,
+-0.354
+],
+[
+6.82,
+0.069,
+7.309,
+0.17
+],
+[
+6.82,
+0.069,
+7.309,
+0.694
+],
+[
+6.82,
+0.069,
+7.309,
+1.217
+],
+[
+6.82,
+0.069,
+7.309,
+1.741
+],
+[
+6.82,
+0.069,
+7.309,
+2.264
+],
+[
+6.82,
+0.069,
+7.309,
+2.788
+],
+[
+6.82,
+0.069,
+7.309,
+-2.972
+],
+[
+6.82,
+0.069,
+7.309,
+-2.448
+],
+[
+6.82,
+0.069,
+7.309,
+-1.924
+],
+[
+6.82,
+0.069,
+7.309,
+-1.401
+],
+[
+6.82,
+0.069,
+7.309,
+-0.877
+],
+[
+7.013,
+0.069,
+7.149,
+-0.877
+],
+[
+7.013,
+0.069,
+7.149,
+-0.354
+],
+[
+7.099,
+0.069,
+6.915,
+-0.354
+],
+[
+7.099,
+0.069,
+6.915,
+0.17
+],
+[
+7.057,
+0.069,
+6.668,
+0.17
+],
+[
+7.015,
+0.069,
+6.422,
+0.17
+],
+[
+7.015,
+0.069,
+6.422,
+0.17
+]
+]
+}
