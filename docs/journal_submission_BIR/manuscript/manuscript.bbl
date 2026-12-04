@@ -7,8 +7,8 @@
 
 \bibitem{objectnav-revisited}
 D.~Batra, A.~Gokaslan, A.~Kembhavi, O.~Maksymets, R.~Mottaghi, M.~Savva,
-  A.~Toshev, E.~Wijmans, Objectnav revisited: On evaluation of embodied agents
-  navigating to objects, arXiv:2006.13171 (2020).
+  A.~Toshev, E.~Wijmans, {ObjectNav} revisited: On evaluation of embodied
+  agents navigating to objects, arXiv:2006.13171 (2020).
 
 \bibitem{habitat}
 M.~Savva, et~al., Habitat: A platform for embodied {AI} research, in: ICCV,
@@ -31,19 +31,19 @@ F.~Xia, et~al., {Gibson Env}: Real-world perception for embodied agents, in:
 \newblock \href {http://arxiv.org/abs/1808.10654} {\path{arXiv:1808.10654}}.
 
 \bibitem{hm3d}
-S.~K. Ramakrishnan, et~al., Habitat-matterport 3d dataset ({HM3D}): 1000
-  large-scale 3d environments for embodied {AI}, in: NeurIPS Datasets and
+S.~K. Ramakrishnan, et~al., {Habitat-Matterport 3D} dataset ({HM3D}): 1000
+  large-scale {3D} environments for embodied {AI}, in: NeurIPS Datasets and
   Benchmarks, 2021.
 \newblock \href {http://arxiv.org/abs/2109.08238} {\path{arXiv:2109.08238}}.
 
 \bibitem{hm3dsem}
-K.~Yadav, et~al., Habitat-matterport 3d semantics dataset, in: CVPR, 2023.
+K.~Yadav, et~al., {Habitat-Matterport 3D} semantics dataset, in: CVPR, 2023.
 \newblock \href {http://arxiv.org/abs/2210.05633} {\path{arXiv:2210.05633}}.
 
 \bibitem{hm3d-objectnav}
-Habitat navigation challenge 2023: Objectnav on {HM3D-Semantics} v0.2 (episode
-  dataset v2), \url{https://aihabitat.org/challenge/2023/}, accessed 29 Nov
-  2026 (2023).
+{Habitat Navigation Challenge} 2023: {ObjectNav} on {HM3D-Semantics} v0.2
+  (episode dataset v2), \url{https://aihabitat.org/challenge/2023/}, accessed
+  29 Nov 2026 (2023).
 
 \bibitem{spl}
 P.~Anderson, et~al., On evaluation of embodied navigation agents,
@@ -139,7 +139,7 @@ N.~Yokoyama, S.~Ha, D.~Batra, J.~Wang, B.~Bucher, {VLFM}: Vision-language
 \newblock \href {http://arxiv.org/abs/2312.03275} {\path{arXiv:2312.03275}}.
 
 \bibitem{sgnav}
-H.~Yin, et~al., {SG-Nav}: Online 3d scene graph prompting for llm-based
+H.~Yin, et~al., {SG-Nav}: Online {3D} scene graph prompting for {LLM}-based
   zero-shot object navigation, in: NeurIPS, 2024.
 \newblock \href {http://arxiv.org/abs/2410.08189} {\path{arXiv:2410.08189}}.
 
@@ -181,12 +181,12 @@ H.~Zhu, Z.~Li, Z.~Liu, K.~Guo, Z.~Lin, Y.~Cai, G.~Chen, C.~Lv, W.~Wang, J.~Oh,
 Z.~Gong, R.~Li, T.~Hu, R.~Qiu, L.~Kong, L.~Zhang, G.~Zhao, Y.~Ding, J.~Liang,
   Stairway to success: An online floor-aware zero-shot object-goal navigation
   framework via {LLM}-driven coarse-to-fine exploration, IEEE Robot. Autom.
-  Lett.Early access (2026).
+  Lett. Early access (2026).
 \newblock \href {http://arxiv.org/abs/2505.23019} {\path{arXiv:2505.23019}}.
 
 \bibitem{kadian2020}
 A.~Kadian, J.~Truong, A.~Gokaslan, A.~Clegg, E.~Wijmans, S.~Lee, M.~Savva,
-  S.~Chernova, D.~Batra, Sim2real predictivity: Does evaluation in simulation
+  S.~Chernova, D.~Batra, {Sim2Real} predictivity: Does evaluation in simulation
   predict real-world performance?, IEEE Robot. Autom. Lett. 5~(4) (2020)
   6670--6677.
 \newblock \href {http://arxiv.org/abs/1912.06321} {\path{arXiv:1912.06321}}.
@@ -209,7 +209,7 @@ S.~Silwal, K.~Yadav, T.~Wu, J.~Vakil, A.~Majumdar, S.~Arnaud, C.~Chen, V.-P.
 
 \bibitem{truong2022}
 J.~Truong, M.~Rudolph, N.~Yokoyama, S.~Chernova, D.~Batra, A.~Rai, Rethinking
-  sim2real: Lower fidelity simulation leads to higher sim2real transfer in
+  {Sim2Real}: Lower fidelity simulation leads to higher {Sim2Real} transfer in
   navigation, in: Conference on Robot Learning (CoRL), 2022, arXiv:2207.10821.
 
 \bibitem{rosxhabitat}
@@ -269,7 +269,7 @@ F.~Xia, W.~B. Shen, C.~Li, P.~Kasimbeg, M.~Tchapmi, A.~Toshev, L.~Fei-Fei,
   and Automation Letters 5~(2) (2020) 713--720.
 
 \bibitem{krantz2022}
-J.~Krantz, S.~Lee, Sim-2-sim transfer for vision-and-language navigation in
+J.~Krantz, S.~Lee, {Sim-2-Sim} transfer for vision-and-language navigation in
   continuous environments, in: European Conference on Computer Vision (ECCV),
   2022, arXiv:2204.09667.
 
@@ -328,13 +328,13 @@ N.~Koenig, A.~Howard, Design and use paradigms for {Gazebo}, an open-source
   multi-robot simulator, in: IROS, 2004.
 
 \bibitem{gzharmonic}
-{Open Robotics}, Gazebo harmonic, \url{https://gazebosim.org/docs/harmonic},
+{Open Robotics}, {Gazebo Harmonic}, \url{https://gazebosim.org/docs/harmonic},
   accessed 29 Nov 2026 (2023).
 
 \bibitem{ros2}
-S.~Macenski, T.~Foote, B.~Gerkey, C.~Lalancette, W.~Woodall, Robot operating
-  system 2: Design, architecture, and uses in the wild, Science Robotics 7~(66)
-  (2022).
+S.~Macenski, T.~Foote, B.~Gerkey, C.~Lalancette, W.~Woodall, {Robot Operating
+  System 2}: Design, architecture, and uses in the wild, Science Robotics
+  7~(66) (2022).
 \newblock \href {https://doi.org/10.1126/scirobotics.abm6074}
   {\path{doi:10.1126/scirobotics.abm6074}}.
 
@@ -355,8 +355,8 @@ S.~Liu, et~al., Grounding {DINO}: Marrying {DINO} with grounded pre-training
   (ECCV), 2024.
 
 \bibitem{mobilesam}
-C.~Zhang, et~al., Faster segment anything: Towards lightweight {SAM} for mobile
-  applications, arXiv:2306.14289 (2023).
+C.~Zhang, et~al., Faster {Segment Anything}: Towards lightweight {SAM} for
+  mobile applications, arXiv:2306.14289 (2023).
 
 \bibitem{blip2}
 J.~Li, D.~Li, S.~Savarese, S.~Hoi, {BLIP-2}: Bootstrapping language-image

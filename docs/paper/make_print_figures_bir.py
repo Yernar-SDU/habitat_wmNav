@@ -314,7 +314,7 @@ def fig17():
     for lab, n, ref, test, dci, *_ in J["turtlebot"]["rows"]:
         m = re.match(r"\s*([-−+]?[\d.]+)\s*\[([-−+]?[\d.]+),\s*([-−+]?[\d.]+)\]", dci)
         rows.append((f"{LAB[lab]} ({n})", num(ref.split("±")[0]), num(test.split("±")[0]), *(num(g) for g in m.groups())))
-    Y = [0.9, 1.9, 2.9, 5.0, 6.0, 7.0]; HEAD = [(0, "agents: Gazebo C2-ps minus Habitat"), (4.1, "body: TurtleBot 4 minus cylinder (ApexNav)")]
+    Y = [0.9, 1.9, 2.9, 5.0, 6.0, 7.0]; HEAD = [(0, "agents: Gazebo C2-ps minus Habitat ROS server"), (4.1, "body: TurtleBot 4 minus cylinder (ApexNav)")]
     fig = plt.figure(figsize=(3.45, 1.95)); ax = fig.add_axes([1.1 / 3.45, 0.3 / 1.95, 1.36 / 3.45, 1.6 / 1.95])
     COL = [AGENT_COL["ApexNav"], AGENT_COL["VLFM"], AGENT_COL["ASCENT"]] + ["#e76f51"] * 3
     tr = mtr.blended_transform_factory(fig.transFigure, ax.transData)
@@ -325,7 +325,7 @@ def fig17():
         ax.text(2.56 / 3.45, y, f"{hu(ref)} → {hu(test)}", transform=tr, ha="left", va="center", fontsize=6.3)
         ax.text(3.43 / 3.45, y, hu(d, sign=True).replace("-", "−"), transform=tr, ha="right", va="center", fontsize=6.3, fontweight="bold")
         print(f"fig17 {lab:24s} ref SR {ref:.2f}  test SR {test:.2f}  dSR {d:+.2f} [{lo:.2f}, {hi:.2f}]")
-    for y, h in HEAD: ax.text(0.03, y, h, transform=tr, ha="left", va="center", fontsize=6.5, fontweight="bold", color="#1d3540")
+    for y, h in HEAD: ax.text(0.03, y, h, transform=tr, ha="left", va="center", fontsize=6.5, fontweight="bold", color="#1d3540", zorder=4, bbox=dict(fc="white", ec="none", pad=0.4))   # header boxed so the zero line passes behind it
     ax.text(2.56 / 3.45, -0.95, "SR (%)", transform=tr, ha="left", va="center", fontsize=6.3, color="#555555")
     ax.text(3.43 / 3.45, -0.95, "ΔSR", transform=tr, ha="right", va="center", fontsize=6.3, color="#555555")
     ax.axvline(0, ls="--", lw=0.7, color="#555555", zorder=0); ax.set_ylim(7.55, -0.5); ax.set_yticks([]); ax.set_xlim(-62, 14)

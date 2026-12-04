@@ -12,7 +12,7 @@
 \section{Contents}
 All confidence intervals in this supplement are episode-level bootstrap intervals (2000 resamples); the scene-clustered intervals and the Holm-adjusted tests of the main contrasts are in Table~3 of the main text.
 
-Tables: S1~Habitat and Gazebo as configured, every aspect; S2~benchmark parity checklist; S3~infrastructure faults, detectors and validity rules; S4~reference scene 00861: executor conditions; S5~outcome classes per condition; S6~per-category success and SPL; S7~renderer comparison per scene; S8~pose source: C3 against each C2 repeat; S9~collision-model ablation; S10~pairwise agreement between the C2 repeats; S11~other agents and the wheeled body, summary; S12~transfer across agents, full detail; S13~wheeled body, full detail; S14~every repeat of the main Gazebo subset conditions (the other repeats are in Table~S16); S15~composition of the success-rate gap. Figures: S1~scene and episode matching; S2~per-episode outcomes on scene 00861; S3~per-scene transfer gap; S4~rendering at identical poses; S5~one episode under three conditions; S6~run-to-run variance; S7~paired outcome tables and per-episode SPL; S8~outcome classes per condition; S9~distance to the goal at false-positive stops; S10~camera views at false-positive stops; S11~per-category success; S12~collision-model ablation; S13~step timing; S14~TurtleBot~4 on drivable and step episodes. Sections S2--S4 below give the fault table, the simulator comparison and parity checklist, and the additional results that the paper cites.
+Tables: S1~Habitat and Gazebo as configured, every aspect; S2~benchmark parity checklist; S3~infrastructure faults, detectors and validity rules; S4~reference scene 00861: executor conditions; S5~outcome classes per condition; S6~per-category success and SPL; S7~renderer comparison per scene; S8~pose source: C3 against each C2 repeat; S9~collision-model ablation; S10~pairwise agreement between the C2 repeats; S11~other agents and the wheeled body, summary; S12~transfer across agents, full detail; S13~wheeled body, full detail; S14~every repeat of the main Gazebo subset conditions (the other repeats are in Table~S16); S15~composition of the success-rate gap; S16~repeats of the remaining conditions. Figures: S1~scene and episode matching; S2~per-episode outcomes on scene 00861; S3~per-scene transfer gap; S4~rendering at identical poses; S5~one episode under three conditions; S6~run-to-run variance; S7~paired outcome tables and per-episode SPL; S8~outcome classes per condition; S9~distance to the goal at false-positive stops; S10~camera views at false-positive stops; S11~per-category success; S12~collision-model ablation; S13~step timing; S14~TurtleBot~4 on drivable and step episodes. Sections S2--S4 below give the fault table, the simulator comparison and parity checklist, and the additional results that the paper cites; Section S5 lists the remaining repeats and Section S6 the videos.
 \section{Infrastructure faults found while building the benchmark}
 Table~S3 lists every infrastructure fault met during development, its root cause, the detector or fix, and the episodes it touched. The validity rules derived from it use three counters recorded per episode: the number of distinct RGB frames per step, the steps that waited the full perception timeout after a warm-up grace, and whether the planner acts at all. The rules were fixed on scene 00861, where 18 records were quarantined and rerun, before the subset runs. In those runs they quarantined and reran four records for perception stalls (one contact-abort and three Habitat ROS server records) and five TurtleBot records for physics faults.
 
@@ -56,7 +56,7 @@ Table~S6 gives per-category success for Habitat and C2, and Fig.~S11 adds C2-ps.
 With SLAM Toolbox (C3), success is 51.5\,\% with an SPL of 28.2, significantly below each C2 repeat (McNemar p $\leq$ 0.006; Table~S8). Contacts rise to 8.6 and blocked forwards to 7.7 per episode, 35 episodes wedge and false-positive stops rise to 60. The collision ablation (Table~S9, Fig.~S12) runs the final executor on the 22 subset episodes of scenes 00815, 00821 and 00861, with three repeats per variant. The baseline, the decimated mesh with radius 0.18\,m and clearance 0.10\,m, reaches 78.8 $\pm$ 10.5\,\% with 1.2 contacts per episode. The full-resolution mesh with clearance 0.20\,m reaches 77.3 $\pm$ 7.9\,\% with 1.4 contacts. With the navmesh radius of 0.23\,m it reaches 66.7 $\pm$ 10.5\,\%, with 4.6 contacts and 2.3 wedged episodes per repeat. Habitat C0 reaches 77.3\,\% on the same episodes. Our decimated mesh is slightly more permissive than the full-resolution one, and neither resolves thin scan geometry faithfully. Gazebo takes 272\,s per episode against Habitat's 61\,s, almost all of it motion. Fig.~S13 shows per-action execution times, perception waits and planner response times for C2 repeat 1; 16 of 34 446 steps reached the 15\,s perception cap.
 
 \subsection{Other agents and the wheeled body}
-Tables~S11--S13 give the full comparison across agents and bodies, and Fig.~S14 splits the TurtleBot results by episode type. VLFM reaches 63.5\,\% in Habitat and 67.0 $\pm$ 0.9\,\% in C2-ps. The paired difference is +3.5 points [$-$2.0, 9.2], with McNemar p $\geq$ 0.26 in each repeat. ASCENT reaches 68.0\,\% in Habitat and 67.5 $\pm$ 2.2\,\% in C2-ps. Its paired difference is $-$0.5 points [$-$6.8, 5.8], with McNemar p $\geq$ 0.48. ASCENT makes 21 blocked moves per episode in Habitat against 5--7 for the other agents, and 7 against 2 in Gazebo. ASCENT records no stop reason, so every failed ASCENT episode counts as a false-positive stop in Tables~S11 and S12.
+Tables~S11--S13 give the full comparison across agents and bodies, and Fig.~S14 splits the TurtleBot results by episode type. VLFM reaches 63.5\,\% through the Habitat ROS server and 67.0 $\pm$ 0.9\,\% in C2-ps. The paired difference is +3.5 points [$-$2.0, 9.2], with McNemar p $\geq$ 0.26 in each repeat. ASCENT reaches 68.0\,\% through the Habitat ROS server and 67.5 $\pm$ 2.2\,\% in C2-ps. Its paired difference is $-$0.5 points [$-$6.8, 5.8], with McNemar p $\geq$ 0.48. In their native habitat-lab evaluations (two identical repeats each, success under the 0.2\,m rule) VLFM reaches 64.5\,\% and ASCENT 73.5\,\%; against these, C2-ps differs by +2.5 points [$-$2.8, 8.5] for VLFM and by $-$6.0 points [$-$11.3, $-$0.7] for ASCENT. ASCENT makes 21 blocked moves per episode in Habitat against 5--7 for the other agents, and 7 against 2 in Gazebo. ASCENT records no stop reason, so every failed ASCENT episode counts as a false-positive stop in Tables~S11 and S12.
 
 On the TurtleBot 4, ApexNav reaches 60.8 $\pm$ 1.9\,\% against 72.7\,\% on the cylinder, a paired difference of $-$11.8 points [$-$17.7, $-$6.3]. On the 27 step episodes it reaches 28.4\,\%, $-$37.0 points [$-$58.0, $-$14.8]. On the 173 drivable episodes it reaches 65.9 $\pm$ 2.5\,\% against 73.8\,\% on the cylinder. The paired difference there is $-$7.9 points [$-$13.3, $-$2.9]. Climb blocks are six times as frequent on step episodes as on drivable ones (13.6 against 2.3 per episode). Wedges against walls rise from 10--14 to 16--20 episodes per repeat, and 16--17 more episodes are held at drops by the cliff guard. The guard refuses 637--743 forwards per repeat, and 2--4 episodes per repeat end tipped over. A mast behind the lens changes C2-ps by +2.3 points [$-$2.0, 6.7]; the near-clip plane cuts 1.9\,\% of the image when ApexNav looks down.
 
@@ -66,7 +66,7 @@ Fig.~S1 shows scene 00861 at one episode's start floor with its start, goal inst
 The TurtleBot 4 is a differential drive of radius 0.17\,m that climbs 1.5\,cm, with the camera on a mast behind it. It runs in DART, because Bullet-Featherstone does not yaw a differential drive. Its world is the full-resolution scan above a flat net 1.5\,cm below the scanned floor, which bridges scan holes. Footprint and turn guards emulate the Create 3's cliff sensors and refuse a move over a drop or an open void. Habitat's mesh floats 2--18\,cm above the scanned floor, depending on the scene, with a median of 8.4\,cm, so the cameras of Habitat and of the cylinder sit that much higher than the wheeled robot's. The geodesic reference uses a navigation mesh with radius 0.18\,m, height 0.88\,m and maximum climb 0.2\,m. It matches habitat-lab's distance-to-goal measure at reset to the millimetre on all 200 episodes.
 
 \subsection{Protocol and implementation details}
-The bridge normalises depth to 0--5\,m and reports pose relative to the episode start, as Habitat does. The evaluator releases the planner on the first perception result after an action, with a 15\,s cap, and computes SPL and Soft-SPL from the stored geodesic length. ApexNav's success radius of 0.2\,m differs from habitat-lab's default of 0.1\,m. In C2 the perception stack processes about five frames per action; the median over scenes is 4.9. C2, the exposure-matched condition, C2-ps, C2-ps-sync, C4-ps and the Gazebo conditions of VLFM and ASCENT run three times, C0 and ApexNav's two Habitat ROS server conditions twice, and the other subset conditions once. Bootstrap confidence intervals use 2 000 resamples. Two simulator instances run in lockstep on one machine (RTX 4090 with 24\,GB, 24 cores). A 200-episode repeat takes about 10\,h in Gazebo and 2.5\,h in Habitat, including per-scene start-up. Habitat C0 is itself run twice, because the planner is the same real-time ROS process in both worlds.
+The bridge normalises depth to 0--5\,m and reports pose relative to the episode start, as Habitat does. The evaluator releases the planner on the first perception result after an action, with a 15\,s cap, and computes SPL and Soft-SPL from the stored geodesic length. ApexNav's success radius of 0.2\,m differs from habitat-lab's default of 0.1\,m. In C2 the perception stack processes about five frames per action; the median over scenes is 4.9. C2, the exposure-matched condition, C2-ps, C2-ps-sync, C4-ps and the Gazebo conditions of VLFM and ASCENT run three times; C0, ApexNav's two Habitat ROS server conditions, contact-abort-ps, C2-ps-r23 and the native habitat-lab evaluations of VLFM and ASCENT twice; and contact-abort, C2-hr, C3 and the Habitat ROS server runs of VLFM and ASCENT once. Bootstrap confidence intervals use 2 000 resamples. Two simulator instances run in lockstep on one machine (RTX 4090 with 24\,GB, 24 cores). A 200-episode repeat takes about 10\,h in Gazebo and 2.5\,h in Habitat, including per-scene start-up. Habitat C0 is itself run twice, because the planner is the same real-time ROS process in both worlds.
 
 \clearpage
 \begin{figure*}[!t]
@@ -305,7 +305,7 @@ other / infeasible & 1 & 0 / 0 / 1 & 1 & 0 & 0 / 1 / 0 & 0 & 1 / 0 / 0 \\
 \end{adjustbox}
 \end{table*}
 
-\begin{table}[!t]
+\begin{table*}[!t]
 \centering
 \scriptsize
 \caption{Per-category success and SPL on the paired episodes (Gazebo C2: mean over three repeats; per-repeat values in the fifth column).}
@@ -323,10 +323,10 @@ TV & 33 & 69.7 & 59.6 & 66.7 / 66.7 / 45.5 & 32.9 & 33.3 \\
 \bottomrule
 \end{tabular}}
 \typeout{TABLEWIDTH tab:t4 \the\wd\tabbox\space of \the\textwidth}
-\begin{adjustbox}{max width=\columnwidth}
+\begin{adjustbox}{max width=\textwidth}
 \usebox\tabbox
 \end{adjustbox}
-\end{table}
+\end{table*}
 
 \begin{table*}[!t]
 \centering
@@ -366,7 +366,7 @@ scene & poses & SSIM raw / matched & gain Gz$\rightarrow$Hab & BLIP-2 $|\Delta\c
 \end{adjustbox}
 \end{table*}
 
-\begin{table}[!t]
+\begin{table*}[!t]
 \centering
 \scriptsize
 \caption{Pose source: C3 (SLAM Toolbox) against each C2 repeat (ground-truth pose) on identical episodes.}
@@ -381,10 +381,10 @@ C2 r3 (GT pose) vs C3 r1 (SLAM pose) & 200 & 63.0 & 51.5 & 67.5 & 44 / 21 & 0.00
 \bottomrule
 \end{tabular}}
 \typeout{TABLEWIDTH tab:t7 \the\wd\tabbox\space of \the\textwidth}
-\begin{adjustbox}{max width=\columnwidth}
+\begin{adjustbox}{max width=\textwidth}
 \usebox\tabbox
 \end{adjustbox}
-\end{table}
+\end{table*}
 
 \begin{table*}[!t]
 \centering
@@ -427,41 +427,45 @@ r3 & 80.0 & 81.0 & --- \\
 \end{adjustbox}
 \end{table}
 
-\begin{table}[!t]
+\begin{table*}[!t]
 \centering
 \scriptsize
-\caption{Other agents and a wheeled body. Top: each agent's own process in Habitat (through the Habitat ROS server) and in Gazebo C2-ps (cylinder, one observation per action). Bottom: ApexNav on the cylinder (C2-ps) and on the TurtleBot~4 (C4-ps), split by whether the episode's shortest path contains a step the TurtleBot cannot drive. Test SR: mean $\pm$ sd over three repeats (TurtleBot: fresh repeats under the final guard rules); $\Delta$SR: paired over episodes with 95\,\% bootstrap CI; FP stops and wedged episodes ($\geq$10 blocked forwards; TurtleBot: against walls, plus episodes held at drops by the cliff guard) per repeat (range). ApexNav's Habitat reference is the mean of two H-ROS runs. ASCENT records no stop reason, so all its failed episodes count as FP stops.}
+\caption{Other agents and a wheeled body. Top: each agent's own process in Habitat, through the Habitat ROS server or in the agent's native habitat-lab evaluation (VLFM and ASCENT: two identical repeats, success under the 0.2\,m rule; FP stops not recorded), and in Gazebo C2-ps (cylinder, one observation per action). Bottom: ApexNav on the cylinder (C2-ps) and on the TurtleBot~4 (C4-ps), split by whether the episode's shortest path contains a step the TurtleBot cannot drive. Test SR: mean $\pm$ sd over three repeats (TurtleBot: fresh repeats under the final guard rules); $\Delta$SR: paired over episodes with 95\,\% bootstrap CI; FP stops and wedged episodes ($\geq$10 blocked forwards; TurtleBot: against walls, plus episodes held at drops by the cliff guard) per repeat (range). ApexNav's Habitat reference is the mean of two H-ROS runs. ASCENT records no stop reason, so all its failed episodes count as FP stops.}
 \label{tab:t13}
 \sbox\tabbox{\begin{tabular}{lccccc}
 \toprule
 agent: comparison (episodes) & reference SR \% & test SR \% & $\Delta$SR pp [95\,\% CI] & FP stops & wedged \\
 \midrule
-ApexNav: Habitat $\rightarrow$ Gazebo & 68.5 & 72.7 $\pm$ 2.0 & +4.2 [$-$0.4, +8.9] & 38--40 $\rightarrow$ 37--39 & 10--14 \\
-VLFM: Habitat $\rightarrow$ Gazebo & 63.5 & 67.0 $\pm$ 0.9 & +3.5 [$-$2.0, +9.2] & 28 $\rightarrow$ 27--29 & 9--10 \\
-ASCENT: Habitat $\rightarrow$ Gazebo & 68.0 & 67.5 $\pm$ 2.2 & $-$0.5 [$-$6.8, +5.8] & 64 $\rightarrow$ 62--68 & 37--40 \\
+ApexNav: Habitat ROS server $\rightarrow$ C2-ps & 68.5 & 72.7 $\pm$ 2.0 & +4.2 [$-$0.4, +8.9] & 38--40 $\rightarrow$ 37--39 & 10--14 \\
+VLFM: Habitat ROS server $\rightarrow$ C2-ps & 63.5 & 67.0 $\pm$ 0.9 & +3.5 [$-$2.0, +9.2] & 28 $\rightarrow$ 27--29 & 9--10 \\
+ASCENT: Habitat ROS server $\rightarrow$ C2-ps & 68.0 & 67.5 $\pm$ 2.2 & $-$0.5 [$-$6.8, +5.8] & 64 $\rightarrow$ 62--68 & 37--40 \\
+ApexNav: native habitat-lab (C0) $\rightarrow$ C2-ps & 76.5 & 72.7 $\pm$ 2.0 & $-$3.8 [$-$8.7, +1.3] & 24 $\rightarrow$ 37--39 & 10--14 \\
+VLFM: native habitat-lab $\rightarrow$ C2-ps & 64.5 & 67.0 $\pm$ 0.9 & +2.5 [$-$2.8, +8.5] & --- $\rightarrow$ 27--29 & 9--10 \\
+ASCENT: native habitat-lab $\rightarrow$ C2-ps & 73.5 & 67.5 $\pm$ 2.2 & $-$6.0 [$-$11.3, $-$0.7] & --- $\rightarrow$ 62--68 & 37--40 \\
+\midrule
 ApexNav: cylinder $\rightarrow$ TurtleBot (200) & 72.7 & 60.8 $\pm$ 1.9 & $-$11.8 [$-$17.7, $-$6.3] & 37--39 $\rightarrow$ 40--42 & 10--14 $\rightarrow$ 16--20 (+16--17) \\
 of which drivable path (173) & 73.8 & 65.9 $\pm$ 2.5 & $-$7.9 [$-$13.3, $-$2.9] &  &  \\
 of which a step on the path (27) & 65.4 & 28.4 $\pm$ 4.3 & $-$37.0 [$-$58.0, $-$14.8] &  &  \\
 \bottomrule
 \end{tabular}}
 \typeout{TABLEWIDTH tab:t13 \the\wd\tabbox\space of \the\textwidth}
-\begin{adjustbox}{max width=\columnwidth}
+\begin{adjustbox}{max width=\textwidth}
 \usebox\tabbox
 \end{adjustbox}
-\end{table}
+\end{table*}
 
 \begin{table*}[!t]
 \centering
 \scriptsize
-\caption{Transfer across agents, full detail: Habitat through the Habitat ROS server (ApexNav: native habitat-lab C0 in parentheses) against Gazebo C2-ps, per-repeat agreement and exact McNemar against the first Habitat ROS server run $p$, false-positive stops, wedged episodes and contacts per episode. ASCENT records no stop reason, so all its failed episodes count as false-positive stops.}
+\caption{Transfer across agents, full detail: Habitat through the Habitat ROS server (in parentheses: the native habitat-lab evaluation under the 0.2\,m rule, C0 for ApexNav) against Gazebo C2-ps. $\Delta$SR is against the Habitat ROS server, per-repeat agreement and exact McNemar $p$ against its first run; false-positive stops and wedged episodes per repeat, contacts per episode. ASCENT records no stop reason, so all its failed episodes count as false-positive stops.}
 \label{tab:t14}
 \sbox\tabbox{\begin{tabular}{lccccccccccc}
 \toprule
 agent & Hab.\ SR \% & Hab.\ SPL & rep. & Gz SR \% & Gz SPL & $\Delta$SR [95\,\% CI] & agree \% & McNemar $p$ & FP stops & wedged & contacts \\
 \midrule
 ApexNav & 68.5 (76.5) & 32.8 & 3 & 72.7 $\pm$ 2.0 & 36.2 $\pm$ 0.8 & +4.2 [$-$0.4, +8.9] & 78.5 / 78.0 / 79.5 & 0.542 / 0.096 / 0.533 & 38--40 $\rightarrow$ 37 / 39 / 39 & 12 / 10 / 14 & 2.7 \\
-VLFM & 63.5 & 30.5 & 3 & 67.0 $\pm$ 0.9 & 35.4 $\pm$ 0.3 & +3.5 [$-$2.0, +9.2] & 79.0 / 77.5 / 80.0 & 0.280 / 0.551 / 0.268 & 28 $\rightarrow$ 29 / 27 / 29 & 10 / 9 / 9 & 2.6 \\
-ASCENT & 68.0 & 31.9 & 3 & 67.5 $\pm$ 2.2 & 33.0 $\pm$ 1.6 & $-$0.5 [$-$6.8, +5.8] & 74.0 / 76.5 / 75.0 & 0.488 / 1.000 / 0.888 & 64 $\rightarrow$ 68 / 63 / 62 & 40 / 37 / 40 & 9.2 \\
+VLFM & 63.5 (64.5) & 30.5 & 3 & 67.0 $\pm$ 0.9 & 35.4 $\pm$ 0.3 & +3.5 [$-$2.0, +9.2] & 79.0 / 77.5 / 80.0 & 0.280 / 0.551 / 0.268 & 28 $\rightarrow$ 29 / 27 / 29 & 10 / 9 / 9 & 2.6 \\
+ASCENT & 68.0 (73.5) & 31.9 & 3 & 67.5 $\pm$ 2.2 & 33.0 $\pm$ 1.6 & $-$0.5 [$-$6.8, +5.8] & 74.0 / 76.5 / 75.0 & 0.488 / 1.000 / 0.888 & 64 $\rightarrow$ 68 / 63 / 62 & 40 / 37 / 40 & 9.2 \\
 \bottomrule
 \end{tabular}}
 \typeout{TABLEWIDTH tab:t14 \the\wd\tabbox\space of \the\textwidth}
@@ -522,7 +526,7 @@ Gz C2-ps 1 obs/step r3 & 200 & 71.5 [65.0, 78.0] & 35.3 & 2.8 & 80.0 & 25 / 15 &
 \end{adjustbox}
 \end{table*}
 
-\begin{table}[!t]
+\begin{table*}[!t]
 \centering
 \scriptsize
 \caption{Composition of the success-rate gap: change of each outcome class relative to Habitat C0, in percentage points of the 200 episodes.}
@@ -540,29 +544,31 @@ other / infeasible & 1 & 0 / 0 / 1 & $-$0.3 & 1 & +0.0 \\
 \bottomrule
 \end{tabular}}
 \typeout{TABLEWIDTH tab:t12 \the\wd\tabbox\space of \the\textwidth}
-\begin{adjustbox}{max width=\columnwidth}
+\begin{adjustbox}{max width=\textwidth}
 \usebox\tabbox
 \end{adjustbox}
-\end{table}
+\end{table*}
 
 
+\clearpage
 \section{Repeats of the remaining conditions}
 Table~S16 lists the repeats that Table~S14 does not contain: the Habitat ROS server with both release rules, Gazebo C2-ps with synchronous release, the contact-abort executor with one observation per action, the cylinder with the navmesh-equivalent radius of 0.23\,m under C2-ps, and VLFM and ASCENT in their native habitat-lab evaluation. The contact-abort-ps and C2-ps-r23 runs shared the perception servers with the native Habitat evaluations, which raised their mean perception wait from 0.25 to 0.4\,s without timeouts.
 
 \begin{table}[!h]
 \centering
-\caption{Repeats of the conditions that Table~S14 does not list (200 episodes each). SR under the 0.2\,m success rule; FP: false-positive stops; wedged: episodes with at least 10 blocked forwards (Gazebo only). Native VLFM: VLFM's own habitat-lab evaluation, SR in parentheses under its own 0.1\,m rule.}
+\caption{Repeats of the conditions that Table~S14 does not list (200 episodes each; codes as in Table~2 of the main text). Values per repeat. SR under the 0.2\,m success rule; FP: false-positive stops; wedged: episodes with at least 10 blocked forwards (Gazebo only). VLFM and ASCENT native: the agent's own habitat-lab evaluation, SR in parentheses under its own 0.1\,m rule.}
 \label{tab:s16}
 \scriptsize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccc}
 \toprule
-condition & SR \% per repeat & FP stops per repeat & wedged per repeat \\
+condition & SR \% & FP stops & wedged \\
 \midrule
-H-ROS (first-message release) & 69.0 / 68.0 & 40 / 38 & --- \\
-H-ROS-sync (synchronous release) & 74.5 / 73.0 & 29 / 32 & --- \\
+H-ROS & 69.0 / 68.0 & 40 / 38 & --- \\
+H-ROS-sync & 74.5 / 73.0 & 29 / 32 & --- \\
 C2-ps-sync & 72.5 / 72.0 / 72.5 & 39--42 & 11--14 \\
 Contact-abort-ps & 61.0 / 62.5 & 30 / 26 & 50 / 45 \\
-C2-ps-r23 (radius 0.23\,m) & 66.5 / 70.5 & 43 / 41 & 23 / 18 \\
+C2-ps-r23 & 66.5 / 70.5 & 43 / 41 & 23 / 18 \\
 VLFM native & 64.5 / 64.5 (43.0 / 43.0) & --- & --- \\
 ASCENT native & 73.5 / 73.5 (48.5 / 48.5) & --- & --- \\
 \bottomrule

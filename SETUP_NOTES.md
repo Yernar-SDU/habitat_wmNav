@@ -1652,3 +1652,81 @@ style rules, plan, refs.bib, tables, figure scripts, both .tex/.pdf): `docs/pape
   source; the near-miss reading of Fig. S9 is not in the text (geodesic distance alone cannot separate a misidentified object
   from a true one seen through a wall or across floors); the stale `sim.launch.py` docstring.
 - Deliverables: PDFs `DRAFT_*_2026-11-11.pdf`; Overleaf `overleaf/` and `overleaf_does_it_survive_physics_2026-11-11(.zip)`.
+
+## 2026-11-29 — native VLFM/ASCENT evaluation
+
+Journal reviewer request: VLFM and ASCENT in their **own published habitat-lab evaluation** (their trainers, their HM3D configs) on
+the frozen 200-episode subset, 2 repeats each, to set beside the H-ROS runs (`logs/gz/vlfm_hab_r1` 63.5 %, `logs/gz/ascent_hab_r1`
+68.0 %, success at 0.2 m). Code: `gazebo_track/native_eval/` (new), summary `docs/paper/summarise_native.py`. Records:
+`logs/native/<agent>_r<k>/<scene>/ep_<index>_id<orig id>_<category>.json` (index = subset200.json key), log `logs/native/<run>.log`,
+resolved config `logs/native/<run>/config.yaml`, settings + versions `settings.json`.
+
+- **Environments.** VLFM: new conda env **`vlfm_native`** (VLFM's pins): python 3.9.19, habitat-sim 0.2.4 headless+bullet (conda
+  aihabitat), habitat-lab / habitat-baselines 0.2.420230405 (PyPI), torch 1.12.1+cu113 / torchvision 0.13.1, numpy 1.26.4,
+  opencv-python 4.5.5.64, open3d 0.19.0, flask 3.1.3, frontier_exploration @8523aa8 and depth_camera_filtering @39d6e2f (the
+  commits in `~/venvs/vlfm`); VLFM @584ed56 from `gazebo_track/third_party/vlfm` on PYTHONPATH (not pip-installed; groundingdino,
+  lavis, mobile_sam and yolov7 are server-side only and not installed). `~/venvs/vlfm` and the other envs are untouched.
+  ASCENT: the existing `~/venvs/ascent` (over conda `apexnav`): habitat-sim 0.3.1, habitat-lab / habitat-baselines 0.3.1 = the clean
+  v0.3.1 clone `gazebo_track/third_party/habitat-lab` (no local diff; the version ASCENT pins), torch 2.6.0+cu124, transformers
+  4.46.3, bitsandbytes 0.48.2; ASCENT @8f7bbf9 with its own `third_party/` (frontier_exploration @8523aa8, VLFM @584ed56).
+- **Entry points.** `vlfm_native.py` runs the body of VLFM's `vlfm.run.main` (config `experiments/vlfm_objectnav_hm3d`,
+  `VLFMTrainer`, `HabitatITMPolicyV2`); `ascent_native.py` runs `ascent.run.main` (`eval_ascent_hm3d.yaml`, `AscentTrainer`,
+  `Ascent_Policy`). Both are called through hydra with the agent's own config path; `run_native.sh <agent> <run> [dataset]` sets
+  the environment, a GPU guard (agent need + 3 GB reserve) and resumes (episodes without a record are re-run from a filtered copy
+  of the dataset, up to 3 passes). Data symlinks (both clones, untracked): `data/scene_datasets/hm3d_v0.2` → `data/hm3d_v0.2`,
+  `data/datasets/objectnav/hm3d/{v2_subset200_uid,v2_smoke3_uid,v2_ascent_smoke3_uid}`; VLFM's `data/dummy_policy.pth` made by
+  its own `python -m vlfm.utils.generate_dummy_policy`.
+- **Dataset.** `data/objectnav_hm3d_v2_subset200_uid/` (`native_eval/make_uid_dataset.py`): the 200 subset episodes, same
+  order/goals/starts, plus `info.subset_index` (and `orig_episode_id`). Needed because **habitat-lab's ObjectNav loader renumbers
+  episode_id to the position in each content file**, so the record writer cannot key on episode_id (the first VLFM smoke wrote
+  ep_000/001/002 for indices 3/9/10). `episode_id` is also set to str(index) for readability (overwritten on loading).
+- **Settings, both agents (from the resolved configs, also in every record):** habitat-lab ObjectNav-v1 HM3D benchmark config —
+  success = STOP within **0.1 m** geodesic of a goal view point, **500** steps, **allow_sliding False**, forward 0.25 m, turn 30°
+  (tilt 30°), agent radius 0.18 m, height 0.88 m, RGB-D 640×480 HFoV 79°, depth 0.5–5 m, end_on_success. VLFM: habitat's default
+  episode iterator (shuffle True, seed 100), no video (habitat-baselines 0.2.4 default `video_option: []` → `visualize=False`, as
+  in H-ROS; ITMPolicyV2 updates its value map every step either way). ASCENT: `shuffle: False`, `video_option: [disk]` as
+  published (→ `visualize=True`, as the H-ROS node, which built the policy from the same yaml; videos in `<run>/video`, ~1 GB/run),
+  nearby 3.0 m, top-3, obstacle-map area 1.5.
+- **Deviations (none in a decision path):**
+  (1) Perception: the benchmark's shared servers (ApexNav's server modules, same checkpoints; GroundingDINO :12181, BLIP-2 ITM
+  :12182, MobileSAM :12183, YOLOv7 :12184 = VLFM's own default ports) through the client adapters of the H-ROS nodes
+  (`agents/vlfm/vlfm_node.py`, `agents/ascent/ascent_node.py`): thresholds sent per request (VLFM's / ASCENT's server defaults),
+  no lock files, 10 s HTTP timeout. ASCENT: Qwen2.5-7B-Instruct 4-bit NF4 (`agents/ascent/qwen_server.py`) and its RAM++ / D-FINE
+  servers, as in H-ROS and Gazebo. So native vs H-ROS differs only in the evaluation front end (habitat-lab env + trainer vs ROS).
+  (2) **No HM3D semantic annotations on this machine** (only the habitat meshes; 00861's example copy aside): frontier_exploration's
+  `FrontierExplorationMap` (VLFM's `top_down_map`, ASCENT's `multi_floor_map` subclass) draws the target bounding boxes from the
+  semantic scene and raised IndexError. Override `draw_goal_aabbs=False` + `native_common.patch_no_semantics()` (empty target-bbox
+  mask when the semantic scene has no objects). These only feed videos and VLFM's `failure_cause` labels → **`failure_cause` in
+  the records is not meaningful** (target never "seen"); use stop / distance / steps. Fixing it needs the
+  `hm3d_val_semantic_annots_v0.2` download (Matterport token).
+  (3) A read-only measure `native_record` (pose, collision flag and action per step; path length; start geodesic; STOP flag) and
+  a per-episode writer hooked on `vlfm.utils.episode_stats_logger.log_episode_stats` (both trainers call it once per episode).
+  (4) CPU thread pools capped at 4 (`OMP/OPENBLAS/MKL/NUMBA_NUM_THREADS`; uncapped VLFM kept ~9 cores busy beside the
+  wall-clock-paced Gazebo queues). The first 20 uncapped r1 episodes are in `logs/native/_aborted/vlfm_r1_unthrottled` (r1
+  restarted from scratch; the re-run first episode was identical: 00802/1 STOP at 0.106 m after 441 steps).
+- **Smoke tests.** VLFM (`gz-native-vlfm-smoke`, 00800 indices 3/9/10, `logs/native/vlfm_smoke`): 2/3 native successes (bed 189
+  steps 0.046 m; TV 219 steps 0.058 m); sofa = false-positive STOP at 0.285 m after 126 steps — **identical to H-ROS** (0.285 m,
+  126 steps); H-ROS's bed/TV successes took 130/99 steps. Run twice: identical. 0.23–0.4 s/step; GPU 1.95 GB + 0.27–0.53 GB sim
+  worker. ASCENT (`gz-native-ascent-smoke`, three short episodes 00877/26 chair, 00832/2 bed, 00827/10 sofa,
+  `logs/native/ascent_smoke`), **CPU-light because the GPU was full** (Qwen2.5-7B bf16 on the CPU = smoke-only
+  `native_eval/qwen_cpu_server.py`, client timeout 300 s via `NATIVE_SMOKE_QWEN_TIMEOUT`; RAM++ / D-FINE on the CPU; agent 1.3 GB +
+  0.3 GB sim on the GPU; guard unit `gz-native-ascent-smoke-guard` would have stopped it below 2.5 GB free): 3/3 records, 1/3 native
+  success (chair, 33 steps, 0.044 m — identical to H-ROS); bed and sofa STOP at 0.156 / 0.155 m = failures at 0.1 m, successes at
+  0.2 m (H-ROS: bed 0.150 m after 35 steps; sofa 0.155 m after 37 steps, identical). One Qwen answer was not JSON ("Index: None"), handled by
+  ASCENT's own fallback (also seen in the H-ROS logs). The chained unit repeats the smoke with the GPU servers before its full runs.
+- **Units.** `gz-native-vlfm`: `vlfm_r1` then `vlfm_r2` (one at a time: two VLFM processes would leave ~3.5 GB free next to the
+  Gazebo renderers, which grow with the scene); ~55 s/episode → about 3 h per repeat. `gz-native-ascent`
+  (`native_eval/chain_ascent.sh`): reads (never touches) `gz-queue-ra`, `gz-queue-rb`, `gz-native-vlfm`; once all are inactive
+  and ≥ 14.3 GB GPU is free (Qwen 6.2 + RAM++/D-FINE 3.5 + agent 1.6 GB + 3 GB reserve) it starts ASCENT's GPU servers
+  (`agents/ascent/servers.sh`, inside the unit), stops the CPU smoke servers if still up, runs the GPU smoke `ascent_smoke_gpu`
+  (same 3 episodes; full runs only if 3/3 records), then `ascent_r1`, `ascent_r2` one at a time (H-ROS ASCENT took 9.3 h for
+  200 episodes). Log `logs/native/chain_ascent.log`.
+- **First signal (partial, not a result):** VLFM r1 STOPs often land 0.1–0.2 m from a view point (00802: 0.106 m, 0.158 m), and
+  H-ROS VLFM's own records give 41.5 % at 0.1 m vs 63.5 % at 0.2 m (ASCENT 48.0 vs 68.0) → the success radius alone separates the
+  agents' published rule from the benchmark's; the summary reports both.
+- Summary when the runs are in: `~/miniconda3/envs/apexnav/bin/python docs/paper/summarise_native.py --out
+  docs/paper/tables/T_native.md --csv docs/paper/tables/native_paired.csv` (per-run SR/SPL at the native rule, SR@0.1, SR@0.2,
+  SPL@0.2, mean ± sd; paired ΔSR vs H-ROS per repeat and pooled, bootstrap CI, McNemar, Wilcoxon on SPL@0.2).
+- Lessons: hydra overrides with `{split}` must be quoted (`habitat.dataset.data_path='…/{split}/{split}.json.gz'`); structured
+  configs added at run time must be module-level classes (habitat's VectorEnv pickles the config to forkserver workers); do not
+  edit `run_native.sh` / `chain_ascent.sh` while a unit executes them (bash reads scripts incrementally).

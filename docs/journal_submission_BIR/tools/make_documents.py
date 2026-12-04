@@ -49,10 +49,12 @@ d.add_paragraph(
 d.add_paragraph(
     "A direct port of ApexNav loses 23.0 success points. Most of this loss comes from two properties of the "
     "evaluation protocol: how the body executes a blocked discrete action, and how many frames the agent perceives "
-    "per action. With both matched and the same perception front end in both simulators, the difference is 1.4 points, "
-    "and losses larger than 6.0 points are excluded at 95 % confidence. Rendering changes did not detectably change "
-    "success, VLFM and ASCENT show no significant difference under the matched protocol, and a wheeled TurtleBot 4 "
-    "loses 11.8 points, mostly on routes with steps it cannot climb. From these results we derive an explicit "
+    "per action. With both matched, the remaining difference of 3.8 points is not significant; with the same perception "
+    "front end in both simulators it is 1.4 points, and losses larger than 6.0 points are excluded at 95 % confidence. "
+    "A body as wide as Habitat's eroded navigation mesh raises the remaining difference to 8.0 points. Rendering "
+    "changes did not detectably change success. VLFM shows no significant loss, and ASCENT loses 6.0 points against "
+    "its native evaluation, 5.5 of them already inside Habitat. A wheeled TurtleBot 4 loses 11.8 points, mostly on "
+    "routes with steps it cannot climb. From these results we derive an explicit "
     "action-execution contract and reporting recommendations for physics-grounded evaluation of "
     "vision–language navigators.")
 d.add_paragraph(
@@ -64,7 +66,7 @@ d.add_paragraph(
 d.add_paragraph(
     "This manuscript is original, has not been published, and is not under consideration by any other journal. "
     "All authors have approved the manuscript and agree with its submission. The authors declare no competing "
-    "interests. Supplementary material (13 pages) and four short videos accompany the submission.")
+    "interests. Supplementary material (16 pages) and four short videos accompany the submission.")
 d.add_paragraph("Thank you for considering our work.")
 d.add_paragraph("Sincerely,")
 d.add_paragraph("Darkhan Zholtayev (corresponding author), on behalf of Yernar Akhmetbek, Ayaulym Parmash and Aierke Myrzabayeva")
