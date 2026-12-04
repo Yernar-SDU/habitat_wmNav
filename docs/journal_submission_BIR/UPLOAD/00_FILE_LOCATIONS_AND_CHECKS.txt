@@ -1,0 +1,82 @@
+BIOMIMETIC INTELLIGENCE AND ROBOTICS: WHERE EVERY FILE IS, AND WHAT WAS CHECKED (4 Dec 2026)
+
+All upload files are in one folder:
+  /home/ailab/Desktop/habitat_wmNAV/journal_submission_BIR/UPLOAD
+  (Desktop > habitat_wmNAV > journal_submission_BIR > UPLOAD)
+Submit at https://www.editorialmanager.com/birob/  before 31 Dec 2026 (APC waived). Steps and form text: 00_SUBMISSION_STEPS.txt
+
+A. FILES TO UPLOAD (Editorial Manager item type: file)                                     RESULT
+  Manuscript                         02_Manuscript.pdf  [345 KB]
+                                       OK: 32 pages, all fonts embedded; title, 4 authors in order, corresponding e-mail, structured abstract (249 words), 7 keywords, Figs 1-6, Tables 1-4, refs [1]-[72], all declarations; no broken references or placeholders
+  LaTeX source files                 01_Manuscript_LaTeX_source.zip  [195 KB]
+                                       OK: 9 files, no subfolders (Elsevier EM requires this): manuscript.tex, refs.bib, manuscript.bbl, 6 figure PDFs; compiles on its own to the same text as 02; identical to the master sources
+  Highlights                         03_Highlights.docx  [37 KB]
+                                       OK: 5 bullets, 67-78 characters each (limit 3-5 bullets, 85 characters)
+  Graphical Abstract                 04_Graphical_abstract.tif  [1.1 MB]
+                                       OK: 2656x1062 px TIFF (2x Elsevier's minimum 1328x531); every number matches the paper
+  Figure (if asked)                  05_Figure_1.pdf  [50 KB]
+                                       OK: vector PDF, identical to figure 1 in the zip and in the PDF
+  Figure (if asked)                  05_Figure_2.pdf  [33 KB]
+                                       OK: vector PDF, identical to figure 2 in the zip and in the PDF
+  Figure (if asked)                  05_Figure_3.pdf  [54 KB]
+                                       OK: vector PDF, identical to figure 3 in the zip and in the PDF
+  Figure (if asked)                  05_Figure_4.pdf  [26 KB]
+                                       OK: vector PDF, identical to figure 4 in the zip and in the PDF
+  Figure (if asked)                  05_Figure_5.pdf  [22 KB]
+                                       OK: vector PDF, identical to figure 5 in the zip and in the PDF
+  Figure (if asked)                  05_Figure_6.pdf  [35 KB]
+                                       OK: vector PDF, identical to figure 6 in the zip and in the PDF
+  Supplementary Material             06_Supplementary_material.pdf  [559 KB]
+                                       OK: 16 pages, all fonts embedded; Tables S1-S16, Figs S1-S14; every S-reference in the paper exists, and the supplement's references to Table 3, Section 4 and Section 6.5 of the paper are right
+  Video                              07_Video_S1_contact_abort_wedge.mp4  [10.6 MB]
+                                       OK: H.264 960x720, 57 s, decodes without errors; still image: 07_Video_S1_contact_abort_wedge_still.jpg (960x720 JPEG)
+  Video                              07_Video_S2_final_executor_same_episode.mp4  [8.7 MB]
+                                       OK: H.264 960x720, 68 s, decodes without errors; still image: 07_Video_S2_final_executor_same_episode_still.jpg (960x720 JPEG)
+  Video                              07_Video_S3_ApexNav_episode_birdseye.mp4  [2.5 MB]
+                                       OK: H.264 960x720, 186 s, decodes without errors; still image: 07_Video_S3_ApexNav_episode_birdseye_still.jpg (960x720 JPEG)
+  Video                              07_Video_S4_TurtleBot4.mp4  [28.2 MB]
+                                       OK: H.264 960x720, 276 s, decodes without errors; still image: 07_Video_S4_TurtleBot4_still.jpg (960x720 JPEG)
+  Cover Letter                       08_Cover_letter.docx  [38 KB]
+                                       OK: dated 4 December 2026; current title; 4 authors; darkhan.zholtayev@sdu.edu.kz; numbers match the abstract; '16 pages' supplement; no placeholders
+  Declaration of Interest Statement  10_Declaration_of_interest.docx  [13 KB]
+                                       OK: Elsevier declarations-tool file, 'no known competing interests' ticked, other option unticked; same wording as the manuscript
+
+B. IN THIS FOLDER BUT NOT FOR UPLOAD
+  00_SUBMISSION_STEPS.txt, 00_FILE_LOCATIONS_AND_CHECKS.txt   instructions (this file)
+  06b_Supplementary_LaTeX_source.zip   Elsevier: LaTeX files must not be uploaded as supplementary items
+  09_Declarations_text.docx            reference text; the same statements are at the end of the manuscript
+
+C. WHERE THE SOURCES ARE (only needed for changes)
+  /home/ailab/Desktop/habitat_wmNAV/journal_submission_BIR/manuscript/manuscript.tex, refs.bib
+      manuscript master (LaTeX); figures in manuscript/figures/
+  /home/ailab/Desktop/habitat_wmNAV/journal_submission_BIR/supplementary/supplementary.tex
+      supplement master
+  /home/ailab/Desktop/habitat_wmNAV/journal_submission_BIR/documents/
+      highlights, cover letter, declarations (made by tools/make_documents.py)
+  /home/ailab/Desktop/habitat_wmNAV/journal_submission_BIR/graphical_abstract/
+      graphical abstract PDF/PNG/TIFF
+  /home/ailab/Desktop/habitat_wmNAV/journal_submission_BIR/figures_separate/
+      Figures 1-6 as PDF and 600-dpi TIFF
+  /home/ailab/Desktop/habitat_wmNAV/journal_submission_BIR/SUBMISSION_CHECKLIST.md
+      full history of the package and rebuild commands
+  Public code and data: https://github.com/Yernar-SDU/habitat_wmNav (copy of this package in docs/journal_submission_BIR/)
+
+D. CROSS-CHECKS
+  Title and author order are the same in the manuscript, supplement, cover letter and steps sheet; the corresponding author
+  (Darkhan Zholtayev, darkhan.zholtayev@sdu.edu.kz) is the same in the manuscript, cover letter and steps sheet.
+  Wherever they appear (abstract, highlights, cover letter, graphical abstract, conclusion), the key numbers agree with the
+  results: 23.0, 3.8, 1.4, 8.0, 6.0 (5.5 of it inside Habitat), 11.8.
+  Journal rules met: abstract <= 250 words, 3-7 keywords, 3-5 highlights <= 85 characters; BIR sets no page or word limit.
+  Repository: public (HTTP 200). A fresh clone from GitHub recomputes, from the published per-episode records, Table 3 (all 21
+  contrasts), Table 4, Fig. 6 with Tables S11-S13, the native evaluations (Section 6.8, Table S16) and the supplement's
+  reference-scene, subset, collision and renderer tables, all identical to the paper.
+
+E. FOUND AND FIXED DURING THIS CHECK
+  The data-availability statement promises the per-episode records of every condition, but 6,374 records (C2-ps-sync, H-ROS,
+  H-ROS-sync, C4-ps, contact-abort-ps, C2-ps-r23, VLFM, ASCENT, native runs, reported diagnostics) and logs/gz/path_steps.csv
+  had never been committed. They are now on GitHub (commits 54c5b61, fe227cc), checked for secrets first.
+
+F. NOTES
+  Enter the e-mail addresses of Yernar Akhmetbek, Ayaulym Parmash and Aierke Myrzabayeva in Editorial Manager.
+  The video files carry the folder prefix '07_'; the supplement cites them without it. Harmless: Elsevier renames supplementary files.
+  If you submit after 4 December, ask for a new cover-letter date.

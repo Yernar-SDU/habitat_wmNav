@@ -59,6 +59,11 @@ previous sources are in `backup_2026-12-04_pre_round5/`.
   The skill is now also installed as a personal skill (`~/.claude/skills/humanizer/`), because the plugin's root-level
   skill was not loaded.
 
+- Final file check (4 Dec): every upload file verified (see `UPLOAD/00_FILE_LOCATIONS_AND_CHECKS.txt`). Data release fixed:
+  6,374 per-episode records and `logs/gz/path_steps.csv` that the data-availability statement promises were not on GitHub;
+  committed (54c5b61, fe227cc). A fresh clone now recomputes Tables 3 and 4, Fig. 6, the native evaluations and the
+  supplement tables identically.
+
 ## Revisions of 29 Nov – 1 Dec 2026 (reviewer-requested experiments)
 
 - Run: contact-abort with one observation per action (2 repeats), C2-ps with the 0.23 m body (2 repeats), and VLFM and
@@ -112,6 +117,7 @@ the previous version in `backup_2026-11-26_pre_review/`. Main changes:
 | Upload as | File |
 |---|---|
 | Steps and form text | `UPLOAD/00_SUBMISSION_STEPS.txt` |
+| Where every file is, and the check results | `UPLOAD/00_FILE_LOCATIONS_AND_CHECKS.txt` |
 | LaTeX source files (one archive) | `UPLOAD/01_Manuscript_LaTeX_source.zip` (flat: tex, bib, bbl, 6 figures; EM cannot process subfolders; compiles on its own) |
 | Manuscript PDF (for checking) | `UPLOAD/02_Manuscript.pdf` (32 pages) |
 | Highlights | `UPLOAD/03_Highlights.docx` (5 bullets, 67–78 characters each) |
