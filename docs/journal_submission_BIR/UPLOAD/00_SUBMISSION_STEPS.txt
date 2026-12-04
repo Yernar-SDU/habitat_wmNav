@@ -20,8 +20,9 @@ Methods: A Habitat-to-Gazebo transfer benchmark converts HM3D scenes into Gazebo
 Results: A direct port of ApexNav loses 23.0 success points. Most of this loss comes from two properties of the evaluation protocol: how a physical body executes a blocked discrete action, and how often the agent perceives between actions. Once both match Habitat, the remaining difference (3.8 points) is not significant; it shrinks to 1.4 with the same perception front end in both simulators and grows to 8.0 with a body as wide as Habitat's eroded navigation mesh. Rendering does not measurably change success. VLFM shows no significant loss; ASCENT loses 6.0 points against its native evaluation, 5.5 already in Habitat. A wheeled TurtleBot 4 loses 11.8 points, mostly on episodes whose shortest path has steps it cannot climb.
 Conclusions: Physics-grounded evaluations of vision–language navigators should state how blocked actions are executed and how often the agent perceives, and report repeated, paired measurements. The benchmark and protocol are released.
 
-5. KEYWORDS (7; limit 3-7)
-Object-goal navigation; Vision–language models; Sim-to-sim transfer; Physics simulation; Gazebo; Habitat; Benchmarking
+5. KEYWORDS (the EM form allows 5; the manuscript keeps its 7, which the guide's 3-7 rule allows)
+Object-goal navigation; Vision-language models; Sim-to-sim transfer; Physics simulation; Benchmarking
+(Gazebo and Habitat are left out of the form because they are in the title.)
 
 6. AUTHORS (in this order; same affiliation for all)
    Department of Computer Science, SDU University, Abylai Khan St. 1/1, Karasai District, Kaskelen 040900, Almaty Region, Kazakhstan
