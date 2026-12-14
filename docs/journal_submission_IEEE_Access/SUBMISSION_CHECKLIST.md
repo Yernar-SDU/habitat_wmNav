@@ -28,10 +28,12 @@ Prepared 14 Dec 2026, after the rejection by Biomimetic Intelligence and Robotic
 ## Still to do (only the authors can do these)
 
 - [ ] Decide on the APC (USD 2,160); ask the SDU library whether it has an IEEE deposit account.
-- [ ] Send the BIR decision letter: any reviewer comments should be addressed before resubmitting.
+- [x] BIR decision letter (BIROB-D-26-00368): desk rejection without peer review ("not suitable for publication in the
+      journal", Elsevier code editor-reject-norev), no reviewer comments; most likely scope. Nothing to address.
 - [ ] Biographies for all four authors (degrees with university and year, current position, research interests; a
       passport-style photo is optional). Placeholders in `[brackets]` sit in `tools/build_access.py` (`BIOS`).
-- [ ] Public ORCID iD for the submitting author; e-mail addresses of the co-authors for the portal.
+- [ ] Public ORCID iD for the submitting author. (Co-author e-mails are known from the BIR letter; kept out of the
+      public repository.)
 - [ ] In the portal: run the IEEE Grammar Checker, select 3-10 keywords, approve the PDF.
 
 ## Done
