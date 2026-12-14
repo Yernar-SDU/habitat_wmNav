@@ -28,8 +28,13 @@ Prepared 14 Dec 2026, after the rejection by Biomimetic Intelligence and Robotic
 ## Still to do (only the authors can do these)
 
 - [ ] Decide on the APC (USD 2,160); ask the SDU library whether it has an IEEE deposit account.
-- [x] BIR decision letter (BIROB-D-26-00368): desk rejection without peer review ("not suitable for publication in the
-      journal", Elsevier code editor-reject-norev), no reviewer comments; most likely scope. Nothing to address.
+- [x] BIR decision letter (BIROB-D-26-00368, Editor-in-Chief Max Q.-H. Meng): desk rejection without peer review. The
+      editor's only comment: "Although the problems being addressed are potentially of interest to our readership, your
+      manuscript does not meet the required quality standards to be considered for further review." A quality judgement,
+      not scope.
+- [ ] Before submitting to IEEE Access: find and fix what made the editor judge the quality insufficient (see the
+      candidate weaknesses discussed on 14 Dec: no real robot, contribution framed as an evaluation of existing agents,
+      dense presentation with many condition codes, length, text largely drafted with an AI tool).
 - [ ] Biographies for all four authors (degrees with university and year, current position, research interests; a
       passport-style photo is optional). Placeholders in `[brackets]` sit in `tools/build_access.py` (`BIOS`).
 - [ ] Public ORCID iD for the submitting author. (Co-author e-mails are known from the BIR letter; kept out of the
