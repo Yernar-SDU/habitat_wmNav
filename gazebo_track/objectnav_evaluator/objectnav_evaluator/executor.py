@@ -16,7 +16,9 @@ def wrap(a):
 class Executor:
     def __init__(self, node, pose_fn, contact_fn, tilt_fn, cmd_topic="/habitatbot/cmd_vel", tilt_topic="/habitatbot/camera_tilt/cmd_pos",
                  forward=0.25, turn_deg=30.0, tilt_deg=30.0, v=0.5, w=1.2, rate_hz=25.0, timeout=8.0, block_mode="contact",
-                 stall_time=0.15, stall_dist=0.005, attitude_fn=None, k_att=4.0, k_z=3.0, kinematics="holonomic", hazard_fn=None):
+                 stall_time=0.15, stall_dist=0.005, attitude_fn=None, k_att=4.0, k_z=3.0, kinematics="holonomic", hazard_fn=None,
+                 done_tol=0.004, v_floor=0.06, rot_tol_deg=0.3, w_floor=0.12, settle_s=0.10, release=None,
+                 stall_block_time=None, turn_stall_time=None):
         """block_mode: 'contact'  = abort a MOVE_FORWARD on the first contact-sensor report (original behaviour; a body resting
                                     against a wall after one bump then reports 0.000 m for every later forward in any heading);
                        'progress' = abort only when a contact coincides with no forward progress (< stall_dist over stall_time),
@@ -40,6 +42,12 @@ class Executor:
         self.forward = forward; self.turn = math.radians(turn_deg); self.tilt_step = math.radians(tilt_deg)
         self.v = v; self.w = w; self.dt = 1.0 / rate_hz; self.timeout = timeout
         self.tilt_target = 0.0
+        # Tolerances and speed floors. The defaults are the simulator values used for every Habitat/Gazebo result; a legged robot
+        # (real Go2) needs looser ones: centimetre-level odometry noise and a velocity dead band (gazebo_track/real_go2).
+        # release: overrides for _release(); stall_block_time: a forward without progress for this long is blocked even without
+        # contact (robot not responding); turn_stall_time: a turn without progress for this long ends (holonomic bodies too).
+        self.done_tol = float(done_tol); self.v_floor = float(v_floor); self.rot_tol = math.radians(rot_tol_deg); self.w_floor = float(w_floor)
+        self.settle_s = float(settle_s); self.release_kw = dict(release or {}); self.stall_block_time = stall_block_time; self.turn_stall_time = turn_stall_time
         self.stats = {"collisions": 0, "blocked_forward": 0, "path_length": 0.0, "rot_equiv_steps": 0.0}
 
     def _spin(self, dt):
@@ -88,7 +96,7 @@ class Executor:
             res = self._tilt(self.tilt_step if action == TURN_DOWN else -self.tilt_step)
         else:
             res = {"achieved": 0.0, "collided": False}
-        self._cmd(0, 0); self._settle(0.10)
+        self._cmd(0, 0); self._settle(self.settle_s)
         res.update(action=NAMES[action] if 0 <= action < 6 else str(action), duration=time.time() - t0)
         return res
 
@@ -104,7 +112,7 @@ class Executor:
         while time.time() < deadline:
             p = self.pose()
             traveled = math.hypot(p[0] - start[0], p[1] - start[1])
-            if traveled >= dist - 0.004:
+            if traveled >= dist - self.done_tol:
                 break
             c = self.contact()
             if self.hazard_fn is not None and (lambda tl: tl > 0.2 and tl - tilt0 > 0.12)(self.hazard_fn()):
@@ -118,12 +126,14 @@ class Executor:
                     t_mark = time.time(); d_mark = traveled
                 elif touched and time.time() - t_mark >= self.stall_time:   # in contact and not progressing -> blocked
                     collided = True; self.stats["collisions"] += 1; break
+                elif self.stall_block_time is not None and time.time() - t_mark >= self.stall_block_time:   # no progress, no contact
+                    collided = True; self.stats["collisions"] += 1; self.stats["stall_blocks"] = self.stats.get("stall_blocks", 0) + 1; break
             # slow down near the target for a clean stop
-            self._cmd(min(self.v, max(0.06, 2.5 * (dist - traveled))), 0.0); self._spin(self.dt)
+            self._cmd(min(self.v, max(self.v_floor, 2.5 * (dist - traveled))), 0.0); self._spin(self.dt)
         if self.block_mode != "contact" and touched and not collided:
             collided = True; self.stats["collisions"] += 1                    # grazing contact, move completed (Habitat would count a collision)
-        if self.block_mode != "contact" and collided and traveled < dist - 0.004:
-            (self._release_dd if self.kinematics == "diffdrive" else self._release)(start)                                              # undo the contact creep so repeated blocked moves cannot tunnel
+        if self.block_mode != "contact" and collided and traveled < dist - self.done_tol:
+            (self._release_dd(start) if self.kinematics == "diffdrive" else self._release(start, **self.release_kw))                                              # undo the contact creep so repeated blocked moves cannot tunnel
             p = self.pose(); traveled = math.hypot(p[0] - start[0], p[1] - start[1])
         if traveled < 0.05:
             self.stats["blocked_forward"] += 1
@@ -173,13 +183,13 @@ class Executor:
         while time.time() < deadline:
             turned = wrap(self.pose()[2] - start_yaw)
             remaining = abs(angle) - sign * turned
-            if remaining <= math.radians(0.3):
+            if remaining <= self.rot_tol:
                 break
-            if self.kinematics == "diffdrive":                   # pinned base: no rotation progress for 1 s -> stop trying
+            if self.kinematics == "diffdrive" or self.turn_stall_time is not None:   # pinned base: no rotation progress -> stop trying
                 if abs(turned - stall_ref) > math.radians(0.5): stall_ref, stall_t = turned, time.time()
-                elif time.time() - stall_t > 1.0:
+                elif time.time() - stall_t > (1.0 if self.turn_stall_time is None else float(self.turn_stall_time)):
                     self.stats["turn_stalls"] = self.stats.get("turn_stalls", 0) + 1; stalled = True; break
-            self._cmd(0.0, sign * min(self.w, max(0.12, 3.0 * remaining))); self._spin(self.dt)
+            self._cmd(0.0, sign * min(self.w, max(self.w_floor, 3.0 * remaining))); self._spin(self.dt)
         if self.kinematics == "diffdrive" and not stalled:   # a wheeled base coasts past the target: settle, then correct
             self._settle(0.3); deadline = time.time() + 2.0
             while time.time() < deadline:

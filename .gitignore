@@ -36,6 +36,12 @@ logs/gz/**
 logs/eb/**
 !logs/eb/**/
 !logs/eb/**/*.json
+# real-robot check (Go2): keep the per-episode records and the protocol notes; drop frames, bridge logs and dry runs
+logs/real/**
+!logs/real/**/
+!logs/real/**/ep_*.json
+!logs/real/*.md
+logs/real_dry/
 logs/ObjectNav_*/
 logs/vllm_server*.log
 gazebo_track/logs/

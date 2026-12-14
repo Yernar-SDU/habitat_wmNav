@@ -48,6 +48,7 @@ class Bridge(Node):
         self.declare_parameter("pose_source", "gt")
         self.declare_parameter("depth_max", 5.0)
         self.declare_parameter("camera_height", 0.88)
+        self.declare_parameter("camera_offset_x", 0.0)  # m, camera ahead of the base origin (real Go2 mount); 0 = Habitat/Gazebo
         self.declare_parameter("robot_name", "habitatbot")
         self.declare_parameter("tilt_joint", "camera_tilt_joint")
         self.declare_parameter("pitch_sign", -1.0)      # habitat pitch (+ = look up) = pitch_sign * ros tilt (+ = look down)
@@ -64,7 +65,7 @@ class Bridge(Node):
         p = self.get_parameter
         self.pose_source = p("pose_source").value
         self.depth_max = float(p("depth_max").value)
-        self.cam_h = float(p("camera_height").value)
+        self.cam_h = float(p("camera_height").value); self.cam_dx = float(p("camera_offset_x").value)
         self.robot = p("robot_name").value
         self.tilt_joint = p("tilt_joint").value
         self.pitch_sign = float(p("pitch_sign").value)
@@ -105,7 +106,7 @@ class Bridge(Node):
         self.pub_odom = self.create_publisher(Odometry, "/habitat/odom", RELIABLE_QOS)
         self.pub_spose = self.create_publisher(Odometry, "/habitat/sensor_pose", SENSOR_QOS)
         self.pub_gt_rel = self.create_publisher(PoseStamped, "/evaluator/gt_pose_rel", RELIABLE_QOS)  # GT for the evaluator
-        self.get_logger().info(f"pose_source={self.pose_source} depth_max={self.depth_max} camera_height={self.cam_h}")
+        self.get_logger().info(f"pose_source={self.pose_source} depth_max={self.depth_max} camera_height={self.cam_h} camera_offset_x={self.cam_dx}")
 
     def _make_image_subs(self):
         self.sub_rgb = self.create_subscription(Image, f"/{self.robot}/camera/image", self.on_rgb, SENSOR_QOS)
@@ -270,7 +271,8 @@ class Bridge(Node):
         pitch_h = self.pitch_sign * tilt
         qc = quaternion_from_euler(pitch_h + math.pi / 2.0, math.pi, yaw + math.pi / 2.0)
         spose = Odometry(); spose.header.stamp = stamp; spose.header.frame_id = "world"; spose.child_frame_id = "base_link"
-        spose.pose.pose = Pose(position=Point(x=x, y=y, z=z + self.cam_h), orientation=Quaternion(x=qc[0], y=qc[1], z=qc[2], w=qc[3]))
+        spose.pose.pose = Pose(position=Point(x=x + self.cam_dx * math.cos(yaw), y=y + self.cam_dx * math.sin(yaw), z=z + self.cam_h),
+                               orientation=Quaternion(x=qc[0], y=qc[1], z=qc[2], w=qc[3]))
 
         self.pub_depth.publish(depth); self.pub_spose.publish(spose); self.pub_rgb.publish(rgb_out); self.pub_odom.publish(odom)
         if gt is not None:  # ground truth (episode-relative) for the evaluator regardless of pose_source
